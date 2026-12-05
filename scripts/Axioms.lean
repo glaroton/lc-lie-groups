@@ -193,3 +193,16 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms MBLieGroup.dist_mul_right
 #print axioms MBLieGroup.tendsto_dist_mul
 #print axioms MBLieGroup.tendsto_dist_inv
+-- The product rule and the derivative of `exp` (`Regular/ProductRule.lean`, `Exponential/Derivative.lean`)
+#print axioms MBLieGroup.HasLogDerivAt.mul
+#print axioms MBLieGroup.IsExp.dexp_eq_leftTriv
+#print axioms MBLieGroup.IsExp.dexp_add
+#print axioms MBLieGroup.IsExp.hasWeakIntegral_dexp
+-- Invariant metrics and `exp` (`Metric/Exponential.lean`)
+#print axioms MBLieGroup.leftTriv_velocity
+#print axioms MBLieGroup.length_eq_integral
+#print axioms MBLieGroup.IsExp.AdAction_exp_self
+#print axioms MBLieGroup.IsExp.dexp_le_of_isAdInvariant
+#print axioms MBLieGroup.IsExp.dexp_le_of_isRUniform
+#print axioms MBLieGroup.IsExp.dist_exp_le_of_isAdInvariant
+#print axioms MBLieGroup.IsExp.dist_exp_le_of_isRUniform

@@ -461,6 +461,16 @@ brackets (`localBracket_transition`, `localBracket_jacobi`) do the rest.
   addition**. The model space is in `Type` (the superposition operators of
   lc-analysis on `C([0, 1], E)` are in a single universe).
 
+### The derivative of the exponential function
+
+* `MBLieGroup.HasLogDerivAt.mul` (`Regular/ProductRule.lean`): **the product rule**
+  `δ(γ₁ γ₂) = Ad(γ₂⁻¹) δ(γ₁) + δ(γ₂)` [GN26, Lemma 5.5.3], from the derivative of
+  `φ(g a(r) g⁻¹ b(r))` for curves through `1` in the chart at the identity.
+* `MBLieGroup.IsExp.hasWeakIntegral_dexp` (`Exponential/Derivative.lean`): **the derivative of
+  `exp`**: `δ(exp)_x y = exp(x)⁻¹ T_x(exp) y = ∫₀¹ Ad(exp(-s x)) y ds` [GN26, Theorem 5.6.22],
+  [Lar19, Remark 2.12], as a weak integral, with no completeness of `𝔤`. Second proof of GN:
+  the functional equation `ψ(t + s) = Ad(exp(-s x)) ψ(t) + ψ(s)` for `ψ(t) = δ(exp)_{t x}(t y)`.
+
 ### Invariant Finsler metrics (`Metric/`)
 
 Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-manifolds.
@@ -480,6 +490,14 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
 * `MBLieGroup.tendsto_dist_mul`, `MBLieGroup.tendsto_dist_inv`: for a left invariant R-uniform
   metric the group operations are continuous for the distance [Lar19, Prop. 2.10(4)].
 
+* `MBLieGroup.leftTriv_velocity`, `MBLieGroup.length_eq_integral` (`Metric/Exponential.lean`):
+  `γ(t)⁻¹ γ̇(t) = δ(γ)(t)`, so lengths for left invariant metrics are `∫ |δ(γ)|`.
+* `MBLieGroup.IsExp.dist_exp_le_of_isRUniform`, `MBLieGroup.IsExp.dexp_le_of_isRUniform`:
+  **the local structure** [Lar19, Lemma 2.13]: `d(e^v, e^w) ≤ C_w |w - v|` and
+  `|e^{-w} exp_{*w}(v)| ≤ C_w |v|`, `C_w = ∫₀¹ R(e^{t w}) dt`; for an `Ad`-invariant seminorm
+  `C_w = 1` (`..._of_isAdInvariant`). The norm of a weak integral is bounded by Hahn–Banach
+  (lc-manifolds `FinslerSeminorm.le_integral`).
+
 In lc-manifolds (`Metric/FinslerTopology.lean`): for any Finsler metric on a manifold modeled
 on a locally convex space, `d(x₀, y) → 0` and `d(y, x₀) → 0` as `y → x₀`, so the distance is
 continuous and its topology is coarser than that of the manifold [Lar19, Prop. 2.10(1), (2)]
@@ -494,8 +512,8 @@ continuous and its topology is coarser than that of the manifold [Lar19, Prop. 2
    algebra type in lc-manifolds.
 3. Exponential functions: the exponential function of unit groups of Mackey complete continuous
    inverse algebras [GN26, Example 5.6.9].
-4. Invariant metrics: the local structure [Lar19, Lemma 2.13] and the bi-invariant metrics of
-   [Lar19, §4] (one-parameter groups are short paths).
+4. Invariant metrics: the bi-invariant metrics of [Lar19, §4] (norming functionals, local
+   minimality of one-parameter groups, Theorem 4.11).
 
 ## Building
 

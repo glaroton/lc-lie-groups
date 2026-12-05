@@ -549,6 +549,31 @@ $\delta^2 f(v) = d^2 f(v, v)$. We state the expansions through first and second 
   $t \mapsto \varphi(\exp_G(tx))$ and $t \mapsto \exp_H(t\,\mathbf{L}(\varphi)x)$.
 \end{proof}
 
+\begin{theorem}[The derivative of the exponential function]
+  \label{thm:dexp}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.IsExp.dexp,
+    LocallyConvex.LieGroups.MBLieGroup.IsExp.dexp_eq_leftTriv,
+    LocallyConvex.LieGroups.MBLieGroup.IsExp.dexp_add,
+    LocallyConvex.LieGroups.MBLieGroup.IsExp.hasDirDerivAt_dexp_smul,
+    LocallyConvex.LieGroups.MBLieGroup.IsExp.hasWeakIntegral_dexp}
+  \leanok
+  \uses{def:exp, lem:log-deriv-product}
+  For an exponential function, the logarithmic derivative
+  $\delta(\exp)_x y = \exp(x)^{-1}T_x(\exp)y$ is the weak integral
+  $\int_0^1 \operatorname{Ad}(\exp(-sx))y\,ds$ \cite[Theorem~5.6.22]{GN26}. No completeness of
+  $\mathfrak g$ is assumed.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Second proof of \cite[Theorem~5.6.22]{GN26}: $\psi(t) = \delta(\exp)_{tx}(ty)$ satisfies
+  $\psi(t + s) = \operatorname{Ad}(\exp(-sx))\psi(t) + \psi(s)$, from
+  $\exp(-(t+s)x)\exp((t+s)z) = c_g(\exp(-tx)\exp(tz))\exp(-sx)\exp(sz)$ with $g = \exp(-sx)$,
+  and $\psi(h)/h = \delta(\exp)_{hx}y \to y$. Hence
+  $\psi'(s) = \operatorname{Ad}(\exp(-sx))y$, and the fundamental theorem of calculus for weak
+  integrals gives $\psi(1)$.
+\end{proof}
+
 \begin{theorem}[The exponential function of $\widetilde{\mathrm{Diff}}^+(S^1)$]
   \label{thm:circle-cover-exp}
   \lean{LocallyConvex.LieGroups.CircleCover.mem_dom,

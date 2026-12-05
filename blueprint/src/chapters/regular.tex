@@ -43,6 +43,24 @@ available as locally convex spaces.
   $e(s) = e(s_1) * \varphi(P(s_1)^{-1}P(s))$, so $e' = 0$; and $\mathbb{R}$ is connected.
 \end{proof}
 
+\begin{lemma}[Product rule]
+  \label{lem:log-deriv-product}
+  \lean{LocallyConvex.LieGroups.LocalGroupLaw.dMB_mul_one_one,
+    LocallyConvex.LieGroups.MBLieGroup.hasDirDerivAt_chart_conj_mul,
+    LocallyConvex.LieGroups.MBLieGroup.HasLogDerivAt.mul}
+  \leanok
+  \uses{def:log-deriv, def:Ad}
+  $\delta(\gamma_1\gamma_2)(t) = \operatorname{Ad}(\gamma_2(t)^{-1})\,\delta(\gamma_1)(t) +
+  \delta(\gamma_2)(t)$ \cite[Lemma~5.5.3]{GN26}.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Near $t$, $(\gamma_1\gamma_2)(t)^{-1}(\gamma_1\gamma_2)(s) = c_g(a(s))\,b(s)$ with
+  $g = \gamma_2(t)^{-1}$ and curves $a$, $b$ through $1$. In the chart at the identity the
+  multiplication has derivative $(u, v) \mapsto u + v$ at $(1, 1)$, and $L(c_g) = \operatorname{Ad}(g)$.
+\end{proof}
+
 \section{$C^0$-regularity}
 
 \begin{definition}[$C^0$-regular Lie groups]

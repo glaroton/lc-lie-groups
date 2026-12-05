@@ -25,6 +25,7 @@ public import LocallyConvexLieGroups.Diffeomorphism.IntCurve
 public import LocallyConvexLieGroups.Diffeomorphism.ParamODE
 public import LocallyConvexLieGroups.Diffeomorphism.Regular
 public import LocallyConvexLieGroups.Exponential.Basic
+public import LocallyConvexLieGroups.Exponential.Derivative
 public import LocallyConvexLieGroups.Exponential.Unique
 public import LocallyConvexLieGroups.LieAlgebra.Adjoint
 public import LocallyConvexLieGroups.LieAlgebra.AdjointAction
@@ -43,6 +44,7 @@ public import LocallyConvexLieGroups.LieGroup.Quotient
 public import LocallyConvexLieGroups.LieGroup.Semidirect
 public import LocallyConvexLieGroups.LieGroup.Units
 public import LocallyConvexLieGroups.LieGroup.Vector
+public import LocallyConvexLieGroups.Metric.Exponential
 public import LocallyConvexLieGroups.Metric.LeftInvariant
 public import LocallyConvexLieGroups.Metric.Uniform
 public import LocallyConvexLieGroups.Regular.Banach
@@ -63,5 +65,6 @@ public import LocallyConvexLieGroups.Regular.MackeyConverse
 public import LocallyConvexLieGroups.Regular.MaurerCartan
 public import LocallyConvexLieGroups.Regular.OpenSubgroup
 public import LocallyConvexLieGroups.Regular.Primitive
+public import LocallyConvexLieGroups.Regular.ProductRule
 public import LocallyConvexLieGroups.Regular.Units
 public import LocallyConvexLieGroups.Regular.Vector

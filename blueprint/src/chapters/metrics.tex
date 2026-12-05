@@ -143,3 +143,48 @@ the identity, so a Finsler seminorm on $\mathfrak g$ is a Finsler seminorm on th
 
 Reversibility is not used: for a reversible metric these statements give the joint continuity
 of the group operations for the topology of the distance, as in \cite[Prop.~2.10(4)]{Lar19}.
+
+\section{The exponential function}
+
+\begin{lemma}[Lengths of curves]
+  \label{lem:length-log-deriv}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.leftTriv_velocity,
+    LocallyConvex.LieGroups.MBLieGroup.length_eq_integral}
+  \leanok
+  \uses{thm:left-finsler, def:log-deriv}
+  $\gamma(t)^{-1}\dot\gamma(t) = \delta(\gamma)(t)$, so for a left invariant metric
+  $L(\gamma) = \int |\delta(\gamma)|$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The chain rule for $\lambda_{\gamma(t)^{-1}} \circ \gamma$.
+\end{proof}
+
+\begin{theorem}[Local structure]
+  \label{thm:local-structure}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.IsRUniform.Ad_le,
+    LocallyConvex.LieGroups.MBLieGroup.IsExp.hasLogDerivAt_smul,
+    LocallyConvex.LieGroups.MBLieGroup.IsExp.AdAction_exp_self,
+    LocallyConvex.LieGroups.MBLieGroup.IsExp.le_integral_dexp,
+    LocallyConvex.LieGroups.MBLieGroup.IsExp.dexp_le_of_isAdInvariant,
+    LocallyConvex.LieGroups.MBLieGroup.IsExp.dexp_le_of_isRUniform,
+    LocallyConvex.LieGroups.MBLieGroup.IsExp.isCkCurve_expPath,
+    LocallyConvex.LieGroups.MBLieGroup.IsExp.hasLogDerivAt_expPath,
+    LocallyConvex.LieGroups.MBLieGroup.IsExp.dist_exp_le_of_isAdInvariant,
+    LocallyConvex.LieGroups.MBLieGroup.IsExp.dist_exp_le_of_isRUniform}
+  \leanok
+  \uses{thm:dexp, lem:length-log-deriv, def:uniform, cor:bi-invariant}
+  Let $G$ have an exponential function and a left invariant R-uniform metric, and
+  $C_w = \int_0^1 R(e^{tw})\,dt$. Then $d(e^v, e^w) \leq C_w |w - v|$ and
+  $|e^{-w}\exp_{*w}(v)| \leq C_w |v|$ \cite[Lemma~2.13]{Lar19}. For an $\operatorname{Ad}$-invariant
+  seminorm, $C_w = 1$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  For the second bound, $|\int_0^1 \operatorname{Ad}(e^{-sw})v\,ds| \leq \int_0^1
+  |\operatorname{Ad}(e^{-sw})v|\,ds$ by Hahn--Banach \cite{LCM}. For the first, the path
+  $\alpha(t) = e^v e^{-tv} e^{tw}$ has $\delta(\alpha)(t) = \operatorname{Ad}(e^{-tw})(w - v)$, by the
+  product rule and $\operatorname{Ad}(e^{tw})w = w$.
+\end{proof}
