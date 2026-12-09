@@ -207,3 +207,15 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms MBLieGroup.IsExp.dist_exp_le_of_isAdInvariant
 #print axioms MBLieGroup.IsExp.dist_exp_le_of_isRUniform
 #print axioms MBLieGroup.isAdInvariant_iff
+-- Bi-invariant metrics (`Metric/BiInvariant.lean`, `Metric/LocalMinimality.lean`)
+#print axioms MBLieGroup.hasDirDerivAt_AdAction_one
+#print axioms MBLieGroup.IsNorming.apply_lie_eq_zero
+#print axioms MBLieGroup.IsExp.apply_AdAction_exp
+#print axioms MBLieGroup.IsExp.apply_dexp
+#print axioms MBLieGroup.IsExp.hasLogDerivAt_comp
+#print axioms MBLieGroup.IsExp.sub_le_length_of_lift
+#print axioms MBLieGroup.IsExp.sub_le_length
+#print axioms MBLieGroup.IsExpBall.reach_mem
+#print axioms MBLieGroup.IsExpBall.length_ge_of_not_mem
+#print axioms MBLieGroup.IsExpBall.dist_exp
+#print axioms MBLieGroup.IsExpBall.dist_mul_exp

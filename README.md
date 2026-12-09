@@ -498,6 +498,18 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   `C_w = 1` (`..._of_isAdInvariant`). The norm of a weak integral is bounded by Hahn–Banach
   (lc-manifolds `FinslerSeminorm.le_integral`).
 
+* `MBLieGroup.IsNorming.apply_lie_eq_zero`, `MBLieGroup.IsExp.apply_dexp`
+  (`Metric/BiInvariant.lean`): for an `Ad`-invariant seminorm, norming functionals (`φ ≤ ν`,
+  `φ(v) = ν(v)`) annihilate brackets [Lar19, Prop. 4.3(3)], without an exponential function,
+  and **the Gauss lemma** `φ(e^{-w} exp_{*w} v) = φ(v)` [Lar19, Lemma 4.5].
+  `MBLieGroup.IsExp.sub_le_length`: `|c(b)| - |c(a)| ≤ L(e^c)` [Lar19, Lemma 4.7], by Dini
+  derivatives instead of the partitions of the paper.
+* `MBLieGroup.IsExpBall.dist_mul_exp` (`Metric/LocalMinimality.lean`): **one-parameter groups
+  are locally minimal**, `d(u, u e^z) = |z|` for `|z| < R` [Lar19, Theorem 4.11], when `exp` is
+  a chart on `B_R` [Lar19, Def. 4.8, Remark 4.9]. An explicit hypothesis (the closure of
+  `exp({ν ≤ r})` lies in `V_R` for `r < R`) replaces a step of the paper that assumes the lift
+  has a limit at the exit time; it is necessary for the conclusion.
+
 In lc-manifolds (`Metric/FinslerTopology.lean`): for any Finsler metric on a manifold modeled
 on a locally convex space, `d(x₀, y) → 0` and `d(y, x₀) → 0` as `y → x₀`, so the distance is
 continuous and its topology is coarser than that of the manifold [Lar19, Prop. 2.10(1), (2)]
@@ -512,8 +524,9 @@ continuous and its topology is coarser than that of the manifold [Lar19, Prop. 2
    algebra type in lc-manifolds.
 3. Exponential functions: the exponential function of unit groups of Mackey complete continuous
    inverse algebras [GN26, Example 5.6.9].
-4. Invariant metrics: the bi-invariant metrics of [Lar19, §4] (norming functionals, local
-   minimality of one-parameter groups, Theorem 4.11).
+4. Invariant metrics: the rest of [Lar19, §4] (uniqueness for strictly convex norms,
+   Theorem 4.15; the EMD property, Theorem 4.17; non-strictly convex norms, Theorem 4.22), and
+   the closure hypothesis of Theorem 4.11 for Banach–Lie groups.
 
 ## Building
 

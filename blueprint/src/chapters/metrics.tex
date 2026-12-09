@@ -189,3 +189,110 @@ of the group operations for the topology of the distance, as in \cite[Prop.~2.10
   $\alpha(t) = e^v e^{-tv} e^{tw}$ has $\delta(\alpha)(t) = \operatorname{Ad}(e^{-tw})(w - v)$, by the
   product rule and $\operatorname{Ad}(e^{tw})w = w$.
 \end{proof}
+
+\section{Bi-invariant metrics}
+
+Let $|\cdot|$ be an $\operatorname{Ad}(G)$-invariant Finsler seminorm on $\mathfrak g$ \cite[\S4]{Lar19}.
+
+\begin{definition}[Norming functionals]
+  \label{def:norming}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.IsNorming,
+    LocallyConvex.LieGroups.MBLieGroup.exists_isNorming}
+  \leanok
+  \uses{thm:left-finsler}
+  A continuous linear functional $\varphi$ is a norming functional of $v$ if
+  $\varphi \leq |\cdot|$ and $\varphi(v) = |v|$; every $v$ has one (Hahn--Banach).
+\end{definition}
+
+For a non-reversible seminorm, the normalization $\sup\{|\varphi(v)| : |v| = 1\} = 1$ of
+\cite[Def.~4.2]{Lar19} is not attainable (on $\mathbb{R}$ with $|x| = 2x^+ + x^-$, the only
+norming functional of $1$ is $2x$); $\varphi \leq |\cdot|$ is what the proofs use.
+
+\begin{proposition}[Norming functionals annihilate brackets]
+  \label{prop:norming-bracket}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.lieE,
+    LocallyConvex.LieGroups.MBLieGroup.hasDirDerivAt_AdAction_one,
+    LocallyConvex.LieGroups.MBLieGroup.IsNorming.apply_lie_eq_zero}
+  \leanok
+  \uses{def:norming, cor:bi-invariant, def:Ad}
+  If $\varphi$ is a norming functional of $v$, then $\varphi([w, v]) = 0$ for every
+  $w \in \mathfrak g$ \cite[Prop.~4.3(3)]{Lar19}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  $g \mapsto \varphi(\operatorname{Ad}(g)v) \leq |v| = \varphi(v)$ has a maximum at $g = 1$, and its
+  derivative there in the direction $w$ is $\varphi([w, v])$ \cite[Proposition~5.2.5]{GN26}. No
+  exponential function is needed.
+\end{proof}
+
+\begin{lemma}[Gauss lemma]
+  \label{lem:gauss}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.IsExp.hasDirDerivAt_AdAction_exp,
+    LocallyConvex.LieGroups.MBLieGroup.IsExp.apply_AdAction_exp,
+    LocallyConvex.LieGroups.MBLieGroup.IsExp.apply_dexp}
+  \leanok
+  \uses{prop:norming-bracket, thm:dexp}
+  If $\varphi$ is a norming functional of $w$, then
+  $\varphi(\operatorname{Ad}(e^{rw})v) = \varphi(v)$ for all $r$, and
+  $\varphi(e^{-w}\exp_{*w}v) = \varphi(v)$ \cite[Lemma~4.5]{Lar19}.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The derivative of $r \mapsto \varphi(\operatorname{Ad}(e^{rw})v)$ is
+  $\varphi([w, \operatorname{Ad}(e^{rw})v]) = 0$. Evaluate the weak integral of
+  Theorem~\ref{thm:dexp} against $\varphi$.
+\end{proof}
+
+\begin{lemma}[Norms of lifts]
+  \label{lem:norm-lift}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.IsExp.hasLogDerivAt_comp,
+    LocallyConvex.LieGroups.MBLieGroup.IsExp.sub_le_length_of_lift,
+    LocallyConvex.LieGroups.MBLieGroup.IsExp.sub_le_length}
+  \leanok
+  \uses{lem:gauss, lem:length-log-deriv}
+  If $c$ is a $\Ck{1}$ curve in $\mathfrak g$ with $e^{c} = \gamma$ on an open set containing
+  $[a, b]$, then $|c(b)| - |c(a)| \leq L(\gamma|_{[a, b]})$ \cite[Lemma~4.7]{Lar19}.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  $\delta(e^c)(t) = e^{-c(t)}\exp_{*c(t)}\dot c(t)$. With $\varphi_z$ a norming functional of
+  $c(z)$, $|c(z)| - |c(t)| \leq \varphi_z(c(z) - c(t))$, and by the Gauss lemma
+  $\varphi_z(\dot c(z)) = \varphi_z(\delta(e^c)(z)) \leq |\delta(e^c)(z)|$. So the right Dini
+  derivative of $t \mapsto |c(t)|$ is at most $|\delta(e^c)(t)|$, and the monotonicity theorem for
+  Dini derivatives concludes. This replaces the partitions with $o(\Delta^2)$ remainders and the
+  polygonal approximation of \cite{Lar19}.
+\end{proof}
+
+\begin{theorem}[Local minimality of segments]
+  \label{thm:local-minimality}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.IsExpBall,
+    LocallyConvex.LieGroups.MBLieGroup.IsExpBall.arc_mem,
+    LocallyConvex.LieGroups.MBLieGroup.IsExpBall.reach_mem,
+    LocallyConvex.LieGroups.MBLieGroup.IsExpBall.length_ge_of_not_mem,
+    LocallyConvex.LieGroups.MBLieGroup.IsExpBall.dist_exp,
+    LocallyConvex.LieGroups.MBLieGroup.IsExpBall.dist_mul_exp}
+  \leanok
+  \uses{lem:norm-lift, thm:local-structure}
+  Suppose that $\exp$ is injective on $B_R = \{|v| < R\}$ with inverse $\log$, that
+  $V_R = \exp(B_R)$ is open, that $\Ck{1}$ curves in $V_R$ have $\Ck{1}$ lifts
+  \cite[Def.~4.8, Remark~4.9]{Lar19}, and that the closure of $\exp(\{|v| \leq r\})$ lies in $V_R$
+  for $r < R$. Then a $\Ck{1}$ arc from $1$ that leaves $V_R$ has length at least $R$, and
+  $d(u, ue^z) = |z|$ for $|z| < R$, attained by the segment $t \mapsto ue^{tz}$
+  \cite[Theorem~4.11]{Lar19}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  A path of length $L$ from $x \in V_R$ with $|\log x| + L < R$ stays in $V_R$ and ends at $y$ with
+  $|\log y| \leq |\log x| + L$: on each arc, the set of times up to which the arc stays in $V_R$ is
+  open, and closed by the closure hypothesis together with Lemma~\ref{lem:norm-lift}.
+\end{proof}
+
+The closure hypothesis is necessary for the conclusion, since $\exp(\{|v| \leq r\})$ lies in the
+closed set $\{d(1, \cdot) \leq r\}$. The proof in \cite{Lar19} assumes it implicitly: a lift
+$\Gamma$ on $[0, t_0)$ with $|\Gamma_t| \leq R - 1/n$ is taken to have a limit at $t_0$, which in
+infinite dimensions needs an argument (completeness and a uniform bound on
+$(e^{-w}\exp_{*w})^{-1}$ for $|w| \leq r < R$).
