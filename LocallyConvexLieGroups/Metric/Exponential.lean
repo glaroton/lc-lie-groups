@@ -20,7 +20,14 @@ metric is R-uniform with `C_w = ∫₀¹ R(e^{t w}) dt`, then
 
   `d(e^v, e^w) ≤ C_w |w - v|`  and  `|e^{-w} exp_{*w}(v)| ≤ C_w |v|`,
 
-and for an `Ad`-invariant seminorm (a bi-invariant metric, `R ≡ 1`) both constants are `1`.
+and for an `Ad`-invariant seminorm (a bi-invariant metric, `R ≡ 1`) both constants are `1`:
+`d(e^v, e^w) ≤ |w - v|` is the first assertion of the EMD property [Lar19, Theorem 4.17] (see
+also [Lar19, Remark 3.8]).
+
+**The order of `v` and `w`.** [Lar19, Lemma 2.13] states `C_w |v - w|`; its proof gives
+`C_w |w - v|`, which is what is proved here. For a non-reversible seminorm the two differ, and
+the statement with `|v - w|` fails: on `ℝ` with `ν(x) = 2 x⁺ + x⁻`, `d(0, 1) = 2 > ν(0 - 1) = 1`.
+In the proof of the second bound in [Lar19], `R(e^{-s w})` should read `R(e^{s w})`.
 
 ## Main results
 

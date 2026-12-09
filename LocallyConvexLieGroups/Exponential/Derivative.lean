@@ -46,7 +46,9 @@ We follow the second proof of [GN26, Theorem 5.6.22]. Writing
 `a_t(0) = 1`, in the chart at the identity gives the functional equation. Then
 `ψ(h) / h = δ(exp)_{h x} y → δ(exp)_0 y = y` gives `ψ'(0) = y`, the functional equation gives
 `ψ'(s) = Ad(exp(-s x)) y`, and the fundamental theorem of calculus for weak integrals gives the
-formula. The product rule for logarithmic derivatives ([GN26, Lemma 5.5.3]) is not needed.
+formula. The derivative in `r` is the computation behind the product rule for logarithmic
+derivatives ([GN26, Lemma 5.5.3]), `MBLieGroup.hasDirDerivAt_chart_conj_mul` in
+`Regular/ProductRule.lean`; the product rule itself is not used.
 
 ## References
 

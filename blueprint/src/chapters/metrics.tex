@@ -117,11 +117,12 @@ the identity, so a Finsler seminorm on $\mathfrak g$ is a Finsler seminorm on th
     LocallyConvex.LieGroups.MBLieGroup.leftFinsler_tangentMap_mul_right_of_isAdInvariant,
     LocallyConvex.LieGroups.MBLieGroup.length_mul_right,
     LocallyConvex.LieGroups.MBLieGroup.dist_mul_right,
+    LocallyConvex.LieGroups.MBLieGroup.isAdInvariant_iff,
     LocallyConvex.LieGroups.MBLieGroup.isRUniform_leftFinsler_of_isAdInvariant}
   \leanok
   \uses{thm:right-ad}
   If $|\cdot|$ is $\operatorname{Ad}(G)$-invariant, its left invariant metric is bi-invariant: right
-  translations preserve lengths and distances too \cite[Remark~3.7]{Lar19}.
+  translations preserve lengths and distances too \cite[Remark~3.7]{Lar19}. Conversely, if the metric is right invariant on $TG$, the seminorm is $\operatorname{Ad}(G)$-invariant.
 \end{corollary}
 
 \begin{theorem}[Continuity of the group operations]
@@ -178,7 +179,7 @@ of the group operations for the topology of the distance, as in \cite[Prop.~2.10
   Let $G$ have an exponential function and a left invariant R-uniform metric, and
   $C_w = \int_0^1 R(e^{tw})\,dt$. Then $d(e^v, e^w) \leq C_w |w - v|$ and
   $|e^{-w}\exp_{*w}(v)| \leq C_w |v|$ \cite[Lemma~2.13]{Lar19}. For an $\operatorname{Ad}$-invariant
-  seminorm, $C_w = 1$.
+  seminorm, $C_w = 1$. The proof in \cite{Lar19} gives $|w - v|$, while the statement there reads $|v - w|$; for non-reversible seminorms only the former holds.
 \end{theorem}
 
 \begin{proof}

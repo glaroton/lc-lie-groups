@@ -36,6 +36,8 @@ iff the seminorm is `Ad`-invariant ([Lar19, Remark 2.5 and Remark 3.7]).
   representation is bounded by `R`.
 * `MBLieGroup.dist_mul_right`: for an `Ad`-invariant seminorm, right translations are isometries
   too: the metric is bi-invariant.
+* `MBLieGroup.isAdInvariant_iff`: the left invariant metric is right invariant (on `TG`) iff the
+  seminorm is `Ad`-invariant.
 * `MBLieGroup.tendsto_dist_mul`, `MBLieGroup.tendsto_dist_inv`: for a left invariant R-uniform
   metric, multiplication and inversion are continuous for the distance ([Lar19, Prop. 2.10(4)]).
   The proofs do not use reversibility; for a reversible metric they give the joint continuity of
@@ -181,6 +183,15 @@ theorem dist_mul_right (hν : IsAdInvariant G ν) (g x y : G) :
       (fun p ↦ (leftFinsler_tangentMap_mul_right_of_isAdInvariant hν g p).le) x y
   refine le_antisymm (hle g x y) ?_
   simpa using hle g⁻¹ (x * g) (y * g)
+
+/-- **The left invariant metric is right invariant iff the seminorm is `Ad`-invariant**
+([Lar19, Remark 3.7]): evaluate the right invariance at `(1, v)`. -/
+theorem isAdInvariant_iff :
+    IsAdInvariant G ν ↔ ∀ (g : G) (p : TangentBundle E G),
+      (leftFinsler ν).toFun (tangentMap E E (fun k ↦ k * g) p) = (leftFinsler ν).toFun p := by
+  refine ⟨leftFinsler_tangentMap_mul_right_of_isAdInvariant, fun h g v ↦ ?_⟩
+  have := h g⁻¹ (⟨1, v⟩ : TangentBundle E G)
+  rwa [leftFinsler_tangentMap_mul_right, leftFinsler_apply, leftTriv_one, inv_inv] at this
 
 /-- An `Ad`-invariant seminorm gives an R-uniform metric with `R ≡ 1`. -/
 theorem isRUniform_leftFinsler_of_isAdInvariant (hν : IsAdInvariant G ν) :

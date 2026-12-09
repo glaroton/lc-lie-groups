@@ -206,3 +206,4 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms MBLieGroup.IsExp.dexp_le_of_isRUniform
 #print axioms MBLieGroup.IsExp.dist_exp_le_of_isAdInvariant
 #print axioms MBLieGroup.IsExp.dist_exp_le_of_isRUniform
+#print axioms MBLieGroup.isAdInvariant_iff
