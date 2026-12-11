@@ -515,6 +515,21 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   Banach–Lie groups** [Lar19, Remark 4.10] that hypothesis holds when the inverses of
   `e^{-w} exp_{*w}` are uniformly bounded on `{ν ≤ r}` for every `r < R`: the lift is then
   Lipschitz with respect to arc length, hence Cauchy at the exit time.
+* `MBLieGroup.IsExp.exp_add_of_lieE_eq_zero` (`Metric/Uniqueness.lean`): `[x, y] = 0` implies
+  `e^{x + y} = e^x e^y` in any Lie group with an exponential function (`Ad(e^{s x}) y = y` by
+  [GN26, Lemma 6.1.7], then the Uniqueness Lemma).
+* `MBLieGroup.IsExpBall.eq_exp_smul_of_short` (`Metric/Uniqueness.lean`): **uniqueness of
+  segments** for strictly convex seminorms [Lar19, Theorem 4.15], local form: a short `C¹` path
+  from `1` of length `< R` is a reparametrization of `t ↦ e^{t z}`. Also
+  `d(1, e^z) = |z|` for `|z| ≤ R` [Lar19, Corollary 4.12], **the EMD property**
+  `d(e^v, e^w) ≤ |w − v|` with equality for commuting `v, w`, and the converse for strictly convex
+  seminorms when `0 < |w − v| < R` [Lar19, Theorem 4.17], and the BCH contraction
+  `|log(e^v e^w)| ≤ |v + w|` [Lar19, Corollary 4.19].
+* `MBLieGroup.IsExpBall.apply_logDeriv_of_short`, `MBLieGroup.IsExpBall.length_eq_of_apply_logDeriv`
+  (`Metric/ShortPaths.lean`): **short paths for non-strictly convex seminorms**
+  [Lar19, Theorem 4.22]: a `C¹` path from `1` to `e^z`, `|z| < R`, is short iff every (or some)
+  functional `φ ≤ ν` norming `z` norms `log γ(t)` and the velocities `γ⁻¹γ̇`, which then lie in
+  a face of the unit sphere.
 
 In lc-manifolds (`Metric/FinslerTopology.lean`): for any Finsler metric on a manifold modeled
 on a locally convex space, `d(x₀, y) → 0` and `d(y, x₀) → 0` as `y → x₀`, so the distance is
@@ -530,9 +545,9 @@ continuous and its topology is coarser than that of the manifold [Lar19, Prop. 2
    algebra type in lc-manifolds.
 3. Exponential functions: the exponential function of unit groups of Mackey complete continuous
    inverse algebras [GN26, Example 5.6.9].
-4. Invariant metrics: the rest of [Lar19, §4] (uniqueness for strictly convex norms,
-   Theorem 4.15; the EMD property, Theorem 4.17; non-strictly convex norms, Theorem 4.22), and
-   the uniform bound on `(e^{-w} exp_{*w})⁻¹` for concrete groups (unitary groups, `‖w‖ < π`).
+4. Invariant metrics: the global part of [Lar19, Theorem 4.15] (short paths of any length),
+   Lemma 4.21 and Corollaries 4.13, 4.23, relative minimality [Lar19, §4.2], and the uniform
+   bound on `(e^{-w} exp_{*w})⁻¹` for concrete groups (unitary groups, `‖w‖ < π`).
 
 ## Building
 

@@ -336,3 +336,108 @@ argument.
   = C\,L(\gamma|_{[a, b]})$. As arc length is continuous, $c(s)$ is Cauchy as $s \to t^-$; its limit
   $w$ has $|w| \leq r$, and $\gamma(t) = e^w \in V_R$.
 \end{proof}
+
+\section{Uniqueness of segments and the EMD property}
+
+\begin{lemma}[Commuting elements]
+  \label{lem:exp-add-commuting}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.IsExp.AdAction_exp_of_lieE_eq_zero,
+    LocallyConvex.LieGroups.MBLieGroup.IsExp.exp_add_of_lieE_eq_zero}
+  \leanok
+  If $G$ has an exponential function and $[x, y] = 0$, then $\operatorname{Ad}(e^{sx})y = y$ for all $s$ and
+  $e^{x + y} = e^x e^y$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  $\eta(s) = \operatorname{Ad}(e^{sx})y - y$ solves $\eta' = [x, \eta] = [\eta, -x]$ with $\eta(0) = 0$, and
+  $e^{s(-x)}$ has logarithmic derivative $-x$, so $\eta = 0$ by \cite[Lemma~6.1.7]{GN26}. Then
+  $t \mapsto e^{tx}e^{ty}$ has logarithmic derivative $\operatorname{Ad}(e^{-ty})x + y = x + y$, like
+  $t \mapsto e^{t(x + y)}$, and the Uniqueness Lemma \cite[Lemma~5.5.4]{GN26} concludes.
+\end{proof}
+
+We call $|\cdot|$ \emph{strictly convex} if $|x + y| = |x| + |y|$ only when $x$ and $y$ lie on the
+same ray. For asymmetric seminorms this does not force non-degeneracy ($\max(t, 0)$ on $\R$ is
+strictly convex), so positive lengths are assumed below.
+
+\begin{theorem}[Uniqueness of segments, local form]
+  \label{thm:uniqueness-segments}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.IsStrictlyConvex,
+    LocallyConvex.LieGroups.MBLieGroup.IsExpBall.dist_exp_of_le,
+    LocallyConvex.LieGroups.MBLieGroup.IsExpBall.eq_exp_smul_of_short}
+  \leanok
+  \uses{thm:local-minimality, cor:exp-ball-dist}
+  Under the hypotheses of Theorem~\ref{thm:local-minimality}, $d(1, e^z) = |z|$ for $|z| \leq R$
+  \cite[Corollary~4.12]{Lar19}. If $|\cdot|$ is strictly convex and $\gamma$ is a short $\Ck{1}$
+  path from $1$ of length $0 < L < R$, then $\gamma(t) = \exp(L(\gamma|_{[a, t]})/L \cdot z)$ with
+  $z = \log\gamma(b)$ \cite[Theorem~4.15]{Lar19}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The case $|z| = R$ follows from $d(1, e^{tz}) = t|z|$, $t < 1$, and the continuity of the
+  distance. For the second statement, write $\gamma(t) = e^x$ and $\gamma(t)^{-1}\gamma(b) = e^y$.
+  Shortness gives $|x| = L(\gamma|_{[a, t]})$, $|y| = L(\gamma|_{[t, b]})$, and the path
+  $s \mapsto e^{sx}e^{sy}$ gives $L \leq |x + y| \leq |x| + |y| = L$. By strict convexity
+  $x = c(x + y)$ and $y = d(x + y)$ with $c, d \geq 0$, $c + d = 1$, so $\gamma(b) = e^{x + y}$,
+  $z = x + y$ and $c = L(\gamma|_{[a, t]})/L$.
+\end{proof}
+
+\begin{theorem}[The EMD property]
+  \label{thm:emd}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.IsExp.dist_exp_le_of_isAdInvariant,
+    LocallyConvex.LieGroups.MBLieGroup.IsExpBall.dist_exp_exp_of_lieE_eq_zero,
+    LocallyConvex.LieGroups.MBLieGroup.IsExpBall.lieE_eq_zero_of_dist_eq,
+    LocallyConvex.LieGroups.MBLieGroup.IsExpBall.log_mul_le}
+  \leanok
+  \uses{thm:uniqueness-segments, lem:exp-add-commuting}
+  $d(e^v, e^w) \leq |w - v|$. If $[v, w] = 0$ and $|w - v| \leq R$, equality holds. If
+  $|\cdot|$ is strictly convex, $0 < |w - v| < R$ and equality holds, then $[v, w] = 0$
+  \cite[Theorem~4.17]{Lar19}. If $e^v e^w \in V_R$, then $|\log(e^v e^w)| \leq |v + w|$
+  \cite[Corollary~4.19]{Lar19}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  For the rigidity statement, $\beta(t) = e^{-tv}e^{tw}$ is short, so $\beta(t) = e^{tz}$ by
+  Theorem~\ref{thm:uniqueness-segments}. Comparing logarithmic derivatives,
+  $\operatorname{Ad}(e^{-tw})(w - v) = z$ for $0 < t < 1$; letting $t \to 0$ gives $z = w - v$, and
+  differentiating gives $[w, w - v] = 0$. The bound $|w - v| < R$ is needed because only the local
+  form of Theorem~\ref{thm:uniqueness-segments} is available.
+\end{proof}
+
+\section{Short paths for non-strictly convex seminorms}
+
+\begin{theorem}[Short paths and faces]
+  \label{thm:short-paths-faces}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.IsExpBall.log_eq_length_of_short,
+    LocallyConvex.LieGroups.MBLieGroup.IsExpBall.apply_logDeriv_start_of_short,
+    LocallyConvex.LieGroups.MBLieGroup.IsExpBall.isNorming_log_of_short,
+    LocallyConvex.LieGroups.MBLieGroup.IsExpBall.apply_deriv_log_of_short,
+    LocallyConvex.LieGroups.MBLieGroup.IsExpBall.apply_logDeriv_of_short,
+    LocallyConvex.LieGroups.MBLieGroup.IsExpBall.length_eq_of_apply_deriv_log,
+    LocallyConvex.LieGroups.MBLieGroup.IsExpBall.length_eq_of_apply_logDeriv}
+  \leanok
+  \uses{thm:local-minimality, lem:gauss, def:norming}
+  Let $\gamma$ be a $\Ck{1}$ path from $1$ to $e^z$, $|z| < R$, and $\Gamma = \log\gamma$. If
+  $\gamma$ is short, then $\gamma$ stays in $V_R$ and every norming functional $\varphi$ of $z$
+  norms every $\Gamma_t$ and every $\gamma_t^{-1}\dot\gamma_t$, and
+  $\varphi(\dot\Gamma_t) = |\gamma_t^{-1}\dot\gamma_t|$. Conversely, if $\gamma$ stays in $V_R$ and
+  some $\varphi \leq |\cdot|$ has $\varphi(\dot\Gamma_t) = |\gamma_t^{-1}\dot\gamma_t|$ for all
+  $t$ (for instance, if $\varphi$ norms every $\Gamma_t$ and every $\gamma_t^{-1}\dot\gamma_t$),
+  then $\gamma$ is short \cite[Theorem~4.22]{Lar19}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  First, $\varphi$ norms $\gamma_a^{-1}\dot\gamma_a$: with $y_t = \log(\gamma_t^{-1}e^z)$,
+  $|y_t| = d(\gamma_t, e^z) = |z| - L(\gamma|_{[a, t]})$, so
+  $\varphi(\dot y_a) \leq -|\gamma_a^{-1}\dot\gamma_a|$; differentiating $\gamma_t e^{y_t} = e^z$
+  at $a$ and applying the Gauss lemma gives $\varphi(\gamma_a^{-1}\dot\gamma_a) = -\varphi(\dot y_a)$.
+  Applied to the short path $s \mapsto e^{sx}e^{sy}$, with $\gamma_t = e^x$ and
+  $\gamma_t^{-1}e^z = e^y$, this gives $\varphi(x + y) = |x| + |y|$, so $\varphi$ norms
+  $x = \Gamma_t$. Then $\varphi(\Gamma_s) = L(\gamma|_{[a, s]})$, and differentiating gives
+  $\varphi(\dot\Gamma_t) = |\gamma_t^{-1}\dot\gamma_t|$. Conversely,
+  $\varphi(z) = \int \varphi(\dot\Gamma) = L(\gamma)$ and $|z| \leq L(\gamma)$ by
+  Lemma~\ref{lem:norm-lift}.
+\end{proof}

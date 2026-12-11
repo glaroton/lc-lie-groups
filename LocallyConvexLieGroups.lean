@@ -49,7 +49,9 @@ public import LocallyConvexLieGroups.Metric.Exponential
 public import LocallyConvexLieGroups.Metric.LeftInvariant
 public import LocallyConvexLieGroups.Metric.LocalMinimality
 public import LocallyConvexLieGroups.Metric.LocalMinimalityBanach
+public import LocallyConvexLieGroups.Metric.ShortPaths
 public import LocallyConvexLieGroups.Metric.Uniform
+public import LocallyConvexLieGroups.Metric.Uniqueness
 public import LocallyConvexLieGroups.Regular.Banach
 public import LocallyConvexLieGroups.Regular.Ck
 public import LocallyConvexLieGroups.Regular.Basic

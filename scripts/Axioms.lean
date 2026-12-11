@@ -227,3 +227,17 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms MBLieGroup.IsExp.norm_sub_le_length_of_lift
 #print axioms MBLieGroup.IsExp.curve_limit_of_norm_le
 #print axioms MBLieGroup.IsExp.isExpBall_of_norm_le
+-- Uniqueness of segments, EMD, short paths (`Metric/Uniqueness.lean`, `Metric/ShortPaths.lean`)
+#print axioms MBLieGroup.IsExp.AdAction_exp_of_lieE_eq_zero
+#print axioms MBLieGroup.IsExp.exp_add_of_lieE_eq_zero
+#print axioms MBLieGroup.IsExpBall.dist_exp_of_le
+#print axioms MBLieGroup.IsExpBall.eq_exp_smul_of_short
+#print axioms MBLieGroup.IsExpBall.dist_exp_exp_of_lieE_eq_zero
+#print axioms MBLieGroup.IsExpBall.lieE_eq_zero_of_dist_eq
+#print axioms MBLieGroup.IsExpBall.log_mul_le
+#print axioms MBLieGroup.IsExpBall.apply_logDeriv_start_of_short
+#print axioms MBLieGroup.IsExpBall.isNorming_log_of_short
+#print axioms MBLieGroup.IsExpBall.apply_deriv_log_of_short
+#print axioms MBLieGroup.IsExpBall.apply_logDeriv_of_short
+#print axioms MBLieGroup.IsExpBall.length_eq_of_apply_deriv_log
+#print axioms MBLieGroup.IsExpBall.length_eq_of_apply_logDeriv
