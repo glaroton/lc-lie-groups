@@ -219,3 +219,11 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms MBLieGroup.IsExpBall.length_ge_of_not_mem
 #print axioms MBLieGroup.IsExpBall.dist_exp
 #print axioms MBLieGroup.IsExpBall.dist_mul_exp
+#print axioms MBLieGroup.IsExpBall.of_closure_subset
+#print axioms MBLieGroup.IsExpBall.mem_of_dist_lt
+#print axioms MBLieGroup.IsExpBall.image_ball_eq
+#print axioms MBLieGroup.IsExpBall.closure_subset
+-- The Banach case (`Metric/LocalMinimalityBanach.lean`)
+#print axioms MBLieGroup.IsExp.norm_sub_le_length_of_lift
+#print axioms MBLieGroup.IsExp.curve_limit_of_norm_le
+#print axioms MBLieGroup.IsExp.isExpBall_of_norm_le

@@ -229,6 +229,45 @@ theorem hasLogDerivAt_comp {c : ℝ → E} {c' : E} {t : ℝ} (hcont : Continuou
       fun _ hz ↦ hz
   exact hg.hasDirDerivAt_comp hV hc (diag_mem_ΓDom (c t))
 
+include h in
+/-- Along a `C¹` lift `c` of a `C¹` curve `γ` on an open set `U`, the left logarithmic derivative of
+`γ` is `δ(exp)_{c(t)}(ċ(t))`, and its seminorm is continuous on `U`. -/
+theorem hasLogDerivAt_of_lift {γ : ℝ → G} {c : ℝ → E} {U : Set ℝ} (hU : IsOpen U)
+    (hc : ContDiffMBOn 1 c U) (hcγ : ∀ t ∈ U, exp (c t) = γ t) {t : ℝ} (ht : t ∈ U) :
+    HasLogDerivAt E γ (dexp exp (c t) (dMB c (t, 1))) t := by
+  refine HasLogDerivAt.congr_of_eventuallyEq
+    (h.hasLogDerivAt_comp (hc.continuousOn.continuousAt (hU.mem_nhds ht)) (hc.2.1 t ht 1)) ?_
+  filter_upwards [hU.mem_nhds ht] with s hs
+  exact (hcγ s hs).symm
+
+include h in
+theorem continuousOn_dexp_lift (ν : FinslerSeminorm E) {c : ℝ → E} {U : Set ℝ}
+    (hc : ContDiffMBOn 1 c U) :
+    ContinuousOn (fun t ↦ ν (dexp exp (c t) (dMB c (t, 1)))) U := by
+  have hcc : ContinuousOn c U := hc.continuousOn
+  have hc'c : ContinuousOn (fun t ↦ dMB c (t, 1)) U :=
+    (show ContinuousOn (dMB c) (U ×ˢ univ) from hc.2.2).comp
+      (continuousOn_id.prodMk continuousOn_const) fun _ ht ↦ ⟨ht, mem_univ _⟩
+  have hd : ContinuousOn (dMB (Γ E exp)) (ΓDom E exp ×ˢ univ) := (h.contDiffMBOn_Γ 1).2.2
+  have hmap : ContinuousOn
+      (fun t : ℝ ↦ (((c t, c t), ((0 : E), dMB c (t, 1))) : (E × E) × E × E)) U :=
+    ((hcc.prodMk hcc).prodMk (continuousOn_const.prodMk hc'c))
+  have := hd.comp hmap fun t _ ↦ ⟨diag_mem_ΓDom _, mem_univ _⟩
+  exact ν.continuous.comp_continuousOn (by simpa only [Function.comp_def, ← dexp_eq] using this)
+
+include h in
+/-- The length of a `C¹` curve with a `C¹` lift `c` on `U ⊇ [a, b]`:
+`L(γ|[a, b]) = ∫ₐᵇ |δ(exp)_{c(t)}(ċ(t))| dt`. -/
+theorem length_eq_integral_of_lift (ν : FinslerSeminorm E) {γ : ℝ → G} (hγ : IsCkCurve E 1 γ)
+    {c : ℝ → E} {U : Set ℝ} (hU : IsOpen U) (hc : ContDiffMBOn 1 c U)
+    (hcγ : ∀ t ∈ U, exp (c t) = γ t) {a b : ℝ} (hab : a ≤ b) (hsub : Icc a b ⊆ U) :
+    (leftFinsler ν).length γ a b = ∫ t in a..b, ν (dexp exp (c t) (dMB c (t, 1))) := by
+  simp only [FinslerMetric.length, FinslerLengthStructure.length]
+  refine intervalIntegral.integral_congr fun t ht ↦ ?_
+  rw [uIcc_of_le hab] at ht
+  change ν (leftTriv E (velocity E γ t)) = _
+  rw [leftTriv_velocity hγ (h.hasLogDerivAt_of_lift hU hc hcγ (hsub ht))]
+
 /-! ### [Lar19, Lemma 4.7] -/
 
 include h in
@@ -243,29 +282,13 @@ theorem sub_le_length_of_lift {ν : FinslerSeminorm E} (hν : IsAdInvariant G ν
   set c' : ℝ → E := fun t ↦ dMB c (t, 1)
   have hcd : ∀ t ∈ U, HasDirDerivAt c t 1 (c' t) := fun t ht ↦ hc.2.1 t ht 1
   have hcc : ContinuousOn c U := hc.continuousOn
-  have hdc : ContinuousOn (dMB c) (U ×ˢ univ) := hc.2.2
   have hc'c : ContinuousOn c' U :=
-    hdc.comp (continuousOn_id.prodMk continuousOn_const) fun _ ht ↦ ⟨ht, mem_univ _⟩
-  -- the logarithmic derivative of `γ` on `U`
-  have hlog : ∀ t ∈ U, HasLogDerivAt E γ (dexp exp (c t) (c' t)) t := by
-    intro t ht
-    refine HasLogDerivAt.congr_of_eventuallyEq
-      (h.hasLogDerivAt_comp (hcc.continuousAt (hU.mem_nhds ht)) (hcd t ht)) ?_
-    filter_upwards [hU.mem_nhds ht] with s hs
-    exact (hcγ s hs).symm
+    (show ContinuousOn (dMB c) (U ×ˢ univ) from hc.2.2).comp
+      (continuousOn_id.prodMk continuousOn_const) fun _ ht ↦ ⟨ht, mem_univ _⟩
   set m : ℝ → ℝ := fun t ↦ ν (dexp exp (c t) (c' t))
-  have hm : ContinuousOn m U := by
-    have hd : ContinuousOn (dMB (Γ E exp)) (ΓDom E exp ×ˢ univ) := (h.contDiffMBOn_Γ 1).2.2
-    have hmap : ContinuousOn (fun t : ℝ ↦ (((c t, c t), ((0 : E), c' t)) : (E × E) × E × E)) U :=
-      ((hcc.prodMk hcc).prodMk (continuousOn_const.prodMk hc'c))
-    have := hd.comp hmap fun t _ ↦ ⟨diag_mem_ΓDom _, mem_univ _⟩
-    exact ν.continuous.comp_continuousOn (by simpa only [Function.comp_def, ← dexp_eq] using this)
-  have hlen : (leftFinsler ν).length γ a b = ∫ t in a..b, m t := by
-    simp only [FinslerMetric.length, FinslerLengthStructure.length]
-    refine intervalIntegral.integral_congr fun t ht ↦ ?_
-    rw [uIcc_of_le hab] at ht
-    change ν (leftTriv E (velocity E γ t)) = m t
-    rw [leftTriv_velocity hγ (hlog t (hsub ht))]
+  have hm : ContinuousOn m U := h.continuousOn_dexp_lift ν hc
+  have hlen : (leftFinsler ν).length γ a b = ∫ t in a..b, m t :=
+    h.length_eq_integral_of_lift ν hγ hU hc hcγ hab hsub
   rw [hlen]
   -- the Dini argument
   set f : ℝ → ℝ := fun t ↦ ν (c t)

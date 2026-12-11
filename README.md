@@ -506,9 +506,15 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   derivatives instead of the partitions of the paper.
 * `MBLieGroup.IsExpBall.dist_mul_exp` (`Metric/LocalMinimality.lean`): **one-parameter groups
   are locally minimal**, `d(u, u e^z) = |z|` for `|z| < R` [Lar19, Theorem 4.11], when `exp` is
-  a chart on `B_R` [Lar19, Def. 4.8, Remark 4.9]. An explicit hypothesis (the closure of
-  `exp({ν ≤ r})` lies in `V_R` for `r < R`) replaces a step of the paper that assumes the lift
-  has a limit at the exit time; it is necessary for the conclusion.
+  a chart on `B_R` [Lar19, Def. 4.8, Remark 4.9], and `exp(B_r) = {u : d(1, u) < r}` for
+  `r ≤ R` [Lar19, Corollary 4.14]. An explicit hypothesis (a `C¹` curve that stays in
+  `exp({ν ≤ r})`, `r < R`, on `[a, t)` is in `V_R` at time `t`) replaces a step of the paper that
+  assumes the lift has a limit at the exit time. It is equivalent to `closure(exp({ν ≤ r})) ⊆ V_R`
+  and necessary for the conclusion.
+* `MBLieGroup.IsExp.isExpBall_of_norm_le` (`Metric/LocalMinimalityBanach.lean`): **for
+  Banach–Lie groups** [Lar19, Remark 4.10] that hypothesis holds when the inverses of
+  `e^{-w} exp_{*w}` are uniformly bounded on `{ν ≤ r}` for every `r < R`: the lift is then
+  Lipschitz with respect to arc length, hence Cauchy at the exit time.
 
 In lc-manifolds (`Metric/FinslerTopology.lean`): for any Finsler metric on a manifold modeled
 on a locally convex space, `d(x₀, y) → 0` and `d(y, x₀) → 0` as `y → x₀`, so the distance is
@@ -526,7 +532,7 @@ continuous and its topology is coarser than that of the manifold [Lar19, Prop. 2
    inverse algebras [GN26, Example 5.6.9].
 4. Invariant metrics: the rest of [Lar19, §4] (uniqueness for strictly convex norms,
    Theorem 4.15; the EMD property, Theorem 4.17; non-strictly convex norms, Theorem 4.22), and
-   the closure hypothesis of Theorem 4.11 for Banach–Lie groups.
+   the uniform bound on `(e^{-w} exp_{*w})⁻¹` for concrete groups (unitary groups, `‖w‖ < π`).
 
 ## Building
 

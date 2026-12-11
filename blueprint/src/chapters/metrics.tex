@@ -273,13 +273,15 @@ norming functional of $1$ is $2x$); $\varphi \leq |\cdot|$ is what the proofs us
     LocallyConvex.LieGroups.MBLieGroup.IsExpBall.reach_mem,
     LocallyConvex.LieGroups.MBLieGroup.IsExpBall.length_ge_of_not_mem,
     LocallyConvex.LieGroups.MBLieGroup.IsExpBall.dist_exp,
-    LocallyConvex.LieGroups.MBLieGroup.IsExpBall.dist_mul_exp}
+    LocallyConvex.LieGroups.MBLieGroup.IsExpBall.dist_mul_exp,
+    LocallyConvex.LieGroups.MBLieGroup.IsExpBall.of_closure_subset}
   \leanok
   \uses{lem:norm-lift, thm:local-structure}
   Suppose that $\exp$ is injective on $B_R = \{|v| < R\}$ with inverse $\log$, that
   $V_R = \exp(B_R)$ is open, that $\Ck{1}$ curves in $V_R$ have $\Ck{1}$ lifts
-  \cite[Def.~4.8, Remark~4.9]{Lar19}, and that the closure of $\exp(\{|v| \leq r\})$ lies in $V_R$
-  for $r < R$. Then a $\Ck{1}$ arc from $1$ that leaves $V_R$ has length at least $R$, and
+  \cite[Def.~4.8, Remark~4.9]{Lar19}, and that a $\Ck{1}$ curve that stays in
+  $\exp(\{|v| \leq r\})$, $r < R$, on $[a, t)$ is in $V_R$ at time $t$ (which follows if the
+  closure of $\exp(\{|v| \leq r\})$ lies in $V_R$ for $r < R$). Then a $\Ck{1}$ arc from $1$ that leaves $V_R$ has length at least $R$, and
   $d(u, ue^z) = |z|$ for $|z| < R$, attained by the segment $t \mapsto ue^{tz}$
   \cite[Theorem~4.11]{Lar19}.
 \end{theorem}
@@ -288,11 +290,49 @@ norming functional of $1$ is $2x$); $\varphi \leq |\cdot|$ is what the proofs us
   \leanok
   A path of length $L$ from $x \in V_R$ with $|\log x| + L < R$ stays in $V_R$ and ends at $y$ with
   $|\log y| \leq |\log x| + L$: on each arc, the set of times up to which the arc stays in $V_R$ is
-  open, and closed by the closure hypothesis together with Lemma~\ref{lem:norm-lift}.
+  open, and closed by the limit hypothesis together with Lemma~\ref{lem:norm-lift}.
 \end{proof}
 
-The closure hypothesis is necessary for the conclusion, since $\exp(\{|v| \leq r\})$ lies in the
-closed set $\{d(1, \cdot) \leq r\}$. The proof in \cite{Lar19} assumes it implicitly: a lift
-$\Gamma$ on $[0, t_0)$ with $|\Gamma_t| \leq R - 1/n$ is taken to have a limit at $t_0$, which in
-infinite dimensions needs an argument (completeness and a uniform bound on
-$(e^{-w}\exp_{*w})^{-1}$ for $|w| \leq r < R$).
+\begin{corollary}
+  \label{cor:exp-ball-dist}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.IsExpBall.mem_of_dist_lt,
+    LocallyConvex.LieGroups.MBLieGroup.IsExpBall.image_ball_eq,
+    LocallyConvex.LieGroups.MBLieGroup.IsExpBall.closure_subset}
+  \leanok
+  \uses{thm:local-minimality}
+  Under the hypotheses of Theorem~\ref{thm:local-minimality}, $\exp(B_r) = \{u : d(1, u) < r\}$
+  for $r \leq R$ \cite[Corollary~4.14]{Lar19}, and the closure of $\exp(\{|v| \leq r\})$ lies in
+  $V_R$ for $r < R$.
+\end{corollary}
+
+\begin{proof}
+  \leanok
+  If $d(1, u) < R$, some path from $1$ to $u$ has length $L < R$, and it stays in $V_R$. The set
+  $\exp(\{|v| \leq r\})$ lies in the closed set $\{d(1, \cdot) \leq r\}$, which lies in $V_R$.
+\end{proof}
+
+So the limit hypothesis is necessary for the conclusion, and equivalent to the closure hypothesis.
+The proof in \cite{Lar19} assumes it implicitly: a lift $\Gamma$ on $[0, t_0)$ with
+$|\Gamma_t| \leq R - 1/n$ is taken to have a limit at $t_0$, which in infinite dimensions needs an
+argument.
+
+\begin{proposition}[The Banach case]
+  \label{prop:exp-ball-banach}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.IsExp.norm_sub_le_length_of_lift,
+    LocallyConvex.LieGroups.MBLieGroup.IsExp.curve_limit_of_norm_le,
+    LocallyConvex.LieGroups.MBLieGroup.IsExp.isExpBall_of_norm_le}
+  \leanok
+  \uses{thm:local-minimality}
+  Let $G$ be a Banach--Lie group \cite[Remark~4.10]{Lar19}. If $\exp$ is injective on $B_R$ with
+  inverse $\log$, $V_R$ is open, $\Ck{1}$ curves in $V_R$ have $\Ck{1}$ lifts, and for every
+  $r < R$ there is $C$ with $\|y\| \leq C\,|e^{-w}\exp_{*w} y|$ whenever $|w| \leq r$, then the
+  limit hypothesis holds.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  Along a lift $c$ with $|c| \leq r$, $c(b) - c(a) = \int_a^b \dot c$ weakly, so
+  $\|c(b) - c(a)\| \leq \int_a^b \|\dot c\| \leq C \int_a^b |e^{-c}\exp_{*c}\dot c|
+  = C\,L(\gamma|_{[a, b]})$. As arc length is continuous, $c(s)$ is Cauchy as $s \to t^-$; its limit
+  $w$ has $|w| \leq r$, and $\gamma(t) = e^w \in V_R$.
+\end{proof}
