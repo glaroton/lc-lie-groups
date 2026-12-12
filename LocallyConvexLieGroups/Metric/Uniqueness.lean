@@ -27,8 +27,9 @@ We call `ν` **strictly convex** when `ν(x + y) = ν(x) + ν(y)` forces `x` and
 same ray. For a symmetric seminorm this is the usual notion (the unit sphere contains no segments),
 and it forces `ν` to be a norm, as [Lar19] remarks before Theorem 4.15. For an asymmetric seminorm
 it does not: `max(t, 0)` on `ℝ` is strictly convex in this sense. This is why
-`IsExpBall.eq_exp_smul_of_short` asks for a path of positive length and
-`IsExpBall.lieE_eq_zero_of_dist_eq` asks for `ν(w - v) > 0`.
+`IsExpBall.eq_exp_smul_of_short` asks for a path of positive length (and
+`IsExpBall.lieE_eq_zero_of_dist_eq`, in `LocallyConvexLieGroups.Metric.GlobalUniqueness`, asks for
+`ν(w - v) > 0`).
 
 ## Main results
 
@@ -38,16 +39,16 @@ it does not: `max(t, 0)` on `ℝ` is strictly convex in this sense. This is why
 * `MBLieGroup.IsExpBall.eq_exp_smul_of_short`: **[Lar19, Theorem 4.15]**, local form. For a
   strictly convex `ν`, a short `C¹` path from `1` of length `< R` is a reparametrization of the
   segment `t ↦ e^{t z}`, `z = log γ(b)`.
-* `MBLieGroup.IsExpBall.dist_exp_exp_of_lieE_eq_zero`,
-  `MBLieGroup.IsExpBall.lieE_eq_zero_of_dist_eq`: **the EMD property** ([Lar19, Theorem 4.17]).
-  `d(e^v, e^w) ≤ |w - v|` holds in general (`MBLieGroup.IsExp.dist_exp_le_of_isAdInvariant`);
-  equality holds if `[v, w] = 0` and `|w - v| ≤ R`; conversely, for a strictly convex `ν`,
-  equality with `0 < |w - v| < R` forces `[v, w] = 0`.
+* `MBLieGroup.IsExpBall.dist_exp_exp_of_lieE_eq_zero`: **the EMD property**
+  ([Lar19, Theorem 4.17(1)]). `d(e^v, e^w) ≤ |w - v|` holds in general
+  (`MBLieGroup.IsExp.dist_exp_le_of_isAdInvariant`); equality holds if `[v, w] = 0` and
+  `|w - v| ≤ R`. The converse (Theorem 4.17(2)) uses the global form of Theorem 4.15 and is in
+  `LocallyConvexLieGroups.Metric.GlobalUniqueness`.
 * `MBLieGroup.IsExpBall.log_mul_le`: **the BCH contraction property** ([Lar19, Corollary 4.19]),
   `|log(e^v e^w)| ≤ |v + w|` when `e^v e^w ∈ V_R`.
 
-The global part of [Lar19, Theorem 4.15] (a short path of any length is a segment, by gluing
-the local result at the vertices of a polygonal path) is not formalized.
+The global part of [Lar19, Theorem 4.15] (a short path of any length is a segment) is in
+`LocallyConvexLieGroups.Metric.GlobalUniqueness`.
 
 ## References
 
@@ -269,70 +270,6 @@ theorem dist_exp_exp_of_lieE_eq_zero (hexp : IsExp E exp) (hν : IsAdInvariant G
     rw [← hexp.exp_add_of_lieE_eq_zero (by rw [lieE_sub_right, hvw, lieE_self, sub_zero]),
       add_sub_cancel]
   rw [hw, ← hB.dist_exp_of_le hexp hν hR, ← dist_mul_left ν (exp v) 1, mul_one]
-
-include hB in
-/-- **The EMD property, rigidity** ([Lar19, Theorem 4.17(2)]): if `ν` is strictly convex,
-`0 < |w - v| < R` and `d(e^v, e^w) = |w - v|`, then `[v, w] = 0`. The path
-`β(t) = e^{-t v} e^{t w}` is short, hence equal to `t ↦ e^{t z}` by Theorem 4.15; comparing
-logarithmic derivatives, `Ad(e^{-t w})(w - v) = z` for `0 < t < 1`, so `z = w - v` and
-`[w, w - v] = 0`. -/
-theorem lieE_eq_zero_of_dist_eq (hexp : IsExp E exp) (hν : IsAdInvariant G ν)
-    (hsc : IsStrictlyConvex ν) {v w : E} (hpos : 0 < ν (w - v)) (hR : ν (w - v) < R)
-    (heq : (leftFinsler ν).dist (exp v) (exp w) = ENNReal.ofReal (ν (w - v))) :
-    lieE G v w = 0 := by
-  have := isTopologicalGroup E G
-  set β : ℝ → G := fun t ↦ (exp v)⁻¹ * (exp v * (exp (t • -v) * exp (t • w)))
-  have hβ : IsCkCurve E 1 β :=
-    (hexp.isCkCurve_expPath v w).comp (smoothMBM_mul_left (E := E) (exp v)⁻¹ 1)
-  have hβd : ∀ t, HasLogDerivAt E β (AdAction ((exp (t • w))⁻¹, w - v)) t := fun t ↦
-    (hexp.hasLogDerivAt_expPath v w t).mul_left _
-  have hlen : ∀ t, (leftFinsler ν).length β 0 t = t * ν (w - v) := by
-    intro t
-    rw [length_eq_integral ν hβ hβd 0 t]
-    simp only [show ∀ s : ℝ, ν (AdAction ((exp (s • w))⁻¹, w - v)) = ν (w - v) from
-      fun s ↦ hν _ _, intervalIntegral.integral_const, sub_zero, smul_eq_mul]
-  have hβ0 : β 0 = 1 := by simp [β, hexp.exp_zero]
-  have hβ1 : β 1 = (exp v)⁻¹ * exp w := by
-    simp only [β, (hexp.expPath_ends v w).2]
-  have hshort : (leftFinsler ν).dist 1 (β 1) = ENNReal.ofReal ((leftFinsler ν).length β 0 1) := by
-    rw [hlen, one_mul, ← heq, hβ1, ← dist_mul_left ν (exp v) 1, mul_one, mul_inv_cancel_left]
-  set z := log (β 1)
-  have hseg := hB.eq_exp_smul_of_short hexp hν hsc hβ hβ0 hshort (by rw [hlen, one_mul]; exact hR)
-    (by rw [hlen, one_mul]; exact hpos)
-  have hseg' : ∀ t ∈ Icc (0 : ℝ) 1, β t = exp (t • z) := by
-    intro t ht
-    rw [hseg t ht, hlen, hlen, one_mul, mul_div_cancel_right₀ _ hpos.ne']
-  -- comparing logarithmic derivatives on `(0, 1)`
-  set F : ℝ → E := fun s ↦ AdAction (exp (s • -w), w - v)
-  have hF : ∀ t ∈ Ioo (0 : ℝ) 1, F t = z := by
-    intro t ht
-    have hev : (fun s ↦ exp (s • z)) =ᶠ[𝓝 t] β := by
-      filter_upwards [Ioo_mem_nhds ht.1 ht.2] with s hs
-      exact (hseg' s (Ioo_subset_Icc_self hs)).symm
-    have h2 := (hexp.hasLogDerivAt_smul z t).congr_of_eventuallyEq hev.symm
-    have := (hβd t).unique h2
-    simpa only [F, smul_neg, hexp.exp_neg] using this
-  have hFc : Continuous F :=
-    continuous_AdAction.comp ((hexp.continuous.comp (by fun_prop)).prodMk continuous_const)
-  have hF0 : F 0 = z := by
-    have h1 : Tendsto F (𝓝[>] 0) (𝓝 (F 0)) := hFc.continuousAt.tendsto.mono_left nhdsWithin_le_nhds
-    have h2 : Tendsto F (𝓝[>] 0) (𝓝 z) := tendsto_const_nhds.congr' (by
-      filter_upwards [Ioo_mem_nhdsGT zero_lt_one] with s hs
-      exact (hF s hs).symm)
-    exact tendsto_nhds_unique h1 h2
-  have hz : z = w - v := by
-    rw [← hF0]
-    simp [F, hexp.exp_zero, AdAction_one]
-  -- `F` is constant near `1/2`, so `[-w, z] = 0`
-  have hmid : (1 / 2 : ℝ) ∈ Ioo (0 : ℝ) 1 := by constructor <;> norm_num
-  have hd := hexp.hasDirDerivAt_AdAction_exp (-w) (w - v) (1 / 2)
-  have h0 := eq_zero_of_hasDirDerivAt_of_eventuallyEq hd (c := z) (by
-    filter_upwards [Ioo_mem_nhds hmid.1 hmid.2] with s hs
-    exact hF s hs)
-  change lieE G (-w) (F (1 / 2)) = 0 at h0
-  rw [hF _ hmid, hz, lieE_neg_left, neg_eq_zero, lieE_sub_right, lieE_self, zero_sub,
-    neg_eq_zero] at h0
-  rw [lieE_swap, h0, neg_zero]
 
 include hB in
 /-- **The BCH contraction property** ([Lar19, Corollary 4.19]): if `e^v e^w ∈ V_R`, then

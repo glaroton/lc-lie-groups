@@ -387,23 +387,70 @@ strictly convex), so positive lengths are assumed below.
   \label{thm:emd}
   \lean{LocallyConvex.LieGroups.MBLieGroup.IsExp.dist_exp_le_of_isAdInvariant,
     LocallyConvex.LieGroups.MBLieGroup.IsExpBall.dist_exp_exp_of_lieE_eq_zero,
-    LocallyConvex.LieGroups.MBLieGroup.IsExpBall.lieE_eq_zero_of_dist_eq,
     LocallyConvex.LieGroups.MBLieGroup.IsExpBall.log_mul_le}
   \leanok
   \uses{thm:uniqueness-segments, lem:exp-add-commuting}
-  $d(e^v, e^w) \leq |w - v|$. If $[v, w] = 0$ and $|w - v| \leq R$, equality holds. If
-  $|\cdot|$ is strictly convex, $0 < |w - v| < R$ and equality holds, then $[v, w] = 0$
-  \cite[Theorem~4.17]{Lar19}. If $e^v e^w \in V_R$, then $|\log(e^v e^w)| \leq |v + w|$
+  $d(e^v, e^w) \leq |w - v|$. If $[v, w] = 0$ and $|w - v| \leq R$, equality holds
+  \cite[Theorem~4.17(1)]{Lar19}. If $e^v e^w \in V_R$, then $|\log(e^v e^w)| \leq |v + w|$
   \cite[Corollary~4.19]{Lar19}.
 \end{theorem}
 
 \begin{proof}
   \leanok
-  For the rigidity statement, $\beta(t) = e^{-tv}e^{tw}$ is short, so $\beta(t) = e^{tz}$ by
-  Theorem~\ref{thm:uniqueness-segments}. Comparing logarithmic derivatives,
+  If $[v, w] = 0$, then $e^w = e^v e^{w - v}$ by Lemma~\ref{lem:exp-add-commuting}, and
+  $d(e^v, e^w) = d(1, e^{w - v}) = |w - v|$ by Theorem~\ref{thm:uniqueness-segments}. If
+  $e^v e^w = e^z$ with $|z| < R$, then $|z| = d(1, e^z) = d(e^{-v}, e^w) \leq |v + w|$.
+\end{proof}
+
+\section{Global uniqueness of segments and polygonal paths}
+
+\begin{theorem}[Uniqueness of segments, global form]
+  \label{thm:uniqueness-global}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.forall_mem_Icc_of_local,
+    LocallyConvex.LieGroups.MBLieGroup.dist_eq_of_short,
+    LocallyConvex.LieGroups.MBLieGroup.IsExp.sameRay_of_dist_le,
+    LocallyConvex.LieGroups.MBLieGroup.IsExpBall.exists_eq_exp_smul_of_short,
+    LocallyConvex.LieGroups.MBLieGroup.IsExpBall.exists_eq_exp_div_smul_of_short,
+    LocallyConvex.LieGroups.MBLieGroup.IsExpBall.lieE_eq_zero_of_dist_eq}
+  \leanok
+  \uses{thm:uniqueness-segments, thm:emd}
+  Under the hypotheses of Theorem~\ref{thm:local-minimality}, let $|\cdot|$ be strictly convex.
+  A short $\Ck{1}$ path $\gamma$ of length $L > 0$ is a reparametrization of a segment:
+  $\gamma(b) = \gamma(a)e^z$ with $|z| = L$ and
+  $\gamma(t) = \gamma(a)\exp(L(\gamma|_{[a, t]})/L \cdot z)$ \cite[Theorem~4.15]{Lar19}. If
+  $0 < |w - v|$ and $d(e^v, e^w) = |w - v|$, then $[v, w] = 0$ \cite[Theorem~4.17(2)]{Lar19}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Subarcs of short arcs are short. If $|z| + |x| \leq d(g, g e^z e^x)$, then
+  $|z| + |x| \leq d(e^{-z}, e^x) \leq |z + x|$, so $z$ and $x$ lie on a common ray. The local form
+  gives $\gamma(t) = \gamma(a)\exp(L(\gamma|_{[a, t]})w)$, $|w| = 1$, on a first arc of positive
+  length; real induction along $[a, b]$ extends it, since each further short arc
+  $\gamma(u) = \gamma(s)e^x$ of length $< R$ has $x$ on the ray of $w$. (The paper glues the
+  local form at the vertices of a polygonal path instead.) For the rigidity statement,
+  $\beta(t) = e^{-tv}e^{tw}$ is short, so $\beta(t) = e^{tz}$; comparing logarithmic derivatives,
   $\operatorname{Ad}(e^{-tw})(w - v) = z$ for $0 < t < 1$; letting $t \to 0$ gives $z = w - v$, and
-  differentiating gives $[w, w - v] = 0$. The bound $|w - v| < R$ is needed because only the local
-  form of Theorem~\ref{thm:uniqueness-segments} is available.
+  differentiating gives $[w, w - v] = 0$.
+\end{proof}
+
+\begin{corollary}[Polygonal paths and nil-elements]
+  \label{cor:polygonal}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.IsExpBall.exists_polygonal_of_arc,
+    LocallyConvex.LieGroups.MBLieGroup.IsExpBall.exists_polygonal_of_reach,
+    LocallyConvex.LieGroups.MBLieGroup.IsExpBall.dist_eq_zero_iff}
+  \leanok
+  \uses{thm:local-minimality, cor:exp-ball-dist}
+  A piecewise $\Ck{1}$ path from $x$ to $y$ of length $L$ gives $y = x e^{v_1} \cdots e^{v_n}$ with
+  $|v_i| < R$ and $\sum |v_i| \leq L$ \cite[Corollary~4.13]{Lar19}. Moreover $d(1, u) = 0$ if and
+  only if $u = e^z$ with $|z| = 0$ \cite[Lemma~4.27(1)]{Lar19}.
+\end{corollary}
+
+\begin{proof}
+  \leanok
+  Cut each arc into pieces of length $< R$ (by the intermediate value theorem for the length);
+  each piece from $p$ to $q$ has $d(1, p^{-1}q) < R$, so $p^{-1}q = e^v$ with $|v| = d(p, q)$. If
+  $d(1, u) = 0 < R$, then $u = e^z$ with $|z| = d(1, u)$ by Corollary~\ref{cor:exp-ball-dist}.
 \end{proof}
 
 \section{Short paths for non-strictly convex seminorms}
@@ -440,4 +487,90 @@ strictly convex), so positive lengths are assumed below.
   $\varphi(\dot\Gamma_t) = |\gamma_t^{-1}\dot\gamma_t|$. Conversely,
   $\varphi(z) = \int \varphi(\dot\Gamma) = L(\gamma)$ and $|z| \leq L(\gamma)$ by
   Lemma~\ref{lem:norm-lift}.
+\end{proof}
+
+\section{Short paths in the Lie algebra and relative minimality}
+
+A $\Ck{1}$ path $\Gamma$ in $\mathfrak{g}$ is \emph{short} if
+$\int_a^b |\dot\Gamma| = |\Gamma_b - \Gamma_a|$.
+
+\begin{lemma}[Short paths in a semi-normed space]
+  \label{lem:short-linear}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.apply_sub_of_apply_deriv,
+    LocallyConvex.LieGroups.MBLieGroup.apply_deriv_of_apply_sub,
+    LocallyConvex.LieGroups.MBLieGroup.integral_eq_of_apply_deriv,
+    LocallyConvex.LieGroups.MBLieGroup.apply_deriv_of_integral_eq,
+    LocallyConvex.LieGroups.MBLieGroup.tfae_short_of_isNorming}
+  \leanok
+  \uses{def:norming}
+  Let $\Gamma$ be a $\Ck{1}$ path in $\mathfrak{g}$, $a < b$, and $\varphi$ a norming functional of
+  $\Gamma_b - \Gamma_a$. The following are equivalent: $\varphi(\dot\Gamma_t) = |\dot\Gamma_t|$
+  for all $t \in [a, b]$; $\varphi$ norms every $\Gamma_t - \Gamma_s$, $a \leq s \leq t \leq b$;
+  $\Gamma$ is short \cite[Lemma~4.21]{Lar19}.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  $\varphi(\Gamma_t - \Gamma_s) = \int_s^t \varphi(\dot\Gamma)$ (weak integral) and
+  $|\Gamma_t - \Gamma_s| \leq \int_s^t |\dot\Gamma|$. A continuous nonnegative function with zero
+  integral vanishes, which gives $\varphi(\dot\Gamma) = |\dot\Gamma|$ from shortness; difference
+  quotients give it from the second condition.
+\end{proof}
+
+\begin{corollary}[Exponentials of short paths]
+  \label{cor:exp-short-paths}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.IsExp.length_exp_comp_eq_of_short,
+    LocallyConvex.LieGroups.MBLieGroup.IsExp.length_exp_comp_le_of_short,
+    LocallyConvex.LieGroups.MBLieGroup.IsExp.seminorm_dexp_eq_of_short,
+    LocallyConvex.LieGroups.MBLieGroup.IsExp.apply_dexp_of_short,
+    LocallyConvex.LieGroups.MBLieGroup.IsExpBall.dist_exp_comp_of_short}
+  \leanok
+  \uses{lem:short-linear, lem:gauss, lem:norm-lift, thm:uniqueness-segments}
+  Let $\Gamma$ be short in $\mathfrak{g}$ with $\Gamma_a = 0$, and $\gamma = e^\Gamma$. Then
+  $L(\gamma) = |\Gamma_b|$, and $L(e^X) \geq L(\gamma)$ for every $\Ck{1}$ path $X$ with the same
+  endpoints \cite[Theorem~4.28]{Lar19}. Moreover $|\gamma_t^{-1}\dot\gamma_t| = |\dot\Gamma_t|$, a
+  norming functional $\varphi$ of $\Gamma_b$ has
+  $\varphi(\gamma_t^{-1}\dot\gamma_t) = |\gamma_t^{-1}\dot\gamma_t| = \varphi(\dot\Gamma_t)$, and,
+  under the hypotheses of Theorem~\ref{thm:local-minimality}, $\gamma$ is short in $G$ when
+  $|\Gamma_b| \leq R$ \cite[Corollary~4.23]{Lar19}.
+\end{corollary}
+
+\begin{proof}
+  \leanok
+  $|\Gamma_b| \leq L(\gamma) = \int |e^{-\Gamma}\exp_{*\Gamma}\dot\Gamma| \leq \int |\dot\Gamma|
+  = |\Gamma_b|$ by Lemma~\ref{lem:norm-lift} and $|e^{-w}\exp_{*w}| \leq 1$; equality of the
+  integrals gives equality of the integrands. The functional statement follows from
+  Lemma~\ref{lem:short-linear} and the Gauss lemma.
+\end{proof}
+
+\begin{definition}[Locally exponential groups]
+  \label{def:exp-chart}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.IsExpChart,
+    LocallyConvex.LieGroups.MBLieGroup.IsExpBall.isExpChart}
+  \leanok
+  $\exp$ is a chart on a neighborhood $U$ of $0$ if $\exp|_U$ is injective with inverse $\log$,
+  $V = \exp(U)$ is open, and $\Ck{1}$ curves in $V$ have $\Ck{1}$ lifts $\log \circ \gamma$
+  \cite[Def.~4.29]{Lar19}. A chart on $B_R$ is one.
+\end{definition}
+
+\begin{theorem}[Relative minimality]
+  \label{thm:relative-minimality}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.IsExpChart.le_length,
+    LocallyConvex.LieGroups.MBLieGroup.IsExpChart.length_exp_comp_le_of_short,
+    LocallyConvex.LieGroups.MBLieGroup.IsExpChart.exists_exp_of_short}
+  \leanok
+  \uses{def:exp-chart, lem:norm-lift, cor:exp-short-paths, thm:uniqueness-global}
+  A $\Ck{1}$ path from $1$ that stays in $V$ has length at least $|\log\gamma(b)|$; so if $\Gamma$
+  is short from $0$ to $z \in U$, then $e^\Gamma$ is shortest among paths in $V$
+  \cite[Theorem~4.30]{Lar19}. If $|\cdot|$ is strictly convex and $\gamma$ is short among all
+  paths in $G$, then $\gamma(b) = \gamma(a)e^z$ with $|z| = L(\gamma)$ \cite[Theorem~4.31]{Lar19}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The first statement is Lemma~\ref{lem:norm-lift} with the lift $\log\circ\gamma$. For the second,
+  real induction along $[a, b]$: if $\gamma(s) = \gamma(a)e^z$ with $|z| = L(\gamma|_{[a, s]})$ and
+  $\gamma(u) = \gamma(s)e^x$ for a piece inside $\gamma(s)V$, then $|x| \leq L(\gamma|_{[s, u]})$
+  and shortness gives $|z| + |x| \leq d(\gamma(a), \gamma(u))$, so $z$ and $x$ lie on a common ray
+  and $\gamma(u) = \gamma(a)e^{z + x}$ with $|z + x| = L(\gamma|_{[a, u]})$.
 \end{proof}

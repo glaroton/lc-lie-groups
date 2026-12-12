@@ -522,14 +522,26 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   segments** for strictly convex seminorms [Lar19, Theorem 4.15], local form: a short `C¹` path
   from `1` of length `< R` is a reparametrization of `t ↦ e^{t z}`. Also
   `d(1, e^z) = |z|` for `|z| ≤ R` [Lar19, Corollary 4.12], **the EMD property**
-  `d(e^v, e^w) ≤ |w − v|` with equality for commuting `v, w`, and the converse for strictly convex
-  seminorms when `0 < |w − v| < R` [Lar19, Theorem 4.17], and the BCH contraction
-  `|log(e^v e^w)| ≤ |v + w|` [Lar19, Corollary 4.19].
+  `d(e^v, e^w) ≤ |w − v|` with equality for commuting `v, w` [Lar19, Theorem 4.17(1)], and the
+  BCH contraction `|log(e^v e^w)| ≤ |v + w|` [Lar19, Corollary 4.19].
+* `MBLieGroup.IsExpBall.exists_eq_exp_smul_of_short` (`Metric/GlobalUniqueness.lean`): the
+  **global form** of [Lar19, Theorem 4.15]: a short `C¹` path of any positive length is a
+  reparametrization of a segment, by real induction along the path instead of gluing at the
+  vertices of a polygonal path. Hence the converse of the EMD equality for strictly convex
+  seminorms when `0 < |w − v|` [Lar19, Theorem 4.17(2)], with no bound on `|w − v|`; also
+  polygonal paths [Lar19, Corollary 4.13] and `d(1, u) = 0 ⟺ u = e^z, |z| = 0`
+  [Lar19, Lemma 4.27(1)].
 * `MBLieGroup.IsExpBall.apply_logDeriv_of_short`, `MBLieGroup.IsExpBall.length_eq_of_apply_logDeriv`
   (`Metric/ShortPaths.lean`): **short paths for non-strictly convex seminorms**
   [Lar19, Theorem 4.22]: a `C¹` path from `1` to `e^z`, `|z| < R`, is short iff every (or some)
   functional `φ ≤ ν` norming `z` norms `log γ(t)` and the velocities `γ⁻¹γ̇`, which then lie in
   a face of the unit sphere.
+* `MBLieGroup.tfae_short_of_isNorming`, `MBLieGroup.IsExp.apply_dexp_of_short`,
+  `MBLieGroup.IsExpChart.exists_exp_of_short` (`Metric/RelativeMinimality.lean`): short paths in
+  a semi-normed space [Lar19, Lemma 4.21], exponentials of short paths of `L(G)`
+  [Lar19, Corollary 4.23, Theorem 4.28], and **relative minimality** in locally exponential
+  groups [Lar19, Theorems 4.30, 4.31]: `e^Γ` is shortest among paths in `exp(U)`, and for
+  strictly convex seminorms a globally short path ends at `γ(a) e^z` with `|z| = L(γ)`.
 
 In lc-manifolds (`Metric/FinslerTopology.lean`): for any Finsler metric on a manifold modeled
 on a locally convex space, `d(x₀, y) → 0` and `d(y, x₀) → 0` as `y → x₀`, so the distance is
@@ -545,9 +557,9 @@ continuous and its topology is coarser than that of the manifold [Lar19, Prop. 2
    algebra type in lc-manifolds.
 3. Exponential functions: the exponential function of unit groups of Mackey complete continuous
    inverse algebras [GN26, Example 5.6.9].
-4. Invariant metrics: the global part of [Lar19, Theorem 4.15] (short paths of any length),
-   Lemma 4.21 and Corollaries 4.13, 4.23, relative minimality [Lar19, §4.2], and the uniform
-   bound on `(e^{-w} exp_{*w})⁻¹` for concrete groups (unitary groups, `‖w‖ < π`).
+4. Invariant metrics: the uniform bound on `(e^{-w} exp_{*w})⁻¹` for concrete groups (unitary
+   groups, `‖w‖ < π`); Corollaries 4.25, 4.26, Lemma 4.27(2)–(5) (the quotient by `exp(N)`) and
+   Remark 4.32 (no small subgroups) of [Lar19].
 
 ## Building
 

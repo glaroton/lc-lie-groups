@@ -233,7 +233,6 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms MBLieGroup.IsExpBall.dist_exp_of_le
 #print axioms MBLieGroup.IsExpBall.eq_exp_smul_of_short
 #print axioms MBLieGroup.IsExpBall.dist_exp_exp_of_lieE_eq_zero
-#print axioms MBLieGroup.IsExpBall.lieE_eq_zero_of_dist_eq
 #print axioms MBLieGroup.IsExpBall.log_mul_le
 #print axioms MBLieGroup.IsExpBall.apply_logDeriv_start_of_short
 #print axioms MBLieGroup.IsExpBall.isNorming_log_of_short
@@ -241,3 +240,22 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms MBLieGroup.IsExpBall.apply_logDeriv_of_short
 #print axioms MBLieGroup.IsExpBall.length_eq_of_apply_deriv_log
 #print axioms MBLieGroup.IsExpBall.length_eq_of_apply_logDeriv
+-- Global uniqueness, polygonal paths (`Metric/GlobalUniqueness.lean`)
+#print axioms MBLieGroup.forall_mem_Icc_of_local
+#print axioms MBLieGroup.dist_eq_of_short
+#print axioms MBLieGroup.IsExp.sameRay_of_dist_le
+#print axioms MBLieGroup.IsExpBall.exists_eq_exp_smul_of_short
+#print axioms MBLieGroup.IsExpBall.exists_eq_exp_div_smul_of_short
+#print axioms MBLieGroup.IsExpBall.lieE_eq_zero_of_dist_eq
+#print axioms MBLieGroup.IsExpBall.exists_polygonal_of_reach
+#print axioms MBLieGroup.IsExpBall.dist_eq_zero_iff
+-- Short paths in the Lie algebra, relative minimality (`Metric/RelativeMinimality.lean`)
+#print axioms MBLieGroup.tfae_short_of_isNorming
+#print axioms MBLieGroup.IsExp.length_exp_comp_eq_of_short
+#print axioms MBLieGroup.IsExp.length_exp_comp_le_of_short
+#print axioms MBLieGroup.IsExp.seminorm_dexp_eq_of_short
+#print axioms MBLieGroup.IsExp.apply_dexp_of_short
+#print axioms MBLieGroup.IsExpBall.dist_exp_comp_of_short
+#print axioms MBLieGroup.IsExpChart.le_length
+#print axioms MBLieGroup.IsExpChart.length_exp_comp_le_of_short
+#print axioms MBLieGroup.IsExpChart.exists_exp_of_short

@@ -31,8 +31,8 @@ The first step of the proof ([Lar19], the claim in the proof of Theorem 4.22) is
 `δ(γ)_a`. It compares `Γ` with `y_t = log(γ_t⁻¹ e^z)`, whose seminorm is the distance to the
 endpoint, and differentiates `γ_t e^{y_t} = e^z` at `t = a` with the product rule.
 
-Lemma 4.21 (the same characterization in a semi-normed space) and Corollary 4.23 are not
-formalized.
+Lemma 4.21 (the same characterization in a semi-normed space) and Corollary 4.23 are in
+`LocallyConvexLieGroups.Metric.RelativeMinimality`.
 
 ## References
 
