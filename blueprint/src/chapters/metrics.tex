@@ -574,3 +574,84 @@ $\int_a^b |\dot\Gamma| = |\Gamma_b - \Gamma_a|$.
   and shortness gives $|z| + |x| \leq d(\gamma(a), \gamma(u))$, so $z$ and $x$ lie on a common ray
   and $\gamma(u) = \gamma(a)e^{z + x}$ with $|z + x| = L(\gamma|_{[a, u]})$.
 \end{proof}
+
+\section{Equality cases, null elements and small subgroups}
+
+\begin{proposition}[Null elements]
+  \label{prop:null-subgroup}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.nullSubgroup,
+    LocallyConvex.LieGroups.MBLieGroup.isClosed_nullSubgroup,
+    LocallyConvex.LieGroups.MBLieGroup.nullSubgroup_normal,
+    LocallyConvex.LieGroups.MBLieGroup.dist_eq_zero_iff_inv_mul_mem,
+    LocallyConvex.LieGroups.MBLieGroup.IsExpBall.coe_nullSubgroup}
+  \leanok
+  \uses{cor:polygonal}
+  For a reversible $\operatorname{Ad}$-invariant seminorm, $K_\mu = \{u : d(1, u) = 0\}$ is a closed
+  normal subgroup and $d(g, h) = 0$ iff $g^{-1}h \in K_\mu$ \cite[Remark~3.13]{Lar19}; under the
+  hypotheses of Theorem~\ref{thm:local-minimality}, $K_\mu = \exp(N)$, $N = \{|z| = 0\}$
+  \cite[Lemma~4.27(1)]{Lar19}. For asymmetric seminorms $K_\mu$ need not be a subgroup.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  Triangle inequality, left and right invariance, and reversibility for inverses.
+\end{proof}
+
+\begin{corollary}[Equality in the EMD inequality]
+  \label{cor:emd-equality}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.IsExpBall.dist_exp_exp_eq_iff,
+    LocallyConvex.LieGroups.MBLieGroup.IsExp.dist_exp_smul_exp_smul}
+  \leanok
+  \uses{thm:short-paths-faces, thm:uniqueness-global}
+  For $|w - v| < R$, $d(e^v, e^w) = |w - v|$ iff some norming functional $\varphi$ of $w - v$ has
+  $\varphi(\log(e^{-tv}e^{tw})) = t|w - v|$ for $t \in [0, 1]$; then
+  $d(e^{sv}, e^{sw}) = s|w - v|$ \cite[Corollary~4.25]{Lar19}. In a BCH group the condition says
+  that $\varphi$ vanishes on every term of the BCH expansion.
+\end{corollary}
+
+\begin{proof}
+  \leanok
+  $\beta(t) = e^{-tv}e^{tw}$ has length $t|w - v|$; equality means that $\beta$ is short, and
+  Theorem~\ref{thm:short-paths-faces} gives a functional norming $\log\beta_t$ and the initial
+  velocity $w - v$. Conversely $|w - v| = \varphi(\log\beta_1) \leq |\log\beta_1| = d(e^v, e^w)$.
+  Subarcs of short paths are short.
+\end{proof}
+
+\begin{corollary}[Exposed directions]
+  \label{cor:exposed}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.IsExp.hasLogDerivAt_exp_smul,
+    LocallyConvex.LieGroups.MBLieGroup.IsExpBall.eq_exp_of_short_of_exposed}
+  \leanok
+  \uses{thm:short-paths-faces}
+  If every $v$ normed by all norming functionals of $z$ lies on the ray of $z$, and
+  $0 < |z| < R$, the only short $\Ck{1}$ path from $1$ to $e^z$ is the segment
+  $\gamma(t) = \exp(L(\gamma|_{[a, t]})/|z| \cdot z)$ \cite[Corollary~4.26]{Lar19}. The paper
+  assumes that $z/|z|$ is an extreme point; its argument identifies extreme points with
+  intersections of norming faces, which holds for exposed points but not in general.
+\end{corollary}
+
+\begin{proof}
+  \leanok
+  By Theorem~\ref{thm:short-paths-faces} the velocities $\gamma_t^{-1}\dot\gamma_t$ are normed by
+  every norming functional of $z$, so they equal $(|\gamma_t^{-1}\dot\gamma_t|/|z|)\,z$, which is
+  the logarithmic derivative of the segment; the Uniqueness Lemma on $(a, b)$ and continuity
+  conclude.
+\end{proof}
+
+\begin{proposition}[No small subgroups]
+  \label{prop:no-small-subgroups}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.IsExpChart.eq_bot_of_subset,
+    LocallyConvex.LieGroups.MBLieGroup.IsExpChart.exists_noSmallSubgroups}
+  \leanok
+  \uses{def:exp-chart}
+  If $\exp$ is a chart on an open $U \ni 0$ with $\tfrac12 U \subseteq U$ and $|\cdot|$ is
+  non-degenerate, some open neighborhood $W$ of $0$ has no non-trivial subgroup in $\exp(W)$
+  \cite[Remark~4.32]{Lar19}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  Take $W = \{w : 2w \in U, |w| < 1\}$. If $e^w$ lies in a subgroup inside $\exp(W)$, then
+  $e^{2w} = e^{w'}$ with $w' \in W$, and injectivity on $U$ gives $2w = w' \in W$; inductively
+  $2^n|w| < 1$, so $w = 0$.
+\end{proof}

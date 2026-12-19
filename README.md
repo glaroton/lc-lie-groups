@@ -542,6 +542,13 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   [Lar19, Corollary 4.23, Theorem 4.28], and **relative minimality** in locally exponential
   groups [Lar19, Theorems 4.30, 4.31]: `e^Γ` is shortest among paths in `exp(U)`, and for
   strictly convex seminorms a globally short path ends at `γ(a) e^z` with `|z| = L(γ)`.
+* `MBLieGroup.nullSubgroup`, `MBLieGroup.IsExpBall.dist_exp_exp_eq_iff`,
+  `MBLieGroup.IsExpBall.eq_exp_of_short_of_exposed`, `MBLieGroup.IsExpChart.eq_bot_of_subset`
+  (`Metric/Rigidity.lean`): the closed normal subgroup of null elements `K_μ = exp(N)`
+  [Lar19, Remark 3.13, Lemma 4.27(1)], equality in the EMD inequality without the BCH series
+  [Lar19, Corollary 4.25], uniqueness of short paths in exposed directions
+  [Lar19, Corollary 4.26] (the paper's argument for extreme points only covers exposed ones), and
+  no small subgroups [Lar19, Remark 4.32].
 
 In lc-manifolds (`Metric/FinslerTopology.lean`): for any Finsler metric on a manifold modeled
 on a locally convex space, `d(x₀, y) → 0` and `d(y, x₀) → 0` as `y → x₀`, so the distance is
@@ -557,9 +564,9 @@ continuous and its topology is coarser than that of the manifold [Lar19, Prop. 2
    algebra type in lc-manifolds.
 3. Exponential functions: the exponential function of unit groups of Mackey complete continuous
    inverse algebras [GN26, Example 5.6.9].
-4. Invariant metrics: the uniform bound on `(e^{-w} exp_{*w})⁻¹` for concrete groups (unitary
-   groups, `‖w‖ < π`); Corollaries 4.25, 4.26, Lemma 4.27(2)–(5) (the quotient by `exp(N)`) and
-   Remark 4.32 (no small subgroups) of [Lar19].
+4. Invariant metrics: the uniform bound on `(e^{-w} exp_{*w})⁻¹` for Banach algebras with
+   `‖w‖ < π` (Bernoulli series of `z/(1 - e^{-z})`, radius `2π`); Lemma 4.27(2)–(5) of [Lar19]
+   (the quotient by `exp(N)`, which needs Lie subgroups and non-discrete quotients).
 
 ## Building
 

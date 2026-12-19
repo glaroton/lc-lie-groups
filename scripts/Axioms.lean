@@ -259,3 +259,15 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms MBLieGroup.IsExpChart.le_length
 #print axioms MBLieGroup.IsExpChart.length_exp_comp_le_of_short
 #print axioms MBLieGroup.IsExpChart.exists_exp_of_short
+-- Equality cases, null elements, small subgroups (`Metric/Rigidity.lean`)
+#print axioms MBLieGroup.nullSubgroup
+#print axioms MBLieGroup.isClosed_nullSubgroup
+#print axioms MBLieGroup.nullSubgroup_normal
+#print axioms MBLieGroup.dist_eq_zero_iff_inv_mul_mem
+#print axioms MBLieGroup.IsExp.hasLogDerivAt_exp_smul
+#print axioms MBLieGroup.IsExpBall.coe_nullSubgroup
+#print axioms MBLieGroup.IsExpBall.dist_exp_exp_eq_iff
+#print axioms MBLieGroup.IsExp.dist_exp_smul_exp_smul
+#print axioms MBLieGroup.IsExpBall.eq_exp_of_short_of_exposed
+#print axioms MBLieGroup.IsExpChart.eq_bot_of_subset
+#print axioms MBLieGroup.IsExpChart.exists_noSmallSubgroups
