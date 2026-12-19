@@ -67,6 +67,12 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms MBLieGroup.LieAlg.dMB_dMB_commutator
 -- Unit groups of continuous inverse algebras (`LieGroup/Units.lean`)
 #print axioms UnitGroup.instMBLieGroup
+#print axioms sliceChartedSpace_hasGroupoid
+#print axioms smoothMBM_val_slice
+#print axioms contMDiffMBOn_of_val_slice
+#print axioms UnitaryGroup.isSliceChart_chart
+#print axioms UnitaryGroup.instMBLieGroup
+#print axioms UnitaryGroup.mbLieGroup_clm
 #print axioms quasiLaw_bracket
 #print axioms UnitGroup.lie_eq
 -- Vector groups and products (`LieGroup/Vector.lean`, `LieGroup/Prod.lean`)

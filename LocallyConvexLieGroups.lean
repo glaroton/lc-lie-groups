@@ -43,6 +43,7 @@ public import LocallyConvexLieGroups.LieGroup.Prod
 public import LocallyConvexLieGroups.LieGroup.Quotient
 public import LocallyConvexLieGroups.LieGroup.Semidirect
 public import LocallyConvexLieGroups.LieGroup.Units
+public import LocallyConvexLieGroups.LieGroup.Unitary
 public import LocallyConvexLieGroups.LieGroup.Vector
 public import LocallyConvexLieGroups.Metric.BiInvariant
 public import LocallyConvexLieGroups.Metric.Exponential

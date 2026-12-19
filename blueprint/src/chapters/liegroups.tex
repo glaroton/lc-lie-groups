@@ -318,6 +318,37 @@ Groups of mappings carry atlases whose model spaces vary from chart to chart.
   is smooth \cite[Corollary 1.3.8]{GN26} (\cite{LCA}, \texttt{smoothMBOn\_inverse}).
 \end{proof}
 
+\section{Unitary groups of Banach $*$-algebras}
+
+\begin{theorem}[Unitary groups]
+  \label{thm:unitary-group}
+  \lean{LocallyConvex.LieGroups.sliceChartedSpace,
+    LocallyConvex.LieGroups.sliceChartedSpace_hasGroupoid,
+    LocallyConvex.LieGroups.smoothMBM_val_slice,
+    LocallyConvex.LieGroups.contMDiffMBOn_of_val_slice,
+    LocallyConvex.LieGroups.UnitaryGroup,
+    LocallyConvex.LieGroups.UnitaryGroup.isSliceChart_chart,
+    LocallyConvex.LieGroups.UnitaryGroup.instMBLieGroup,
+    LocallyConvex.LieGroups.UnitaryGroup.mbLieGroup_clm}
+  \leanok
+  \uses{def:lie-group}
+  Let $A$ be a real Banach algebra with a continuous involution (for instance $B(H)$, $H$ a
+  complex Hilbert space). The unitary group $U(A) = \{u : u^*u = 1 = uu^*\}$ is a Lie group
+  modeled on $\mathfrak{u}(A) = \{X : X^* = -X\}$, with the charts
+  $\varphi_p(a) = 2(p^*a - 1)(p^*a + 1)^{-1}$, $p \in U(A)$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The Cayley transform $c(a) = (a - 1)(a + 1)^{-1}$ maps unitaries to skew-adjoint elements and
+  conversely (\cite{LCM}, \texttt{isSplitSubmanifold\_unitary}), so the $\varphi_p$ are slice
+  charts of $U(A)$ in $A$, and their restrictions form a smooth atlas modeled on
+  $\mathfrak{u}(A)$. A map into $U(A)$ is smooth as soon as it is smooth into $A$: in a slice
+  chart its local representative is the corestriction to $\mathfrak{u}(A)$ of a smooth map into
+  $A$. The multiplication and the inversion $u \mapsto u^*$ of $U(A)$ are restrictions of the
+  smooth maps $(a, b) \mapsto ab$ and $a \mapsto a^*$ of $A$.
+\end{proof}
+
 \section{The group of diffeomorphisms of a compact manifold}
 
 Let $K$ be a compact manifold with a local addition. The diffeomorphisms of $K$ form an open

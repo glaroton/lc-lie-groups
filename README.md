@@ -127,6 +127,18 @@ maps, regularity, integration of Lie algebra homomorphisms) state it as a hypoth
   using `LocalGroupLaw.bracket_congr` (the bracket only depends on the multiplication near the
   identity).
 
+### `LieGroup/Unitary.lean`
+
+* `UnitaryGroup A`, `UnitaryGroup.instMBLieGroup`: **the unitary group of a Banach `*`-algebra is
+  a Banach–Lie group**, modeled on the skew-adjoint elements `𝔲(A) = {X | X* = -X}`;
+  `UnitaryGroup.mbLieGroup_clm`: the unitary group `U(H)` of a complex Hilbert space. The charts
+  are the scaled Cayley transforms `a ↦ 2 (p* a - 1)(p* a + 1)⁻¹` (slice charts from
+  lc-manifolds' `isSplitSubmanifold_unitary`, scaled so that the chart at `1` has derivative the
+  identity). The group operations are smooth because they are smooth into `A`.
+* `sliceChartedSpace`, `smoothMBM_val_slice`, `contMDiffMBOn_of_val_slice`: the manifold
+  structure of an embedded submanifold given by a prescribed family of slice charts, and maps into
+  it.
+
 ### `LieAlgebra/Local.lean`
 
 * `LocalGroupLaw E`: a smooth local group law on `E`, such as the multiplication of a Lie group
@@ -569,9 +581,10 @@ continuous and its topology is coarser than that of the manifold [Lar19, Prop. 2
    algebra type in lc-manifolds.
 3. Exponential functions: the exponential function of unit groups of Mackey complete continuous
    inverse algebras [GN26, Example 5.6.9].
-4. Invariant metrics: the unitary group of a Hilbert space as a Banach–Lie group with the
-   operator norm (so that the bound above gives `IsExpBall` with `R = π`); Lemma 4.27(2)–(5) of
-   [Lar19] (the quotient by `exp(N)`, which needs Lie subgroups and non-discrete quotients).
+4. Invariant metrics: the exponential function of `U(A)` and `IsExpBall` for the operator norm
+   with `R = π` (the bound of `Metric/UnitGroupBound.lean`, and `log` on `{‖u - 1‖ < 2}`);
+   Lemma 4.27(2)–(5) of [Lar19] (the quotient by `exp(N)`, which needs Lie subgroups and
+   non-discrete quotients).
 
 ## Building
 
