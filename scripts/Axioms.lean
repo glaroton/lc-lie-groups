@@ -317,6 +317,12 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms MBLieGroup.IsNeebData.quotExp_comp_mkQ
 #print axioms MBLieGroup.IsNeebData.isExp_quotExp
 #print axioms MBLieGroup.IsNeebData.isLogChart_quot
+#print axioms MBLieGroup.IsExp.dist_one_prod_le
+#print axioms MBLieGroup.IsNeebData.Ad_quot_mkQ
+#print axioms MBLieGroup.IsNeebData.isAdInvariant_quot
+#print axioms MBLieGroup.IsNeebData.closure_quotExp_subset
+#print axioms MBLieGroup.IsNeebData.isExpBall_quot
+#print axioms MBLieGroup.IsNeebData.dist_quot
 -- The inverse of `δ(exp)` in unit groups of Banach algebras (`Metric/UnitGroupBound.lean`)
 #print axioms UnitGroup.sum_antidiagonal_bernoulli
 #print axioms UnitGroup.abs_bernoulli_div_factorial_le

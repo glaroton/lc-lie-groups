@@ -583,8 +583,11 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   (`ContDiffMBOn.of_comp_surjective`). The quotient seminorm `|v + N| = |v|` is non-degenerate,
   `exp̃(v + N) = e^v K_μ` is a one-parameter exponential of `G/K_μ`, `G → G/K_μ` is a morphism of
   Lie groups, and `exp̃` maps the ball `B̃_R` diffeomorphically onto an open set, with inverse the
-  chart at the identity. Not formalized: the `Ad`-invariance of the quotient seminorm and the
-  equality with the quotient distance in [Lar19, Lemma 4.27(3)], and the BCH part of (4).
+  chart at the identity. `Ad(g K_μ)(v + N) = Ad(g) v + N`, so the quotient seminorm is
+  `Ad`-invariant, `G/K_μ` has an exponential ball of radius `R`, and the quotient seminorm induces
+  the quotient distance, `d̃(g K_μ, h K_μ) = d(g, h)` (`MBLieGroup.IsNeebData.dist_quot`), through
+  polygonal paths instead of the lifts of curves of [Lar19, Theorem 3.26] (which need local
+  sections of `G → G/K_μ`). Not formalized: the BCH part of (4).
 * `UnitGroup.dexp_eq`, `UnitGroup.bernoulliOp_dexp`, `UnitGroup.norm_le_dexp`
   (`Metric/UnitGroupBound.lean`): in the unit group of a real Banach algebra,
   `e^{-x} exp_{*x} = (e^T - 1)/T` with `T = -ad x`, its inverse is the Bernoulli series
@@ -615,9 +618,8 @@ continuous and its topology is coarser than that of the manifold [Lar19, Prop. 2
    algebra type in lc-manifolds.
 3. Exponential functions: the exponential function of unit groups of Mackey complete continuous
    inverse algebras [GN26, Example 5.6.9].
-4. Invariant metrics: the `Ad`-invariance of the quotient seminorm of `G/K_μ` and the equality
-   with the quotient distance [Lar19, Lemma 4.27(3)]; other unitarily invariant norms on `U(H)`
-   and its Schatten-class subgroups.
+4. Invariant metrics: other unitarily invariant norms on `U(H)` and its Schatten-class
+   subgroups.
 
 ## Building
 

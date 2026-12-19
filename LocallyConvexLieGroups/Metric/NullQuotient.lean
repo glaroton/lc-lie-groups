@@ -51,6 +51,12 @@ hypothesis is needed, and we take Neeb's.
 * `IsNeebData.isLogChart_quot`: **[Lar19, Lemma 4.27(5)]**, `exp̃` maps the ball `B̃_R` of
   `(𝔤/N, |·|~)` diffeomorphically onto an open subset of `G/K_μ`, with inverse the chart at
   the identity.
+* `IsNeebData.Ad_quot_mkQ`, `IsNeebData.isAdInvariant_quot`: **[Lar19, Lemma 4.27(3)]**,
+  `Ad(g K_μ)(v + N) = Ad(g) v + N`, so the quotient seminorm is `Ad`-invariant (bi-invariant).
+* `IsNeebData.isExpBall_quot`: `G/K_μ` has again an exponential ball of radius `R` for the
+  quotient seminorm (the remark after [Lar19, Lemma 4.27]).
+* `IsNeebData.dist_quot`: **[Lar19, Lemma 4.27(3)]**, the quotient seminorm induces the quotient
+  distance: `d̃(g K_μ, h K_μ) = d(g, h)`.
 
 ## Implementation notes
 
@@ -66,9 +72,17 @@ hypothesis is needed, and we take Neeb's.
   EMD inequality `d(e^v, e^w) ≤ |w - v|` (on `𝔤/N`). Smoothness of the transition maps, of the
   group operations and of `exp̃` descends along `𝔤 → 𝔤/N` (`ContDiffMBOn.of_comp_surjective`):
   composed with it, all of them are `log ∘ (translations) ∘ exp` followed by `𝔤 → 𝔤/N`.
-* **Not formalized.** The rest of [Lar19, Lemma 4.27(3)], that the quotient seminorm is
-  `Ad`-invariant for `G/K_μ` and induces the quotient distance, and the BCH part of
-  [Lar19, Lemma 4.27(4)] (there is no notion of BCH group in this repository).
+* **The quotient distance without lifting curves.** The paper derives the distance from its
+  Theorem 3.26, through almost isometric lifts of curves; these need smooth lifts through
+  `G → G/K_μ`, which may fail here (`N` need not be complemented). Instead, both inequalities of
+  `d̃(g K_μ, h K_μ) = d(g, h)` go through polygonal paths of exponentials
+  ([Lar19, Corollary 4.13]): polygons in `G` project to polygons in `G/K_μ` with the same lengths,
+  and polygons in `G/K_μ` lift, vertex by vertex, to polygons in `G` ending in `h K_μ`. The
+  polygons in `G/K_μ` need the exponential ball of `G/K_μ` (`isExpBall_quot`), whose closure
+  hypothesis holds because the sets `{d(1, ·) ≤ r}` are closed and saturated and `G → G/K_μ` is
+  open.
+* **Not formalized.** The BCH part of [Lar19, Lemma 4.27(4)] (there is no notion of BCH group in
+  this repository).
 * The model space `𝔤/N` need not be complete; `T2` comes from `N` being closed.
 
 ## References
@@ -407,6 +421,27 @@ theorem quotNorm_isReversible {ν : FinslerSeminorm E} (hrev : ν.IsReversible) 
   obtain ⟨v, rfl⟩ := Submodule.mkQ_surjective _ v
   rw [← map_neg, quotNorm_mkQ, quotNorm_mkQ]
   exact hrev v
+
+/-- `d(1, e^{v₁} ⋯ e^{vₙ}) ≤ |v₁| + ⋯ + |vₙ|` for an `Ad`-invariant seminorm. -/
+theorem IsExp.dist_one_prod_le (h : IsExp E exp) (hν : IsAdInvariant G ν) (l : List E) :
+    (leftFinsler ν).dist 1 (l.map exp).prod ≤ ENNReal.ofReal (l.map ν).sum := by
+  induction l with
+  | nil => simp
+  | cons v l ih =>
+    have hs : 0 ≤ (l.map ν).sum := List.sum_nonneg fun x hx ↦ by
+      obtain ⟨y, -, rfl⟩ := List.mem_map.1 hx; exact ν.nonneg y
+    have h1 : (leftFinsler ν).dist 1 (exp v) ≤ ENNReal.ofReal (ν v) := by
+      have := h.dist_exp_le_of_isAdInvariant hν 0 v
+      rwa [h.exp_zero, sub_zero] at this
+    rw [List.map_cons, List.prod_cons, List.map_cons, List.sum_cons,
+      ENNReal.ofReal_add (ν.nonneg v) hs]
+    calc (leftFinsler ν).dist 1 (exp v * (l.map exp).prod)
+        ≤ (leftFinsler ν).dist 1 (exp v) + (leftFinsler ν).dist (exp v)
+            (exp v * (l.map exp).prod) :=
+          (leftFinsler ν).toFinslerLengthStructure.dist_triangle _ _ _
+      _ = (leftFinsler ν).dist 1 (exp v) + (leftFinsler ν).dist 1 (l.map exp).prod := by
+          rw [← dist_mul_left ν (exp v) 1 (l.map exp).prod, mul_one]
+      _ ≤ _ := add_le_add h1 ih
 
 namespace IsNeebData
 
@@ -937,6 +972,240 @@ theorem isLogChart_quot :
     change (1 : G)⁻¹ * exp v ∈ exp '' {v | ν v < R}
     rw [inv_one, one_mul]
     exact ⟨v, hv, rfl⟩
+
+include hD in
+/-- **The adjoint representation of `G/K_μ`** ([Lar19, Lemma 4.27(3)]):
+`Ad(g K_μ)(v + N) = Ad(g) v + N`. Along `t ↦ t (v + N)`, the conjugation read in the chart at the
+identity is `t ↦ log(k₀⁻¹ g k₀ e^{t v} g⁻¹) + N = t Ad(g) v + N`, by `g e^{t v} g⁻¹ = e^{t Ad(g) v}`
+and the global form of Neeb's condition. -/
+theorem Ad_quot_mkQ (g : G) (w : E) :
+    letI := hD.quotChartedSpace
+    haveI := hD.quotMBLieGroup
+    (Ad (E ⧸ nullSpace ν hrev) ((g : G) : G ⧸ nullSubgroup (G := G) ν hrev)
+        ((nullSpace ν hrev).mkQ w) : E ⧸ nullSpace ν hrev) =
+      (nullSpace ν hrev).mkQ (Ad E g w : E) := by
+  set k₀ := (1 : G ⧸ nullSubgroup (G := G) ν hrev).out with hk₀def
+  have hk₀ : k₀ ∈ nullSubgroup ν hrev := by
+    have h := QuotientGroup.eq.1 (show ((k₀ : G) : G ⧸ nullSubgroup (G := G) ν hrev) =
+      ((1 : G) : G ⧸ nullSubgroup (G := G) ν hrev) from QuotientGroup.out_eq' _)
+    rw [mul_one] at h
+    simpa using (nullSubgroup ν hrev).inv_mem h
+  set a : E := (Ad E g w : E) with ha
+  have hexpa : ∀ t : ℝ, g * exp (t • w) * g⁻¹ = exp (t • a) := fun t ↦ by
+    have := hD.isExp.map_hom hD.isExp (isHom_conjHom E g) (t • w)
+    rw [conjHom_apply] at this
+    exact this.trans (congrArg exp (map_smul (isHom_conjHom E g).lieHom t w))
+  set q : G ⧸ nullSubgroup (G := G) ν hrev := ((g : G) : G ⧸ nullSubgroup (G := G) ν hrev)
+  set f : E ⧸ nullSpace ν hrev → E ⧸ nullSpace ν hrev :=
+    fun x ↦ hD.quotChart k₀ (q * quotInv ν hrev exp k₀ x * q⁻¹)
+  have hF : ∀ t : ℝ, ν (t • a) < R → f ((nullSpace ν hrev).mkQ (t • w)) =
+      (nullSpace ν hrev).mkQ (t • a) := by
+    intro t hta
+    obtain ⟨x, hx⟩ : ∃ x, x = exp (t • a) := ⟨_, rfl⟩
+    have hxV : x ∈ exp '' {v | ν v < R} := hx ▸ ⟨t • a, hta, rfl⟩
+    have hlx : log x = t • a := by rw [hx, hD.ball.log_exp _ hta]
+    have hk₁ : g * k₀ * g⁻¹ ∈ nullSubgroup ν hrev :=
+      (inferInstance : (nullSubgroup (G := G) ν hrev).Normal).conj_mem _ hk₀ g
+    have hk₂ : k₀⁻¹ * (g * k₀ * g⁻¹) ∈ nullSubgroup ν hrev :=
+      (nullSubgroup ν hrev).mul_mem ((nullSubgroup ν hrev).inv_mem hk₀) hk₁
+    have hk₃ : x⁻¹ * (k₀⁻¹ * (g * k₀ * g⁻¹)) * x ∈ nullSubgroup ν hrev := by
+      have := (inferInstance : (nullSubgroup (G := G) ν hrev).Normal).conj_mem _ hk₂ x⁻¹
+      rwa [inv_inv] at this
+    have e1 : g * (k₀ * exp (t • w)) * g⁻¹ = g * k₀ * g⁻¹ * x := by
+      rw [hx, ← hexpa t]; group
+    have e2 : k₀⁻¹ * (g * k₀ * g⁻¹ * x) = x * (x⁻¹ * (k₀⁻¹ * (g * k₀ * g⁻¹)) * x) := by group
+    have hmem : k₀⁻¹ * (g * k₀ * g⁻¹ * x) ∈ exp '' {v | ν v < R} := by
+      rw [e2]; exact hD.ball.mul_mem_ball hD.isExp hD.adInv hrev hxV hk₃
+    change quotFun ν hrev log k₀ (q * quotInv ν hrev exp k₀ ((nullSpace ν hrev).mkQ (t • w)) *
+      q⁻¹) = _
+    rw [hD.quotInv_mkQ, ← QuotientGroup.mk_inv, ← QuotientGroup.mk_mul, ← QuotientGroup.mk_mul,
+      e1, hD.quotFun_mk hmem, e2]
+    refine (Submodule.Quotient.eq _).2 ?_
+    have := hD.log_mul_sub_mem hxV hk₃
+    rwa [hlx] at this
+  have hF0 : f 0 = 0 := by
+    have := hF 0 (by rw [zero_smul, FinslerSeminorm.map_zero]; exact hD.ball.pos)
+    rwa [zero_smul, zero_smul, map_zero] at this
+  have h0 : hD.quotChart k₀ (1 : G ⧸ nullSubgroup (G := G) ν hrev) = 0 := by
+    have hkV := hD.ball.nullSubgroup_subset hD.isExp hD.adInv hrev
+      ((nullSubgroup ν hrev).inv_mem hk₀)
+    have hmem : k₀⁻¹ * 1 ∈ exp '' {v | ν v < R} := by rwa [mul_one]
+    change quotFun ν hrev log k₀ ((1 : G) : G ⧸ nullSubgroup (G := G) ν hrev) = 0
+    rw [hD.quotFun_mk hmem, mul_one]
+    exact (Submodule.Quotient.mk_eq_zero _).2
+      ((hD.ball.mem_nullSubgroup_iff hD.isExp hD.adInv hrev hkV).1
+        ((nullSubgroup ν hrev).inv_mem hk₀))
+  change dMB f (hD.quotChart k₀ 1, (nullSpace ν hrev).mkQ w) = _
+  rw [h0]
+  refine HasDirDerivAt.dMB_eq (tendsto_nhds_of_eventually_eq ?_)
+  have hc : Continuous fun t : ℝ ↦ ν (t • a) :=
+    ν.continuous.comp (continuous_id.smul continuous_const)
+  have hsmall : ∀ᶠ t in 𝓝 (0 : ℝ), ν (t • a) < R :=
+    hc.continuousAt.eventually_lt continuousAt_const
+      (show ν ((0 : ℝ) • a) < R by rw [zero_smul, FinslerSeminorm.map_zero]; exact hD.ball.pos)
+  filter_upwards [self_mem_nhdsWithin, nhdsWithin_le_nhds hsmall] with t (ht : t ≠ 0) hta
+  rw [zero_add, ← map_smul, hF t hta, hF0, sub_zero, map_smul, smul_smul, inv_mul_cancel₀ ht,
+    one_smul]
+
+include hD in
+/-- **[Lar19, Lemma 4.27(3)]: the quotient seminorm is `Ad`-invariant** for `G/K_μ`, so it
+defines a bi-invariant Finsler metric on `G/K_μ`. -/
+theorem isAdInvariant_quot :
+    letI := hD.quotChartedSpace
+    haveI := hD.quotMBLieGroup
+    IsAdInvariant (G ⧸ nullSubgroup (G := G) ν hrev) (quotNorm ν hrev) := by
+  intro q v
+  obtain ⟨g, rfl⟩ := QuotientGroup.mk_surjective q
+  obtain ⟨w, rfl⟩ := Submodule.mkQ_surjective _ v
+  rw [hD.Ad_quot_mkQ g w]
+  exact (quotNorm_mkQ _).trans ((hD.adInv g w).trans (quotNorm_mkQ w).symm)
+
+omit [(nullSubgroup (G := G) ν hrev).Normal] in
+include hD in
+/-- The sets `{d(1, ·) ≤ r}`, `r < R`, project to closed subsets of `Ṽ_R`. -/
+theorem closure_quotExp_subset {r : ℝ} (hr : r < R) :
+    closure (quotExp ν hrev exp '' {v | quotNorm ν hrev v ≤ r}) ⊆
+      quotExp ν hrev exp '' {v | quotNorm ν hrev v < R} := by
+  have := isTopologicalGroup E G
+  set A : Set G := {u | (leftFinsler ν).dist 1 u ≤ ENNReal.ofReal r}
+  have hA : IsClosed A := isClosed_le
+    ((leftFinsler ν).continuous_dist.comp (continuous_const.prodMk continuous_id)) continuous_const
+  have hsat : ∀ u, ((u : G) : G ⧸ nullSubgroup (G := G) ν hrev) ∈
+      ((↑) : G → G ⧸ nullSubgroup (G := G) ν hrev) '' A ↔ u ∈ A := fun u ↦ by
+    refine ⟨?_, fun h ↦ ⟨u, h, rfl⟩⟩
+    rintro ⟨h, hh, he⟩
+    have hk : h⁻¹ * u ∈ nullSubgroup ν hrev := QuotientGroup.eq.1 he
+    change (leftFinsler ν).dist 1 u ≤ _
+    rw [← mul_inv_cancel_left h u, IsExpBall.dist_one_mul_null hrev h hk]
+    exact hh
+  have hcl : IsClosed (((↑) : G → G ⧸ nullSubgroup (G := G) ν hrev) '' A) := by
+    have hc : (((↑) : G → G ⧸ nullSubgroup (G := G) ν hrev) '' A)ᶜ =
+        ((↑) : G → G ⧸ nullSubgroup (G := G) ν hrev) '' Aᶜ := by
+      ext x
+      obtain ⟨u, rfl⟩ := QuotientGroup.mk_surjective x
+      rw [mem_compl_iff, hsat]
+      constructor
+      · intro h; exact ⟨u, h, rfl⟩
+      · rintro ⟨h, hh, he⟩ hu
+        exact hh ((hsat h).1 (by rw [he]; exact (hsat u).2 hu))
+    rw [← isOpen_compl_iff, hc]
+    exact QuotientGroup.isOpenMap_coe _ hA.isOpen_compl
+  have hsub : quotExp ν hrev exp '' {v | quotNorm ν hrev v ≤ r} ⊆
+      ((↑) : G → G ⧸ nullSubgroup (G := G) ν hrev) '' A := by
+    rintro _ ⟨v, hv, rfl⟩
+    obtain ⟨v, rfl⟩ := Submodule.mkQ_surjective _ v
+    have hv' : ν v ≤ r := by
+      have : quotNorm ν hrev ((nullSpace ν hrev).mkQ v) ≤ r := hv
+      rwa [quotNorm_mkQ] at this
+    refine ⟨exp v, ?_, (hD.quotExp_mkQ v).symm⟩
+    change (leftFinsler ν).dist 1 (exp v) ≤ _
+    rw [hD.ball.dist_exp hD.isExp hD.adInv (lt_of_le_of_lt hv' hr)]
+    exact ENNReal.ofReal_le_ofReal hv'
+  refine (closure_minimal hsub hcl).trans ?_
+  rintro _ ⟨u, hu, rfl⟩
+  have huV : u ∈ exp '' {v | ν v < R} := hD.ball.mem_of_dist_lt hD.isExp hD.adInv
+    (lt_of_le_of_lt hu ((ENNReal.ofReal_lt_ofReal_iff hD.ball.pos).2 hr))
+  refine ⟨(nullSpace ν hrev).mkQ (log u), ?_, ?_⟩
+  · change quotNorm ν hrev _ < R
+    rw [quotNorm_mkQ]; exact hD.ball.log_lt huV
+  · rw [hD.quotExp_mkQ, hD.ball.exp_log huV]
+
+omit [(nullSubgroup (G := G) ν hrev).Normal] in
+set_option linter.style.haveILetI false in
+include hD in
+/-- **The quotient is again an exponential ball** ([Lar19, Lemma 4.27] and the remark after it):
+`(G/K_μ, |·|~, exp̃, log̃)` satisfies the hypotheses of [Lar19, Definition 4.8], with the same
+radius `R`. -/
+theorem isExpBall_quot :
+    letI := hD.quotChartedSpace
+    IsExpBall (E ⧸ nullSpace ν hrev) (quotNorm ν hrev) (quotExp ν hrev exp) (hD.quotChart 1) R := by
+  letI := hD.quotChartedSpace
+  have hsrc := (hD.isLogChart_quot).source_eq
+  refine IsExpBall.of_closure_subset hD.ball.pos ?_ (fun v hv ↦ ?_) (fun γ hγ ↦ ?_)
+    (fun r hr ↦ hD.closure_quotExp_subset hr)
+  · rw [← hsrc]; exact (hD.quotChart 1).open_source
+  · obtain ⟨v, rfl⟩ := Submodule.mkQ_surjective _ v
+    have hv' : ν v < R := by
+      have : quotNorm ν hrev ((nullSpace ν hrev).mkQ v) < R := hv
+      rwa [quotNorm_mkQ] at this
+    have hmem : (1 : G)⁻¹ * exp v ∈ exp '' {v | ν v < R} := by
+      rw [inv_one, one_mul]; exact ⟨v, hv', rfl⟩
+    rw [hD.quotExp_mkQ, coe_quotChart, hD.quotFun_mk hmem, inv_one, one_mul,
+      hD.ball.log_exp v hv']
+  · rw [← hsrc]
+    exact hγ.2 ⟨hD.quotChart 1, ⟨1, rfl⟩⟩
+
+set_option linter.style.haveILetI false in
+include hD in
+/-- **[Lar19, Lemma 4.27(3)]: the quotient seminorm induces the quotient distance**,
+`d̃(g K_μ, h K_μ) = d(g, h) = d(g, h K_μ)`. Both inequalities go through polygonal paths of
+exponentials ([Lar19, Corollary 4.13]): a polygon in `G` projects to one in `G/K_μ` with the same
+lengths, and a polygon in `G/K_μ` lifts to one in `G` whose endpoint is in `h K_μ`. No lifting of
+curves is needed (`G → G/K_μ` need not have smooth local sections, `N` need not be
+complemented). -/
+theorem dist_quot (g h : G) :
+    letI := hD.quotChartedSpace
+    haveI := hD.quotMBLieGroup
+    (leftFinsler (G := G ⧸ nullSubgroup (G := G) ν hrev) (quotNorm ν hrev)).dist
+        ((g : G) : G ⧸ nullSubgroup (G := G) ν hrev) ((h : G) : G ⧸ nullSubgroup (G := G) ν hrev) =
+      (leftFinsler ν).dist g h := by
+  letI := hD.quotChartedSpace
+  haveI := hD.quotMBLieGroup
+  have hQexp := hD.isExp_quotExp
+  have hQν := hD.isAdInvariant_quot
+  have hQB := hD.isExpBall_quot
+  -- reduce to `g = 1`
+  rw [← dist_mul_left ν g⁻¹ g h, inv_mul_cancel,
+    ← dist_mul_left (quotNorm ν hrev) ((g⁻¹ : G) : G ⧸ nullSubgroup (G := G) ν hrev),
+    ← QuotientGroup.mk_mul, ← QuotientGroup.mk_mul, inv_mul_cancel, QuotientGroup.mk_one]
+  generalize g⁻¹ * h = u
+  refine le_antisymm ?_ ?_
+  · -- a polygon in `G` projects to `G/K_μ`
+    change _ ≤ ⨅ L : {L : ℝ // (leftFinsler ν).toFinslerLengthStructure.Reach 1 u L},
+      ENNReal.ofReal L.1
+    refine le_iInf fun L ↦ ?_
+    obtain ⟨l, -, hl, hsum⟩ := hD.ball.exists_polygonal_of_reach hD.isExp hD.adInv L.2
+    rw [one_mul] at hl
+    have hmk : ((u : G) : G ⧸ nullSubgroup (G := G) ν hrev) =
+        ((l.map (nullSpace ν hrev).mkQ).map (quotExp ν hrev exp)).prod := by
+      rw [← hl, List.map_map, ← QuotientGroup.mk'_apply, map_list_prod, List.map_map]
+      congr 1
+      refine List.map_congr_left fun v _ ↦ ?_
+      simp only [Function.comp_apply, QuotientGroup.mk'_apply]
+      exact (hD.quotExp_mkQ v).symm
+    have hs : ((l.map (nullSpace ν hrev).mkQ).map (quotNorm ν hrev)).sum = (l.map ν).sum := by
+      rw [List.map_map]
+      congr 1
+      exact List.map_congr_left fun v _ ↦ quotNorm_mkQ v
+    rw [hmk]
+    refine (hQexp.dist_one_prod_le hQν _).trans ?_
+    rw [hs]
+    exact ENNReal.ofReal_le_ofReal hsum
+  · -- a polygon in `G/K_μ` lifts to `G`
+    change ⨅ L : {L : ℝ // (leftFinsler (G := G ⧸ nullSubgroup (G := G) ν hrev)
+      (quotNorm ν hrev)).toFinslerLengthStructure.Reach 1 (u : G ⧸ nullSubgroup (G := G) ν hrev)
+        L}, ENNReal.ofReal L.1 ≥ _
+    refine le_iInf fun L ↦ ?_
+    obtain ⟨l, -, hl, hsum⟩ := hQB.exists_polygonal_of_reach hQexp hQν L.2
+    rw [one_mul] at hl
+    set P := ((l.map Quotient.out).map exp).prod
+    have hP : ((P : G) : G ⧸ nullSubgroup (G := G) ν hrev) =
+        (u : G ⧸ nullSubgroup (G := G) ν hrev) := by
+      rw [← hl, ← QuotientGroup.mk'_apply, map_list_prod, List.map_map, List.map_map]
+      congr 1
+      refine List.map_congr_left fun v _ ↦ ?_
+      simp only [Function.comp_apply, QuotientGroup.mk'_apply]
+      change _ = ((1 * exp v.out : G) : G ⧸ nullSubgroup (G := G) ν hrev)
+      rw [one_mul]
+    have hPu : (leftFinsler ν).dist P u = 0 :=
+      (dist_eq_zero_iff_inv_mul_mem hrev P u).2 (QuotientGroup.eq.1 hP)
+    have hs : ((l.map Quotient.out).map ν).sum = (l.map (quotNorm ν hrev)).sum := by
+      rw [List.map_map]; rfl
+    calc (leftFinsler ν).dist 1 u ≤ (leftFinsler ν).dist 1 P + (leftFinsler ν).dist P u :=
+          (leftFinsler ν).toFinslerLengthStructure.dist_triangle _ _ _
+      _ = (leftFinsler ν).dist 1 P := by rw [hPu, add_zero]
+      _ ≤ ENNReal.ofReal ((l.map Quotient.out).map ν).sum := hD.isExp.dist_one_prod_le hD.adInv _
+      _ ≤ ENNReal.ofReal L.1 := by rw [hs]; exact ENNReal.ofReal_le_ofReal hsum
 
 end IsNeebData
 

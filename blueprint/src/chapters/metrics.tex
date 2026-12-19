@@ -684,8 +684,34 @@ $\int_a^b |\dot\Gamma| = |\Gamma_b - \Gamma_a|$.
   transition maps, the group operations and $\widetilde{\exp}$, composed with
   $\mathfrak g \to \mathfrak g/N$, are $\log \circ (\text{translations}) \circ \exp$ followed by
   $\mathfrak g \to \mathfrak g/N$, and smoothness descends along open continuous linear
-  surjections. The $\mathrm{Ad}$-invariance of the quotient seminorm and its equality with the
-  quotient distance \cite[Lemma~4.27(3)]{Lar19} are not formalized.
+  surjections.
+\end{proof}
+
+\begin{theorem}[The quotient metric]
+  \label{thm:null-quotient-metric}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.IsNeebData.Ad_quot_mkQ,
+    LocallyConvex.LieGroups.MBLieGroup.IsNeebData.isAdInvariant_quot,
+    LocallyConvex.LieGroups.MBLieGroup.IsNeebData.isExpBall_quot,
+    LocallyConvex.LieGroups.MBLieGroup.IsNeebData.dist_quot}
+  \leanok
+  \uses{thm:null-quotient}
+  Under the hypotheses of Theorem~\ref{thm:null-quotient},
+  $\mathrm{Ad}(gK_\mu)(v + N) = \mathrm{Ad}(g)v + N$, so the quotient seminorm is
+  $\mathrm{Ad}$-invariant; $G/K_\mu$ has an exponential ball of radius $R$ for it; and it
+  induces the quotient distance, $\tilde d(gK_\mu, hK_\mu) = d(g, h)$
+  \cite[Lemma~4.27(3)]{Lar19}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Along $t \mapsto t(v + N)$, the conjugation by $gK_\mu$ read in the chart at the identity is
+  $t\mathrm{Ad}(g)v + N$, since $g e^{tv} g^{-1} = e^{t\mathrm{Ad}(g)v}$ and by
+  Lemma~\ref{lem:neeb-global}. For the closure hypothesis of the exponential ball, the sets
+  $\{d(1, \cdot) \le r\}$ are closed and saturated, and $G \to G/K_\mu$ is open. For the
+  distance, polygonal paths of exponentials in $G$ project to $G/K_\mu$ with the same lengths,
+  and polygonal paths in $G/K_\mu$ lift vertex by vertex to $G$, ending in $hK_\mu$; no lifting
+  of curves is needed, unlike \cite[Theorem~3.26]{Lar19}, which uses local sections of
+  $G \to G/K_\mu$ (these may fail, $N$ need not be complemented).
 \end{proof}
 
 \begin{corollary}[Equality in the EMD inequality]
