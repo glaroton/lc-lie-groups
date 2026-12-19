@@ -549,6 +549,11 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   [Lar19, Corollary 4.25], uniqueness of short paths in exposed directions
   [Lar19, Corollary 4.26] (the paper's argument for extreme points only covers exposed ones), and
   no small subgroups [Lar19, Remark 4.32].
+* `UnitGroup.dexp_eq`, `UnitGroup.bernoulliOp_dexp`, `UnitGroup.norm_le_dexp`
+  (`Metric/UnitGroupBound.lean`): in the unit group of a real Banach algebra,
+  `e^{-x} exp_{*x} = (e^T - 1)/T` with `T = -ad x`, its inverse is the Bernoulli series
+  `∑ Bₙ Tⁿ/n!` for `‖x‖ < π`, and **the uniform bound** `‖y‖ ≤ 4π/(π - r) ‖e^{-x} exp_{*x} y‖`
+  for `‖x‖ ≤ r < π` [Lar19, §4], [Lar26, §4.1], using `|Bₙ|/n! ≤ 4/(2π)ⁿ` (from `ζ(2k)`).
 
 In lc-manifolds (`Metric/FinslerTopology.lean`): for any Finsler metric on a manifold modeled
 on a locally convex space, `d(x₀, y) → 0` and `d(y, x₀) → 0` as `y → x₀`, so the distance is
@@ -564,9 +569,9 @@ continuous and its topology is coarser than that of the manifold [Lar19, Prop. 2
    algebra type in lc-manifolds.
 3. Exponential functions: the exponential function of unit groups of Mackey complete continuous
    inverse algebras [GN26, Example 5.6.9].
-4. Invariant metrics: the uniform bound on `(e^{-w} exp_{*w})⁻¹` for Banach algebras with
-   `‖w‖ < π` (Bernoulli series of `z/(1 - e^{-z})`, radius `2π`); Lemma 4.27(2)–(5) of [Lar19]
-   (the quotient by `exp(N)`, which needs Lie subgroups and non-discrete quotients).
+4. Invariant metrics: the unitary group of a Hilbert space as a Banach–Lie group with the
+   operator norm (so that the bound above gives `IsExpBall` with `R = π`); Lemma 4.27(2)–(5) of
+   [Lar19] (the quotient by `exp(N)`, which needs Lie subgroups and non-discrete quotients).
 
 ## Building
 
@@ -584,6 +589,7 @@ from source on the first `lake build`.
   [arXiv:2602.12362](https://arxiv.org/abs/2602.12362) (2026).
 * [Lar19] G. Larotonda, The metric geometry of infinite dimensional Lie groups and their
   homogeneous spaces, Forum Math. 31 (2019), 1567–1605.
+* [Lar26] G. Larotonda, *Estructuras geométricas para las variedades de Banach*, v3 (2026).
 * [Nee06] K.-H. Neeb, Towards a Lie theory of locally convex groups, Jpn. J. Math. 1 (2006),
   291–468.
 

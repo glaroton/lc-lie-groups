@@ -271,3 +271,14 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms MBLieGroup.IsExpBall.eq_exp_of_short_of_exposed
 #print axioms MBLieGroup.IsExpChart.eq_bot_of_subset
 #print axioms MBLieGroup.IsExpChart.exists_noSmallSubgroups
+-- The inverse of `δ(exp)` in unit groups of Banach algebras (`Metric/UnitGroupBound.lean`)
+#print axioms UnitGroup.sum_antidiagonal_bernoulli
+#print axioms UnitGroup.abs_bernoulli_div_factorial_le
+#print axioms UnitGroup.exp_mul_mul_exp
+#print axioms UnitGroup.dexp_eq
+#print axioms UnitGroup.bernoulliOp_mul_expIntegral
+#print axioms UnitGroup.expIntegral_mul_bernoulliOp
+#print axioms UnitGroup.bernoulliOp_dexp
+#print axioms UnitGroup.dexp_bernoulliOp
+#print axioms UnitGroup.norm_le_dexp
+#print axioms UnitGroup.exists_norm_le_dexp

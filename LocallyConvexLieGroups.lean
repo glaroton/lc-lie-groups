@@ -52,6 +52,7 @@ public import LocallyConvexLieGroups.Metric.LocalMinimality
 public import LocallyConvexLieGroups.Metric.LocalMinimalityBanach
 public import LocallyConvexLieGroups.Metric.RelativeMinimality
 public import LocallyConvexLieGroups.Metric.Rigidity
+public import LocallyConvexLieGroups.Metric.UnitGroupBound
 public import LocallyConvexLieGroups.Metric.ShortPaths
 public import LocallyConvexLieGroups.Metric.Uniform
 public import LocallyConvexLieGroups.Metric.Uniqueness

@@ -655,3 +655,49 @@ $\int_a^b |\dot\Gamma| = |\Gamma_b - \Gamma_a|$.
   $e^{2w} = e^{w'}$ with $w' \in W$, and injectivity on $U$ gives $2w = w' \in W$; inductively
   $2^n|w| < 1$, so $w = 0$.
 \end{proof}
+
+\section{The inverse of the differential of the exponential in unit groups}
+
+\begin{lemma}[Bernoulli numbers]
+  \label{lem:bernoulli-bounds}
+  \lean{LocallyConvex.LieGroups.UnitGroup.sum_antidiagonal_bernoulli,
+    LocallyConvex.LieGroups.UnitGroup.abs_bernoulli_div_factorial_le}
+  \leanok
+  $\sum_{k + l = n} \frac{B_k}{k!}\frac{1}{(l + 1)!} = \delta_{n0}$, and
+  $|B_n|/n! \leq 4/(2\pi)^n$ for all $n$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The first identity is $\sum_{k \leq n} \binom{n+1}{k} B_k = \delta_{n0}$. For the bound,
+  $|B_{2k}|/(2k)! = 2\zeta(2k)/(2\pi)^{2k} \leq 2\zeta(2)/(2\pi)^{2k}$, $B_{2k+1} = 0$ for
+  $k \geq 1$, and $\pi^2/3 \leq 4$.
+\end{proof}
+
+\begin{theorem}[The uniform bound in unit groups]
+  \label{thm:unit-group-bound}
+  \lean{LocallyConvex.LieGroups.UnitGroup.exp_mul_mul_exp,
+    LocallyConvex.LieGroups.UnitGroup.dexp_eq,
+    LocallyConvex.LieGroups.UnitGroup.bernoulliOp_mul_expIntegral,
+    LocallyConvex.LieGroups.UnitGroup.expIntegral_mul_bernoulliOp,
+    LocallyConvex.LieGroups.UnitGroup.bernoulliOp_dexp,
+    LocallyConvex.LieGroups.UnitGroup.dexp_bernoulliOp,
+    LocallyConvex.LieGroups.UnitGroup.norm_le_dexp,
+    LocallyConvex.LieGroups.UnitGroup.exists_norm_le_dexp}
+  \leanok
+  \uses{lem:bernoulli-bounds}
+  Let $A$ be a real Banach algebra and $T_x = -\operatorname{ad} x$. Then
+  $e^{-x}\exp_{*x} = \sum_n T_x^n/(n+1)!$, for $\|x\| < \pi$ its inverse is
+  $\sum_n B_n T_x^n/n!$, and for $\|x\| \leq r < \pi$,
+  $\|y\| \leq \frac{4\pi}{\pi - r}\,\|e^{-x}\exp_{*x}(y)\|$
+  \cite[\S4]{Lar19}, \cite[\S4.1]{Lar26}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  $e^{-sx}ye^{sx} = e^{sT_x}y$ (both sides solve the same linear equation), so
+  $e^{-x}\exp_{*x} = \int_0^1 e^{sT_x}\,ds = \sum_n T_x^n/(n+1)!$. Since
+  $\|T_x\| \leq 2\|x\| < 2\pi$, the Bernoulli series converges absolutely, and the Cauchy product
+  with the coefficient identity of Lemma~\ref{lem:bernoulli-bounds} gives the inverse, with norm
+  at most $4/(1 - \|T_x\|/2\pi)$.
+\end{proof}
