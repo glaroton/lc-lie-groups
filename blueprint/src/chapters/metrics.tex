@@ -714,6 +714,56 @@ $\int_a^b |\dot\Gamma| = |\Gamma_b - \Gamma_a|$.
   $G \to G/K_\mu$ (these may fail, $N$ need not be complemented).
 \end{proof}
 
+\begin{lemma}[Neeb's condition along a path]
+  \label{lem:neeb-path}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.IsExpBall.log_exp_mul_exp_sub_mem_of_path}
+  \leanok
+  Let $\log$ be a chart on $B_R$ and $\mathfrak h \subseteq \mathfrak g$ a closed subspace with
+  $\mathfrak h \subseteq \kappa(x)(\mathfrak h)$ for $|x| < R$. If $w \in \mathfrak h$ and
+  $e^v e^{tw} \in V_R$ for $t \in [0, 1]$, then $\log(e^v e^w) - v \in \mathfrak h$
+  \cite[Lemma~4.34]{Lar19}.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The lift $\Gamma_t = \log(e^v e^{tw})$ satisfies $\kappa(\Gamma_t)(\dot\Gamma_t) = w$, so
+  $\dot\Gamma_t \in \mathfrak h$ by injectivity of $\kappa(\Gamma_t)$, and $\mathfrak h$ is
+  closed and convex.
+\end{proof}
+
+\begin{theorem}[Normal subgroups]
+  \label{thm:normal-subgroup}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.IsExpBall.iInf_dist_exp_mul_eq,
+    LocallyConvex.LieGroups.MBLieGroup.IsQuotSeminorm.isAdInvariant,
+    LocallyConvex.LieGroups.MBLieGroup.IsQuotSeminorm.dist_map_eq_iInf,
+    LocallyConvex.LieGroups.MBLieGroup.IsQuotSeminorm.dist_exp_map_eq}
+  \leanok
+  \uses{lem:neeb-path, thm:null-quotient-metric}
+  Let $\pi : K \to K_0$ be a surjective morphism of Lie groups with $L(\pi)$ surjective, and let
+  $K_0$ carry the quotient seminorm $|L(\pi)v|_0 = \inf\{|v - z| : L(\pi)z = 0\}$ and an
+  exponential ball of some radius. Then $|\cdot|_0$ is $\mathrm{Ad}$-invariant and
+  $d_0(\pi g, \pi h) = \inf_{k \in \ker\pi} d(g, hk)$. If moreover $\log$ is a chart on $B_R$,
+  $\exp(B_R) \cap \ker\pi \subseteq \exp(\ker L(\pi))$ and
+  $\ker L(\pi) \subseteq \kappa(x)(\ker L(\pi))$ for $|x| < R$, then for $|v| < R/2$,
+  \[
+    d_0(1, \exp_0(L(\pi)v)) = \inf_{k \in \ker\pi} d(1, e^v k) = |L(\pi)v|_0,
+  \]
+  and the segment $t \mapsto \pi(e^{tv})$, $t \in [0, 1]$, is short
+  \cite[Theorem~4.35]{Lar19}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Polygonal paths of exponentials in $K$ map to $K_0$ with shorter sides, and polygonal paths in
+  $K_0$ lift vertex by vertex to $K$, with almost the same lengths, ending in the right coset;
+  this replaces the lifts of curves of \cite[Theorem~3.26]{Lar19}. For the distance to the coset,
+  if $d(1, e^v k) < R/2$ then $e^v k = e^w$ and $k = e^u$ with $|u| < R$, $u \in \ker L(\pi)$;
+  the path $e^v e^{tu}$ stays in $V_R$, since it equals $e^w e^{-(1-t)u}$, so
+  Lemma~\ref{lem:neeb-path} gives $w - v \in \ker L(\pi)$ and $|L(\pi)v|_0 \le |w|$. As in the
+  paper, $K_0$ is given as a Lie group; its construction from $H$ \cite[Lemma~4.33]{Lar19} is
+  formalized only for $H = K_\mu$ (Theorem~\ref{thm:null-quotient}).
+\end{proof}
+
 \begin{corollary}[Equality in the EMD inequality]
   \label{cor:emd-equality}
   \lean{LocallyConvex.LieGroups.MBLieGroup.IsExpBall.dist_exp_exp_eq_iff,

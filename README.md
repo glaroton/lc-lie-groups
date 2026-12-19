@@ -588,6 +588,17 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   the quotient distance, `d̃(g K_μ, h K_μ) = d(g, h)` (`MBLieGroup.IsNeebData.dist_quot`), through
   polygonal paths instead of the lifts of curves of [Lar19, Theorem 3.26] (which need local
   sections of `G → G/K_μ`). Not formalized: the BCH part of (4).
+- `MBLieGroup.IsQuotSeminorm.dist_exp_map_eq` (`Metric/NormalSubgroup.lean`): **normal subgroups**
+  [Lar19, §4.3]. For a surjective morphism `π : K → K₀` with `L(π)` surjective, `K₀` carrying the
+  quotient seminorm `|L(π) v|₀ = inf{|v − z| : L(π) z = 0}` (which is `Ad`-invariant) and an
+  exponential ball of some radius: `d₀(π g, π h) = inf_{k ∈ ker π} d(g, h k)`
+  ([Lar19, Theorem 3.26] in this case, through polygonal paths), and, if `log` is a chart on
+  `B_R`, `exp(B_R) ∩ ker π ⊆ exp(ker L(π))` and Neeb's condition holds on `B_R`, then for
+  `|v| < R/2`, `d₀(1, exp₀(L(π) v)) = d(e^v ker π, 1) = |L(π) v|₀` and `t ↦ π(e^{t v})` is short
+  [Lar19, Theorem 4.35]. The distance to the coset (`MBLieGroup.IsExpBall.iInf_dist_exp_mul_eq`)
+  rests on [Lar19, Lemma 4.34] (`MBLieGroup.IsExpBall.log_exp_mul_exp_sub_mem_of_path`). As in
+  the paper, `K₀` is given as a Lie group; the construction of `K/H` from the hypotheses on `H`
+  ([Lar19, Lemma 4.33]) is formalized only for `H = K_μ`.
 * `UnitGroup.dexp_eq`, `UnitGroup.bernoulliOp_dexp`, `UnitGroup.norm_le_dexp`
   (`Metric/UnitGroupBound.lean`): in the unit group of a real Banach algebra,
   `e^{-x} exp_{*x} = (e^T - 1)/T` with `T = -ad x`, its inverse is the Bernoulli series
