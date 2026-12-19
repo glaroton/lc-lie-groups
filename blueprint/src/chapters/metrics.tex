@@ -638,6 +638,56 @@ $\int_a^b |\dot\Gamma| = |\Gamma_b - \Gamma_a|$.
   \cite[Problem~IV.3]{Nee06}.
 \end{remark}
 
+\begin{lemma}[Neeb's condition, global form]
+  \label{lem:neeb-global}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.IsNeebCondition,
+    LocallyConvex.LieGroups.MBLieGroup.IsExpBall.dexp_injective,
+    LocallyConvex.LieGroups.MBLieGroup.IsExpBall.log_exp_mul_exp_sub_mem}
+  \leanok
+  \uses{rem:null-quotient}
+  Assume that $\log$ is a chart of $G$ on $V_R$ and that $N \subseteq \kappa(x)(N)$ for $|x| < R$,
+  where $\kappa(x) = \delta(\exp)_x$ (the condition of \cite[Theorem~IV.3.5(3)]{Nee06}, asked here
+  on the whole ball). Then $\kappa(x)$ is injective on $B_R$, and
+  $\log(e^v e^z) - v \in N$ for $|v| < R$ and $z \in N$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Since $\log \circ \exp = \mathrm{id}$ on $B_R$ and $\log$ is a chart, the chain rule gives
+  injectivity. Along $t \mapsto e^v e^{tz}$, which stays in $V_R$, the lift
+  $\Gamma(t) = \log(e^v e^{tz})$ satisfies $\kappa(\Gamma)(\Gamma') = z$; by the condition and
+  injectivity, $\Gamma' \in N$, and $\Gamma(1) - \Gamma(0) \in N$ since $N$ is closed and convex.
+\end{proof}
+
+\begin{theorem}[The quotient Lie group $G/K_\mu$]
+  \label{thm:null-quotient}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.IsNeebData.quotChart,
+    LocallyConvex.LieGroups.MBLieGroup.IsNeebData.quotMBLieGroup,
+    LocallyConvex.LieGroups.MBLieGroup.IsNeebData.isHom_mk,
+    LocallyConvex.LieGroups.MBLieGroup.quotNorm_eq_zero_iff,
+    LocallyConvex.LieGroups.MBLieGroup.IsNeebData.isExp_quotExp,
+    LocallyConvex.LieGroups.MBLieGroup.IsNeebData.quotExp_comp_mkQ,
+    LocallyConvex.LieGroups.MBLieGroup.IsNeebData.isLogChart_quot}
+  \leanok
+  \uses{lem:neeb-global, prop:null-lie-subgroup}
+  Under the hypotheses of Lemma~\ref{lem:neeb-global}, $G/K_\mu$ is a Lie group modeled on
+  $\mathfrak g/N$, with charts $hK_\mu \mapsto \log(g^{-1}h) + N$, and $G \to G/K_\mu$ is a
+  morphism of Lie groups. The quotient seminorm $|v + N| = |v|$ is non-degenerate, the map
+  $\widetilde{\exp}(v + N) = e^v K_\mu$ is a one-parameter exponential of $G/K_\mu$, and it maps
+  the ball $\widetilde B_R$ diffeomorphically onto an open set, with inverse the chart at the
+  identity \cite[Lemma~4.27(3)--(5)]{Lar19}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The charts are well defined by Lemma~\ref{lem:neeb-global} and the EMD inequality. The
+  transition maps, the group operations and $\widetilde{\exp}$, composed with
+  $\mathfrak g \to \mathfrak g/N$, are $\log \circ (\text{translations}) \circ \exp$ followed by
+  $\mathfrak g \to \mathfrak g/N$, and smoothness descends along open continuous linear
+  surjections. The $\mathrm{Ad}$-invariance of the quotient seminorm and its equality with the
+  quotient distance \cite[Lemma~4.27(3)]{Lar19} are not formalized.
+\end{proof}
+
 \begin{corollary}[Equality in the EMD inequality]
   \label{cor:emd-equality}
   \lean{LocallyConvex.LieGroups.MBLieGroup.IsExpBall.dist_exp_exp_eq_iff,

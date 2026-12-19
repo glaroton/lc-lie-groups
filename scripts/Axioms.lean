@@ -302,6 +302,21 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms MBLieGroup.IsExpBall.isHom_subtype_nullSubgroup
 #print axioms MBLieGroup.IsExp.inv_exp_mul_exp_mem
 #print axioms MBLieGroup.IsExpBall.sub_mem_nullSpace_iff
+-- The quotient Lie group `G/K_μ` (`Metric/NullQuotient.lean`)
+#print axioms locallyConvexSpace_quotient
+#print axioms ContDiffMBOn.of_comp_surjective
+#print axioms MBLieGroup.IsExpBall.dexp_injective
+#print axioms MBLieGroup.IsExpBall.log_exp_mul_exp_sub_mem
+#print axioms MBLieGroup.prod_mem_maximalAtlas
+#print axioms MBLieGroup.IsNeebData.quotChart
+#print axioms MBLieGroup.IsNeebData.quotHasGroupoid
+#print axioms MBLieGroup.IsNeebData.quotMBLieGroup
+#print axioms MBLieGroup.IsNeebData.isHom_mk
+#print axioms MBLieGroup.quotNorm_eq_zero_iff
+#print axioms MBLieGroup.quotNorm_isReversible
+#print axioms MBLieGroup.IsNeebData.quotExp_comp_mkQ
+#print axioms MBLieGroup.IsNeebData.isExp_quotExp
+#print axioms MBLieGroup.IsNeebData.isLogChart_quot
 -- The inverse of `δ(exp)` in unit groups of Banach algebras (`Metric/UnitGroupBound.lean`)
 #print axioms UnitGroup.sum_antidiagonal_bernoulli
 #print axioms UnitGroup.abs_bernoulli_div_factorial_le

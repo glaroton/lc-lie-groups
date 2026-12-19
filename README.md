@@ -574,6 +574,17 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   (`MBLieGroup.IsExpBall.sub_mem_nullSpace_iff`): the global form of the condition
   `κ(x)(N) = N` of the quotient theorem [Nee06, Theorem IV.3.5], which holds for BCH groups and
   is open in general [Nee06, Problem IV.3].
+* `MBLieGroup.IsNeebData.quotMBLieGroup`, `MBLieGroup.IsNeebData.isExp_quotExp`,
+  `MBLieGroup.IsNeebData.isLogChart_quot` (`Metric/NullQuotient.lean`): **`G/K_μ` is a Lie group
+  modeled on `𝔤/N`** [Lar19, Lemma 4.27(3)–(5)], assuming Neeb's condition `N ⊆ κ(x)(N)` on the
+  whole ball `B_R` ([Nee06, Theorem IV.3.5(3)] asks it only near `0`). The condition implies its
+  global form `log(e^v e^z) − v ∈ N` (`MBLieGroup.IsExpBall.log_exp_mul_exp_sub_mem`); the charts
+  are `h K_μ ↦ log(g⁻¹ h) + N`, and smoothness descends along `𝔤 → 𝔤/N`
+  (`ContDiffMBOn.of_comp_surjective`). The quotient seminorm `|v + N| = |v|` is non-degenerate,
+  `exp̃(v + N) = e^v K_μ` is a one-parameter exponential of `G/K_μ`, `G → G/K_μ` is a morphism of
+  Lie groups, and `exp̃` maps the ball `B̃_R` diffeomorphically onto an open set, with inverse the
+  chart at the identity. Not formalized: the `Ad`-invariance of the quotient seminorm and the
+  equality with the quotient distance in [Lar19, Lemma 4.27(3)], and the BCH part of (4).
 * `UnitGroup.dexp_eq`, `UnitGroup.bernoulliOp_dexp`, `UnitGroup.norm_le_dexp`
   (`Metric/UnitGroupBound.lean`): in the unit group of a real Banach algebra,
   `e^{-x} exp_{*x} = (e^T - 1)/T` with `T = -ad x`, its inverse is the Bernoulli series
@@ -604,10 +615,9 @@ continuous and its topology is coarser than that of the manifold [Lar19, Prop. 2
    algebra type in lc-manifolds.
 3. Exponential functions: the exponential function of unit groups of Mackey complete continuous
    inverse algebras [GN26, Example 5.6.9].
-4. Invariant metrics: the Lie group `K/K_μ` and its quotient norm [Lar19, Lemma 4.27(3)–(5)],
-   under the condition `κ(x)(N) = N` of [Nee06, Theorem IV.3.5] (quotients by non-discrete
-   normal subgroups); other unitarily invariant norms on `U(H)` and its Schatten-class
-   subgroups.
+4. Invariant metrics: the `Ad`-invariance of the quotient seminorm of `G/K_μ` and the equality
+   with the quotient distance [Lar19, Lemma 4.27(3)]; other unitarily invariant norms on `U(H)`
+   and its Schatten-class subgroups.
 
 ## Building
 
