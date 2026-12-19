@@ -11,7 +11,7 @@ public import Mathlib.NumberTheory.ZetaValues
 public import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!
-# The inverse of `δ(exp)` in unit groups of Banach algebras ([Lar19, §4], [Est, §4.1])
+# The inverse of `δ(exp)` in unit groups of Banach algebras ([Lar19, §4])
 
 Let `A` be a real Banach algebra and `exp : A → A^×` the exponential series. For `x ∈ A`, let
 `T_x = R_x - L_x = -ad x`, so that `‖T_x‖ ≤ 2 ‖x‖`. We prove:
@@ -25,18 +25,19 @@ Let `A` be a real Banach algebra and `exp : A → A^×` the exponential series. 
 * `UnitGroup.norm_le_dexp` (**the uniform bound**): for `‖x‖ ≤ r < π`,
   `‖y‖ ≤ 4π / (π - r) · ‖δ(exp)_x y‖`.
 
-This is the argument of [Est, §4.1, p. 111] (the differential of the exponential is invertible on
-the ball of radius `π`, since `‖ad z‖ ≤ 2 ‖z‖ < 2π`), with the series of `T / (e^T - 1)` in place
-of the holomorphic functional calculus, which gives the explicit bound. In particular it applies
-to the unitary group of a Hilbert space (`‖w‖ < π`, [Lar19, §4], [Est, Example 10.3.9]), and it
-gives the hypothesis `hbd` of `MBLieGroup.IsExp.isExpBall_of_norm_le` for every invariant norm on
-a Banach–Lie subgroup whose exponential is that of `A`.
+Since `‖ad z‖ ≤ 2 ‖z‖`, the differential of the exponential is invertible on the ball of
+radius `π`; this is how it is shown in [Lar26], with the holomorphic functional calculus. Here
+the series of `T / (e^T - 1)` takes the place of the functional calculus and gives an explicit
+bound. In particular it applies to the unitary group of a Hilbert space
+(`‖w‖ < π`, [Lar19, §4]), and it gives the hypothesis `hbd` of
+`MBLieGroup.IsExp.isExpBall_of_norm_le` for every invariant norm on a Banach–Lie subgroup whose
+exponential is that of `A`.
 
 ## References
 
 * [G. Larotonda, *The metric geometry of infinite dimensional Lie groups and their homogeneous
   spaces*][Lar19]
-* [G. Larotonda, *Estructuras geométricas para las variedades de Banach*, v3 (2026)][Lar26]
+* [G. Larotonda, *Estructuras geométricas para las variedades de Banach*][Lar26]
 -/
 
 @[expose] public section
@@ -359,7 +360,7 @@ theorem dexp_bernoulliOp {x : A} (hx : ‖x‖ < π) (y : A) :
   rw [expIntegral_mul_bernoulliOp hT]
   rfl
 
-/-- **The uniform bound on `(e^{-x} exp_{*x})⁻¹`** ([Lar19, §4], [Est, §4.1]): for `‖x‖ ≤ r < π`,
+/-- **The uniform bound on `(e^{-x} exp_{*x})⁻¹`** ([Lar19, §4]): for `‖x‖ ≤ r < π`,
 `‖y‖ ≤ 4π / (π - r) · ‖δ(exp)_x y‖`. -/
 theorem norm_le_dexp {r : ℝ} (hr : r < π) {x : A} (hx : ‖x‖ ≤ r) (y : A) :
     ‖y‖ ≤ 4 * π / (π - r) * ‖MBLieGroup.IsExp.dexp (expUnit (A := A)) x y‖ := by

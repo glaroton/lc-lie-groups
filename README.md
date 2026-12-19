@@ -553,7 +553,7 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   (`Metric/UnitGroupBound.lean`): in the unit group of a real Banach algebra,
   `e^{-x} exp_{*x} = (e^T - 1)/T` with `T = -ad x`, its inverse is the Bernoulli series
   `∑ Bₙ Tⁿ/n!` for `‖x‖ < π`, and **the uniform bound** `‖y‖ ≤ 4π/(π - r) ‖e^{-x} exp_{*x} y‖`
-  for `‖x‖ ≤ r < π` [Lar19, §4], [Lar26, §4.1], using `|Bₙ|/n! ≤ 4/(2π)ⁿ` (from `ζ(2k)`).
+  for `‖x‖ ≤ r < π` [Lar19, §4], using `|Bₙ|/n! ≤ 4/(2π)ⁿ` (from `ζ(2k)`).
 
 In lc-manifolds (`Metric/FinslerTopology.lean`): for any Finsler metric on a manifold modeled
 on a locally convex space, `d(x₀, y) → 0` and `d(y, x₀) → 0` as `y → x₀`, so the distance is
@@ -589,7 +589,6 @@ from source on the first `lake build`.
   [arXiv:2602.12362](https://arxiv.org/abs/2602.12362) (2026).
 * [Lar19] G. Larotonda, The metric geometry of infinite dimensional Lie groups and their
   homogeneous spaces, Forum Math. 31 (2019), 1567–1605.
-* [Lar26] G. Larotonda, *Estructuras geométricas para las variedades de Banach*, v3 (2026).
 * [Nee06] K.-H. Neeb, Towards a Lie theory of locally convex groups, Jpn. J. Math. 1 (2006),
   291–468.
 
