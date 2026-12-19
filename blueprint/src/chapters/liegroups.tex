@@ -329,13 +329,15 @@ Groups of mappings carry atlases whose model spaces vary from chart to chart.
     LocallyConvex.LieGroups.UnitaryGroup,
     LocallyConvex.LieGroups.UnitaryGroup.isSliceChart_chart,
     LocallyConvex.LieGroups.UnitaryGroup.instMBLieGroup,
-    LocallyConvex.LieGroups.UnitaryGroup.mbLieGroup_clm}
+    LocallyConvex.LieGroups.UnitaryGroup.mbLieGroup_clm,
+    LocallyConvex.LieGroups.UnitaryGroup.isExp_exp}
   \leanok
   \uses{def:lie-group}
   Let $A$ be a real Banach algebra with a continuous involution (for instance $B(H)$, $H$ a
   complex Hilbert space). The unitary group $U(A) = \{u : u^*u = 1 = uu^*\}$ is a Lie group
   modeled on $\mathfrak{u}(A) = \{X : X^* = -X\}$, with the charts
-  $\varphi_p(a) = 2(p^*a - 1)(p^*a + 1)^{-1}$, $p \in U(A)$.
+  $\varphi_p(a) = 2(p^*a - 1)(p^*a + 1)^{-1}$, $p \in U(A)$, and $X \mapsto e^X$ is its
+  exponential function.
 \end{theorem}
 
 \begin{proof}
@@ -346,7 +348,9 @@ Groups of mappings carry atlases whose model spaces vary from chart to chart.
   $\mathfrak{u}(A)$. A map into $U(A)$ is smooth as soon as it is smooth into $A$: in a slice
   chart its local representative is the corestriction to $\mathfrak{u}(A)$ of a smooth map into
   $A$. The multiplication and the inversion $u \mapsto u^*$ of $U(A)$ are restrictions of the
-  smooth maps $(a, b) \mapsto ab$ and $a \mapsto a^*$ of $A$.
+  smooth maps $(a, b) \mapsto ab$ and $a \mapsto a^*$ of $A$. The exponential series maps
+  $\mathfrak{u}(A)$ into $U(A)$, and since the derivative of $\varphi_1$ at $1$ is the identity,
+  $d(\varphi_1 \circ \exp)(0) = \mathrm{id}$.
 \end{proof}
 
 \section{The group of diffeomorphisms of a compact manifold}

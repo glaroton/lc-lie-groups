@@ -73,6 +73,16 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms UnitaryGroup.isSliceChart_chart
 #print axioms UnitaryGroup.instMBLieGroup
 #print axioms UnitaryGroup.mbLieGroup_clm
+#print axioms UnitaryGroup.isExp_exp
+#print axioms UnitaryGroup.coe_dexp
+#print axioms UnitaryGroup.norm_le_dexp
+#print axioms UnitaryGroup.coe_Ad
+#print axioms UnitaryGroup.exists_hasFDerivAt_chart_exp
+#print axioms UnitaryGroup.contDiffMBOn_log_comp
+#print axioms UnitaryGroup.isExpBall
+#print axioms UnitaryGroup.isAdInvariant
+#print axioms UnitaryGroup.dist_one_exp
+#print axioms UnitaryGroup.ballTwo_eq
 #print axioms quasiLaw_bracket
 #print axioms UnitGroup.lie_eq
 -- Vector groups and products (`LieGroup/Vector.lean`, `LieGroup/Prod.lean`)

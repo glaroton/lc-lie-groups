@@ -44,6 +44,7 @@ public import LocallyConvexLieGroups.LieGroup.Quotient
 public import LocallyConvexLieGroups.LieGroup.Semidirect
 public import LocallyConvexLieGroups.LieGroup.Units
 public import LocallyConvexLieGroups.LieGroup.Unitary
+public import LocallyConvexLieGroups.LieGroup.UnitaryExp
 public import LocallyConvexLieGroups.LieGroup.Vector
 public import LocallyConvexLieGroups.Metric.BiInvariant
 public import LocallyConvexLieGroups.Metric.Exponential
@@ -54,6 +55,7 @@ public import LocallyConvexLieGroups.Metric.LocalMinimalityBanach
 public import LocallyConvexLieGroups.Metric.RelativeMinimality
 public import LocallyConvexLieGroups.Metric.Rigidity
 public import LocallyConvexLieGroups.Metric.UnitGroupBound
+public import LocallyConvexLieGroups.Metric.UnitaryBall
 public import LocallyConvexLieGroups.Metric.ShortPaths
 public import LocallyConvexLieGroups.Metric.Uniform
 public import LocallyConvexLieGroups.Metric.Uniqueness

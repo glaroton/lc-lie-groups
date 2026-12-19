@@ -131,7 +131,8 @@ maps, regularity, integration of Lie algebra homomorphisms) state it as a hypoth
 
 * `UnitaryGroup A`, `UnitaryGroup.instMBLieGroup`: **the unitary group of a Banach `*`-algebra is
   a Banach–Lie group**, modeled on the skew-adjoint elements `𝔲(A) = {X | X* = -X}`;
-  `UnitaryGroup.mbLieGroup_clm`: the unitary group `U(H)` of a complex Hilbert space. The charts
+  `UnitaryGroup.mbLieGroup_clm`: the unitary group `U(H)` of a complex Hilbert space;
+  `UnitaryGroup.isExp_exp` (`LieGroup/UnitaryExp.lean`): `X ↦ e^X` is its exponential function. The charts
   are the scaled Cayley transforms `a ↦ 2 (p* a - 1)(p* a + 1)⁻¹` (slice charts from
   lc-manifolds' `isSplitSubmanifold_unitary`, scaled so that the chart at `1` has derivative the
   identity). The group operations are smooth because they are smooth into `A`.
@@ -566,6 +567,16 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   `e^{-x} exp_{*x} = (e^T - 1)/T` with `T = -ad x`, its inverse is the Bernoulli series
   `∑ Bₙ Tⁿ/n!` for `‖x‖ < π`, and **the uniform bound** `‖y‖ ≤ 4π/(π - r) ‖e^{-x} exp_{*x} y‖`
   for `‖x‖ ≤ r < π` [Lar19, §4], using `|Bₙ|/n! ≤ 4/(2π)ⁿ` (from `ζ(2k)`).
+* `UnitaryGroup.isExpBall`, `UnitaryGroup.isAdInvariant` (`Metric/UnitaryBall.lean`): **in the
+  unitary group of a C⋆-algebra (e.g. `U(H)`) with the operator norm, the hypotheses of
+  [Lar19, Theorem 4.11] hold with `R = π`**, and the norm is `Ad`-invariant
+  (`Ad(u) X = u X u*`, `UnitaryGroup.coe_Ad`). The logarithm is `u ↦ i arg(u)` (Mathlib's
+  `Unitary.argSelfAdjoint`), with `exp({‖X‖ < π}) = {‖u - 1‖ < 2}`; it is smooth by the inverse
+  function theorem, since the derivative of `exp` in the chart at `1` is invertible for
+  `‖X‖ < π` (`UnitaryGroup.exists_hasFDerivAt_chart_exp`), and the bound above holds for the
+  exponential of `U(A)` (`UnitaryGroup.coe_dexp`, `UnitaryGroup.norm_le_dexp`). Hence
+  `d(1, e^X) = ‖X‖` for `‖X‖ < π` and the metric ball of radius `π` is `{‖u - 1‖ < 2}`
+  (`UnitaryGroup.dist_one_exp`, `UnitaryGroup.ballTwo_eq`).
 
 In lc-manifolds (`Metric/FinslerTopology.lean`): for any Finsler metric on a manifold modeled
 on a locally convex space, `d(x₀, y) → 0` and `d(y, x₀) → 0` as `y → x₀`, so the distance is
@@ -581,10 +592,9 @@ continuous and its topology is coarser than that of the manifold [Lar19, Prop. 2
    algebra type in lc-manifolds.
 3. Exponential functions: the exponential function of unit groups of Mackey complete continuous
    inverse algebras [GN26, Example 5.6.9].
-4. Invariant metrics: the exponential function of `U(A)` and `IsExpBall` for the operator norm
-   with `R = π` (the bound of `Metric/UnitGroupBound.lean`, and `log` on `{‖u - 1‖ < 2}`);
-   Lemma 4.27(2)–(5) of [Lar19] (the quotient by `exp(N)`, which needs Lie subgroups and
-   non-discrete quotients).
+4. Invariant metrics: Lemma 4.27(2)–(5) of [Lar19] (the quotient by `exp(N)`, which needs Lie
+   subgroups and non-discrete quotients); other unitarily invariant norms on `U(H)` and its
+   Schatten-class subgroups.
 
 ## Building
 

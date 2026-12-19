@@ -701,3 +701,47 @@ $\int_a^b |\dot\Gamma| = |\Gamma_b - \Gamma_a|$.
   with the coefficient identity of Lemma~\ref{lem:bernoulli-bounds} gives the inverse, with norm
   at most $4/(1 - \|T_x\|/2\pi)$.
 \end{proof}
+
+\section{The unitary group of a C$^*$-algebra}
+
+\begin{theorem}[The exponential ball of radius $\pi$ in unitary groups]
+  \label{thm:unitary-exp-ball}
+  \lean{LocallyConvex.LieGroups.UnitaryGroup.coe_dexp,
+    LocallyConvex.LieGroups.UnitaryGroup.norm_le_dexp,
+    LocallyConvex.LieGroups.UnitaryGroup.cay_conj,
+    LocallyConvex.LieGroups.UnitaryGroup.coe_Ad,
+    LocallyConvex.LieGroups.UnitaryGroup.log,
+    LocallyConvex.LieGroups.UnitaryGroup.image_exp_ball,
+    LocallyConvex.LieGroups.UnitaryGroup.exists_hasFDerivAt_chart_exp,
+    LocallyConvex.LieGroups.UnitaryGroup.contDiffOn_log_chart,
+    LocallyConvex.LieGroups.UnitaryGroup.contDiffMBOn_log_comp,
+    LocallyConvex.LieGroups.UnitaryGroup.isExpBall,
+    LocallyConvex.LieGroups.UnitaryGroup.isAdInvariant,
+    LocallyConvex.LieGroups.UnitaryGroup.dist_one_exp,
+    LocallyConvex.LieGroups.UnitaryGroup.ballTwo_eq}
+  \leanok
+  \uses{thm:unit-group-bound, thm:unitary-group, prop:exp-ball-banach, cor:exp-ball-dist}
+  Let $A$ be a C$^*$-algebra and $U(A)$ its unitary group, with the operator norm on
+  $\mathfrak{u}(A)$. Then $\operatorname{Ad}(u)X = uXu^*$, so the norm is $\operatorname{Ad}$-invariant,
+  and the hypotheses of \cite[Theorem 4.11]{Lar19} hold with $R = \pi$: $\exp$ maps
+  $\{\|X\| < \pi\}$ onto $\{\|u - 1\| < 2\}$ with inverse $\log u = i\arg(u)$, and $C^1$ curves
+  there have $C^1$ logarithms. Hence $d(1, e^X) = \|X\|$ for $\|X\| < \pi$, and the metric ball
+  of radius $\pi$ around $1$ is $\{\|u - 1\| < 2\}$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  In the chart at $1$, $\varphi_1(u) = 2(u - 1)(u + 1)^{-1}$, whose derivative at $1$ is the
+  identity, the logarithmic derivative of $\exp$ is the one of the unit group of $A$, so the
+  bound of Theorem~\ref{thm:unit-group-bound} applies. The Cayley transform commutes with
+  unitary conjugation, which gives $\operatorname{Ad}(u)X = uXu^*$, and $\|uXu^*\| = \|X\|$.
+  The logarithm $u \mapsto i\arg(u)$ is given by the continuous functional calculus and inverts
+  $\exp$ on $\{\|X\| < \pi\}$. In the chart at $1$, the derivative of $\exp$ at $X$ is
+  $Y \mapsto 4(u + 1)^{-1}u K(Y)(u + 1)^{-1}$, with $u = e^X$ and $K = \int_0^1 e^{sT_X}\,ds$;
+  for $\|X\| < \pi$ it is invertible, with inverse
+  $Z \mapsto B\bigl((u + 1)^*Z(u + 1)/4\bigr)$, where $B = \sum_n B_n T_X^n/n!$ maps
+  skew-adjoint elements to skew-adjoint elements. By the inverse function theorem the logarithm
+  is smooth in the chart, so $C^1$ curves have $C^1$ logarithms, and
+  Proposition~\ref{prop:exp-ball-banach} gives the exponential ball. The distance formulas
+  follow from Corollary~\ref{cor:exp-ball-dist}.
+\end{proof}
