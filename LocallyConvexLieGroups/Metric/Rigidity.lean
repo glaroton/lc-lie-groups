@@ -37,8 +37,8 @@ Let `ν` be an `Ad`-invariant Finsler seminorm on `𝔤 = L(G)` and `exp` an exp
   if `exp` is a chart on a neighborhood `U` of `0` and `ν` is non-degenerate, a subgroup contained
   in `exp(W)`, with `W ⊆ U`, `2W ⊆ U` and `W ⊆ B_R`, is trivial.
 
-Lemma 4.27(2)–(5) (`K_μ` is a locally exponential Lie subgroup and `K/K_μ` a Lie group) need Lie
-subgroups and quotients by non-discrete normal subgroups, which are not available here.
+Lemma 4.27(2) (`K_μ` is an embedded locally exponential Lie subgroup) is in
+`LocallyConvexLieGroups.Metric.NullSubgroup`, with a discussion of Lemma 4.27(3)–(5).
 
 ## References
 

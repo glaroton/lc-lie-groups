@@ -562,6 +562,18 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   [Lar19, Corollary 4.25], uniqueness of short paths in exposed directions
   [Lar19, Corollary 4.26] (the paper's argument for extreme points only covers exposed ones), and
   no small subgroups [Lar19, Remark 4.32].
+* `MBLieGroup.IsExpBall.isEmbeddedSubmanifold_nullSubgroup`,
+  `MBLieGroup.IsExpBall.mbLieGroup_nullSubgroup`, `MBLieGroup.IsExpBall.image_ball_inter`
+  (`Metric/NullSubgroup.lean`): **`K_μ` is an embedded locally exponential Lie subgroup**
+  [Lar19, Lemma 4.27(2)]. `K_μ ⊆ V_R`, `V_R` is a union of cosets of `K_μ`,
+  `exp(B_R ∩ N) = exp(B_R) ∩ K_μ` and `L^e(K_μ) = N` ([Nee06, Theorem IV.3.3]); when `log` is a
+  chart of `G` on `V_R` (`MBLieGroup.IsLogChart`), the translates `g ↦ log(u⁻¹ g)` are slice charts
+  and `K_μ` is a Lie group modeled on `N` (not assumed complemented). For the quotient `K/K_μ`
+  [Lar19, Lemma 4.27(3)–(5)], `v + N ↦ e^v K_μ` is well defined (EMD), and its injectivity on
+  `B_R/N` is equivalent to `log(e^v e^z) − v ∈ N` for `|v| < R`, `z ∈ N`
+  (`MBLieGroup.IsExpBall.sub_mem_nullSpace_iff`): the global form of the condition
+  `κ(x)(N) = N` of the quotient theorem [Nee06, Theorem IV.3.5], which holds for BCH groups and
+  is open in general [Nee06, Problem IV.3].
 * `UnitGroup.dexp_eq`, `UnitGroup.bernoulliOp_dexp`, `UnitGroup.norm_le_dexp`
   (`Metric/UnitGroupBound.lean`): in the unit group of a real Banach algebra,
   `e^{-x} exp_{*x} = (e^T - 1)/T` with `T = -ad x`, its inverse is the Bernoulli series
@@ -592,9 +604,10 @@ continuous and its topology is coarser than that of the manifold [Lar19, Prop. 2
    algebra type in lc-manifolds.
 3. Exponential functions: the exponential function of unit groups of Mackey complete continuous
    inverse algebras [GN26, Example 5.6.9].
-4. Invariant metrics: Lemma 4.27(2)–(5) of [Lar19] (the quotient by `exp(N)`, which needs Lie
-   subgroups and non-discrete quotients); other unitarily invariant norms on `U(H)` and its
-   Schatten-class subgroups.
+4. Invariant metrics: the Lie group `K/K_μ` and its quotient norm [Lar19, Lemma 4.27(3)–(5)],
+   under the condition `κ(x)(N) = N` of [Nee06, Theorem IV.3.5] (quotients by non-discrete
+   normal subgroups); other unitarily invariant norms on `U(H)` and its Schatten-class
+   subgroups.
 
 ## Building
 

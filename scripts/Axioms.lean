@@ -287,6 +287,21 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms MBLieGroup.IsExpBall.eq_exp_of_short_of_exposed
 #print axioms MBLieGroup.IsExpChart.eq_bot_of_subset
 #print axioms MBLieGroup.IsExpChart.exists_noSmallSubgroups
+-- The null subgroup as a Lie subgroup (`Metric/NullSubgroup.lean`)
+#print axioms trans_mem_maximalAtlas
+#print axioms LocallyConvex.Manifolds.IsEmbeddedSubmanifold.contMDiffMBOn_of_coe
+#print axioms MBLieGroup.nullSpace
+#print axioms MBLieGroup.Ad_mem_nullSpace
+#print axioms MBLieGroup.IsExpBall.mem_nullSubgroup_iff
+#print axioms MBLieGroup.IsExpBall.mul_mem_ball
+#print axioms MBLieGroup.IsExpBall.log_mul_null
+#print axioms MBLieGroup.IsExpBall.image_ball_inter
+#print axioms MBLieGroup.IsExpBall.forall_exp_smul_mem_iff
+#print axioms MBLieGroup.IsExpBall.isEmbeddedSubmanifold_nullSubgroup
+#print axioms MBLieGroup.IsExpBall.mbLieGroup_nullSubgroup
+#print axioms MBLieGroup.IsExpBall.isHom_subtype_nullSubgroup
+#print axioms MBLieGroup.IsExp.inv_exp_mul_exp_mem
+#print axioms MBLieGroup.IsExpBall.sub_mem_nullSpace_iff
 -- The inverse of `δ(exp)` in unit groups of Banach algebras (`Metric/UnitGroupBound.lean`)
 #print axioms UnitGroup.sum_antidiagonal_bernoulli
 #print axioms UnitGroup.abs_bernoulli_div_factorial_le

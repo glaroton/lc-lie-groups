@@ -597,6 +597,47 @@ $\int_a^b |\dot\Gamma| = |\Gamma_b - \Gamma_a|$.
   Triangle inequality, left and right invariance, and reversibility for inverses.
 \end{proof}
 
+\begin{proposition}[The null subgroup is a Lie subgroup]
+  \label{prop:null-lie-subgroup}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.nullSpace,
+    LocallyConvex.LieGroups.MBLieGroup.IsLogChart,
+    LocallyConvex.LieGroups.MBLieGroup.IsExpBall.mem_nullSubgroup_iff,
+    LocallyConvex.LieGroups.MBLieGroup.IsExpBall.mul_mem_ball,
+    LocallyConvex.LieGroups.MBLieGroup.IsExpBall.image_ball_inter,
+    LocallyConvex.LieGroups.MBLieGroup.IsExpBall.forall_exp_smul_mem_iff,
+    LocallyConvex.LieGroups.MBLieGroup.IsExpBall.isEmbeddedSubmanifold_nullSubgroup,
+    LocallyConvex.LieGroups.MBLieGroup.IsExpBall.mbLieGroup_nullSubgroup,
+    LocallyConvex.LieGroups.MBLieGroup.IsExpBall.isHom_subtype_nullSubgroup}
+  \leanok
+  \uses{prop:null-subgroup}
+  Under the hypotheses of Theorem~\ref{thm:local-minimality}, with $|\cdot|$ reversible,
+  $K_\mu \subseteq V_R$, $V_R K_\mu = V_R$, $\exp(B_R \cap N) = \exp(B_R) \cap K_\mu$ and
+  $\{x : \exp(\mathbb{R}x) \subseteq K_\mu\} = N$. If $\log$ is a chart of $G$ on $V_R$, then
+  $K_\mu$ is an embedded submanifold of $G$ modeled on the closed subspace $N$, and a Lie group
+  for the induced charts \cite[Lemma~4.27(2)]{Lar19}, \cite[Theorem~IV.3.3]{Nee06}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  For $g \in V_R$, $d(1, g) = |\log g|$, so $g \in K_\mu$ iff $\log g \in N$; and
+  $d(1, gk) = d(1, g)$ for $k \in K_\mu$. The charts $g \mapsto \log(u^{-1}g)$, $u \in K_\mu$,
+  are charts of $G$ (left translations are diffeomorphisms) and slice charts for $K_\mu$. The
+  group operations of $K_\mu$ are smooth because they are smooth into $G$.
+\end{proof}
+
+\begin{remark}[The quotient $K/K_\mu$]
+  \label{rem:null-quotient}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.IsExp.inv_exp_mul_exp_mem,
+    LocallyConvex.LieGroups.MBLieGroup.IsExpBall.sub_mem_nullSpace_iff}
+  \leanok
+  \uses{prop:null-lie-subgroup}
+  The map $v + N \mapsto e^v K_\mu$ is well defined by the EMD inequality. Its injectivity on
+  $B_R/N$ \cite[Lemma~4.27(5)]{Lar19} is equivalent to $\log(e^v e^z) - v \in N$ for $|v| < R$,
+  $z \in N$, a global form of the condition $\kappa(x)(N) = N$ under which $K/K_\mu$ is a Lie
+  group \cite[Theorem~IV.3.5]{Nee06}. It holds for BCH groups; in general it is open
+  \cite[Problem~IV.3]{Nee06}.
+\end{remark}
+
 \begin{corollary}[Equality in the EMD inequality]
   \label{cor:emd-equality}
   \lean{LocallyConvex.LieGroups.MBLieGroup.IsExpBall.dist_exp_exp_eq_iff,
