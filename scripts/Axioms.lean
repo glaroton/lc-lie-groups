@@ -333,6 +333,10 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms MBLieGroup.IsQuotSeminorm.iInf_dist_le
 #print axioms MBLieGroup.IsQuotSeminorm.dist_map_eq_iInf
 #print axioms MBLieGroup.IsQuotSeminorm.dist_exp_map_eq
+-- The derivative of `exp` in a Banach algebra, Mathlib only (`ForMathlib/ExpDerivative.lean`)
+#print axioms NormedSpace.exp_sub_exp_eq_integral
+#print axioms NormedSpace.hasFDerivAt_exp_integral
+#print axioms NormedSpace.fderiv_exp_apply'
 -- The inverse of `δ(exp)` in unit groups of Banach algebras (`Metric/UnitGroupBound.lean`)
 #print axioms UnitGroup.sum_antidiagonal_bernoulli
 #print axioms UnitGroup.abs_bernoulli_div_factorial_le

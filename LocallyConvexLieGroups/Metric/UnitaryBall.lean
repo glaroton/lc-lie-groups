@@ -100,26 +100,21 @@ namespace UnitGroup
 variable {A : Type u} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
 
 open NormedSpace in
-/-- **The derivative of the exponential series**: `d exp(x) y = e^x ∫₀¹ e^{-sx} y e^{sx} ds`. -/
+/-- **The derivative of the exponential series**: `d exp(x) y = e^x ∫₀¹ e^{-sx} y e^{sx} ds`,
+written with `Φ(T_x) = ∫₀¹ e^{s T_x} ds`. It follows from the integral formula
+`NormedSpace.hasFDerivAt_exp_integral`, which depends on Mathlib only. -/
 theorem hasFDerivAt_exp (x : A) :
     HasFDerivAt (exp : A → A)
       ((ContinuousLinearMap.mul ℝ A (exp x)).comp (expIntegral (negAd x))) x := by
-  have hD : HasFDerivAt (exp : A → A) (fderiv ℝ exp x) x :=
-    ((contDiff_exp 1).differentiable one_ne_zero x).hasFDerivAt
+  have hD := hasFDerivAt_exp_integral x
   convert hD using 1
   ext y
-  -- the logarithmic derivative of `expUnit` is `e^{-x} d exp(x)`
-  have hL : HasFDerivAt (fun z : A ↦ exp (-x) * exp z - 1)
-      ((ContinuousLinearMap.mul ℝ A (exp (-x))).comp (fderiv ℝ exp x)) x :=
-    (((ContinuousLinearMap.mul ℝ A (exp (-x))).hasFDerivAt).comp x hD).sub_const 1
-  have h1 : MBLieGroup.IsExp.dexp (expUnit (A := A)) x y = exp (-x) * fderiv ℝ exp x y := by
-    change dMB (fun z : A ↦ exp (-x) * exp z - 1) (x, y) = _
-    rw [((hL.hasDirDerivAt y)).dMB_eq]
-    rfl
-  rw [dexp_eq] at h1
-  change exp x * expIntegral (negAd x) y = _
-  rw [h1, ← mul_assoc, ← exp_add' (Commute.neg_right (Commute.refl x)), add_neg_cancel,
-    exp_zero, one_mul]
+  have hint : IntervalIntegrable (fun s : ℝ ↦ exp (s • negAd x)) MeasureTheory.volume 0 1 :=
+    (continuous_exp_smul (negAd x)).intervalIntegrable _ _
+  change exp x * expIntegral (negAd x) y = expDeriv x y
+  rw [← hD.fderiv, fderiv_exp_apply', expIntegral, (hasSum_integral_exp (negAd x)).tsum_eq,
+    ContinuousLinearMap.intervalIntegral_apply hint y]
+  simp only [exp_mul_mul_exp]
 
 end UnitGroup
 

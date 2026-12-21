@@ -7,6 +7,7 @@ module
 
 public import LocallyConvexLieGroups.Exponential.Derivative
 public import LocallyConvexLieGroups.LieAlgebra.Adjoint
+public import LocallyConvexLieGroups.ForMathlib.ExpDerivative
 public import Mathlib.NumberTheory.ZetaValues
 public import Mathlib.Analysis.Real.Pi.Bounds
 

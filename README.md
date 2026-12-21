@@ -599,6 +599,11 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   rests on [Lar19, Lemma 4.34] (`MBLieGroup.IsExpBall.log_exp_mul_exp_sub_mem_of_path`). As in
   the paper, `K₀` is given as a Lie group; the construction of `K/H` from the hypotheses on `H`
   ([Lar19, Lemma 4.33]) is formalized only for `H = K_μ`.
+* `NormedSpace.hasFDerivAt_exp_integral`, `NormedSpace.exp_sub_exp_eq_integral`
+  (`ForMathlib/ExpDerivative.lean`): **the derivative of the exponential of a Banach algebra,
+  not necessarily commutative**, `d exp(x) y = ∫₀¹ e^{(1-s)x} y e^{sx} ds`, from Duhamel's formula
+  `e^z - e^x = ∫₀¹ e^{(1-s)x} (z - x) e^{sz} ds`. The file depends on Mathlib only (it is a
+  candidate for Mathlib, where this formula is a TODO).
 * `UnitGroup.dexp_eq`, `UnitGroup.bernoulliOp_dexp`, `UnitGroup.norm_le_dexp`
   (`Metric/UnitGroupBound.lean`): in the unit group of a real Banach algebra,
   `e^{-x} exp_{*x} = (e^T - 1)/T` with `T = -ad x`, its inverse is the Bernoulli series
