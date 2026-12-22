@@ -27,12 +27,8 @@ Let `ν` be an `Ad`-invariant Finsler seminorm on `𝔤 = L(G)` and `exp` an exp
   vanishes on every term `P_n` of the BCH expansion, as in the paper.
 * **[Lar19, Corollary 4.26]** (`IsExpBall.eq_exp_of_short_of_exposed`): if the norming faces of `z`
   meet only in the ray of `z`, the only short `C¹` path from `1` to `e^z`, `0 < |z| < R`, is the
-  segment `t ↦ e^{(L(γ|[a, t]) / |z|) z}`. The paper states this for `z / |z|` an extreme point of
-  the unit sphere, arguing that extreme points are the intersections of the faces given by their
-  norming functionals. That holds for exposed points, but not for every extreme point: in the
-  plane with a "stadium" unit ball, an endpoint of a flat side is extreme, its only norming
-  functional is that of the flat side, and the corresponding face is the whole side. We therefore
-  state the hypothesis that the proof uses.
+  segment `t ↦ e^{(L(γ|[a, t]) / |z|) z}`. The hypothesis holds, for instance, when `z / |z|` is
+  an exposed point of the unit ball.
 * **[Lar19, Remark 4.32]** (`IsExpChart.eq_bot_of_subset`, `IsExpChart.exists_noSmallSubgroups`):
   if `exp` is a chart on a neighborhood `U` of `0` and `ν` is non-degenerate, a subgroup contained
   in `exp(W)`, with `W ⊆ U`, `2W ⊆ U` and `W ⊆ B_R`, is trivial.
@@ -272,10 +268,10 @@ theorem _root_.LocallyConvex.LieGroups.MBLieGroup.IsExp.dist_exp_smul_exp_smul
 /-! ### Extreme directions -/
 
 include hB in
-/-- **[Lar19, Corollary 4.26]**, for directions where the norming faces meet in a ray: if every
-`v` normed by all norming functionals of `z` is a nonnegative multiple of `z`, and
-`0 < |z| < R`, then a short `C¹` path `γ` from `1` to `e^z` is the segment
-`γ(t) = exp((L(γ|[a, t]) / |z|) z)`. -/
+/-- **[Lar19, Corollary 4.26]**, for directions where the norming faces meet in a ray (for
+instance, when `z / |z|` is an exposed point of the unit ball): if every `v` normed by all norming
+functionals of `z` is a nonnegative multiple of `z`, and `0 < |z| < R`, then a short `C¹` path `γ`
+from `1` to `e^z` is the segment `γ(t) = exp((L(γ|[a, t]) / |z|) z)`. -/
 theorem eq_exp_of_short_of_exposed (hexp : IsExp E exp) (hν : IsAdInvariant G ν) {γ : ℝ → G}
     (hγ : IsCkCurve E 1 γ) {a b : ℝ} (hab : a < b) (h1 : γ a = 1) {z : E} (hz : ν z < R)
     (hzpos : 0 < ν z) (hb : γ b = exp z) (hshort : (leftFinsler ν).length γ a b = ν z)

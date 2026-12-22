@@ -562,9 +562,9 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   `MBLieGroup.IsExpBall.eq_exp_of_short_of_exposed`, `MBLieGroup.IsExpChart.eq_bot_of_subset`
   (`Metric/Rigidity.lean`): the closed normal subgroup of null elements `K_μ = exp(N)`
   [Lar19, Remark 3.13, Lemma 4.27(1)], equality in the EMD inequality without the BCH series
-  [Lar19, Corollary 4.25], uniqueness of short paths in exposed directions
-  [Lar19, Corollary 4.26] (the paper's argument for extreme points only covers exposed ones), and
-  no small subgroups [Lar19, Remark 4.32].
+  [Lar19, Corollary 4.25], uniqueness of short paths from `1` to `e^z` when the norming faces of
+  `z` meet in a ray (for instance, `z / |z|` an exposed point of the unit ball) and `0 < |z| < R`
+  [Lar19, Corollary 4.26], and no small subgroups [Lar19, Remark 4.32].
 * `MBLieGroup.IsExpBall.isEmbeddedSubmanifold_nullSubgroup`,
   `MBLieGroup.IsExpBall.mbLieGroup_nullSubgroup`, `MBLieGroup.IsExpBall.image_ball_inter`
   (`Metric/NullSubgroup.lean`): **`K_μ` is an embedded locally exponential Lie subgroup**
@@ -607,6 +607,12 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   not necessarily commutative**, `d exp(x) y = ∫₀¹ e^{(1-s)x} y e^{sx} ds`, from Duhamel's formula
   `e^z - e^x = ∫₀¹ e^{(1-s)x} (z - x) e^{sz} ds`. The file depends on Mathlib only (it is a
   candidate for Mathlib, where this formula is a TODO).
+* `sameRay_of_norm_add_of_mem_extremePoints`, `eq_smul_add_of_norm_add_of_mem_extremePoints`
+  (`ForMathlib/ExtremePointRay.lean`): **equality in the triangle inequality at an extreme
+  point**: in a real normed space, if `‖x + y‖ = ‖x‖ + ‖y‖` and `(x + y) / ‖x + y‖` is an extreme
+  point of the closed unit ball, then `x` and `y` are nonnegative multiples of `x + y`. This is
+  the pointwise form of Mathlib's `sameRay_iff_norm_add` for strictly convex spaces. The file
+  depends on Mathlib only.
 * `UnitGroup.dexp_eq`, `UnitGroup.bernoulliOp_dexp`, `UnitGroup.norm_le_dexp`
   (`Metric/UnitGroupBound.lean`): in the unit group of a real Banach algebra,
   `e^{-x} exp_{*x} = (e^T - 1)/T` with `T = -ad x`, its inverse is the Bernoulli series
