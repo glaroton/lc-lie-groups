@@ -20,7 +20,8 @@ invariant R-uniform metric the group operations are continuous for the distance
 For the left invariant metric `|v|_g = |g⁻¹ v|` of a Finsler seminorm on `L(G)`, the right
 translations act through the adjoint representation: `(x g)⁻¹ (v g) = Ad(g⁻¹)(x⁻¹ v)`. So the
 metric is R-uniform with function `R` iff `|Ad(g⁻¹) v| ≤ R(g) |v|`, and it is **bi-invariant**
-iff the seminorm is `Ad`-invariant ([Lar19, Remark 2.5 and Remark 3.7]).
+iff the seminorm is `Ad`-invariant ([Lar19, Remark 2.5 and Remark 3.7]; see also
+[Upm85, Example 12.32] (Banach, analytic) for norms inducing the topology of `L(G)`).
 
 ## Main definitions
 
@@ -47,6 +48,7 @@ iff the seminorm is `Ad`-invariant ([Lar19, Remark 2.5 and Remark 3.7]).
 
 * [G. Larotonda, *Metric geometry of infinite-dimensional Lie groups and their homogeneous
   spaces*][Lar19]
+* [H. Upmeier, *Symmetric Banach Manifolds and Jordan C\*-Algebras*][Upm85]
 -/
 
 @[expose] public section

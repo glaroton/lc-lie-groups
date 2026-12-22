@@ -15,7 +15,8 @@ public import LocallyConvexManifolds.Submanifold.LocalAddition
 Let `A` be a real Banach algebra with a continuous involution, for instance `B(H)` for a complex
 or real Hilbert space `H`, seen as a real algebra. The unitary group
 `U(A) = {u | u* u = 1 = u u*}` is a Banach–Lie group modeled on the closed subspace
-`𝔲(A) = {X | X* = -X}` of skew-adjoint elements.
+`𝔲(A) = {X | X* = -X}` of skew-adjoint elements (for unital `C*`-algebras,
+[Upm85, Corollary 15.22] (analytic); cf. [Bel06, Remark 3.12] for `U(H)`).
 
 The manifold structure is that of an embedded submanifold of `A`, given by slice charts. The
 charts are explicit (no choice): at `p ∈ U(A)`,
@@ -39,6 +40,11 @@ submanifold is smooth as soon as it is smooth as a map into the ambient space.
 * `UnitaryGroup A`: the unitary group of `A`, with `UnitaryGroup.instMBLieGroup`: it is a Lie
   group modeled on `𝔲(A)`; `UnitaryGroup.mbLieGroup_clm`: the case `A = B(H)`, `H` a complex
   Hilbert space.
+
+## References
+
+* [D. Beltiță, *Smooth Homogeneous Structures in Operator Theory*][Bel06]
+* [H. Upmeier, *Symmetric Banach Manifolds and Jordan C\*-Algebras*][Upm85]
 -/
 
 @[expose] public section

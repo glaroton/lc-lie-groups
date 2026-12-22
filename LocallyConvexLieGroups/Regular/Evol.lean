@@ -26,11 +26,13 @@ particular regularity in the sense of Milnor ([GN26, Remark 6.1.2(c)]).
 
 ## Main results
 
-* `MBLieGroup.IsEvol.unique`: solutions are unique ([GN26, Lemma 5.5.4]).
+* `MBLieGroup.IsEvol.unique`: solutions are unique ([Bel06, Lemma 2.25]; see also
+  [GN26, Lemma 5.5.4]).
 * `MBLieGroup.IsEvol.map_add`: for a constant curve `x`, `γ_x` is a one-parameter group, and
   `MBLieGroup.IsEvol.comp_mul`: `γ_{c x}(t) = γ_x(c t)`.
 * `MBLieGroup.IsC0Regular.isExp`: **a `C⁰`-regular Lie group has an exponential function**,
-  `exp(x) = evol(x)` for constant curves `x` ([GN26, Remark 6.1.2(a)]).
+  `exp(x) = evol(x)` for constant curves `x` ([Bel06, Proposition 2.35], for regular Lie
+  groups; see also [GN26, Remark 6.1.2(a)]).
 
 ## Implementation notes
 
@@ -46,6 +48,7 @@ particular regularity in the sense of Milnor ([GN26, Remark 6.1.2(c)]).
 
 ## References
 
+* [D. Beltiță, *Smooth Homogeneous Structures in Operator Theory*][Bel06]
 * [H. Glöckner, K.-H. Neeb, *Infinite-Dimensional Lie Groups*][GN26]
 -/
 
@@ -84,7 +87,7 @@ variable (E) in
 /-- `γ` is the evolution of `ξ`: `γ(0) = 1` and `δ(γ)(t) = ξ(t)` for all `t`. -/
 def IsEvol (ξ : ℝ → E) (γ : ℝ → G) : Prop := γ 0 = 1 ∧ ∀ t, HasLogDerivAt E γ (ξ t) t
 
-/-- **Evolutions are unique** ([GN26, Lemma 5.5.4]). -/
+/-- **Evolutions are unique** ([Bel06, Lemma 2.25]; see also [GN26, Lemma 5.5.4]). -/
 theorem IsEvol.unique {ξ : ℝ → E} {γ₁ γ₂ : ℝ → G} (h₁ : IsEvol E ξ γ₁) (h₂ : IsEvol E ξ γ₂) :
     γ₁ = γ₂ :=
   eq_of_hasLogDerivAt h₁.2 h₂.2 (t₀ := 0) (h₁.1.trans h₂.1.symm)
@@ -162,7 +165,8 @@ theorem smoothMBM_const : SmoothMBM E C(I, E) (ContinuousMap.const I : E → C(I
   intro k
   exact (contMDiffMBOn_iff_contDiffMBOn isOpen_univ).2 (A.contDiffMBOn k univ)
 
-/-- **A `C⁰`-regular Lie group has an exponential function** ([GN26, Remark 6.1.2(a)]):
+/-- **A `C⁰`-regular Lie group has an exponential function** ([Bel06, Proposition 2.35], for
+regular Lie groups; see also [GN26, Remark 6.1.2(a)]):
 `exp(x) = γ_x(1)`, the evolution of the constant curve `x`. -/
 theorem IsC0Regular.isExp (h : IsC0Regular E G) :
     IsExp E (fun x : E ↦ evol E G (ContinuousMap.const I x)) where

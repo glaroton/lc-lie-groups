@@ -36,12 +36,13 @@ maps, regularity, integration of Lie algebra homomorphisms) state it as a hypoth
 ### `LieGroup/Basic.lean`
 
 * `MBLieGroup E G`: a manifold `G` modeled on the locally convex space `E`, with a group
-  structure whose multiplication and inversion are smooth [GN26, Definition 5.1.1(b)].
+  structure whose multiplication and inversion are smooth ([Bel06, Definition 2.1];
+  [Upm85, §6] (Banach, analytic); see also [GN26, Definition 5.1.1(b)]).
 * `MBLieGroup.smoothMBM_mul_left`, `smoothMBM_mul_right`, `smoothMBM_conj`: left and right
   multiplications and conjugations are smooth.
 * `MBLieGroup.isTopologicalGroup`: a Lie group is a topological group.
 * `MBLieGroup.IsHom`: morphisms of Lie groups, i.e. smooth homomorphisms
-  [GN26, Definition 5.1.1(c)]; `IsHom.id`, `IsHom.comp`.
+  ([Bel06, Definition 2.1]; see also [GN26, Definition 5.1.1(c)]); `IsHom.id`, `IsHom.comp`.
 
 ### `LieGroup/OfVaryingAtlas.lean`
 
@@ -70,8 +71,9 @@ maps, regularity, integration of Lie algebra homomorphisms) state it as a hypoth
 * `MBLieGroup.instMBLieGroupQuotient`: **`G/Γ` is a Lie group for a discrete normal subgroup
   `Γ`**, modeled on the model of `G`, with `G → G/Γ` a morphism of Lie groups and a local
   diffeomorphism (`MBLieGroup.isHom_mk`, `MBLieGroup.exists_smooth_local_inverse`)
-  [GN26, Corollary 5.3.4]. The charts are written down directly rather than through
-  [GN26, Theorem 5.3.1].
+  [GN26, Corollary 5.3.4] (cf. [Bel06, Theorem 4.19] and [Upm85, Theorem 8.19], where `G/H` is
+  an analytic manifold for a split Lie subgroup `H` of a Banach–Lie group, with no group
+  structure). The charts are written down directly rather than through [GN26, Theorem 5.3.1].
 * `MBLieGroup.smoothMBM_symm_of_local`: a bijective morphism of Lie groups with a smooth local
   inverse near the identity is an isomorphism of Lie groups.
 
@@ -95,8 +97,9 @@ maps, regularity, integration of Lie algebra homomorphisms) state it as a hypoth
   `π ∘ σ = id` and `ι(N) = ker π` [GN26, Remark 5.2.10].
 * `MBLieGroup.AdMulAut`, `MBLieGroup.isSmoothAction_AdMulAut`, `MBLieGroup.TangentGroup`: the
   adjoint action on the vector group `L(G)` is smooth, and `L(G) ⋊_Ad G` is a Lie group, the
-  tangent group `T(G)` of [GN26, Example 5.2.12] (the identification with the tangent bundle is
-  not formalized).
+  tangent group `T(G)` of [GN26, Example 5.2.12] (cf. [Bel06, Proposition 2.4, Remark 2.7],
+  where `T(G)` is a Lie group and a semidirect product of `G` and `T_1 G`; the identification
+  with the tangent bundle is not formalized).
 
 ### `LieAlgebra/Semidirect.lean`
 
@@ -116,21 +119,25 @@ maps, regularity, integration of Lie algebra homomorphisms) state it as a hypoth
 ### `LieGroup/Units.lean`
 
 * `UnitGroup A`, `UnitGroup.instMBLieGroup`: **the unit group of a continuous inverse algebra is a
-  Lie group** [GN26, Example 5.1.4], with the global chart `x ↦ x − 1` [GN26, Example 5.1.9(b)].
-  Inversion is smooth by lc-analysis's `smoothMBOn_inverse` [GN26, Corollary 1.3.8].
+  Lie group** ([Bel06, Example 2.21]; [Upm85, Example 6.9] (Banach, analytic); see also
+  [GN26, Example 5.1.4]), with the global chart `x ↦ x − 1` [GN26, Example 5.1.9(b)].
+  Inversion is smooth by lc-analysis's `smoothMBOn_inverse` ([Bel06, Lemma A.44]; see also
+  [GN26, Corollary 1.3.8]).
   `UnitGroup A` is a type synonym for `Aˣ`, since Mathlib's charted space on the units of a
   complete normed ring uses the chart `u ↦ u`.
 * `quasiLaw A`: the group law `x ∗ y = x + y + xy` on a (possibly non-unital) locally convex
   algebra [GN26, Definition 5.1.3(b)]; `quasiLaw_b2`, `quasiLaw_bracket`: `b₂(x, y) = xy` and
   `[x, y] = xy − yx`.
-* `UnitGroup.lie_eq`: **`L(A^×)` is `A` with the commutator bracket** [GN26, Example 5.1.9(b)],
+* `UnitGroup.lie_eq`: **`L(A^×)` is `A` with the commutator bracket** ([Bel06, Example 2.21];
+  [Upm85, Example 6.9] (Banach, analytic); see also [GN26, Example 5.1.9(b)]),
   using `LocalGroupLaw.bracket_congr` (the bracket only depends on the multiplication near the
   identity).
 
 ### `LieGroup/Unitary.lean`
 
 * `UnitaryGroup A`, `UnitaryGroup.instMBLieGroup`: **the unitary group of a Banach `*`-algebra is
-  a Banach–Lie group**, modeled on the skew-adjoint elements `𝔲(A) = {X | X* = -X}`;
+  a Banach–Lie group**, modeled on the skew-adjoint elements `𝔲(A) = {X | X* = -X}` (for unital
+  `C*`-algebras, [Upm85, Corollary 15.22] (analytic); cf. [Bel06, Remark 3.12] for `U(H)`);
   `UnitaryGroup.mbLieGroup_clm`: the unitary group `U(H)` of a complex Hilbert space;
   `UnitaryGroup.isExp_exp` (`LieGroup/UnitaryExp.lean`): `X ↦ e^X` is its exponential function. The charts
   are the scaled Cayley transforms `a ↦ 2 (p* a - 1)(p* a + 1)⁻¹` (slice charts from
@@ -143,11 +150,13 @@ maps, regularity, integration of Lie algebra homomorphisms) state it as a hypoth
 ### `LieAlgebra/Local.lean`
 
 * `LocalGroupLaw E`: a smooth local group law on `E`, such as the multiplication of a Lie group
-  in a chart at the identity [GN26, Remark 5.1.8].
+  in a chart at the identity ([GN26, Remark 5.1.8]; cf. [Bel06, Definition 3.1], where a local
+  Lie group is a manifold).
 * `LocalGroupLaw.xl`, `LocalGroupLaw.xl_mul`: the local left invariant vector fields
   `x̃_l(z) = d(b ↦ z ∗ b)(1) x` [GN26, (5.4)], and their left invariance.
 * `LocalGroupLaw.bracket`: the bracket `[x, y] = [x̃_l, ỹ_l](1)` [GN26, (5.5)];
-  `localBracket_xl`: `[x̃_l, ỹ_l] = [x, y]~_l` near the identity [GN26, (5.3)];
+  `localBracket_xl`: `[x̃_l, ỹ_l] = [x, y]~_l` near the identity ([GN26, (5.3)]; cf.
+  [Bel06, (2.1)], for Lie groups);
   `bracket_jacobi`, `continuous_bracket` and bilinearity.
 * `LocalGroupLaw.dMB_bracket_of_hom`: derivatives of local homomorphisms preserve brackets
   [GN26, Proposition 5.1.10]; `bracket_eq_zero_of_comm`: commutative laws have zero bracket
@@ -155,14 +164,19 @@ maps, regularity, integration of Lie algebra homomorphisms) state it as a hypoth
 
 ### `LieAlgebra/Basic.lean`
 
-* `MBLieGroup.LieAlg E G`: **the Lie algebra `L(G)`** [GN26, Definition 5.1.6], the model space
+* `MBLieGroup.LieAlg E G`: **the Lie algebra `L(G)`** ([Bel06, Theorem 2.12, Definition 2.13],
+  where the bracket is defined as the derivative of `Ad` and shown to agree with this one; see
+  also [GN26, Definition 5.1.6]; cf. [Upm85, Lemma 6.3, Proposition 6.4] (Banach, analytic), with
+  right-invariant fields and the opposite sign of the bracket of vector fields), the model space
   `E ≅ T_1 G` with the bracket of left invariant vector fields computed in the chart at the
-  identity; instances `LieRing` and `LieAlgebra ℝ`, and `LieAlg.continuous_lie`.
+  identity; instances `LieRing` and `LieAlgebra ℝ`, and `LieAlg.continuous_lie`
+  ([Bel06, Lemma 2.14]).
 * `MBLieGroup.IsHom.lieHom`: `L(φ) = T_1(φ)` is a continuous Lie algebra homomorphism
-  [GN26, Proposition 5.1.10]; `lieHom_id`, `lieHom_comp`: the Lie functor
-  [GN26, Corollary 5.1.11].
+  ([Bel06, Proposition 2.19]; [Upm85, Example 6.21] (Banach, analytic); see also
+  [GN26, Proposition 5.1.10]); `lieHom_id`, `lieHom_comp`: the Lie functor
+  ([Bel06, Definition 2.20]; see also [GN26, Corollary 5.1.11]).
 * `MBLieGroup.LieAlg.lie_eq_zero_of_comm`: abelian Lie groups have abelian Lie algebras
-  [GN26, Example 5.1.9(a)].
+  ([Bel06, Remark 2.11]; see also [GN26, Example 5.1.9(a)]).
 
 The proofs never use the tangent bundle of `G`: left translations relate the local fields
 `x̃_l` to themselves, and lc-manifolds' transformation rule and Jacobi identity for local
@@ -171,7 +185,8 @@ brackets (`localBracket_transition`, `localBracket_jacobi`) do the rest.
 ### `LieAlgebra/Morphisms.lean`
 
 * `MBLieGroup.IsHom.eq_of_lieHom_eq`: **morphisms of connected Lie groups are determined by their
-  Lie algebra morphisms** [GN26, Proposition 5.5.7]; `eventuallyEq_of_lieHom_eq`: without
+  Lie algebra morphisms** ([Bel06, Proposition 2.26]; [Upm85, after Lemma 6.22] (Banach,
+  analytic); see also [GN26, Proposition 5.5.7]); `eventuallyEq_of_lieHom_eq`: without
   connectedness, they agree near the identity. In the charts at the identities,
   `P = θ ∘ (φ₁ φ₂⁻¹) ∘ χ⁻¹` has `dP(χ(1)) = L(φ₁) − L(φ₂) = 0` (the multiplication has derivative
   `(a, b) ↦ a + b` and the inversion `−id` at the identity), and
@@ -181,33 +196,41 @@ brackets (`localBracket_transition`, `localBracket_jacobi`) do the rest.
 ### `LieAlgebra/Adjoint.lean`
 
 * `MBLieGroup.Ad g`: **the adjoint representation** `Ad(g) = L(c_g)` for the conjugation
-  `c_g(x) = g x g⁻¹` [GN26, Definition 5.2.4]; `Ad_one`, `Ad_mul`.
+  `c_g(x) = g x g⁻¹` ([Bel06, Definition 2.8, Remark 2.9]; [Upm85, Example 6.25,
+  Corollary 6.26] (Banach, analytic); see also [GN26, Definition 5.2.4]); `Ad_one`, `Ad_mul`.
 * `MBLieGroup.Ad_eq_id_iff`: **for connected `G`, `Ad(g) = id` iff `g` is central**
   [GN26, Corollary 5.5.8], from the uniqueness of morphisms with a given Lie algebra morphism.
 * `MBLieGroup.dMB_Ad`: **`L(Ad) = ad`**, the derivative of `g ↦ Ad(g) y` at the identity in the
-  direction `x` is `[x, y]` [GN26, Proposition 5.2.5]: in the chart, `Ad(g) y` is a derivative of
+  direction `x` is `[x, y]` ([Bel06, Definition 2.10, Theorem 2.12], where this defines the
+  bracket; [Upm85, Example 6.25] (Banach, analytic); see also [GN26, Proposition 5.2.5]):
+  in the chart, `Ad(g) y` is a derivative of
   the local conjugation `(a ∗ b) ∗ ι(a)`, whose mixed second derivative is `[x, y]` by polarization
   of the Taylor expansion (5.7).
 * `MBLieGroup.comm_iff_lie_eq_zero`: **a connected Lie group is abelian iff its Lie algebra is
   abelian** [GN26, Proposition 5.5.9]: if `L(G)` is abelian, `L(Ad) = ad` and
   `Ad(g k) = Ad(g) Ad(k)` give `Ad = id` near `1`, hence on `G`, and `ker Ad` is the center.
 * `MBLieGroup.smoothMBM_AdAction` (`LieAlgebra/AdjointAction.lean`): **the adjoint action
-  `(g, y) ↦ Ad(g) y` is smooth** [GN26, after Definition 5.2.4]: near the identity,
+  `(g, y) ↦ Ad(g) y` is smooth** ([Bel06, Definition 2.8]; [Upm85, Example 6.25] (Banach,
+  analytic); see also [GN26, after Definition 5.2.4]): near the identity,
   `Ad(φ⁻¹(z)) y = ∂_w K(z, φ(1)) y` for the local representative `K` of `(g, k) ↦ g k g⁻¹`, and at
   `g₀`, `Ad(g) y = Ad(g₀) (Ad(g₀⁻¹ g) y)`.
 * `UnitGroup.Ad_apply`: for unit groups of continuous inverse algebras, `Ad(g) x = g x g⁻¹`
-  [GN26, Example 5.2.6(a)].
+  ([Bel06, Example 2.21]; [Upm85, Example 6.27] (Banach, analytic); see also
+  [GN26, Example 5.2.6(a)]).
 
 ### `LieAlgebra/LeftInvariant.lean`
 
 * `MBLieGroup.leftField E x`: the left invariant vector field `x_l(g) = T_1(λ_g) x`
-  [GN26, Definition 5.1.6] (`leftField_eq_tangentMap`, `leftField_one`), left invariant
-  (`tangentMap_leftField`, [GN26, (5.2)]).
+  ([Bel06, Lemma 2.17]; see also [GN26, Definition 5.1.6]; cf. [Upm85, Lemma 6.3] (Banach,
+  analytic) for right-invariant fields) (`leftField_eq_tangentMap`, `leftField_one`), left
+  invariant (`tangentMap_leftField`, [Bel06, Lemma 2.17]; see also [GN26, (5.2)]).
 * `MBLieGroup.lieBracket_leftField`: **`[x_l, y_l] = [x, y]_l`** for lc-manifolds' bracket of
-  vector fields [GN26, (5.3)], so the bracket of `L(G)` is the bracket of left invariant vector
+  vector fields ([Bel06, (2.1)]; see also [GN26, (5.3)]), so the bracket of `L(G)` is the
+  bracket of left invariant vector
   fields at the identity (`lieBracket_leftField_one`). In the chart at `g`, the left translation
   by `g` relates the fields `x̃_l` of the chart at the identity to `x_l`, which is the related
-  vector field lemma [GN26, Lemma 3.4.17] in the form needed.
+  vector field lemma ([Bel06, Proposition A.68]; see also [GN26, Lemma 3.4.17]) in the form
+  needed.
 
 ### `LieAlgebra/Taylor.lean`
 
@@ -226,17 +249,24 @@ brackets (`localBracket_transition`, `localBracket_jacobi`) do the rest.
 
 ### `Exponential/Basic.lean`
 
-* `MBLieGroup.IsExp exp`: **exponential functions** [GN26, Definition 5.6.1]: `exp : 𝔤 → G` smooth,
+* `MBLieGroup.IsExp exp`: **exponential functions** ([Bel06, Definitions 2.30, 2.33], where
+  `exp` is defined on the set of the `x` that generate a one-parameter group; see also
+  [GN26, Definition 5.6.1]): `exp : 𝔤 → G` smooth,
   each `t ↦ exp(t x)` a one-parameter group (`IsExp.oneParam`), and `d(φ ∘ exp)(0) = id` in the
-  chart `φ` at the identity [GN26, (5.14)]; `IsExp.exp_zero`, `IsExp.exp_neg`.
+  chart `φ` at the identity ([Bel06, Proposition 2.36]; [Upm85, Corollary 6.5] (Banach,
+  analytic); see also [GN26, (5.14)]); `IsExp.exp_zero`, `IsExp.exp_neg`.
 * Examples: vector groups, `exp = id` (`VectorGroup.isExp`, [GN26, Example 5.6.5]); unit groups of
-  real Banach algebras, the exponential series (`UnitGroup.isExp_exp`, [GN26, Example 5.6.6]);
+  real Banach algebras, the exponential series (`UnitGroup.isExp_exp`, [Bel06, Example 2.48];
+  [Upm85, Proposition 2.8, Example 6.9] (Banach, analytic); see also [GN26, Example 5.6.6]);
   products (`IsExp.prod`); an exponential function takes values in the identity component and is
   an exponential function of it (`IsExp.mem_connectedComponent`, `IsExp.toIdentityComponent`).
 * `MBLieGroup.IsOneParam.eq` (`Exponential/Unique.lean`): **one-parameter groups are determined
-  by their derivative at `0`** [GN26, Remark 5.6.4, Lemma 5.5.4]; hence `IsExp.unique`, **a Lie
-  group has at most one exponential function** [GN26, Proposition 5.6.3], and `IsExp.map_hom`,
-  **`φ ∘ exp_G = exp_H ∘ L(φ)`** [GN26, Proposition 5.6.12]. Instead of the logarithmic
+  by their derivative at `0`** ([Bel06, Remark 2.31], for smooth one-parameter groups; see also
+  [GN26, Remark 5.6.4, Lemma 5.5.4]); hence `IsExp.unique`, **a Lie
+  group has at most one exponential function** ([Bel06, Remark 2.31]; see also
+  [GN26, Proposition 5.6.3]), and `IsExp.map_hom`,
+  **`φ ∘ exp_G = exp_H ∘ L(φ)`** ([Bel06, Remark 2.34]; [Upm85, Example 6.21] (Banach,
+  analytic); see also [GN26, Proposition 5.6.12]). Instead of the logarithmic
   derivative, the proof works in the chart at the identity: for one-parameter groups `γ₁`, `γ₂`
   with derivative `x`, `φ(γ₁(−s) γ₂(s))` has derivative
   `−dm(x̃_l, 0) + dm(0, x̃_r) = 0`, both terms being the derivative of
@@ -307,9 +337,11 @@ brackets (`localBracket_transition`, `localBracket_jacobi`) do the rest.
 
 ### `Regular/Basic.lean`, `Regular/Evol.lean` and `Regular/Vector.lean`
 
-* `MBLieGroup.HasLogDerivAt`: **logarithmic derivatives** `δ(γ)(t) = γ(t)⁻¹ γ̇(t)`, read in the
+* `MBLieGroup.HasLogDerivAt`: **logarithmic derivatives** `δ(γ)(t) = γ(t)⁻¹ γ̇(t)`
+  ([Bel06, Definition 2.23]; see also [GN26, §5.5, §6.1]), read in the
   chart `φ` at the identity: `s ↦ φ(γ(t)⁻¹ γ(s))` has derivative `δ(γ)(t)` at `t`.
-* `MBLieGroup.eq_of_hasLogDerivAt`: **the Uniqueness Lemma** [GN26, Lemma 5.5.4]. Without the
+* `MBLieGroup.eq_of_hasLogDerivAt`: **the Uniqueness Lemma** ([Bel06, Lemma 2.25]; see also
+  [GN26, Lemma 5.5.4]). Without the
   product rule: `γ₂ γ₁⁻¹` has vanishing logarithmic derivative because, near `t`, it is
   `K(w₂, w₁)` for a smooth `K` with `K(w, w) = 1`; and a curve with vanishing logarithmic
   derivative is locally constant.
@@ -337,7 +369,8 @@ brackets (`localBracket_transition`, `localBracket_jacobi`) do the rest.
   come from small constant curves, and `MBLieGroup.isC0Regular_of_local'` (the local criterion
   with a `0`-neighborhood for each order `k`) concludes.
 * `MBLieGroup.HasLogDerivAt.map`, `MBLieGroup.IsC0Regular.of_hom` (`Regular/Hom.lean`):
-  `δ(φ ∘ γ) = L(φ) δ(γ)` for morphisms; **if `G` is `C⁰`-regular and `L(φ)` has a continuous
+  `δ(φ ∘ γ) = L(φ) δ(γ)` for morphisms (cf. the proof of [Bel06, Proposition 2.26]);
+  **if `G` is `C⁰`-regular and `L(φ)` has a continuous
   linear right inverse `σ`, then `H` is `C⁰`-regular**, `evol_H(ξ) = φ(evol_G(σ ∘ ξ))` (one
   direction of [GN26, Proposition 6.1.5], for covering morphisms and more).
 * `MBLieGroup.IsC0Regular.of_localDiffeo` (`Regular/Lift.lean`): **`C⁰`-regularity lifts along
@@ -351,7 +384,8 @@ brackets (`localBracket_transition`, `localBracket_jacobi`) do the rest.
   `C⁰`-regular if and only if `G` is**. The inclusion is the identity in the charts at `1`, so both
   directions of [GN26, Proposition 6.1.5] apply.
 * `MBLieGroup.IsCkRegular`, `MBLieGroup.IsRegular` (`Regular/Ck.lean`): **`C^k`-regular and
-  regular (Milnor) Lie groups** [GN26, Definition 6.1.1], on `C^k([0, 1], 𝔤)` and
+  regular (Milnor) Lie groups** ([GN26, Definition 6.1.1]; cf. [Bel06, Definition 2.28], with
+  smooth curves on `ℝ`), on `C^k([0, 1], 𝔤)` and
   `C^∞([0, 1], 𝔤)` with the compact-open `C^k` and `C^∞` topologies (lc-analysis,
   `ContDiffLCMap`, `SmoothLCMap`). `MBLieGroup.IsCkRegular.mono`, `MBLieGroup.IsCkRegular.isRegular`,
   `MBLieGroup.IsC0Regular.isCkRegular`, `MBLieGroup.IsC0Regular.isRegular`: `C^k` implies `C^r`
@@ -406,7 +440,7 @@ brackets (`localBracket_transition`, `localBracket_jacobi`) do the rest.
   the lift of `γ` to the germs solves the evolution equation, by the chain rule along curves
   (`MBLieGroup.IsLogPrimitiveM.hasLogDerivAt_comp`). Piecewise `C¹` loops are not treated.
 * `MBLieGroup.IsC0Regular.isExp`: **regular Lie groups have exponential functions**
-  [GN26, Remark 6.1.2(a)].
+  ([Bel06, Proposition 2.35]; see also [GN26, Remark 6.1.2(a)]).
 * `VectorGroup.isC0Regular`: **`(E, +)` is `C⁰`-regular for `E` sequentially complete**, with
   `evol(ξ) = ∫₀¹ ξ` [GN26, Proposition 6.1.3].
 * `MBLieGroup.isC0Regular_of_nhds` (`Regular/Local.lean`): **the local regularity criterion**
@@ -492,14 +526,16 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   **left trivialization** `(g, v) ↦ g⁻¹ v`, `TG → L(G)`, is continuous. In charts it is a
   partial derivative of `(a, b) ↦ a⁻¹ b`.
 * `MBLieGroup.leftFinsler`: **the left invariant Finsler metric** `|v|_g = |g⁻¹ v|` of a Finsler
-  seminorm on `L(G)`, continuous on `TG` [Lar19, Remark 2.5]. `dist_mul_left`: left translations
+  seminorm on `L(G)`, continuous on `TG` ([Lar19, Remark 2.5]; see also [Upm85, Example 12.32]
+  (Banach, analytic) for norms inducing the topology of `L(G)`). `dist_mul_left`: left translations
   are isometries. `eq_leftFinsler`: every left invariant field of Finsler seminorms is of this
   form. `leftFinsler_isReversible_iff`, `leftFinsler_isNondegenerate_iff`.
 * `MBLieGroup.IsLUniform`, `MBLieGroup.IsRUniform` (`Metric/Uniform.lean`): **uniform metrics**
   [Lar19, Def. 2.4]; translations are Lipschitz [Lar19, Prop. 2.10(3)].
 * `MBLieGroup.leftTriv_tangentMap_mul_right`: `(x g)⁻¹ (v g) = Ad(g⁻¹)(x⁻¹ v)`, so the left
   invariant metric is R-uniform when `Ad` is bounded, and **bi-invariant when the seminorm is
-  `Ad`-invariant** (`dist_mul_right`) [Lar19, Remark 3.7].
+  `Ad`-invariant** (`dist_mul_right`) ([Lar19, Remark 3.7]; see also [Upm85, Example 12.32]
+  (Banach, analytic) for norms inducing the topology of `L(G)`).
 * `MBLieGroup.tendsto_dist_mul`, `MBLieGroup.tendsto_dist_inv`: for a left invariant R-uniform
   metric the group operations are continuous for the distance [Lar19, Prop. 2.10(4)].
 
@@ -670,6 +706,10 @@ from source on the first `lake build`.
   [PDF at the author's page](https://mate.dm.uba.ar/~glaroton/Estructuras_v3.pdf).
 * [Nee06] K.-H. Neeb, *Towards a Lie theory of locally convex groups*, Jpn. J. Math. 1 (2006),
   291–468.
+* [Bel06] D. Beltiță, *Smooth Homogeneous Structures in Operator Theory*, Chapman & Hall/CRC
+  Monogr. Surv. Pure Appl. Math. 137, Chapman & Hall/CRC, 2006.
+* [Upm85] H. Upmeier, *Symmetric Banach Manifolds and Jordan C\*-Algebras*, North-Holland Math.
+  Stud. 104, North-Holland, 1985.
 
 ## License
 

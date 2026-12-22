@@ -10,7 +10,8 @@ public import LocallyConvexLieGroups.LieAlgebra.Adjoint
 /-!
 # The adjoint action is smooth
 
-The adjoint action `σ_Ad : G × L(G) → L(G)`, `(g, y) ↦ Ad(g) y`, is smooth ([GN26, after
+The adjoint action `σ_Ad : G × L(G) → L(G)`, `(g, y) ↦ Ad(g) y`, is smooth
+([Bel06, Definition 2.8]; [Upm85, Example 6.25] (Banach, analytic); see also [GN26, after
 Definition 5.2.4]).
 
 ## Main results
@@ -28,6 +29,8 @@ the local representative of a left translation.
 
 ## References
 
+* [D. Beltiță, *Smooth Homogeneous Structures in Operator Theory*][Bel06]
+* [H. Upmeier, *Symmetric Banach Manifolds and Jordan C\*-Algebras*][Upm85]
 * [H. Glöckner, K.-H. Neeb, *Infinite-Dimensional Lie Groups*][GN26]
 -/
 
@@ -160,7 +163,8 @@ theorem continuous_AdAction : Continuous (AdAction (E := E) (G := G)) := by
   refine ContinuousAt.comp (f := fun p : G × E ↦ g₀⁻¹ * p.1) ?_ (by fun_prop)
   exact (chartAt E (1 : G)).continuousAt (by simp)
 
-/-- **The adjoint action `(g, y) ↦ Ad(g) y` is smooth** ([GN26, after Definition 5.2.4]). -/
+/-- **The adjoint action `(g, y) ↦ Ad(g) y` is smooth** ([Bel06, Definition 2.8];
+[Upm85, Example 6.25] (Banach, analytic); see also [GN26, after Definition 5.2.4]). -/
 theorem smoothMBM_AdAction : SmoothMBM (ModelProd E E) E (AdAction (E := E) (G := G)) := by
   intro k
   have := isTopologicalGroup E G

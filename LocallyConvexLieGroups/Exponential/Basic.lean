@@ -17,9 +17,11 @@ public import Mathlib.Analysis.Calculus.FDeriv.Analytic
 
 An **exponential function** of a Lie group `G` with Lie algebra `𝔤 = L(G)` is a smooth map
 `exp : 𝔤 → G` such that, for each `x ∈ 𝔤`, `t ↦ exp(t x)` is a one-parameter group with
-derivative `x` at `0` ([GN26, Definition 5.6.1]). Here `𝔤` is the model space `E`, identified with
-`T_1 G` by the chart `φ` at the identity, so the last condition reads `d(φ ∘ exp)(0) x = x`
-([GN26, (5.14)]).
+derivative `x` at `0` ([Bel06, Definitions 2.30, 2.33], where `exp` is defined on the set of the
+`x` that generate a one-parameter group; see also [GN26, Definition 5.6.1]). Here `𝔤` is the
+model space `E`, identified with `T_1 G` by the chart `φ` at the identity, so the last condition
+reads `d(φ ∘ exp)(0) x = x` ([Bel06, Proposition 2.36]; [Upm85, Corollary 6.5] (Banach,
+analytic); see also [GN26, (5.14)]).
 
 ## Main definitions
 
@@ -32,18 +34,21 @@ derivative `x` at `0` ([GN26, Definition 5.6.1]). Here `𝔤` is the model space
 * `VectorGroup.isExp`: the exponential function of a vector group is the identity
   ([GN26, Example 5.6.5]).
 * `UnitGroup.isExp_exp`: for a real Banach algebra `A`, the exponential series is the exponential
-  function of `A^×` ([GN26, Example 5.6.6]).
+  function of `A^×` ([Bel06, Example 2.48]; [Upm85, Proposition 2.8, Example 6.9] (Banach,
+  analytic); see also [GN26, Example 5.6.6]).
 * `MBLieGroup.IsExp.prod`: products of exponential functions.
 * `MBLieGroup.IsExp.mem_identityComponent`, `MBLieGroup.IsExp.identityComponent`: an exponential
   function takes values in the identity component, and is an exponential function of it.
 
 ## Implementation notes
 
-Uniqueness and naturality of exponential functions ([GN26, Propositions 5.6.3, 5.6.12]) are in
-`Exponential/Unique.lean`.
+Uniqueness and naturality of exponential functions ([Bel06, Remarks 2.31, 2.34]; see also
+[GN26, Propositions 5.6.3, 5.6.12]) are in `Exponential/Unique.lean`.
 
 ## References
 
+* [D. Beltiță, *Smooth Homogeneous Structures in Operator Theory*][Bel06]
+* [H. Upmeier, *Symmetric Banach Manifolds and Jordan C\*-Algebras*][Upm85]
 * [H. Glöckner, K.-H. Neeb, *Infinite-Dimensional Lie Groups*][GN26]
 -/
 
@@ -66,10 +71,12 @@ variable {E : Type u} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
   {G : Type*} [Group G] [TopologicalSpace G] [ChartedSpace E G] [MBLieGroup E G]
 
 variable (E) in
-/-- **An exponential function** of the Lie group `G` ([GN26, Definition 5.6.1]): a smooth map
+/-- **An exponential function** of the Lie group `G` ([Bel06, Definition 2.33]; see also
+[GN26, Definition 5.6.1]): a smooth map
 `exp : 𝔤 → G` (with `𝔤 = E` through the chart `φ` at the identity) such that each
 `t ↦ exp(t x)` is a one-parameter group with derivative `x` at `0`, i.e.
-`d(φ ∘ exp)(0) x = x` ([GN26, (5.14)]). -/
+`d(φ ∘ exp)(0) x = x` ([Bel06, Proposition 2.36]; [Upm85, Corollary 6.5] (Banach, analytic);
+see also [GN26, (5.14)]). -/
 structure IsExp (exp : E → G) : Prop where
   smooth : SmoothMBM E E exp
   map_add_smul : ∀ (x : E) (s t : ℝ), exp ((s + t) • x) = exp (s • x) * exp (t • x)
@@ -260,7 +267,8 @@ def expUnit (x : A) : UnitGroup A :=
 @[simp] theorem val_expUnit (x : A) : val (expUnit x) = exp x := rfl
 
 /-- **The exponential series is the exponential function of the unit group of a real Banach
-algebra** ([GN26, Example 5.6.6]). -/
+algebra** ([Bel06, Example 2.48]; [Upm85, Proposition 2.8, Example 6.9] (Banach, analytic);
+see also [GN26, Example 5.6.6]). -/
 theorem isExp_exp : MBLieGroup.IsExp A (expUnit (A := A)) where
   smooth k := by
     have hc : Continuous (expUnit (A := A)) :=

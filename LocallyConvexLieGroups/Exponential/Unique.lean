@@ -10,11 +10,13 @@ public import LocallyConvexLieGroups.Exponential.Basic
 /-!
 # Uniqueness of one-parameter groups and of exponential functions
 
-A one-parameter group `γ : ℝ → G` is determined by its derivative `x = γ'(0)` ([GN26,
-Remark 5.6.4]: it solves `γ' = γ x`, whose solutions are unique by [GN26, Lemma 5.5.4]). Hence a
-Lie group has at most one exponential function ([GN26, Proposition 5.6.3]), and exponential
-functions are natural: `φ ∘ exp_G = exp_H ∘ L(φ)` for morphisms `φ` ([GN26,
-Proposition 5.6.12]).
+A one-parameter group `γ : ℝ → G` is determined by its derivative `x = γ'(0)`
+([Bel06, Remark 2.31], for smooth one-parameter groups; see also [GN26, Remark 5.6.4]: it solves
+`γ' = γ x`, whose solutions are unique by [Bel06, Lemma 2.25], [GN26, Lemma 5.5.4]). Hence a
+Lie group has at most one exponential function ([Bel06, Remark 2.31]; see also
+[GN26, Proposition 5.6.3]), and exponential functions are natural:
+`φ ∘ exp_G = exp_H ∘ L(φ)` for morphisms `φ` ([Bel06, Remark 2.34]; see also
+[GN26, Proposition 5.6.12]).
 
 ## Main definitions
 
@@ -26,8 +28,9 @@ Proposition 5.6.12]).
 * `MBLieGroup.IsOneParam.eq`: **two one-parameter groups with the same derivative at `0` are
   equal**.
 * `MBLieGroup.IsExp.unique`: **a Lie group has at most one exponential function**
-  ([GN26, Proposition 5.6.3]).
-* `MBLieGroup.IsExp.map_hom`: **`φ ∘ exp_G = exp_H ∘ L(φ)`** ([GN26, Proposition 5.6.12]).
+  ([Bel06, Remark 2.31]; see also [GN26, Proposition 5.6.3]).
+* `MBLieGroup.IsExp.map_hom`: **`φ ∘ exp_G = exp_H ∘ L(φ)`** ([Bel06, Remark 2.34];
+  [Upm85, Example 6.21] (Banach, analytic); see also [GN26, Proposition 5.6.12]).
 
 ## Proof
 
@@ -43,6 +46,8 @@ derivative of `t ↦ (a ∗ (1 + t x)) ∗ b = a ∗ ((1 + t x) ∗ b)` at `0`. 
 
 ## References
 
+* [D. Beltiță, *Smooth Homogeneous Structures in Operator Theory*][Bel06]
+* [H. Upmeier, *Symmetric Banach Manifolds and Jordan C\*-Algebras*][Upm85]
 * [H. Glöckner, K.-H. Neeb, *Infinite-Dimensional Lie Groups*][GN26]
 -/
 
@@ -296,8 +301,9 @@ theorem hasDirDerivAt_xr {s : ℝ} (hs : γ s ∈ (chartAt E (1 : G)).source) :
 
 end IsOneParam
 
-/-- **Two one-parameter groups with the same derivative at `0` are equal** ([GN26,
-Remark 5.6.4, Lemma 5.5.4]). -/
+/-- **Two one-parameter groups with the same derivative at `0` are equal**
+([Bel06, Remark 2.31], for smooth one-parameter groups; see also [GN26, Remark 5.6.4,
+Lemma 5.5.4]). -/
 theorem IsOneParam.eq {γ₁ γ₂ : ℝ → G} {x : E} (h₁ : IsOneParam E γ₁ x)
     (h₂ : IsOneParam E γ₂ x) : γ₁ = γ₂ := by
   set φ := chartAt E (1 : G)
@@ -374,7 +380,8 @@ theorem IsExp.isOneParam {exp : E → G} (h : IsExp E exp) (x : E) :
     unfold HasDirDerivAt at hd ⊢
     simpa using hd
 
-/-- **A Lie group has at most one exponential function** ([GN26, Proposition 5.6.3]). -/
+/-- **A Lie group has at most one exponential function** ([Bel06, Remark 2.31]; see also
+[GN26, Proposition 5.6.3]). -/
 theorem IsExp.unique {exp₁ exp₂ : E → G} (h₁ : IsExp E exp₁) (h₂ : IsExp E exp₂) :
     exp₁ = exp₂ := by
   funext x
@@ -385,8 +392,9 @@ variable {F : Type u} [AddCommGroup F] [Module ℝ F] [TopologicalSpace F]
   [IsTopologicalAddGroup F] [ContinuousSMul ℝ F] [LocallyConvexSpace ℝ F] [T2Space F]
   {H : Type*} [Group H] [TopologicalSpace H] [ChartedSpace F H] [MBLieGroup F H]
 
-/-- **Exponential functions are natural** ([GN26, Proposition 5.6.12]): for a morphism of Lie
-groups `φ`, `φ ∘ exp_G = exp_H ∘ L(φ)`. -/
+/-- **Exponential functions are natural** ([Bel06, Remark 2.34]; [Upm85, Example 6.21] (Banach,
+analytic); see also [GN26, Proposition 5.6.12]): for a morphism of Lie groups `φ`,
+`φ ∘ exp_G = exp_H ∘ L(φ)`. -/
 theorem IsExp.map_hom {expG : E → G} {expH : F → H} (hG : IsExp E expG) (hH : IsExp F expH)
     {φ : G →* H} (hφ : IsHom E F φ) (x : E) : φ (expG x) = expH (hφ.lieHom x) := by
   set χ := chartAt E (1 : G)

@@ -15,8 +15,9 @@ The Lie bracket of a Lie group `G` is computed in a chart `φ` at the identity
 ([GN26, Definition 5.1.6, (5.5)]). In such a chart the multiplication becomes a smooth map
 `x ∗ y = φ(φ⁻¹(x) φ⁻¹(y))`, defined on an open set of pairs, which is associative and has the
 neutral element `φ(1)` wherever both sides are defined: a *local group law*
-(`LocalGroupLaw`, the data of [GN26, Remark 5.1.8]). This file develops the Lie bracket of a
-local group law; `LieAlgebra/Basic.lean` applies it to Lie groups.
+(`LocalGroupLaw`, the data of [GN26, Remark 5.1.8]; cf. [Bel06, Definition 3.1], where a local
+Lie group is a manifold). This file develops the Lie bracket of a local group law;
+`LieAlgebra/Basic.lean` applies it to Lie groups.
 
 For `x ∈ E` the local representative of the left invariant vector field with value `x` at the
 identity is `x̃_l(z) = d(b ↦ z ∗ b)(1) x` (`LocalGroupLaw.xl`, [GN26, (5.4)]), and the bracket is
@@ -32,7 +33,8 @@ the local bracket of these fields at the identity,
 ## Main results
 
 * `LocalGroupLaw.xl_mul`: the fields `x̃_l` are left invariant.
-* `LocalGroupLaw.localBracket_xl`: `[x̃_l, ỹ_l] = [x, y]~_l` near the identity ([GN26, (5.3)]).
+* `LocalGroupLaw.localBracket_xl`: `[x̃_l, ỹ_l] = [x, y]~_l` near the identity ([GN26, (5.3)];
+  cf. [Bel06, (2.1)], for Lie groups).
 * `LocalGroupLaw.bracket_jacobi`, `bracket_swap`, `bracket_self`, `add_bracket`, `bracket_add`,
   `smul_bracket`, `bracket_smul`: the bracket is a Lie bracket.
 * `LocalGroupLaw.continuous_bracket`: the bracket is continuous ([GN26, Definition 5.1.6]).
@@ -56,6 +58,7 @@ avoids the tangent bundle of `G` altogether.
 
 ## References
 
+* [D. Beltiță, *Smooth Homogeneous Structures in Operator Theory*][Bel06]
 * [H. Glöckner, K.-H. Neeb, *Infinite-Dimensional Lie Groups*][GN26]
 -/
 
@@ -72,8 +75,9 @@ namespace LocallyConvex.LieGroups
 universe u
 
 /-- **A smooth local group law** on the locally convex space `E` (the multiplication of a Lie
-group in a chart at the identity, [GN26, Remark 5.1.8]): a smooth map `mul` on an open set `dom`
-of pairs, with a neutral element `one` and associative wherever both sides are defined. -/
+group in a chart at the identity, [GN26, Remark 5.1.8]; cf. [Bel06, Definition 3.1], where a
+local Lie group is a manifold): a smooth map `mul` on an open set `dom` of pairs, with a neutral
+element `one` and associative wherever both sides are defined. -/
 structure LocalGroupLaw (E : Type u) [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
     [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] [LocallyConvexSpace ℝ E] [T2Space E] where
   /-- The multiplication. -/
@@ -188,7 +192,8 @@ theorem bracket_eq (x y : E) :
     L.bracket x y = dMB (L.xl y) (L.one, x) - dMB (L.xl x) (L.one, y) := by
   rw [bracket, localBracket, xl_one, xl_one]
 
-/-- **Brackets of left invariant fields are left invariant** ([GN26, (5.3)]):
+/-- **Brackets of left invariant fields are left invariant** ([GN26, (5.3)]; cf.
+[Bel06, (2.1)], for Lie groups):
 `[x̃_l, ỹ_l](a) = [x, y]~_l(a)`. -/
 theorem localBracket_xl (x y : E) {a : E} (ha : a ∈ L.domR) :
     localBracket (L.xl x) (L.xl y) a = L.xl (L.bracket x y) a := by

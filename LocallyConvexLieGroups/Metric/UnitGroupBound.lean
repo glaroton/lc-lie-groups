@@ -27,10 +27,13 @@ Let `A` be a real Banach algebra and `exp : A → A^×` the exponential series. 
   `‖y‖ ≤ 4π / (π - r) · ‖δ(exp)_x y‖`.
 
 Since `‖ad z‖ ≤ 2 ‖z‖`, the differential of the exponential is invertible on the ball of
-radius `π`; this is how it is shown in [Lar26], with the holomorphic functional calculus. Here
+radius `π`; this is how it is shown in [Lar26], with the holomorphic functional calculus (cf.
+[Upm85, Lemma 2.11] and, for complex algebras, [Bel06, Proposition A.48]: `exp` is an analytic
+bijection from the elements with spectrum in the strip `|Im ζ| < π` onto those with spectrum in
+`ℂ ∖ (-∞, 0]`). Here
 the series of `T / (e^T - 1)` takes the place of the functional calculus and gives an explicit
 bound. In particular it applies to the unitary group of a Hilbert space
-(`‖w‖ < π`, [Lar19, §4]). For an invariant norm `ν` on a Banach–Lie subgroup whose exponential
+(`‖w‖ < π`, [Lar19, §5.1.1]). For an invariant norm `ν` on a Banach–Lie subgroup whose exponential
 is that of `A`, it gives the hypothesis `hbd` of `MBLieGroup.IsExp.isExpBall_of_norm_le` when
 `ν` is comparable with the norm of `A`: `‖y‖ ≤ c ν(y)`, and each `{ν ≤ r}` with `r < R` lies in a
 ball `{‖x‖ ≤ r'}` with `r' < π`. Without a comparison `hbd` can fail: on `ℓ^∞` with
@@ -41,6 +44,8 @@ ball `{‖x‖ ≤ r'}` with `r' < π`. Without a comparison `hbd` can fail: on 
 * [G. Larotonda, *Metric geometry of infinite-dimensional Lie groups and their homogeneous
   spaces*][Lar19]
 * [G. Larotonda, *Estructuras geométricas para las variedades de Banach*][Lar26]
+* [D. Beltiță, *Smooth Homogeneous Structures in Operator Theory*][Bel06]
+* [H. Upmeier, *Symmetric Banach Manifolds and Jordan C\*-Algebras*][Upm85]
 -/
 
 @[expose] public section

@@ -13,7 +13,8 @@ public import LocallyConvexAnalysis.Calculus.DenseInterior.SmoothExpLaw
 
 A Lie group `G` is **`C^k`-regular** if every `ξ ∈ C^k([0, 1], 𝔤)` has an evolution and
 `evol : C^k([0, 1], 𝔤) → G` is smooth, and **regular** (in the sense of Milnor) if the same holds
-for `C^∞([0, 1], 𝔤)` ([GN26, Definition 6.1.1]). The spaces `C^k([0, 1], 𝔤)` and
+for `C^∞([0, 1], 𝔤)` ([GN26, Definition 6.1.1]; cf. [Bel06, Definition 2.28], with smooth
+curves on `ℝ`). The spaces `C^k([0, 1], 𝔤)` and
 `C^∞([0, 1], 𝔤)` carry the compact-open `C^k` and `C^∞` topologies (lc-analysis, `ContDiffLCMap`
 and `SmoothLCMap` on the interval `[0, 1]`, which has dense interior). Since the inclusions
 `C^r ⊆ C^k ⊆ C⁰` are continuous linear maps, `C^k`-regularity implies `C^r`-regularity for
@@ -35,6 +36,7 @@ and `SmoothLCMap` on the interval `[0, 1]`, which has dense interior). Since the
 
 ## References
 
+* [D. Beltiță, *Smooth Homogeneous Structures in Operator Theory*][Bel06]
 * [H. Glöckner, K.-H. Neeb, *Infinite-Dimensional Lie Groups*][GN26]
 -/
 
@@ -116,8 +118,9 @@ structure IsCkRegular (k : ℕ) : Prop where
   semiregular : ∀ ξ : CkCurve E k, ∃ γ : ℝ → G, IsEvol E (extendCurve (CkCurve.toC0 ξ)) γ
   smooth : SmoothMBM (CkCurve E k) E fun ξ : CkCurve E k ↦ evol E G (CkCurve.toC0 ξ)
 
-/-- **Regular Lie groups** in the sense of Milnor ([GN26, Definition 6.1.1], `k = ∞`): every
-`ξ ∈ C^∞([0, 1], 𝔤)` has an evolution, and `evol : C^∞([0, 1], 𝔤) → G` is smooth. -/
+/-- **Regular Lie groups** in the sense of Milnor ([GN26, Definition 6.1.1], `k = ∞`; cf.
+[Bel06, Definition 2.28], with smooth curves on `ℝ`): every `ξ ∈ C^∞([0, 1], 𝔤)` has an
+evolution, and `evol : C^∞([0, 1], 𝔤) → G` is smooth. -/
 structure IsRegular : Prop where
   semiregular : ∀ ξ : SmoothCurve E, ∃ γ : ℝ → G, IsEvol E (extendCurve (SmoothCurve.toC0 ξ)) γ
   smooth : SmoothMBM (SmoothCurve E) E fun ξ : SmoothCurve E ↦ evol E G (SmoothCurve.toC0 ξ)

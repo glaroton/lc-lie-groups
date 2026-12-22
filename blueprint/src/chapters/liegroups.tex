@@ -11,7 +11,8 @@ Throughout, $E$ and $F$ denote real Hausdorff locally convex spaces, not assumed
   \leanok
   A \emph{Lie group} modeled on $E$ is a manifold $G$ modeled on $E$, endowed with a group
   structure such that the multiplication $m_G\colon G \times G \to G$ and the inversion
-  $\eta_G\colon G \to G$ are smooth \cite[Definition 5.1.1(b)]{GN26}.
+  $\eta_G\colon G \to G$ are smooth (\cite[Definition 2.1]{Bel06}; \cite[\S 6]{Upm85} (Banach,
+  analytic); see also \cite[Definition 5.1.1(b)]{GN26}).
 \end{definition}
 
 \begin{proposition}[Translations and conjugations]
@@ -50,8 +51,8 @@ Throughout, $E$ and $F$ denote real Hausdorff locally convex spaces, not assumed
   \lean{LocallyConvex.LieGroups.MBLieGroup.IsHom}
   \leanok
   \uses{def:lie-group}
-  A \emph{morphism of Lie groups} is a smooth group homomorphism \cite[Definition
-  5.1.1(c)]{GN26}.
+  A \emph{morphism of Lie groups} is a smooth group homomorphism
+  (\cite[Definition 2.1]{Bel06}; see also \cite[Definition 5.1.1(c)]{GN26}).
 \end{definition}
 
 \begin{proposition}
@@ -159,7 +160,9 @@ Groups of mappings carry atlases whose model spaces vary from chart to chart.
   \uses{thm:smooth-quotient, prop:translations, prop:topological-group}
   If $\Gamma$ is a discrete normal subgroup of a Lie group $G$, then $G/\Gamma$ is a Lie group
   modeled on the model of $G$, and $G \to G/\Gamma$ is a morphism of Lie groups and a local
-  diffeomorphism \cite[Corollary 5.3.4]{GN26}. A bijective morphism of Lie groups with a smooth
+  diffeomorphism (\cite[Corollary 5.3.4]{GN26}; cf.\ \cite[Theorem 4.19]{Bel06} and
+  \cite[Theorem 8.19]{Upm85}, where $G/H$ is an analytic manifold for a split Lie subgroup $H$ of
+  a Banach--Lie group, with no group structure). A bijective morphism of Lie groups with a smooth
   local inverse near the identity is an isomorphism of Lie groups.
 \end{theorem}
 
@@ -227,7 +230,7 @@ Groups of mappings carry atlases whose model spaces vary from chart to chart.
   $\pi(n, g) = g$, $\sigma(g) = (1, g)$ and $\iota(n) = (n, 1)$ are morphisms of Lie groups with
   $\pi \circ \sigma = \mathrm{id}$ and $\iota(N) = \ker \pi$ \cite[Remark 5.2.10]{GN26}. In particular
   $\mathbf{L}(G) \rtimes_{\mathrm{Ad}} G$ is a Lie group, the tangent group of
-  \cite[Example 5.2.12]{GN26}.
+  \cite[Example 5.2.12]{GN26} (cf.\ \cite[Proposition 2.4, Remark 2.7]{Bel06}).
 \end{theorem}
 
 \begin{proof}
@@ -304,9 +307,11 @@ Groups of mappings carry atlases whose model spaces vary from chart to chart.
   \leanok
   \uses{def:lie-group}
   Let $A$ be a continuous inverse algebra: a unital locally convex algebra whose group of units
-  $A^\times$ is open and whose inversion is continuous \cite[Definition 5.1.3(a)]{GN26}. Then
+  $A^\times$ is open and whose inversion is continuous (\cite[Definition A.17]{Bel06}; see also
+  \cite[Definition 5.1.3(a)]{GN26}). Then
   $\varphi(x) = x - 1$ is a global chart of $A^\times$, for which $A^\times$ is a Lie group
-  \cite[Example 5.1.4, Example 5.1.9(b)]{GN26}.
+  (\cite[Example 2.21]{Bel06}; \cite[Example 6.9]{Upm85} (Banach, analytic); see also
+  \cite[Example 5.1.4, Example 5.1.9(b)]{GN26}).
 \end{theorem}
 
 \begin{proof}
@@ -315,7 +320,8 @@ Groups of mappings carry atlases whose model spaces vary from chart to chart.
   In the chart, the multiplication is $(x, y) \mapsto (x + 1)(y + 1) - 1 = x + y + xy$, which is
   smooth because the multiplication of $A$ is continuous and bilinear, and the inversion is
   $x \mapsto (x + 1)^{-1} - 1$, which is smooth because inversion in a continuous inverse algebra
-  is smooth \cite[Corollary 1.3.8]{GN26} (\cite{LCA}, \texttt{smoothMBOn\_inverse}).
+  is smooth (\cite[Lemma A.44]{Bel06}; see also \cite[Corollary 1.3.8]{GN26}; \cite{LCA},
+  \texttt{smoothMBOn\_inverse}).
 \end{proof}
 
 \section{Unitary groups of Banach $*$-algebras}

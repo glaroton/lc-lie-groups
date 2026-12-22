@@ -27,7 +27,9 @@ For a Lie group `G` and a discrete subgroup `Γ`, the quotient map `G → G/Γ` 
 hypotheses, with the right translations by elements of `Γ` as deck transformations. If `Γ` is
 normal, the group operations of `G/Γ` lift locally to those of `G`, and `G/Γ` is a Lie group
 modeled on the same space as `G`, for which `G → G/Γ` is a morphism of Lie groups and a local
-diffeomorphism ([GN26, Corollary 5.3.4], for the covering `G → G/Γ`).
+diffeomorphism ([GN26, Corollary 5.3.4], for the covering `G → G/Γ`; cf.
+[Bel06, Theorem 4.19] and [Upm85, Theorem 8.19], where `G/H` is an analytic manifold for a split
+Lie subgroup `H` of a Banach–Lie group, with no group structure).
 
 ## Main definitions
 
@@ -58,6 +60,8 @@ at the end, to lift the multiplication and the inversion locally.
 
 ## References
 
+* [D. Beltiță, *Smooth Homogeneous Structures in Operator Theory*][Bel06]
+* [H. Upmeier, *Symmetric Banach Manifolds and Jordan C\*-Algebras*][Upm85]
 * [H. Glöckner, K.-H. Neeb, *Infinite-Dimensional Lie Groups*][GN26]
 -/
 

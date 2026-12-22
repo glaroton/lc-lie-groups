@@ -12,8 +12,9 @@ public import LocallyConvexManifolds.Manifold.Product
 
 A Lie group is a manifold modeled on a locally convex space, endowed with a group structure
 whose multiplication and inversion are smooth in the sense of Michal–Bastiani
-([GN26, Definition 5.1.1(b)]). Morphisms of Lie groups are the smooth group homomorphisms
-([GN26, Definition 5.1.1(c)]).
+([Bel06, Definition 2.1]; [Upm85, §6] (Banach, analytic); see also
+[GN26, Definition 5.1.1(b)]). Morphisms of Lie groups are the smooth group homomorphisms
+([Bel06, Definition 2.1]; see also [GN26, Definition 5.1.1(c)]).
 
 ## Main definitions
 
@@ -35,6 +36,8 @@ As in the rest of these libraries, the model space need not be complete ([GN26, 
 
 ## References
 
+* [D. Beltiță, *Smooth Homogeneous Structures in Operator Theory*][Bel06]
+* [H. Upmeier, *Symmetric Banach Manifolds and Jordan C\*-Algebras*][Upm85]
 * [H. Glöckner, K.-H. Neeb, *Infinite-Dimensional Lie Groups*][GN26]
 -/
 
@@ -52,9 +55,10 @@ universe u
 variable (E : Type u) [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
   [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] [LocallyConvexSpace ℝ E] [T2Space E]
 
-/-- **Lie groups** ([GN26, Definition 5.1.1(b)]): a manifold `G` modeled on the locally convex
-space `E`, with a group structure such that the multiplication `G × G → G` and the inversion
-`G → G` are smooth. The model space need not be complete. -/
+/-- **Lie groups** ([Bel06, Definition 2.1]; [Upm85, §6] (Banach, analytic); see also
+[GN26, Definition 5.1.1(b)]): a manifold `G` modeled on the locally convex space `E`, with a
+group structure such that the multiplication `G × G → G` and the inversion `G → G` are smooth.
+The model space need not be complete. -/
 class MBLieGroup (G : Type*) [Group G] [TopologicalSpace G] [ChartedSpace E G] : Prop
     extends HasGroupoid G (mbGroupoid E) where
   /-- The multiplication is smooth. -/
@@ -95,8 +99,9 @@ variable {F : Type u} [AddCommGroup F] [Module ℝ F] [TopologicalSpace F]
   [IsTopologicalAddGroup F] [ContinuousSMul ℝ F] [LocallyConvexSpace ℝ F] [T2Space F]
 
 variable (E F) in
-/-- **Morphisms of Lie groups** ([GN26, Definition 5.1.1(c)]): group homomorphisms that are
-smooth. The groups may be modeled on different spaces. -/
+/-- **Morphisms of Lie groups** ([Bel06, Definition 2.1]; see also
+[GN26, Definition 5.1.1(c)]): group homomorphisms that are smooth. The groups may be modeled on
+different spaces. -/
 def IsHom {H : Type*} [Group H] [TopologicalSpace H] [ChartedSpace F H] (φ : G →* H) : Prop :=
   SmoothMBM E F φ
 

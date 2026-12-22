@@ -26,7 +26,8 @@ Let `N`, `G` be Lie groups and `α : G → Aut(N)` a homomorphism defining a smo
   [GN26, Remark 5.2.10], with `π ∘ σ = id` and `ι(N) = ker π`.
 * `MBLieGroup.AdMulAut`: the adjoint action of `G` on the vector group `L(G)`, and
   `MBLieGroup.TangentGroup G = L(G) ⋊_Ad G`, which [GN26, Example 5.2.12] identifies with the
-  tangent group `T(G)`.
+  tangent group `T(G)` (cf. [Bel06, Proposition 2.4, Remark 2.7], where `T(G)` is a Lie group and
+  a semidirect product of `G` and `T_1 G`).
 
 ## Implementation notes
 
@@ -36,6 +37,7 @@ tangent bundle `T(G)` with the group structure of [GN26, Proposition 5.2.2] is n
 
 ## References
 
+* [D. Beltiță, *Smooth Homogeneous Structures in Operator Theory*][Bel06]
 * [H. Glöckner, K.-H. Neeb, *Infinite-Dimensional Lie Groups*][GN26]
 -/
 
@@ -249,7 +251,8 @@ theorem isSmoothAction_AdMulAut : SDProd.IsSmoothAction E E (AdMulAut E G) := by
   exact h
 
 variable (E G) in
-/-- **The tangent group** `T(G) ≅ L(G) ⋊_Ad G` ([GN26, Example 5.2.12]). -/
+/-- **The tangent group** `T(G) ≅ L(G) ⋊_Ad G` (cf. [Bel06, Remark 2.7]; see also
+[GN26, Example 5.2.12]). -/
 abbrev TangentGroup : Type _ := SDProd (AdMulAut E G)
 
 instance : MBLieGroup (ModelProd E E) (TangentGroup E G) :=

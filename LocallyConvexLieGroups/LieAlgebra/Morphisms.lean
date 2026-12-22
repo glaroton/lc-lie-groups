@@ -11,13 +11,14 @@ public import LocallyConvexLieGroups.Exponential.Unique
 # Morphisms of connected Lie groups are determined by their Lie algebra morphisms
 
 If `G` is connected and `φ₁, φ₂ : G → H` are morphisms of Lie groups with `L(φ₁) = L(φ₂)`, then
-`φ₁ = φ₂` ([GN26, Proposition 5.5.7]).
+`φ₁ = φ₂` ([Bel06, Proposition 2.26]; see also [GN26, Proposition 5.5.7]).
 
 ## Main results
 
 * `MBLieGroup.IsHom.eventuallyEq_of_lieHom_eq`: `φ₁ = φ₂` near the identity, for any `G`.
-* `MBLieGroup.IsHom.eq_of_lieHom_eq`: **`φ₁ = φ₂` if `G` is connected** ([GN26,
-  Proposition 5.5.7]).
+* `MBLieGroup.IsHom.eq_of_lieHom_eq`: **`φ₁ = φ₂` if `G` is connected**
+  ([Bel06, Proposition 2.26]; [Upm85, after Lemma 6.22] (Banach, analytic); see also
+  [GN26, Proposition 5.5.7]).
 
 ## Proof
 
@@ -32,6 +33,8 @@ the identity vanishes; so `dP(z) ∘ d(z ∗ ·)(1) = 0`, and `d(z ∗ ·)(1)` i
 
 ## References
 
+* [D. Beltiță, *Smooth Homogeneous Structures in Operator Theory*][Bel06]
+* [H. Upmeier, *Symmetric Banach Manifolds and Jordan C\*-Algebras*][Upm85]
 * [H. Glöckner, K.-H. Neeb, *Infinite-Dimensional Lie Groups*][GN26]
 -/
 
@@ -359,7 +362,8 @@ theorem eventuallyEq_of_lieHom_eq (hL : ∀ x, hφ₁.lieHom x = hφ₂.lieHom x
   exact mul_inv_eq_one.mp (θ.injOn hgq h1' hPg)
 
 /-- **Morphisms of connected Lie groups are determined by their Lie algebra morphisms**
-([GN26, Proposition 5.5.7]): if `G` is connected and `L(φ₁) = L(φ₂)`, then `φ₁ = φ₂`. -/
+([Bel06, Proposition 2.26]; [Upm85, after Lemma 6.22] (Banach, analytic); see also
+[GN26, Proposition 5.5.7]): if `G` is connected and `L(φ₁) = L(φ₂)`, then `φ₁ = φ₂`. -/
 theorem eq_of_lieHom_eq [PreconnectedSpace G] (hL : ∀ x, hφ₁.lieHom x = hφ₂.lieHom x) :
     φ₁ = φ₂ := by
   have := isTopologicalGroup E G

@@ -3,7 +3,11 @@
 
 The Lie algebra $\mathbf{L}(G)$ of a Lie group $G$ is $T_1 G$ with the bracket
 $[x, y] = [x_l, y_l](1)$ of the left invariant vector fields with values $x$, $y$ at the
-identity \cite[Definition 5.1.6]{GN26}. We compute it in the chart $\varphi$ of $G$ at the
+identity (\cite[Theorem 2.12, Definition 2.13]{Bel06}, where the bracket is defined as the
+derivative of $\mathrm{Ad}$ and shown to agree with this one; see also
+\cite[Definition 5.1.6]{GN26}; cf.\ \cite[Lemma 6.3, Proposition 6.4]{Upm85} (Banach, analytic),
+with right-invariant fields and the opposite sign of the bracket of vector fields). We compute it
+in the chart $\varphi$ of $G$ at the
 identity, which identifies $T_1 G$ with the model space $E$, as in \cite[(5.5)]{GN26}. This only
 needs the multiplication of $G$ near the identity, read in the chart.
 
@@ -45,7 +49,8 @@ needs the multiplication of $G$ near the identity, read in the chart.
   \lean{LocallyConvex.LieGroups.LocalGroupLaw.localBracket_xl}
   \leanok
   \uses{lem:xl-mul}
-  Near the identity, $[\tilde x_l, \tilde y_l] = \widetilde{[x, y]}_l$ \cite[(5.3)]{GN26}.
+  Near the identity, $[\tilde x_l, \tilde y_l] = \widetilde{[x, y]}_l$ (\cite[(5.3)]{GN26}; cf.\
+  \cite[(2.1)]{Bel06}, for Lie groups).
 \end{proposition}
 
 \begin{proof}
@@ -119,7 +124,7 @@ needs the multiplication of $G$ near the identity, read in the chart.
   Let $\varphi$ be the chart of $G$ at the identity. Then
   $a * b = \varphi(\varphi^{-1}(a)\,\varphi^{-1}(b))$ is a local group law on $E$
   \cite[Remark 5.1.8]{GN26}, and $\mathbf{L}(G)$ is $E \cong T_1 G$ with its bracket
-  \cite[Definition 5.1.6]{GN26}.
+  (\cite[Definition 2.13]{Bel06}; see also \cite[Definition 5.1.6]{GN26}).
 \end{definition}
 
 \begin{theorem}[$\mathbf{L}(G)$ is a locally convex Lie algebra]
@@ -129,7 +134,8 @@ needs the multiplication of $G$ near the identity, read in the chart.
     LocallyConvex.LieGroups.MBLieGroup.LieAlg.continuous_lie}
   \leanok
   \uses{def:lie-algebra, thm:local-lie}
-  $\mathbf{L}(G)$ is a real Lie algebra with a continuous bracket \cite[Definition 5.1.6]{GN26}.
+  $\mathbf{L}(G)$ is a real Lie algebra with a continuous bracket
+  (\cite[Theorem 2.12, Lemma 2.14]{Bel06}; see also \cite[Definition 5.1.6]{GN26}).
 \end{theorem}
 
 \begin{proof}
@@ -146,9 +152,11 @@ needs the multiplication of $G$ near the identity, read in the chart.
   \leanok
   \uses{thm:lie-algebra, def:lie-hom, prop:local-hom}
   For a morphism of Lie groups $\varphi\colon G \to H$, $\mathbf{L}(\varphi) = T_1(\varphi)$ is a
-  continuous homomorphism of Lie algebras \cite[Proposition 5.1.10]{GN26}, and
+  continuous homomorphism of Lie algebras (\cite[Proposition 2.19]{Bel06};
+  \cite[Example 6.21]{Upm85} (Banach, analytic); see also \cite[Proposition 5.1.10]{GN26}), and
   $\mathbf{L}(\mathrm{id}) = \mathrm{id}$, $\mathbf{L}(\psi \circ \varphi) = \mathbf{L}(\psi)
-  \circ \mathbf{L}(\varphi)$ \cite[Corollary 5.1.11]{GN26}.
+  \circ \mathbf{L}(\varphi)$ (\cite[Definition 2.20]{Bel06}; see also
+  \cite[Corollary 5.1.11]{GN26}).
 \end{theorem}
 
 \begin{proof}
@@ -167,8 +175,9 @@ needs the multiplication of $G$ near the identity, read in the chart.
   \leanok
   \uses{thm:lie-algebra}
   For $x \in \mathbf{L}(G)$, the vector field $x_l(g) = T_1(\lambda_g)x$ is left invariant,
-  $T(\lambda_h) x_l(g) = x_l(hg)$ \cite[(5.2)]{GN26}, and $[x_l, y_l] = [x, y]_l$ for the Lie
-  bracket of vector fields \cite[(5.3)]{GN26}. In particular $[x_l, y_l](1) = [x, y]$: the bracket
+  $T(\lambda_h) x_l(g) = x_l(hg)$ (\cite[Lemma 2.17]{Bel06}; see also \cite[(5.2)]{GN26}), and
+  $[x_l, y_l] = [x, y]_l$ for the Lie bracket of vector fields (\cite[(2.1)]{Bel06}; see also
+  \cite[(5.3)]{GN26}). In particular $[x_l, y_l](1) = [x, y]$: the bracket
   of $\mathbf{L}(G)$ is the bracket of left invariant vector fields at the identity
   \cite[Definition 5.1.6]{GN26}.
 \end{theorem}
@@ -180,7 +189,8 @@ needs the multiplication of $G$ near the identity, read in the chart.
   relates the fields $\tilde x_l$ of the chart $\varphi$ at the identity to these local
   representatives, so local brackets of related fields are related (\cite{LCM},
   \texttt{localBracket\_transition}):
-  $[x_l, y_l](g) = d\tau(\varphi 1)[x, y] = [x, y]_l(g)$ \cite[Lemma 3.4.17]{GN26}.
+  $[x_l, y_l](g) = d\tau(\varphi 1)[x, y] = [x, y]_l(g)$ (\cite[Proposition A.68]{Bel06}; see also
+  \cite[Lemma 3.4.17]{GN26}).
 \end{proof}
 
 \begin{proposition}[Abelian Lie groups]
@@ -188,7 +198,8 @@ needs the multiplication of $G$ near the identity, read in the chart.
   \lean{LocallyConvex.LieGroups.MBLieGroup.LieAlg.lie_eq_zero_of_comm}
   \leanok
   \uses{thm:lie-algebra, prop:local-comm}
-  The Lie algebra of an abelian Lie group is abelian \cite[Example 5.1.9(a)]{GN26}.
+  The Lie algebra of an abelian Lie group is abelian (\cite[Remark 2.11]{Bel06}; see also
+  \cite[Example 5.1.9(a)]{GN26}).
 \end{proposition}
 
 \begin{proof}
@@ -336,7 +347,8 @@ $\delta^2 f(v) = d^2 f(v, v)$. We state the expansions through first and second 
   On a locally convex algebra $A$, $x * y = x + y + xy$ is a local group law with identity $0$,
   with $b_2(x, y) = xy$ and bracket $[x, y] = xy - yx$. If $A$ is a continuous inverse algebra,
   then $\mathbf{L}(A^\times) = (A, [\cdot, \cdot])$ with this commutator bracket
-  \cite[Example 5.1.9(b)]{GN26}.
+  (\cite[Example 2.21]{Bel06}; \cite[Example 6.9]{Upm85} (Banach, analytic); see also
+  \cite[Example 5.1.9(b)]{GN26}).
 \end{proposition}
 
 \begin{proof}
@@ -492,8 +504,11 @@ $\delta^2 f(v) = d^2 f(v, v)$. We state the expansions through first and second 
   \uses{def:lie-algebra}
   A smooth map $\exp\colon \mathfrak g \to G$ is an \emph{exponential function} if, for each
   $x \in \mathfrak g$, $t \mapsto \exp(tx)$ is a one-parameter group with derivative $x$ at $0$
-  \cite[Definition 5.6.1]{GN26}; in the chart $\varphi$ at the identity, $d(\varphi \circ \exp)(0) =
-  \mathrm{id}$ \cite[(5.14)]{GN26}. Then $\exp(0) = 1$ and $\exp(-x) = \exp(x)^{-1}$.
+  (\cite[Definition 2.33]{Bel06}, where $\exp$ is defined on the set of the $x$ that generate a
+  one-parameter group; see also \cite[Definition 5.6.1]{GN26}); in the chart $\varphi$ at the
+  identity, $d(\varphi \circ \exp)(0) = \mathrm{id}$ (\cite[Proposition 2.36]{Bel06};
+  \cite[Corollary 6.5]{Upm85} (Banach, analytic); see also \cite[(5.14)]{GN26}). Then
+  $\exp(0) = 1$ and $\exp(-x) = \exp(x)^{-1}$.
 \end{definition}
 
 \begin{proposition}[Examples of exponential functions]
@@ -507,7 +522,9 @@ $\delta^2 f(v) = d^2 f(v, v)$. We state the expansions through first and second 
   \uses{def:exp, prop:vector-group, prop:prod-group, thm:unit-group, thm:open-subgroup}
   The identity is the exponential function of a vector group \cite[Example 5.6.5]{GN26}; the
   exponential series is the exponential function of the unit group of a real Banach algebra
-  \cite[Example 5.6.6]{GN26}; products of exponential functions are exponential functions; and an
+  (\cite[Example 2.48]{Bel06}; \cite[Proposition 2.8, Example 6.9]{Upm85} (Banach, analytic); see
+  also \cite[Example 5.6.6]{GN26}); products of exponential functions are exponential functions;
+  and an
   exponential function takes values in the identity component and is an exponential function of
   it.
 \end{proposition}
@@ -529,10 +546,13 @@ $\delta^2 f(v) = d^2 f(v, v)$. We state the expansions through first and second 
   \leanok
   \uses{def:exp, lem:taylor-mul}
   Two continuous one-parameter groups $\gamma_1, \gamma_2 \colon \mathbb{R} \to G$ with the same
-  derivative $x$ at $0$ coincide \cite[Remark 5.6.4, Lemma 5.5.4]{GN26}. Hence a Lie group has at
-  most one exponential function \cite[Proposition 5.6.3]{GN26}, and
+  derivative $x$ at $0$ coincide (\cite[Remark 2.31]{Bel06}, for smooth one-parameter groups; see
+  also \cite[Remark 5.6.4, Lemma 5.5.4]{GN26}). Hence a Lie group has at
+  most one exponential function (\cite[Remark 2.31]{Bel06}; see also
+  \cite[Proposition 5.6.3]{GN26}), and
   $\varphi \circ \exp_G = \exp_H \circ \mathbf{L}(\varphi)$ for every morphism of Lie groups
-  $\varphi$ \cite[Proposition 5.6.12]{GN26}.
+  $\varphi$ (\cite[Remark 2.34]{Bel06}; \cite[Example 6.21]{Upm85} (Banach, analytic); see also
+  \cite[Proposition 5.6.12]{GN26}).
 \end{theorem}
 
 \begin{proof}
@@ -616,7 +636,8 @@ $\delta^2 f(v) = d^2 f(v, v)$. We state the expansions through first and second 
   \uses{def:lie-algebra, lem:taylor-mul, thm:taylor-inverse, thm:exp-unique}
   If $G$ is connected and $\varphi_1, \varphi_2 \colon G \to H$ are morphisms of Lie groups with
   $\mathbf{L}(\varphi_1) = \mathbf{L}(\varphi_2)$, then $\varphi_1 = \varphi_2$
-  \cite[Proposition 5.5.7]{GN26}.
+  (\cite[Proposition 2.26]{Bel06}; \cite[after Lemma 6.22]{Upm85} (Banach, analytic); see also
+  \cite[Proposition 5.5.7]{GN26}).
 \end{theorem}
 
 \begin{proof}
@@ -645,7 +666,9 @@ $\delta^2 f(v) = d^2 f(v, v)$. We state the expansions through first and second 
   \uses{def:lie-algebra}
   For $g \in G$ the conjugation $c_g(x) = gxg^{-1}$ is a morphism of Lie groups, and
   $\mathrm{Ad}(g) = \mathbf{L}(c_g)$; by functoriality, $\mathrm{Ad}(1) = \mathrm{id}$ and
-  $\mathrm{Ad}(g_1 g_2) = \mathrm{Ad}(g_1)\,\mathrm{Ad}(g_2)$ \cite[Definition 5.2.4]{GN26}.
+  $\mathrm{Ad}(g_1 g_2) = \mathrm{Ad}(g_1)\,\mathrm{Ad}(g_2)$
+  (\cite[Definition 2.8, Remark 2.9]{Bel06}; \cite[Example 6.25, Corollary 6.26]{Upm85} (Banach,
+  analytic); see also \cite[Definition 5.2.4]{GN26}).
 \end{definition}
 
 \begin{proposition}[Kernel of the adjoint representation]
@@ -656,7 +679,8 @@ $\delta^2 f(v) = d^2 f(v, v)$. We state the expansions through first and second 
   \uses{def:Ad, thm:hom-unique, prop:unit-group-lie}
   If $G$ is connected, then $\mathrm{Ad}(g) = \mathrm{id}$ if and only if $g$ is central
   \cite[Corollary 5.5.8]{GN26}. For the unit group of a continuous inverse algebra,
-  $\mathrm{Ad}(g)x = gxg^{-1}$ \cite[Example 5.2.6(a)]{GN26}.
+  $\mathrm{Ad}(g)x = gxg^{-1}$ (\cite[Example 2.21]{Bel06}; \cite[Example 6.27]{Upm85} (Banach,
+  analytic); see also \cite[Example 5.2.6(a)]{GN26}).
 \end{proposition}
 
 \begin{proof}
@@ -674,7 +698,9 @@ $\delta^2 f(v) = d^2 f(v, v)$. We state the expansions through first and second 
   \leanok
   \uses{def:Ad, thm:taylor-inverse}
   The derivative of $g \mapsto \mathrm{Ad}(g)y$ at the identity in the direction $x$ is $[x, y]$,
-  i.e.\ $\mathbf{L}(\mathrm{Ad}) = \mathrm{ad}$ \cite[Proposition 5.2.5]{GN26}.
+  i.e.\ $\mathbf{L}(\mathrm{Ad}) = \mathrm{ad}$ (\cite[Definition 2.10, Theorem 2.12]{Bel06},
+  where this defines the bracket; \cite[Example 6.25]{Upm85} (Banach, analytic); see also
+  \cite[Proposition 5.2.5]{GN26}).
 \end{proposition}
 
 \begin{proof}
@@ -721,7 +747,8 @@ $\delta^2 f(v) = d^2 f(v, v)$. We state the expansions through first and second 
   \leanok
   \uses{def:Ad}
   The adjoint action $G \times \mathfrak g \to \mathfrak g$, $(g, y) \mapsto \mathrm{Ad}(g)y$, is smooth
-  (\cite[after Definition 5.2.4]{GN26}).
+  (\cite[Definition 2.8]{Bel06}; \cite[Example 6.25]{Upm85} (Banach, analytic); see also
+  \cite[after Definition 5.2.4]{GN26}).
 \end{proposition}
 
 \begin{proof}

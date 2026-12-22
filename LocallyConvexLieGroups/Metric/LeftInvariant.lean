@@ -14,7 +14,8 @@ public import LocallyConvexManifolds.Metric.FinslerTopology
 
 A Finsler seminorm `|·|` on the Lie algebra `L(G)` defines a **left invariant Finsler metric** on
 the Lie group `G` by `|v|_g = |g⁻¹ v|`, where `g⁻¹ v = T_g(λ_{g⁻¹}) v ∈ T_1 G = L(G)`
-([Lar19, Remark 2.5]). It is continuous on the tangent bundle, every left translation is an
+([Lar19, Remark 2.5]; see also [Upm85, Example 12.32] (Banach, analytic) for norms inducing
+the topology of `L(G)`). It is continuous on the tangent bundle, every left translation is an
 isometry for the induced distance, and every left invariant Finsler metric arises in this way.
 
 The Lie algebra `L(G)` is the model space `E` read in the chart at the identity
@@ -47,6 +48,7 @@ The Lie algebra `L(G)` is the model space `E` read in the chart at the identity
 
 * [G. Larotonda, *Metric geometry of infinite-dimensional Lie groups and their homogeneous
   spaces*][Lar19]
+* [H. Upmeier, *Symmetric Banach Manifolds and Jordan C\*-Algebras*][Upm85]
 -/
 
 @[expose] public section

@@ -13,12 +13,15 @@ public import Mathlib.Topology.Algebra.Group.Units
 # Unit groups of continuous inverse algebras
 
 Let `A` be a continuous inverse algebra: a unital locally convex algebra whose group of units
-`A^×` is open and whose inversion is continuous ([GN26, Definition 5.1.3(a)]; lc-analysis,
-`ContinuousInverseAlgebra`). Then `A^×` is a Lie group ([GN26, Example 5.1.4]) with the global
+`A^×` is open and whose inversion is continuous ([Bel06, Definition A.17]; see also
+[GN26, Definition 5.1.3(a)]; lc-analysis, `ContinuousInverseAlgebra`). Then `A^×` is a Lie group
+([Bel06, Example 2.21]; [Upm85, Example 6.9] (Banach, analytic); see also
+[GN26, Example 5.1.4]) with the global
 chart `φ(x) = x − 1`, in which the multiplication is `x ∗ y = (x + 1)(y + 1) − 1 = x + y + xy`;
 the second order term of this multiplication is `b₂(x, y) = xy`, so that
 `L(A^×) = (A, [·, ·])` with the commutator bracket `[x, y] = xy − yx`
-([GN26, Example 5.1.9(b)]).
+([Bel06, Example 2.21]; [Upm85, Example 6.9] (Banach, analytic); see also
+[GN26, Example 5.1.9(b)]).
 
 ## Main definitions
 
@@ -30,10 +33,13 @@ the second order term of this multiplication is `b₂(x, y) = xy`, so that
 ## Main results
 
 * `quasiLaw_b2`, `quasiLaw_bracket`: `b₂(x, y) = xy` and `[x, y] = xy − yx`.
-* `UnitGroup.instMBLieGroup`: **`A^×` is a Lie group** ([GN26, Example 5.1.4]); inversion is
-  smooth by lc-analysis's `smoothMBOn_inverse` ([GN26, Corollary 1.3.8]).
+* `UnitGroup.instMBLieGroup`: **`A^×` is a Lie group** ([Bel06, Example 2.21];
+  [Upm85, Example 6.9] (Banach, analytic); see also [GN26, Example 5.1.4]); inversion is
+  smooth by lc-analysis's `smoothMBOn_inverse` ([Bel06, Lemma A.44]; see also
+  [GN26, Corollary 1.3.8]).
 * `UnitGroup.lie_eq`: **the Lie algebra of `A^×` is `A` with the commutator bracket**
-  ([GN26, Example 5.1.9(b)]).
+  ([Bel06, Example 2.21]; [Upm85, Example 6.9] (Banach, analytic); see also
+  [GN26, Example 5.1.9(b)]).
 
 ## Implementation notes
 
@@ -44,6 +50,8 @@ instance on `Aˣ`.
 
 ## References
 
+* [D. Beltiță, *Smooth Homogeneous Structures in Operator Theory*][Bel06]
+* [H. Upmeier, *Symmetric Banach Manifolds and Jordan C\*-Algebras*][Upm85]
 * [H. Glöckner, K.-H. Neeb, *Infinite-Dimensional Lie Groups*][GN26]
 -/
 
@@ -245,7 +253,8 @@ theorem smoothMBOn_invChart :
       ((smoothMBOn_id _ k).add isOpen_unitsShift (contDiffMBOn_const k 1 _)) fun _ ha ↦ ha)
     (contDiffMBOn_const k 1 _)
 
-/-- **The unit group of a continuous inverse algebra is a Lie group** ([GN26, Example 5.1.4]). -/
+/-- **The unit group of a continuous inverse algebra is a Lie group** ([Bel06, Example 2.21];
+[Upm85, Example 6.9] (Banach, analytic); see also [GN26, Example 5.1.4]). -/
 instance instMBLieGroup : MBLieGroup A (UnitGroup A) where
   smoothMBM_mul k := by
     refine ⟨continuous_mul.continuousOn, fun x _ ↦ ?_⟩
@@ -279,7 +288,8 @@ theorem localGroupLaw_mul_eqOn :
   rw [unitChart, val_mul, val_chartAt_symm _ hp1, val_chartAt_symm _ hp2, quasiMul]
   noncomm_ring
 
-/-- **The Lie algebra of `A^×` is `A` with the commutator bracket** ([GN26, Example 5.1.9(b)]):
+/-- **The Lie algebra of `A^×` is `A` with the commutator bracket** ([Bel06, Example 2.21];
+[Upm85, Example 6.9] (Banach, analytic); see also [GN26, Example 5.1.9(b)]):
 `[x, y] = xy − yx`. -/
 theorem lie_eq (x y : MBLieGroup.LieAlg A (UnitGroup A)) :
     MBLieGroup.LieAlg.toModel ⁅x, y⁆ =

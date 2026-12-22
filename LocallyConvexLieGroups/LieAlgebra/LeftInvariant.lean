@@ -11,10 +11,11 @@ public import LocallyConvexManifolds.VectorField.Basic
 /-!
 # Left invariant vector fields
 
-For `x ∈ L(G)`, the left invariant vector field `x_l(g) = T_1(λ_g) x` ([GN26, Definition 5.1.6])
-is a vector field on `G` in the sense of lc-manifolds. We prove that the bracket of `L(G)`,
-defined in `LieAlgebra/Basic.lean` in the chart at the identity, is the bracket of left
-invariant vector fields: `[x_l, y_l] = [x, y]_l` ([GN26, (5.3)]), hence
+For `x ∈ L(G)`, the left invariant vector field `x_l(g) = T_1(λ_g) x` ([Bel06, Lemma 2.17];
+see also [GN26, Definition 5.1.6]; cf. [Upm85, Lemma 6.3] (Banach, analytic) for right-invariant
+fields) is a vector field on `G` in the sense of lc-manifolds. We prove that the bracket of
+`L(G)`, defined in `LieAlgebra/Basic.lean` in the chart at the identity, is the bracket of left
+invariant vector fields: `[x_l, y_l] = [x, y]_l` ([Bel06, (2.1)]; see also [GN26, (5.3)]), hence
 `[x_l, y_l](1) = [x, y]`.
 
 ## Main definitions
@@ -25,9 +26,11 @@ invariant vector fields: `[x_l, y_l] = [x, y]_l` ([GN26, (5.3)]), hence
 
 * `MBLieGroup.leftField_one`, `MBLieGroup.leftField_eq_tangentMap`: `x_l(1) = x` and
   `x_l(g) = T_1(λ_g) x`.
-* `MBLieGroup.tangentMap_leftField`: left invariance, `T(λ_h) x_l(g) = x_l(h g)` ([GN26, (5.2)]).
+* `MBLieGroup.tangentMap_leftField`: left invariance, `T(λ_h) x_l(g) = x_l(h g)`
+  ([Bel06, Lemma 2.17]; see also [GN26, (5.2)]).
 * `MBLieGroup.localRep_leftField`: the local representative of `x_l` in the chart at `g`.
-* **`MBLieGroup.lieBracket_leftField`**: `[x_l, y_l] = [x, y]_l` ([GN26, (5.3)]);
+* **`MBLieGroup.lieBracket_leftField`**: `[x_l, y_l] = [x, y]_l` ([Bel06, (2.1)]; see also
+  [GN26, (5.3)]);
   `MBLieGroup.lieBracket_leftField_one`: `[x_l, y_l](1) = [x, y]` ([GN26, Definition 5.1.6]).
 
 ## Implementation notes
@@ -37,11 +40,13 @@ the identity. The left translation `τ(b) = ψ(g φ⁻¹(b))`, from the chart at
 `g`, relates the local fields `x̃_l` of `LieAlgebra/Local.lean` to these representatives
 (associativity), so the transformation rule of local brackets (lc-manifolds,
 `localBracket_transition`) gives `[x_l, y_l](g) = dτ(φ 1)[x, y] = [x, y]_l(g)`. This is the
-related vector field lemma [GN26, Lemma 3.4.17] in the form needed here. It does not use the
-smoothness of `x_l` on all of `G`.
+related vector field lemma ([Bel06, Proposition A.68]; see also [GN26, Lemma 3.4.17]) in the
+form needed here. It does not use the smoothness of `x_l` on all of `G`.
 
 ## References
 
+* [D. Beltiță, *Smooth Homogeneous Structures in Operator Theory*][Bel06]
+* [H. Upmeier, *Symmetric Banach Manifolds and Jordan C\*-Algebras*][Upm85]
 * [H. Glöckner, K.-H. Neeb, *Infinite-Dimensional Lie Groups*][GN26]
 -/
 
@@ -113,7 +118,8 @@ end MixedChart
 
 variable (E) in
 /-- **The left invariant vector field** `x_l(g) = T_1(λ_g) x` with value `x` at the identity
-([GN26, Definition 5.1.6]), written in the preferred chart at `g`. -/
+([Bel06, Lemma 2.17]; see also [GN26, Definition 5.1.6]), written in the preferred chart at
+`g`. -/
 def leftField (x : LieAlg E G) (g : G) : TangentBundle E G :=
   ⟨g, dMB (chartAt E g ∘ (fun h ↦ g * h) ∘ (chartAt E (1 : G)).symm)
     (chartAt E (1 : G) 1, (x : E))⟩
@@ -140,7 +146,8 @@ theorem localRep_leftField (x : LieAlg E G) (g : G) {w : E} (hw : w ∈ (chartAt
   rw [h]
   exact (dMB_slice₂ (mixedMul E g) w (φ 1) (x : E)).symm
 
-/-- **The bracket of left invariant vector fields** ([GN26, Definition 5.1.6, (5.3)]):
+/-- **The bracket of left invariant vector fields** ([Bel06, (2.1)]; see also
+[GN26, Definition 5.1.6, (5.3)]):
 `[x_l, y_l] = [x, y]_l`, where `[x, y]` is the bracket of `L(G)`. In particular
 `[x_l, y_l](1) = [x, y]`: the bracket of `L(G)`, defined in the chart at the identity, is the
 bracket of left invariant vector fields (`lieBracket_leftField_one`). -/
@@ -241,7 +248,7 @@ theorem leftField_one (x : LieAlg E G) : leftField E x 1 = ⟨1, (x : E)⟩ := b
     ((ContinuousLinearMap.id ℝ E).hasDirDerivAt _ _).dMB_eq
 
 /-- **The bracket of `L(G)` is the bracket of left invariant vector fields at the identity**
-([GN26, Definition 5.1.6]): `[x_l, y_l](1) = [x, y]`. -/
+([Bel06, (2.1)]; see also [GN26, Definition 5.1.6]): `[x_l, y_l](1) = [x, y]`. -/
 theorem lieBracket_leftField_one (x y : LieAlg E G) :
     lieBracket (leftField E x) (leftField E y) 1 = ⟨1, ((⁅x, y⁆ : LieAlg E G) : E)⟩ := by
   rw [lieBracket_leftField, leftField_one]
@@ -255,7 +262,8 @@ theorem leftField_eq_tangentMap (x : LieAlg E G) (g : G) :
     rfl
   exact key (g * 1) (_root_.mul_one g)
 
-/-- **The fields `x_l` are left invariant** ([GN26, (5.2)]): `T(λ_h) x_l(g) = x_l(h g)`. -/
+/-- **The fields `x_l` are left invariant** ([Bel06, Lemma 2.17]; see also [GN26, (5.2)]):
+`T(λ_h) x_l(g) = x_l(h g)`. -/
 theorem tangentMap_leftField (x : LieAlg E G) (h g : G) :
     tangentMap E E (fun k ↦ h * k) (leftField E x g) = leftField E x (h * g) := by
   rw [leftField_eq_tangentMap, leftField_eq_tangentMap,

@@ -15,7 +15,10 @@ public import Mathlib.Algebra.Lie.Basic
 The Lie algebra `L(G)` of a Lie group `G` modeled on `E` is the tangent space `T_1 G`, which the
 chart `φ` of `G` at the identity identifies with `E`, with the bracket `[x, y] = [x_l, y_l](1)`
 of the left invariant vector fields with values `x`, `y` at the identity
-([GN26, Definition 5.1.6]). In the chart `φ` this bracket is
+([Bel06, Theorem 2.12, Definition 2.13], where the bracket is defined as the derivative of `Ad`
+and shown to agree with this one; see also [GN26, Definition 5.1.6]; cf.
+[Upm85, Lemma 6.3, Proposition 6.4] (Banach, analytic), with right-invariant fields and the
+opposite sign of the bracket of vector fields). In the chart `φ` this bracket is
 `[x, y] = dỹ_l(φ(1)) x − dx̃_l(φ(1)) y` ([GN26, (5.5)]), where `x̃_l(z) = d(b ↦ z ∗ b)(φ(1)) x` and
 `z ∗ b = φ(φ⁻¹(z) φ⁻¹(b))` is the multiplication of `G` in the chart. We take this as the
 definition of the bracket on `E` (the local theory is in `LieAlgebra/Local.lean`).
@@ -26,18 +29,19 @@ definition of the bracket on `E` (the local theory is in `LieAlgebra/Local.lean`
 * `MBLieGroup.LieAlg E G`: the Lie algebra `L(G)`, a type synonym for `E`, with instances
   `LieRing` and `LieAlgebra ℝ`.
 * `MBLieGroup.IsHom.lieHom`: the Lie algebra homomorphism `L(φ) = T_1(φ)` of a morphism of Lie
-  groups `φ` ([GN26, Proposition 5.1.10]).
+  groups `φ` ([Bel06, Proposition 2.19]; see also [GN26, Proposition 5.1.10]).
 
 ## Main results
 
 * `MBLieGroup.LieAlg.continuous_lie`: the bracket of `L(G)` is continuous
-  ([GN26, Definition 5.1.6]).
+  ([Bel06, Lemma 2.14]; see also [GN26, Definition 5.1.6]).
 * `MBLieGroup.IsHom.lieHom`, `MBLieGroup.IsHom.continuous_lieHom`: `L(φ)` is a continuous
-  homomorphism of Lie algebras ([GN26, Proposition 5.1.10]).
+  homomorphism of Lie algebras ([Bel06, Proposition 2.19]; [Upm85, Example 6.21] (Banach,
+  analytic); see also [GN26, Proposition 5.1.10]).
 * `MBLieGroup.IsHom.lieHom_id`, `MBLieGroup.IsHom.lieHom_comp`: `L` is a functor
-  ([GN26, Corollary 5.1.11]).
+  ([Bel06, Definition 2.20]; see also [GN26, Corollary 5.1.11]).
 * `MBLieGroup.LieAlg.lie_eq_zero_of_comm`: the Lie algebra of an abelian Lie group is abelian
-  ([GN26, Example 5.1.9(a)]).
+  ([Bel06, Remark 2.11]; see also [GN26, Example 5.1.9(a)]).
 
 ## Implementation notes
 
@@ -48,6 +52,8 @@ fields on `G` (lc-manifolds, `lieBracket`) is proved in `LieAlgebra/LeftInvarian
 
 ## References
 
+* [D. Beltiță, *Smooth Homogeneous Structures in Operator Theory*][Bel06]
+* [H. Upmeier, *Symmetric Banach Manifolds and Jordan C\*-Algebras*][Upm85]
 * [H. Glöckner, K.-H. Neeb, *Infinite-Dimensional Lie Groups*][GN26]
 -/
 
@@ -133,7 +139,8 @@ end LocalLaw
 /-! ### The Lie algebra -/
 
 variable (E G) in
-/-- **The Lie algebra `L(G)`** of the Lie group `G` ([GN26, Definition 5.1.6]): the model space
+/-- **The Lie algebra `L(G)`** of the Lie group `G` ([Bel06, Definition 2.13]; see also
+[GN26, Definition 5.1.6]): the model space
 `E`, identified with `T_1 G` by the chart at the identity, with the bracket
 `[x, y] = [x_l, y_l](1)` of left invariant vector fields, computed in that chart
 ([GN26, (5.5)]). -/
@@ -185,15 +192,18 @@ instance : LieRing (LieAlg E G) where
     rw [h1, h2, ← sub_eq_zero, ← J]
     abel
 
-/-- **`L(G)` is a real Lie algebra** ([GN26, Definition 5.1.6]). -/
+/-- **`L(G)` is a real Lie algebra** ([Bel06, Theorem 2.12]; see also
+[GN26, Definition 5.1.6]). -/
 instance : LieAlgebra ℝ (LieAlg E G) where
   lie_smul c x y := (localGroupLaw E G).bracket_smul c x y
 
-/-- **The bracket of `L(G)` is continuous** ([GN26, Definition 5.1.6]). -/
+/-- **The bracket of `L(G)` is continuous** ([Bel06, Lemma 2.14]; see also
+[GN26, Definition 5.1.6]). -/
 theorem continuous_lie : Continuous fun p : LieAlg E G × LieAlg E G ↦ ⁅p.1, p.2⁆ :=
   (localGroupLaw E G).continuous_bracket
 
-/-- **The Lie algebra of an abelian Lie group is abelian** ([GN26, Example 5.1.9(a)]). -/
+/-- **The Lie algebra of an abelian Lie group is abelian** ([Bel06, Remark 2.11]; see also
+[GN26, Example 5.1.9(a)]). -/
 theorem lie_eq_zero_of_comm (hc : ∀ a b : G, a * b = b * a) (x y : LieAlg E G) : ⁅x, y⁆ = 0 := by
   refine (localGroupLaw E G).bracket_eq_zero_of_comm (fun a b hab ↦ ⟨⟨⟨hab.1.2, hab.1.1⟩, ?_⟩, ?_⟩)
     x y
@@ -259,7 +269,8 @@ theorem localRep_one :
   simp [localRep, (chartAt E (1 : G)).left_inv (mem_chart_source E (1 : G))]
 
 /-- **The Lie algebra homomorphism** `L(φ) = T_1(φ) : L(G) → L(H)` of a morphism of Lie groups,
-the derivative at the identity in the charts at the identities ([GN26, Proposition 5.1.10]). -/
+the derivative at the identity in the charts at the identities ([Bel06, Proposition 2.19];
+[Upm85, Example 6.21] (Banach, analytic); see also [GN26, Proposition 5.1.10]). -/
 def lieHom : LieAlg E G →ₗ⁅ℝ⁆ LieAlg F H where
   toFun x := dMB (localRep (E := E) (F := F) φ) (chartAt E (1 : G) 1, x)
   map_add' := ((hφ.smoothMBOn_localRep) 1).dMB_add hφ.isOpen_localRepDom one_mem_localRepDom
@@ -277,12 +288,13 @@ theorem lieHom_apply (x : LieAlg E G) :
     hφ.lieHom x = dMB (localRep (E := E) (F := F) φ) (chartAt E (1 : G) 1, x) :=
   rfl
 
-/-- **`L(φ)` is continuous** ([GN26, Proposition 5.1.10]). -/
+/-- **`L(φ)` is continuous** ([Bel06, Proposition 2.19]; see also
+[GN26, Proposition 5.1.10]). -/
 theorem continuous_lieHom : Continuous hφ.lieHom :=
   ((hφ.smoothMBOn_localRep) 1).continuous_dMB one_mem_localRepDom
 
 omit hφ in
-/-- **`L(id) = id`** ([GN26, Corollary 5.1.11]). -/
+/-- **`L(id) = id`** ([Bel06, Definition 2.20]; see also [GN26, Corollary 5.1.11]). -/
 theorem lieHom_id : (IsHom.id (E := E) (G := G)).lieHom = LieHom.id := by
   ext x
   rw [lieHom_apply, LieHom.id_apply]
@@ -294,7 +306,8 @@ theorem lieHom_id : (IsHom.id (E := E) (G := G)).lieHom = LieHom.id := by
   exact (dMB_congr_of_eventuallyEq hev x).trans
     ((ContinuousLinearMap.id ℝ E).hasDirDerivAt _ x).dMB_eq
 
-/-- **`L(ψ ∘ φ) = L(ψ) ∘ L(φ)`** ([GN26, Corollary 5.1.11]). -/
+/-- **`L(ψ ∘ φ) = L(ψ) ∘ L(φ)`** ([Bel06, Definition 2.20]; see also
+[GN26, Corollary 5.1.11]). -/
 theorem lieHom_comp {D : Type u} [AddCommGroup D] [Module ℝ D] [TopologicalSpace D]
     [IsTopologicalAddGroup D] [ContinuousSMul ℝ D] [LocallyConvexSpace ℝ D] [T2Space D]
     {K : Type*} [Group K] [TopologicalSpace K] [ChartedSpace D K] [MBLieGroup D K]

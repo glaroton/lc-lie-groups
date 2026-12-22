@@ -10,7 +10,8 @@ public import LocallyConvexLieGroups.Regular.Vector
 /-!
 # Regularity and morphisms
 
-For a morphism of Lie groups `φ : G → H`, `δ(φ ∘ γ) = L(φ) δ(γ)`. Hence, if `G` is
+For a morphism of Lie groups `φ : G → H`, `δ(φ ∘ γ) = L(φ) δ(γ)` (cf. the proof of
+[Bel06, Proposition 2.26]). Hence, if `G` is
 `C⁰`-regular and `L(φ)` has a continuous linear right inverse `sec`, then `H` is `C⁰`-regular,
 with `evol_H(ξ) = φ(evol_G(sec ∘ ξ))`. This covers covering morphisms, for which `L(φ)` is an
 isomorphism ([GN26, Proposition 6.1.5], one direction).
@@ -25,6 +26,7 @@ isomorphism ([GN26, Proposition 6.1.5], one direction).
 
 ## References
 
+* [D. Beltiță, *Smooth Homogeneous Structures in Operator Theory*][Bel06]
 * [H. Glöckner, K.-H. Neeb, *Infinite-Dimensional Lie Groups*][GN26]
 -/
 

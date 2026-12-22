@@ -13,8 +13,8 @@ public import LocallyConvexLieGroups.LieGroup.Units
 
 For `g ∈ G` the conjugation `c_g(x) = g x g⁻¹` is a smooth automorphism, and
 `Ad(g) = L(c_g) : L(G) → L(G)` is a Lie algebra automorphism; `Ad(g₁ g₂) = Ad(g₁) Ad(g₂)` by the
-functoriality of `L` ([GN26, Definition 5.2.4]). If `G` is connected, the kernel of `Ad` is the
-center of `G` ([GN26, Corollary 5.5.8]).
+functoriality of `L` ([Bel06, Definition 2.8, Remark 2.9]; see also [GN26, Definition 5.2.4]).
+If `G` is connected, the kernel of `Ad` is the center of `G` ([GN26, Corollary 5.5.8]).
 
 ## Main definitions
 
@@ -24,15 +24,18 @@ center of `G` ([GN26, Corollary 5.5.8]).
 
 ## Main results
 
-* `MBLieGroup.Ad_one`, `MBLieGroup.Ad_mul`: `Ad` is a representation ([GN26, Definition 5.2.4]).
+* `MBLieGroup.Ad_one`, `MBLieGroup.Ad_mul`: `Ad` is a representation ([Bel06, Definition 2.8];
+  [Upm85, Example 6.25] (Banach, analytic); see also [GN26, Definition 5.2.4]).
 * `MBLieGroup.Ad_eq_id_iff`: **for connected `G`, `Ad(g) = id` iff `g` is central**
   ([GN26, Corollary 5.5.8]).
 * `MBLieGroup.dMB_Ad`: **`L(Ad) = ad`**: the derivative of `g ↦ Ad(g) y` at the identity in
-  the direction `x` is `[x, y]` ([GN26, Proposition 5.2.5]).
+  the direction `x` is `[x, y]` ([Bel06, Definition 2.10, Theorem 2.12], where this defines the
+  bracket; [Upm85, Example 6.25] (Banach, analytic); see also [GN26, Proposition 5.2.5]).
 * `MBLieGroup.comm_iff_lie_eq_zero`: **a connected Lie group is abelian iff its Lie algebra is
   abelian** ([GN26, Proposition 5.5.9]).
 * `UnitGroup.Ad_apply`: for the unit group of a continuous inverse algebra, `Ad(g) x = g x g⁻¹`
-  ([GN26, Example 5.2.6(a)]).
+  ([Bel06, Example 2.21]; [Upm85, Example 6.27] (Banach, analytic); see also
+  [GN26, Example 5.2.6(a)]).
 
 ## Implementation notes
 
@@ -50,6 +53,8 @@ central by Corollary 5.5.8.
 
 ## References
 
+* [D. Beltiță, *Smooth Homogeneous Structures in Operator Theory*][Bel06]
+* [H. Upmeier, *Symmetric Banach Manifolds and Jordan C\*-Algebras*][Upm85]
 * [H. Glöckner, K.-H. Neeb, *Infinite-Dimensional Lie Groups*][GN26]
 -/
 
@@ -90,7 +95,8 @@ variable (E) in
 theorem isHom_conjHom (g : G) : IsHom E E (conjHom g) := smoothMBM_conj g
 
 variable (E) in
-/-- **The adjoint representation** `Ad(g) = L(c_g)` ([GN26, Definition 5.2.4]). -/
+/-- **The adjoint representation** `Ad(g) = L(c_g)` ([Bel06, Remark 2.9];
+[Upm85, Corollary 6.26] (Banach, analytic); see also [GN26, Definition 5.2.4]). -/
 def Ad (g : G) : LieAlg E G →ₗ⁅ℝ⁆ LieAlg E G := (isHom_conjHom E g).lieHom
 
 theorem Ad_one : Ad E (1 : G) = LieHom.id := by
@@ -257,8 +263,10 @@ theorem Ad_eq_dMB_conj {z : E} (hz : z ∈ (chartAt E (1 : G)).target)
       chartAt E (1 : G) ((chartAt E (1 : G)).symm z)⁻¹)
   rw [e1, chart_mul_eq hw1 hz']
 
-/-- **The derived representation of `Ad` is `ad`** ([GN26, Proposition 5.2.5]): the derivative of
-`g ↦ Ad(g) y` at the identity in the direction `x` is `[x, y]`. -/
+/-- **The derived representation of `Ad` is `ad`** ([Bel06, Definition 2.10, Theorem 2.12], where
+this defines the bracket; [Upm85, Example 6.25] (Banach, analytic); see also
+[GN26, Proposition 5.2.5]): the derivative of `g ↦ Ad(g) y` at the identity in the direction `x`
+is `[x, y]`. -/
 theorem dMB_Ad (x y : LieAlg E G) :
     dMB (fun z : E ↦ LieAlg.toModel (Ad E ((chartAt E (1 : G)).symm z) y))
       (chartAt E (1 : G) 1, LieAlg.toModel x) = LieAlg.toModel ⁅x, y⁆ := by
@@ -537,7 +545,8 @@ def mulLeftRight (a b : A) : A →L[ℝ] A where
   map_smul' c z := by simp [mul_smul_comm, smul_mul_assoc]
   cont := (continuous_const.mul continuous_id).mul continuous_const
 
-/-- **The adjoint representation of `A^×` is conjugation** ([GN26, Example 5.2.6(a)]):
+/-- **The adjoint representation of `A^×` is conjugation** ([Bel06, Example 2.21];
+[Upm85, Example 6.27] (Banach, analytic); see also [GN26, Example 5.2.6(a)]):
 `Ad(g) x = g x g⁻¹`. -/
 theorem Ad_apply (g : UnitGroup A) (x : MBLieGroup.LieAlg A (UnitGroup A)) :
     MBLieGroup.LieAlg.toModel (MBLieGroup.Ad A g x) =

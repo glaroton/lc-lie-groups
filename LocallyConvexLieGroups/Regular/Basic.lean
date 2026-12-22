@@ -12,8 +12,9 @@ public import LocallyConvexLieGroups.LieAlgebra.AdjointAction
 # Logarithmic derivatives and their uniqueness
 
 For a curve `γ : ℝ → G` in a Lie group, the (left) logarithmic derivative
-`δ(γ)(t) = γ(t)⁻¹ γ̇(t) ∈ 𝔤` ([GN26, §5.5, §6.1]) is read in the chart `φ` at the identity, without
-tangent bundles: `δ(γ)(t) = x` means that `s ↦ φ(γ(t)⁻¹ γ(s))` has derivative `x` at `s = t`.
+`δ(γ)(t) = γ(t)⁻¹ γ̇(t) ∈ 𝔤` ([Bel06, Definition 2.23]; see also [GN26, §5.5, §6.1]) is read in
+the chart `φ` at the identity, without tangent bundles: `δ(γ)(t) = x` means that
+`s ↦ φ(γ(t)⁻¹ γ(s))` has derivative `x` at `s = t`.
 
 ## Main definitions
 
@@ -24,8 +25,9 @@ tangent bundles: `δ(γ)(t) = x` means that `s ↦ φ(γ(t)⁻¹ γ(s))` has der
 * `MBLieGroup.HasLogDerivAt.mul_inv`: if `δ(γ₁)(t) = δ(γ₂)(t)`, then `γ₂ γ₁⁻¹` has vanishing
   logarithmic derivative at `t`.
 * `MBLieGroup.eq_of_hasLogDerivAt_zero`: a curve with vanishing logarithmic derivative is constant.
-* `MBLieGroup.eq_of_hasLogDerivAt`: **the Uniqueness Lemma** ([GN26, Lemma 5.5.4]): two curves with
-  the same logarithmic derivative and the same initial value are equal.
+* `MBLieGroup.eq_of_hasLogDerivAt`: **the Uniqueness Lemma** ([Bel06, Lemma 2.25]; see also
+  [GN26, Lemma 5.5.4]): two curves with the same logarithmic derivative and the same initial
+  value are equal.
 
 ## Implementation notes
 
@@ -36,6 +38,7 @@ derivative of `w ↦ K(w, w)` along the diagonal.
 
 ## References
 
+* [D. Beltiță, *Smooth Homogeneous Structures in Operator Theory*][Bel06]
 * [H. Glöckner, K.-H. Neeb, *Infinite-Dimensional Lie Groups*][GN26]
 -/
 
@@ -236,8 +239,8 @@ theorem eq_of_hasLogDerivAt_zero {P : ℝ → G} (hP : ∀ t, HasLogDerivAt E P 
   rw [inv_mul_cancel] at h
   exact (inv_mul_eq_one.1 h).symm
 
-/-- **The Uniqueness Lemma** ([GN26, Lemma 5.5.4]): two curves with the same logarithmic
-derivative that agree at one point are equal. -/
+/-- **The Uniqueness Lemma** ([Bel06, Lemma 2.25]; see also [GN26, Lemma 5.5.4]): two curves
+with the same logarithmic derivative that agree at one point are equal. -/
 theorem eq_of_hasLogDerivAt {γ₁ γ₂ : ℝ → G} {ξ : ℝ → E} (h₁ : ∀ t, HasLogDerivAt E γ₁ (ξ t) t)
     (h₂ : ∀ t, HasLogDerivAt E γ₂ (ξ t) t) {t₀ : ℝ} (h₀ : γ₁ t₀ = γ₂ t₀) : γ₁ = γ₂ := by
   funext s

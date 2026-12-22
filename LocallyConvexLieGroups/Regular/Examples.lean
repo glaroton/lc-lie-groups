@@ -15,8 +15,9 @@ public import LocallyConvexLieGroups.CircleCover.Regular
 
 `C⁰`-regularity implies `C^k`-regularity for all `k` and regularity in the sense of Milnor
 ([GN26, Remark 6.1.2(c)]), so the `C⁰`-regular examples are regular: vector groups of sequentially
-complete spaces ([GN26, Proposition 6.1.3]), Banach–Lie groups ([GN26, Theorem 6.3.4]), unit
-groups of Banach algebras, and the universal cover of `Diff⁺(S¹)`.
+complete spaces ([GN26, Proposition 6.1.3]), Banach–Lie groups ([GN26, Theorem 6.3.4]; their
+regularity is stated in [Bel06, Remark 2.29]), unit groups of Banach algebras, and the universal
+cover of `Diff⁺(S¹)`.
 
 ## Main results
 
@@ -25,6 +26,7 @@ groups of Banach algebras, and the universal cover of `Diff⁺(S¹)`.
 
 ## References
 
+* [D. Beltiță, *Smooth Homogeneous Structures in Operator Theory*][Bel06]
 * [H. Glöckner, K.-H. Neeb, *Infinite-Dimensional Lie Groups*][GN26]
 -/
 
@@ -42,7 +44,8 @@ theorem VectorGroup.isRegular {E : Type u} [AddCommGroup E] [Module ℝ E] [Topo
     [SeqComplete E] : MBLieGroup.IsRegular E (Multiplicative E) :=
   VectorGroup.isC0Regular.isRegular
 
-/-- **Banach–Lie groups are regular** ([GN26, Theorem 6.3.4]). -/
+/-- **Banach–Lie groups are regular** ([GN26, Theorem 6.3.4]; stated in
+[Bel06, Remark 2.29]). -/
 theorem MBLieGroup.isRegular_of_completeSpace {E : Type u} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [CompleteSpace E] {G : Type*} [Group G] [TopologicalSpace G]
     [ChartedSpace E G] [MBLieGroup E G] : MBLieGroup.IsRegular E G :=
