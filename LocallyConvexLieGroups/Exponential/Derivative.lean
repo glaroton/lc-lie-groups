@@ -53,7 +53,7 @@ derivatives ([GN26, Lemma 5.5.3]), `MBLieGroup.hasDirDerivAt_chart_conj_mul` in
 ## References
 
 * [H. Glöckner, K.-H. Neeb, *Infinite-Dimensional Lie Groups*][GN26]
-* [G. Larotonda, *The metric geometry of infinite dimensional Lie groups and their homogeneous
+* [G. Larotonda, *Metric geometry of infinite-dimensional Lie groups and their homogeneous
   spaces*][Lar19]
 -/
 

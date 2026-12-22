@@ -45,7 +45,7 @@ The Lie algebra `L(G)` is the model space `E` read in the chart at the identity
 
 ## References
 
-* [G. Larotonda, *The metric geometry of infinite dimensional Lie groups and their homogeneous
+* [G. Larotonda, *Metric geometry of infinite-dimensional Lie groups and their homogeneous
   spaces*][Lar19]
 -/
 

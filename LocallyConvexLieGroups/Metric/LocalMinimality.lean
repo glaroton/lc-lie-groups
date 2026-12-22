@@ -56,7 +56,7 @@ on the inverses of `e^{-w} exp_{*w}` on the smaller balls. We therefore add the 
 
 ## References
 
-* [G. Larotonda, *The metric geometry of infinite dimensional Lie groups and their homogeneous
+* [G. Larotonda, *Metric geometry of infinite-dimensional Lie groups and their homogeneous
   spaces*][Lar19]
 -/
 

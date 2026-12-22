@@ -44,7 +44,7 @@ In the proof of the second bound in [Lar19], `R(e^{-s w})` should read `R(e^{s w
 
 ## References
 
-* [G. Larotonda, *The metric geometry of infinite dimensional Lie groups and their homogeneous
+* [G. Larotonda, *Metric geometry of infinite-dimensional Lie groups and their homogeneous
   spaces*][Lar19]
 * [H. Glöckner, K.-H. Neeb, *Infinite-Dimensional Lie Groups*][GN26]
 -/

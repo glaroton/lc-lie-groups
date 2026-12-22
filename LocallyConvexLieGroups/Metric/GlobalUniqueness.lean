@@ -36,7 +36,7 @@ fails (`max(t, 0)` on `ℝ`), so the global theorem assumes that the length is p
 
 ## References
 
-* [G. Larotonda, *The metric geometry of infinite dimensional Lie groups and their homogeneous
+* [G. Larotonda, *Metric geometry of infinite-dimensional Lie groups and their homogeneous
   spaces*][Lar19]
 -/
 

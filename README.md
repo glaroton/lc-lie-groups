@@ -533,10 +533,13 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   [GN26, Lemma 6.1.7], then the Uniqueness Lemma).
 * `MBLieGroup.IsExpBall.eq_exp_smul_of_short` (`Metric/Uniqueness.lean`): **uniqueness of
   segments** for strictly convex seminorms [Lar19, Theorem 4.15], local form: a short `C¹` path
-  from `1` of length `< R` is a reparametrization of `t ↦ e^{t z}`. Also
-  `d(1, e^z) = |z|` for `|z| ≤ R` [Lar19, Corollary 4.12], **the EMD property**
-  `d(e^v, e^w) ≤ |w − v|` with equality for commuting `v, w` [Lar19, Theorem 4.17(1)], and the
-  BCH contraction `|log(e^v e^w)| ≤ |v + w|` [Lar19, Corollary 4.19].
+  from `1` of length `L` with `0 < L < R` is a reparametrization of `t ↦ e^{t z}` (positive
+  length is needed: for the asymmetric seminorm `max(t, 0)` on `ℝ` the path `t ↦ -t` has length
+  zero). Also `d(1, e^z) = |z|` for `|z| ≤ R` [Lar19, Corollary 4.12], **the EMD property**
+  `d(e^v, e^w) ≤ |w − v|`, with equality when `[v, w] = 0` and `|w − v| ≤ R`
+  [Lar19, Theorem 4.17(1)] (the bound is needed: on the circle, `v = 0` and `w = 2π` commute and
+  `e^v = e^w`), and the BCH contraction `|log(e^v e^w)| ≤ |v + w|` when `e^v e^w ∈ V_R`
+  [Lar19, Corollary 4.19].
 * `MBLieGroup.IsExpBall.exists_eq_exp_smul_of_short` (`Metric/GlobalUniqueness.lean`): the
   **global form** of [Lar19, Theorem 4.15]: a short `C¹` path of any positive length is a
   reparametrization of a segment, by real induction along the path instead of gluing at the
@@ -651,9 +654,15 @@ from source on the first `lake build`.
 
 * [GN26] H. Glöckner, K.-H. Neeb, *Infinite-Dimensional Lie Groups*, book manuscript,
   [arXiv:2602.12362](https://arxiv.org/abs/2602.12362) (2026).
-* [Lar19] G. Larotonda, The metric geometry of infinite dimensional Lie groups and their
-  homogeneous spaces, Forum Math. 31 (2019), 1567–1605.
-* [Nee06] K.-H. Neeb, Towards a Lie theory of locally convex groups, Jpn. J. Math. 1 (2006),
+* [KM97] A. Kriegl, P. W. Michor, *The Convenient Setting of Global Analysis*, Math. Surveys
+  Monogr. 53, Amer. Math. Soc., 1997.
+* [Lar19] G. Larotonda, *Metric geometry of infinite-dimensional Lie groups and their
+  homogeneous spaces*, Forum Math. 31 (2019), no. 6, 1567–1605,
+  [doi:10.1515/forum-2019-0127](https://doi.org/10.1515/forum-2019-0127).
+* [Lar26] G. Larotonda, *Estructuras geométricas para las variedades de Banach*, 2nd ed.,
+  unpublished book manuscript, version 3 of 15 August 2026,
+  [PDF at the author's page](https://mate.dm.uba.ar/~glaroton/Estructuras_v3.pdf).
+* [Nee06] K.-H. Neeb, *Towards a Lie theory of locally convex groups*, Jpn. J. Math. 1 (2006),
   291–468.
 
 ## License

@@ -52,7 +52,7 @@ The global part of [Lar19, Theorem 4.15] (a short path of any length is a segmen
 
 ## References
 
-* [G. Larotonda, *The metric geometry of infinite dimensional Lie groups and their homogeneous
+* [G. Larotonda, *Metric geometry of infinite-dimensional Lie groups and their homogeneous
   spaces*][Lar19]
 * [H. Glöckner, K.-H. Neeb, *Infinite-dimensional Lie groups*][GN26]
 -/

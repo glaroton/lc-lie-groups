@@ -36,7 +36,7 @@ Lemma 4.21 (the same characterization in a semi-normed space) and Corollary 4.23
 
 ## References
 
-* [G. Larotonda, *The metric geometry of infinite dimensional Lie groups and their homogeneous
+* [G. Larotonda, *Metric geometry of infinite-dimensional Lie groups and their homogeneous
   spaces*][Lar19]
 -/
 

@@ -42,7 +42,7 @@ Lemma 4.27(2) (`K_μ` is an embedded locally exponential Lie subgroup) is in
 
 ## References
 
-* [G. Larotonda, *The metric geometry of infinite dimensional Lie groups and their homogeneous
+* [G. Larotonda, *Metric geometry of infinite-dimensional Lie groups and their homogeneous
   spaces*][Lar19]
 -/
 

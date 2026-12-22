@@ -43,7 +43,7 @@ For a C⋆-algebra `A` (for instance `B(H)`):
 
 ## References
 
-* [Lar19] G. Larotonda, *The metric geometry of infinite dimensional Lie groups and their
+* [Lar19] G. Larotonda, *Metric geometry of infinite-dimensional Lie groups and their
   homogeneous spaces*, Forum Math. 31 (2019).
 -/
 

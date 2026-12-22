@@ -30,13 +30,15 @@ Since `‖ad z‖ ≤ 2 ‖z‖`, the differential of the exponential is inverti
 radius `π`; this is how it is shown in [Lar26], with the holomorphic functional calculus. Here
 the series of `T / (e^T - 1)` takes the place of the functional calculus and gives an explicit
 bound. In particular it applies to the unitary group of a Hilbert space
-(`‖w‖ < π`, [Lar19, §4]), and it gives the hypothesis `hbd` of
-`MBLieGroup.IsExp.isExpBall_of_norm_le` for every invariant norm on a Banach–Lie subgroup whose
-exponential is that of `A`.
+(`‖w‖ < π`, [Lar19, §4]). For an invariant norm `ν` on a Banach–Lie subgroup whose exponential
+is that of `A`, it gives the hypothesis `hbd` of `MBLieGroup.IsExp.isExpBall_of_norm_le` when
+`ν` is comparable with the norm of `A`: `‖y‖ ≤ c ν(y)`, and each `{ν ≤ r}` with `r < R` lies in a
+ball `{‖x‖ ≤ r'}` with `r' < π`. Without a comparison `hbd` can fail: on `ℓ^∞` with
+`ν(y) = supₙ |yₙ| / (n + 1)`, `δ(exp)_0` is the identity and `‖eₙ‖ = 1`, `ν(eₙ) = 1 / (n + 1)`.
 
 ## References
 
-* [G. Larotonda, *The metric geometry of infinite dimensional Lie groups and their homogeneous
+* [G. Larotonda, *Metric geometry of infinite-dimensional Lie groups and their homogeneous
   spaces*][Lar19]
 * [G. Larotonda, *Estructuras geométricas para las variedades de Banach*][Lar26]
 -/

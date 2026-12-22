@@ -59,7 +59,7 @@ brackets with `z` and lie in the ideal `N`.
 
 ## References
 
-* [G. Larotonda, *The metric geometry of infinite dimensional Lie groups and their homogeneous
+* [G. Larotonda, *Metric geometry of infinite-dimensional Lie groups and their homogeneous
   spaces*][Lar19]
 * [K.-H. Neeb, *Towards a Lie theory of locally convex groups*][Nee06]
 -/

@@ -34,7 +34,7 @@ follow from `δ(exp)_w = (1 - e^{-ad w}) / ad w`, whose spectrum stays away from
 
 ## References
 
-* [G. Larotonda, *The metric geometry of infinite dimensional Lie groups and their homogeneous
+* [G. Larotonda, *Metric geometry of infinite-dimensional Lie groups and their homogeneous
   spaces*][Lar19]
 -/
 

@@ -45,7 +45,7 @@ iff the seminorm is `Ad`-invariant ([Lar19, Remark 2.5 and Remark 3.7]).
 
 ## References
 
-* [G. Larotonda, *The metric geometry of infinite dimensional Lie groups and their homogeneous
+* [G. Larotonda, *Metric geometry of infinite-dimensional Lie groups and their homogeneous
   spaces*][Lar19]
 -/
 
