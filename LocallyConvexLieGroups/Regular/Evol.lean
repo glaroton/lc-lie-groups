@@ -42,8 +42,8 @@ particular regularity in the sense of Milnor ([GN26, Remark 6.1.2(c)]).
   theirs; the converse, by continuing solutions with one-parameter groups, is
   `MBLieGroup.isC0Semiregular_iff` and `MBLieGroup.isC0Regular_iff`
   (`LocallyConvexLieGroups.Regular.Interval`).
-* `C^k([0, 1], 𝔤)` for `k ≥ 1` is not yet available as a locally convex space (lc-analysis has
-  `C^k(U, F)` for open `U`), so only the case `k = 0`, the strongest, is formalized.
+* This file treats the case `k = 0`, the strongest. The conditions for `C^k` and smooth curves
+  are in `LocallyConvexLieGroups.Regular.Ck`.
 * The logarithmic derivative is read in the chart at the identity (`MBLieGroup.HasLogDerivAt`).
 
 ## References

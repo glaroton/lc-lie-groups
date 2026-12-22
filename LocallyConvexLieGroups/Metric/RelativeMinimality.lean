@@ -32,9 +32,9 @@ needed.
 
 ## Locally exponential groups
 
-`MBLieGroup.IsExpChart`: `exp` is a chart on a neighborhood `U` of `0` ([Lar19, Def. 4.29], with
-the lifting property of Remark 4.9 in place of `C¹` diffeomorphism). Unlike `IsExpBall`, `U` need
-not be a ball of `ν`.
+`MBLieGroup.IsExpChart`: `exp` is a chart on a set `U ∋ 0` ([Lar19, Def. 4.29], with the lifting
+property of Remark 4.9 in place of `C¹` diffeomorphism). Unlike `IsExpBall`, `U` need not be a
+ball of `ν`; it is not assumed open or balanced, as it is in [Lar19], only `exp(U)` is open.
 
 * **[Lar19, Theorem 4.30]** (`IsExpChart.le_length`): a `C¹` path from `1` that stays in
   `V = exp(U)` has length at least `|log γ(b)|`; so `e^Γ`, for `Γ` short from `0` to `z ∈ U`, is
@@ -300,9 +300,10 @@ end IsExpBall
 /-! ### Locally exponential groups -/
 
 variable (E) in
-/-- **`exp` is a chart on a neighborhood `U` of `0`** ([Lar19, Def. 4.29]): `exp` is injective on
+/-- **`exp` is a chart on a set `U ∋ 0`** ([Lar19, Def. 4.29]): `exp` is injective on
 `U` with inverse `log`, `V = exp(U)` is open, and `C¹` curves in `V` have `C¹` lifts `log ∘ γ`
-(the form of Remark 4.9). -/
+(the form of Remark 4.9). In [Lar19] `U` is a balanced open neighborhood of `0`; this is not
+assumed here, and the statements that need it say so. -/
 structure IsExpChart (exp : E → G) (log : G → E) (U : Set E) : Prop where
   zero_mem : (0 : E) ∈ U
   isOpen : IsOpen (exp '' U)

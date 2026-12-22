@@ -123,7 +123,7 @@ theorem continuous_integralLM : Continuous (integralLM (E := E)) := by
 def integralCLM : C(I, E) →L[ℝ] E := ⟨integralLM, continuous_integralLM⟩
 
 /-- **`(E, +)` is `C⁰`-regular** for `E` sequentially complete, with `evol(ξ) = ∫₀¹ ξ`
-([GN26, Proposition 6.1.3], case `k = 0`). -/
+(cf. [GN26, Proposition 6.1.3], stated there for `k ≥ 1` and Mackey complete `E`). -/
 theorem isC0Regular : MBLieGroup.IsC0Regular E (Multiplicative E) where
   semiregular ξ := ⟨_, isEvol_integral ξ⟩
   smooth := by

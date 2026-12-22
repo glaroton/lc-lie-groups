@@ -30,7 +30,7 @@ Let `ν` be an `Ad`-invariant Finsler seminorm on `𝔤 = L(G)` and `exp` an exp
   segment `t ↦ e^{(L(γ|[a, t]) / |z|) z}`. The hypothesis holds, for instance, when `z / |z|` is
   an exposed point of the unit ball.
 * **[Lar19, Remark 4.32]** (`IsExpChart.eq_bot_of_subset`, `IsExpChart.exists_noSmallSubgroups`):
-  if `exp` is a chart on a neighborhood `U` of `0` and `ν` is non-degenerate, a subgroup contained
+  if `exp` is a chart on a set `U ∋ 0` and `ν` is non-degenerate, a subgroup contained
   in `exp(W)`, with `W ⊆ U`, `2W ⊆ U` and `W ⊆ B_R`, is trivial.
 
 Lemma 4.27(2) (`K_μ` is an embedded locally exponential Lie subgroup) is in

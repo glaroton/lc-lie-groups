@@ -70,7 +70,8 @@ variable {E : Type u} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
 /-! ### Uniform metrics -/
 
 /-- **L-uniform Finsler metrics** ([Lar19, Def. 2.4]): `|g v|_{g h} ≤ L(g) |v|_h` for an upper
-semicontinuous `L` with `L(1) = 1`. -/
+semicontinuous `L` with `L(1) = 1`. Here `L` is real valued with no sign condition ([Lar19] takes
+`L ≥ 0`); the Lipschitz statements below assume `0 < L g`. -/
 structure IsLUniform (μ : FinslerMetric E G) (L : G → ℝ) : Prop where
   upperSemicontinuous : UpperSemicontinuous L
   map_one : L 1 = 1
@@ -78,7 +79,8 @@ structure IsLUniform (μ : FinslerMetric E G) (L : G → ℝ) : Prop where
     μ.toFun (tangentMap E E (fun k ↦ g * k) p) ≤ L g * μ.toFun p
 
 /-- **R-uniform Finsler metrics** ([Lar19, Def. 2.4]): `|v g|_{h g} ≤ R(g) |v|_h` for an upper
-semicontinuous `R` with `R(1) = 1`. -/
+semicontinuous `R` with `R(1) = 1`. As for `IsLUniform`, `R` is real valued and the Lipschitz
+statements assume `0 < R g`. -/
 structure IsRUniform (μ : FinslerMetric E G) (R : G → ℝ) : Prop where
   upperSemicontinuous : UpperSemicontinuous R
   map_one : R 1 = 1

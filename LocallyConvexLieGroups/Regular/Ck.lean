@@ -113,7 +113,9 @@ end SmoothCurve
 variable (E) (G : Type*) [Group G] [TopologicalSpace G] [ChartedSpace E G] [MBLieGroup E G]
 
 /-- **`C^k`-regular Lie groups** ([GN26, Definition 6.1.1]): every `ξ ∈ C^k([0, 1], 𝔤)` has an
-evolution, and `evol : C^k([0, 1], 𝔤) → G` is smooth. -/
+evolution, and `evol : C^k([0, 1], 𝔤) → G` is smooth. The evolution is solved on `ℝ` for the
+extension of `ξ` by constants, where [GN26] solves on `[0, 1]`; for `k = 0` the two are
+equivalent (`MBLieGroup.isC0Regular_iff`). -/
 structure IsCkRegular (k : ℕ) : Prop where
   semiregular : ∀ ξ : CkCurve E k, ∃ γ : ℝ → G, IsEvol E (extendCurve (CkCurve.toC0 ξ)) γ
   smooth : SmoothMBM (CkCurve E k) E fun ξ : CkCurve E k ↦ evol E G (CkCurve.toC0 ξ)

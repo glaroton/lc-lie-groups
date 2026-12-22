@@ -347,8 +347,8 @@ brackets (`localBracket_transition`, `localBracket_jacobi`) do the rest.
   derivative is locally constant.
 * `MBLieGroup.IsC0Regular`: **`C⁰`-regular Lie groups** [GN26, Definition 6.1.1, `k = 0`]: every
   `ξ ∈ C([0, 1], 𝔤)` has an evolution (solved on `ℝ` for the extension of `ξ` by constants), and
-  `evol : C([0, 1], 𝔤) → G` is smooth. Only `k = 0`, the strongest condition, is formalized:
-  `C^k([0, 1], 𝔤)` for `k ≥ 1` is not yet a locally convex space in lc-analysis.
+  `evol : C([0, 1], 𝔤) → G` is smooth. This is the case `k = 0`, the strongest condition; the
+  `C^k` and smooth cases are in `Regular/Ck.lean`.
 * `MBLieGroup.isC0Semiregular_iff`, `MBLieGroup.isC0Regular_iff` (`Regular/Interval.lean`):
   **these agree with the notions of [GN26, Definition 6.1.1]**, with solutions on `[0, 1]` and
   one-sided derivatives at the endpoints. A solution on `[0, 1]` extends to `ℝ` by the
