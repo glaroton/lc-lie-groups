@@ -28,6 +28,7 @@ whose multiplication and inversion are smooth in the sense of Michal–Bastiani
 * `MBLieGroup.smoothMBM_conj`: conjugation `x ↦ g x g⁻¹` is smooth.
 * `MBLieGroup.isTopologicalGroup`: a Lie group is a topological group ([GN26, Definition
   5.1.1(b)], the remark after it).
+* `MBLieGroup.t2Space`: a Lie group is Hausdorff; the class does not assume it.
 * `MBLieGroup.IsHom.id`, `MBLieGroup.IsHom.comp`: identities and composites of morphisms.
 
 ## Implementation notes
@@ -94,6 +95,16 @@ maps are continuous. -/
 theorem isTopologicalGroup : IsTopologicalGroup G where
   continuous_mul := continuousOn_univ.1 ((smoothMBM_mul (E := E) (G := G)) 0).1
   continuous_inv := continuousOn_univ.1 ((smoothMBM_inv (E := E) (G := G)) 0).1
+
+variable (E G) in
+include E in
+/-- **A Lie group is Hausdorff.** The class `MBLieGroup` does not assume it (in
+[GN26, Definition 3.1.3] manifolds are Hausdorff): `G` is `T₁` because the model space is, and a
+`T₁` topological group is Hausdorff. -/
+theorem t2Space : T2Space G :=
+  have := ChartedSpace.t1Space E G
+  have := isTopologicalGroup E G
+  inferInstance
 
 variable {F : Type u} [AddCommGroup F] [Module ℝ F] [TopologicalSpace F]
   [IsTopologicalAddGroup F] [ContinuousSMul ℝ F] [LocallyConvexSpace ℝ F] [T2Space F]

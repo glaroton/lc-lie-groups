@@ -41,6 +41,7 @@ maps, regularity, integration of Lie algebra homomorphisms) state it as a hypoth
 * `MBLieGroup.smoothMBM_mul_left`, `smoothMBM_mul_right`, `smoothMBM_conj`: left and right
   multiplications and conjugations are smooth.
 * `MBLieGroup.isTopologicalGroup`: a Lie group is a topological group.
+* `MBLieGroup.t2Space`: a Lie group is Hausdorff; the class does not assume it.
 * `MBLieGroup.IsHom`: morphisms of Lie groups, i.e. smooth homomorphisms
   ([Bel06, Definition 2.1]; see also [GN26, Definition 5.1.1(c)]); `IsHom.id`, `IsHom.comp`.
 

@@ -46,6 +46,21 @@ Throughout, $E$ and $F$ denote real Hausdorff locally convex spaces, not assumed
   topology.
 \end{proof}
 
+\begin{proposition}[Lie groups are Hausdorff]
+  \label{prop:lie-group-hausdorff}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.t2Space}
+  \leanok
+  \uses{prop:topological-group}
+  Every Lie group is Hausdorff. The Hausdorff property is not part of the definition of a
+  Lie group used here.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  The model space is Hausdorff, so points of $G$ are closed, and a $T_1$ topological group
+  is Hausdorff.
+\end{proof}
+
 \begin{definition}[Morphisms]
   \label{def:lie-hom}
   \lean{LocallyConvex.LieGroups.MBLieGroup.IsHom}

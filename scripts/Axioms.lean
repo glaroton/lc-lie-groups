@@ -12,6 +12,7 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms MBLieGroup.smoothMBM_mul_right
 #print axioms MBLieGroup.smoothMBM_conj
 #print axioms MBLieGroup.isTopologicalGroup
+#print axioms MBLieGroup.t2Space
 #print axioms MBLieGroup.IsHom.comp
 -- The group `Diff(K)` (`Diffeomorphism/Basic.lean`)
 #print axioms smooth_inv
