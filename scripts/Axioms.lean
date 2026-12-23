@@ -312,6 +312,18 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms MBLieGroup.isMinimalVector_of_length_eq
 #print axioms MBLieGroup.length_eq_of_subinterval
 #print axioms MBLieGroup.isMinimalVector_of_length_eq_iInf_dist
+-- Tangent vectors of `G ⧸ K` by lifting (`Metric/QuotientTangent.lean`)
+#print axioms MBLieGroup.isAdStable_of_hasTangentIn
+#print axioms MBLieGroup.sameTangent_equivalence
+#print axioms MBLieGroup.SameTangent.mul_left
+#print axioms MBLieGroup.SameTangent.quotSeminorm_eq
+#print axioms MBLieGroup.sameTangent_mul_curve
+#print axioms MBLieGroup.sameTangent_of_mk_eq
+#print axioms MBLieGroup.quotSeminorm_velocity_eq_of_mk_eq
+#print axioms MBLieGroup.length_quotSeminorm_eq_of_mk_eq
+#print axioms MBLieGroup.continuous_quotSeminorm_velocity
+#print axioms MBLieGroup.coDist_smul
+#print axioms MBLieGroup.pathDist_smul
 -- Equality cases, null elements, small subgroups (`Metric/Rigidity.lean`)
 #print axioms MBLieGroup.nullSubgroup
 #print axioms MBLieGroup.isClosed_nullSubgroup

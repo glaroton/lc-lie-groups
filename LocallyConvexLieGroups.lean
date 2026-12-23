@@ -61,6 +61,7 @@ public import LocallyConvexLieGroups.Metric.NullSubgroup
 public import LocallyConvexLieGroups.Metric.QuotientDist
 public import LocallyConvexLieGroups.Metric.QuotientLift
 public import LocallyConvexLieGroups.Metric.QuotientSeminorm
+public import LocallyConvexLieGroups.Metric.QuotientTangent
 public import LocallyConvexLieGroups.Metric.Rigidity
 public import LocallyConvexLieGroups.Metric.UnitGroupBound
 public import LocallyConvexLieGroups.Metric.UnitaryBall

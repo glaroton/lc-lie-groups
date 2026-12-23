@@ -627,6 +627,18 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   realizes the distance from `Γ(a)` to the coset `Γ(b) K` if and only if its projection is short
   in `M` and `Γ` is an isometric lift [Lar19, Theorem 3.29]; then its velocities are minimal
   vectors, and `Γ` is an isometric lift on every subinterval [Lar19, Remark 3.30].
+* `MBLieGroup.SameTangent`, `MBLieGroup.sameTangent_equivalence`,
+  `MBLieGroup.SameTangent.quotSeminorm_eq`, `MBLieGroup.sameTangent_of_mk_eq`,
+  `MBLieGroup.length_quotSeminorm_eq_of_mk_eq`, `MBLieGroup.pathDist_smul`
+  (`Metric/QuotientTangent.lean`): **tangent vectors of `G/K` by lifting**. In the left
+  trivialization, `(g, v)` and `(h, w)` define the same tangent vector if `u = g⁻¹ h ∈ K` and
+  `v - Ad(u) w ∈ 𝔨` [Lar19, Lemma 3.16]; this is an equivalence relation if `Ad(K) 𝔨 ⊆ 𝔨`
+  [Lar19, Remark 3.15], the quotient seminorm is well defined on its classes
+  [Lar19, Proposition 3.18(1)], two `C¹` lifts of a curve of `G/K` have velocities in the same
+  class, hence the same length in `M`, and the action of `G` on `M` is isometric
+  [Lar19, Proposition 3.18(3), Lemma 3.19(1), (3)]. The identities of [Lar19, Lemma 3.14] and
+  Lemma 3.19(2), which involve the tangent maps of `G → M`, need `M` as a manifold and are not
+  formalized.
 * `MBLieGroup.nullSubgroup`, `MBLieGroup.IsExpBall.dist_exp_exp_eq_iff`,
   `MBLieGroup.IsExpBall.eq_exp_of_short_of_exposed`, `MBLieGroup.IsExpChart.eq_bot_of_subset`
   (`Metric/Rigidity.lean`): the closed normal subgroup of null elements `K_μ = exp(N)`

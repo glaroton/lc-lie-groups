@@ -778,6 +778,53 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   functions agree.
 \end{proof}
 
+\begin{definition}[Tangent vectors of the quotient by lifting]
+  \label{def:same-tangent}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.IsAdStable,
+    LocallyConvex.LieGroups.MBLieGroup.HasTangentIn,
+    LocallyConvex.LieGroups.MBLieGroup.SameTangent}
+  \leanok
+  In the left trivialization, $(g, v)$ and $(h, w)$ in $G \times L(G)$ \emph{define the same
+  tangent vector} of $G/K$ if $u = g^{-1}h \in K$ and $v - \operatorname{Ad}_u w \in \mathfrak{k}$
+  \cite[Lemma~3.16]{Lar19}. The subspace $\mathfrak{k}$ is \emph{stable} if
+  $\operatorname{Ad}_k \mathfrak{k} \subseteq \mathfrak{k}$ for $k \in K$, and $K$ \emph{has tangent
+  in} $\mathfrak{k}$ if every $C^1$ curve of $G$ with values in $K$ has its logarithmic derivative
+  in $\mathfrak{k}$.
+\end{definition}
+
+\begin{proposition}[The quotient metric is well defined]
+  \label{prop:same-tangent}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.isAdStable_of_hasTangentIn,
+    LocallyConvex.LieGroups.MBLieGroup.sameTangent_equivalence,
+    LocallyConvex.LieGroups.MBLieGroup.SameTangent.mul_left,
+    LocallyConvex.LieGroups.MBLieGroup.SameTangent.quotSeminorm_eq,
+    LocallyConvex.LieGroups.MBLieGroup.sameTangent_mul_curve,
+    LocallyConvex.LieGroups.MBLieGroup.sameTangent_of_mk_eq,
+    LocallyConvex.LieGroups.MBLieGroup.quotSeminorm_velocity_eq_of_mk_eq,
+    LocallyConvex.LieGroups.MBLieGroup.length_quotSeminorm_eq_of_mk_eq,
+    LocallyConvex.LieGroups.MBLieGroup.continuous_quotSeminorm_velocity,
+    LocallyConvex.LieGroups.MBLieGroup.coDist_smul,
+    LocallyConvex.LieGroups.MBLieGroup.pathDist_smul}
+  \leanok
+  \uses{def:same-tangent, prop:ad-k-invariant}
+  If $\exp(\mathfrak{k}) \subseteq K$ and $K$ has tangent in $\mathfrak{k}$, then $\mathfrak{k}$ is
+  stable \cite[Remark~3.15]{Lar19}. If $\mathfrak{k}$ is stable, the relation of
+  Definition~\ref{def:same-tangent} is an equivalence relation, invariant under left
+  translations, and $q$ is constant on its classes \cite[Proposition~3.18(1)]{Lar19}. If moreover
+  $K$ has tangent in $\mathfrak{k}$, two $C^1$ lifts of the same curve of $G/K$ have velocities in
+  the same class, hence the same $q$-length. The speed $t \mapsto q(\Gamma^{-1}\dot\Gamma)$ is
+  continuous, and $G$ acts on $G/K$ by isometries of $d_M$
+  \cite[Proposition~3.18(3), Lemma~3.19(1), (3)]{Lar19}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  If $\Lambda = \Gamma u$ with $u = \Gamma^{-1}\Lambda \subseteq K$, the product rule gives
+  $\Lambda^{-1}\dot\Lambda = \operatorname{Ad}_{u^{-1}}(\Gamma^{-1}\dot\Gamma) + u^{-1}\dot u$, hence
+  $\Gamma^{-1}\dot\Gamma - \operatorname{Ad}_u(\Lambda^{-1}\dot\Lambda) = -\operatorname{Ad}_u(u^{-1}\dot u)
+  \in \mathfrak{k}$.
+\end{proof}
+
 \section{Equality cases, null elements and small subgroups}
 
 \begin{proposition}[Null elements]
