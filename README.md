@@ -650,6 +650,13 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   quotient map [Lar19, Lemma 3.19(2)], and its Finsler distance is the distance `d_M` of `G ⧸ K`
   defined by lifting; hence `d_μ(π g, π h) = inf_k d(g, h k)` [Lar19, Theorem 3.26(2)]. The
   existence of `μ` and the local lifting of curves are hypotheses.
+* `MBLieGroup.isHomogeneousProjection_mk`, `MBLieGroup.discreteQuotientField`,
+  `MBLieGroup.isQuotientField_mk`, `MBLieGroup.dist_discreteQuotient`
+  (`Metric/QuotientDiscrete.lean`): **the quotient by a discrete subgroup `Γ`** satisfies those
+  hypotheses. `C¹` curves of `G/Γ` lift locally, an `Ad(Γ)`-invariant seminorm defines the
+  quotient metric on `T(G/Γ)` through smooth local sections, and the Finsler distance of the
+  manifold `G/Γ` is `d(gΓ, hΓ) = inf_{γ ∈ Γ} d(g, h γ)` [Lar19, Theorem 3.26(2)]; `Γ` need not be
+  normal and no exponential map is assumed.
 * `MBLieGroup.nullSubgroup`, `MBLieGroup.IsExpBall.dist_exp_exp_eq_iff`,
   `MBLieGroup.IsExpBall.eq_exp_of_short_of_exposed`, `MBLieGroup.IsExpChart.eq_bot_of_subset`
   (`Metric/Rigidity.lean`): the closed normal subgroup of null elements `K_μ = exp(N)`

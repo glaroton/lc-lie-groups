@@ -335,6 +335,15 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms MBLieGroup.dist_eq_iInf_dist
 #print axioms MBLieGroup.isHomogeneousProjection_id
 #print axioms MBLieGroup.isQuotientField_id
+-- The quotient by a discrete subgroup (`Metric/QuotientDiscrete.lean`)
+#print axioms LocallyConvex.Manifolds.IsCkCurve.comp_contDiffMBOn
+#print axioms LocallyConvex.Manifolds.IsCkCurve.comp_of_mapsTo
+#print axioms LocallyConvex.LieGroups.tangentMap_comp_of_eventuallyEq
+#print axioms MBLieGroup.exists_lift_mk
+#print axioms MBLieGroup.isHomogeneousProjection_mk
+#print axioms MBLieGroup.discreteQuotientField
+#print axioms MBLieGroup.isQuotientField_mk
+#print axioms MBLieGroup.dist_discreteQuotient
 -- Equality cases, null elements, small subgroups (`Metric/Rigidity.lean`)
 #print axioms MBLieGroup.nullSubgroup
 #print axioms MBLieGroup.isClosed_nullSubgroup

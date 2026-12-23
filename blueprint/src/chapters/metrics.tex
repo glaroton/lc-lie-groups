@@ -869,6 +869,34 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   inequality of $d_M$; the lifts need not match.
 \end{proof}
 
+\begin{theorem}[The quotient by a discrete subgroup]
+  \label{thm:quotient-discrete}
+  \lean{LocallyConvex.Manifolds.IsCkCurve.comp_contDiffMBOn,
+    LocallyConvex.Manifolds.IsCkCurve.comp_of_mapsTo,
+    LocallyConvex.LieGroups.tangentMap_comp_of_eventuallyEq,
+    LocallyConvex.LieGroups.MBLieGroup.exists_lift_mk,
+    LocallyConvex.LieGroups.MBLieGroup.isHomogeneousProjection_mk,
+    LocallyConvex.LieGroups.MBLieGroup.discreteQuotientField,
+    LocallyConvex.LieGroups.MBLieGroup.isQuotientField_mk,
+    LocallyConvex.LieGroups.MBLieGroup.dist_discreteQuotient}
+  \leanok
+  \uses{thm:quotient-manifold}
+  Let $\Gamma$ be a discrete subgroup of $G$ and $\nu$ an $\operatorname{Ad}(\Gamma)$-invariant
+  seminorm. Then $G \to G/\Gamma$ is a homogeneous projection, the quotient metric exists on
+  $T(G/\Gamma)$, and its Finsler distance is
+  $d(g\Gamma, h\Gamma) = \inf_{\gamma \in \Gamma} d_\nu(g, h\gamma)$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  A local lift of a curve $\gamma$ near $t_0$ is $\sigma \circ \gamma \circ \rho$, with $\sigma$ a
+  smooth local section and $\rho$ a smooth map of $\mathbb{R}$ into a small interval that is the
+  identity near $t_0$. The metric at $y$ is $\nu$ of the left trivialization of
+  $\sigma_*$; since $\sigma \circ \pi$ is a right translation by an element of $\Gamma$ near
+  each point, it is the quotient metric. Then apply Theorem~\ref{thm:quotient-manifold} with
+  $\mathfrak{k} = 0$.
+\end{proof}
+
 \section{Equality cases, null elements and small subgroups}
 
 \begin{proposition}[Null elements]
