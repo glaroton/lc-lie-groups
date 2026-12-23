@@ -725,6 +725,59 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   Proposition~\ref{prop:pathdist-le} and Theorem~\ref{thm:almost-isometric-lifts}.
 \end{proof}
 
+\begin{proposition}[The quotient distance as a metric]
+  \label{prop:pathdist-metric}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.eq_of_pathDist_eq_zero,
+    LocallyConvex.LieGroups.MBLieGroup.dist_comm_of_isReversible,
+    LocallyConvex.LieGroups.MBLieGroup.pathPseudoEMetricSpace,
+    LocallyConvex.LieGroups.MBLieGroup.completeSpace_pathDist}
+  \leanok
+  \uses{thm:quotient-distances-equal, thm:quotient-complete}
+  Under the hypotheses of Theorem~\ref{thm:almost-isometric-lifts}: if
+  $\inf_{k \in K} d_\nu(g, hk) = 0$ only for $g \in hK$, then $d_M$ separates points; if $\nu$ is
+  reversible and $(G, d_\nu)$ is complete, then $(M, d_M)$ is complete
+  \cite[Theorem~3.26(3), (4)]{Lar19}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  Theorem~\ref{thm:quotient-distances-equal}, Proposition~\ref{prop:quotient-distance} and
+  Theorem~\ref{thm:quotient-complete}.
+\end{proof}
+
+\begin{definition}[Minimal vectors]
+  \label{def:minimal-vector}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.IsMinimalVector}
+  \leanok
+  \uses{def:quotient-seminorm}
+  A vector $v$ is \emph{minimal} if $\nu(v) = q(v) = \inf_{z \in \mathfrak{k}} \nu(v - z)$
+  \cite[Definition~3.27]{Lar19}.
+\end{definition}
+
+\begin{theorem}[Geodesics of the quotient]
+  \label{thm:quotient-geodesics}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.length_quotSeminorm_le,
+    LocallyConvex.LieGroups.MBLieGroup.length_eq_iInf_dist_iff,
+    LocallyConvex.LieGroups.MBLieGroup.isMinimalVector_of_length_eq,
+    LocallyConvex.LieGroups.MBLieGroup.length_eq_of_subinterval,
+    LocallyConvex.LieGroups.MBLieGroup.isMinimalVector_of_length_eq_iInf_dist}
+  \leanok
+  \uses{thm:quotient-distances-equal, def:minimal-vector}
+  Let $\Gamma : [a, b] \to G$ be a $C^1$ arc. Then
+  $L_\nu(\Gamma) = \inf_{k \in K} d_\nu(\Gamma(a), \Gamma(b)k)$ if and only if the projection of
+  $\Gamma$ is short in $M$ and $L_q(\Gamma) = L_\nu(\Gamma)$ \cite[Theorem~3.29]{Lar19}. In that
+  case $\Gamma^{-1}\dot\Gamma$ is a minimal vector at every $t \in [a, b]$, and
+  $L_q(\Gamma|_I) = L_\nu(\Gamma|_I)$ for every subinterval $I$ \cite[Remark~3.30]{Lar19}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Since $q \le \nu$ we have $d_M \le L_q(\Gamma) \le L_\nu(\Gamma)$, and by
+  Theorem~\ref{thm:quotient-distances-equal} the infimum is $d_M$. If the integrals of the
+  continuous functions $q(\Gamma^{-1}\dot\Gamma) \le \nu(\Gamma^{-1}\dot\Gamma)$ agree, the
+  functions agree.
+\end{proof}
+
 \section{Equality cases, null elements and small subgroups}
 
 \begin{proposition}[Null elements]

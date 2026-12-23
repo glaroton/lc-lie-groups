@@ -617,6 +617,16 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   [Lar19, Theorem 3.26(1), (2)], for a group with an exponential map and `exp(𝔨) ⊆ K`. A lift is
   corrected arc by arc with one-parameter groups `exp(-t z)`, `z ∈ 𝔨`; the mismatch at the
   junctions lies in `K` and is absorbed by the right invariance. Regularity of `K` is not used.
+* `MBLieGroup.eq_of_pathDist_eq_zero`, `MBLieGroup.completeSpace_pathDist`
+  (`Metric/QuotientLift.lean`): `d_M` separates points if the cosets of `K` are closed for the
+  distance of `G`, and `(M, d_M)` is complete if `G` is, for a reversible seminorm
+  [Lar19, Theorem 3.26(3), (4)].
+* `MBLieGroup.IsMinimalVector`, `MBLieGroup.length_eq_iInf_dist_iff`,
+  `MBLieGroup.isMinimalVector_of_length_eq`, `MBLieGroup.length_eq_of_subinterval`
+  (`Metric/QuotientLift.lean`): **geodesics of `G/K`** [Lar19, §3.5]. A `C¹` arc `Γ` of `G`
+  realizes the distance from `Γ(a)` to the coset `Γ(b) K` if and only if its projection is short
+  in `M` and `Γ` is an isometric lift [Lar19, Theorem 3.29]; then its velocities are minimal
+  vectors, and `Γ` is an isometric lift on every subinterval [Lar19, Remark 3.30].
 * `MBLieGroup.nullSubgroup`, `MBLieGroup.IsExpBall.dist_exp_exp_eq_iff`,
   `MBLieGroup.IsExpBall.eq_exp_of_short_of_exposed`, `MBLieGroup.IsExpChart.eq_bot_of_subset`
   (`Metric/Rigidity.lean`): the closed normal subgroup of null elements `K_μ = exp(N)`

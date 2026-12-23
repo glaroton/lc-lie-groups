@@ -25,6 +25,26 @@ seminorm `q(v) = inf {ν(v - z) : z ∈ 𝔨}`; see `LocallyConvexLieGroups.Metr
   some `k ∈ K`.
 * `MBLieGroup.pathDist_eq_coDist`: **[Lar19, Theorem 3.26(1), (2)]**: `d_M = ḋ`, that is,
   `d_M(gK, hK) = inf_k d_ν(g, h k)`.
+* `MBLieGroup.eq_of_pathDist_eq_zero`, `MBLieGroup.completeSpace_pathDist`:
+  **[Lar19, Theorem 3.26(3), (4)]**: `d_M` separates points if the cosets of `K` are closed for
+  `d_ν`, and `(M, d_M)` is complete if `(G, d_ν)` is, for a reversible `ν`.
+* `MBLieGroup.IsMinimalVector`: **[Lar19, Definition 3.27]**, minimal vectors.
+* `MBLieGroup.length_eq_iInf_dist_iff`: **[Lar19, Theorem 3.29]**: a `C¹` arc `Γ` of `G`
+  realizes the distance to the coset of its endpoint if and only if its projection is short in
+  `M` and `Γ` is an isometric lift.
+* `MBLieGroup.isMinimalVector_of_length_eq`, `MBLieGroup.length_eq_of_subinterval`:
+  **[Lar19, Remark 3.30]**.
+
+## Infinite-dimensional and asymmetric subtleties
+
+* In [Lar19, Theorem 3.26(3)] the hypothesis is that `d_ν` is a metric. What the proof uses is
+  that `inf_k d_ν(g, h k) = 0` forces `g ∈ h K` ([Lar19, Remark 3.10]), which is the hypothesis
+  here: `K` closed in the manifold topology does not give it, since the topology of `d_ν` may be
+  strictly coarser.
+* Completeness is stated for reversible `ν` only: for an asymmetric distance there are several
+  notions of Cauchy sequence, and [Lar19, Theorem 3.12] is formalized in the symmetric case.
+* [Lar19, Theorem 3.29] is stated for a single `C¹` arc, not for a chain of arcs.
+* [Lar19, Theorem 3.26(5)] needs the manifold structure of `M` and is not in this file.
 
 ## Implementation notes
 
@@ -238,5 +258,140 @@ theorem pathDist_mk (hexp : IsExp E exp) (hν : IsAdInvariantOn K ν)
     pathDist ν 𝔨 K (g : G ⧸ K) (h : G ⧸ K) = ⨅ k : K, (leftFinsler ν).dist g (h * k) := by
   rw [pathDist_eq_coDist hexp hν hK]
   exact hν.isRightInvariantDist.quotDist_mk_eq_iInf_right g h
+
+/-! ### The quotient distance as a metric ([Lar19, Theorem 3.26(3), (4)]) -/
+
+/-- **[Lar19, Theorem 3.26(3)]**: if the cosets of `K` are closed for the distance of `ν`, in the
+sense that `inf_k d_ν(g, h k) = 0` only for `g ∈ h K`, then `d_M` separates points. -/
+theorem eq_of_pathDist_eq_zero (hexp : IsExp E exp) (hν : IsAdInvariantOn K ν)
+    (hK : ∀ z ∈ 𝔨, exp z ∈ K)
+    (hclosed : ∀ g h : G, ⨅ k : K, (leftFinsler ν).dist g (h * k) = 0 → h⁻¹ * g ∈ K)
+    {x y : G ⧸ K} (hxy : pathDist ν 𝔨 K x y = 0) : x = y := by
+  rw [pathDist_eq_coDist hexp hν hK] at hxy
+  exact hν.isRightInvariantDist.eq_of_quotDist_eq_zero hclosed hxy
+
+/-- The distance of a reversible seminorm is symmetric. -/
+theorem dist_comm_of_isReversible (hrev : ν.IsReversible) (g h : G) :
+    (leftFinsler ν).dist g h = (leftFinsler ν).dist h g :=
+  (leftFinsler (G := G) ν).toFinslerLengthStructure.dist_comm
+    ((leftFinsler_isReversible_iff (G := G) (ν := ν)).mpr hrev) g h
+
+/-- The extended pseudo-metric structure on `M = G ⧸ K` defined by `d_M`, for a reversible
+`ν`. -/
+@[reducible] noncomputable def pathPseudoEMetricSpace (hexp : IsExp E exp)
+    (hν : IsAdInvariantOn K ν) (hK : ∀ z ∈ 𝔨, exp z ∈ K) (hrev : ν.IsReversible) :
+    PseudoEMetricSpace (G ⧸ K) where
+  edist := pathDist ν 𝔨 K
+  edist_self x := by
+    rw [pathDist_eq_coDist hexp hν hK]; exact hν.isRightInvariantDist.quotDist_self x
+  edist_comm x y := by
+    rw [pathDist_eq_coDist hexp hν hK, pathDist_eq_coDist hexp hν hK]
+    exact hν.isRightInvariantDist.quotDist_comm (dist_comm_of_isReversible hrev) x y
+  edist_triangle x y z := by
+    rw [pathDist_eq_coDist hexp hν hK, pathDist_eq_coDist hexp hν hK,
+      pathDist_eq_coDist hexp hν hK]
+    exact hν.isRightInvariantDist.quotDist_triangle x y z
+
+/-- **[Lar19, Theorem 3.26(4)]**, for a reversible `ν`: if `G` is complete for the distance of
+`ν`, then `M = G ⧸ K` is complete for `d_M`. -/
+theorem completeSpace_pathDist (hexp : IsExp E exp) (hν : IsAdInvariantOn K ν)
+    (hK : ∀ z ∈ 𝔨, exp z ∈ K) (hrev : ν.IsReversible)
+    (hG : @CompleteSpace G (hν.isRightInvariantDist.pseudoEMetricSpace
+      (dist_comm_of_isReversible hrev)).toUniformSpace) :
+    @CompleteSpace (G ⧸ K) (pathPseudoEMetricSpace (𝔨 := 𝔨) hexp hν hK hrev).toUniformSpace := by
+  have e : pathPseudoEMetricSpace (𝔨 := 𝔨) hexp hν hK hrev =
+      hν.isRightInvariantDist.pseudoEMetricSpaceQuotient (dist_comm_of_isReversible hrev) :=
+    PseudoEMetricSpace.ext (congrArg EDist.mk
+      (funext₂ fun x y ↦ pathDist_eq_coDist hexp hν hK x y))
+  rw [e]
+  exact hν.isRightInvariantDist.completeSpace_quotient (dist_comm_of_isReversible hrev) hG
+
+/-! ### Geodesics ([Lar19, §3.5]) -/
+
+/-- **[Lar19, Definition 3.27]**: `v` is a **minimal vector** if `ν(v) = inf {ν(v - z) : z ∈ 𝔨}`,
+that is, if `v` is an isometric lift of its class in `L(G) / 𝔨`. Minimal vectors need not exist
+in a given class, and need not be unique ([Lar19, Remark 3.28]). -/
+def IsMinimalVector (ν : FinslerSeminorm E) (𝔨 : Submodule ℝ E) (v : E) : Prop :=
+  ν v = quotSeminorm ν 𝔨 v
+
+/-- **[Lar19, (3.3)]**: the length in `M` of the projection of a curve is at most its length. -/
+theorem length_quotSeminorm_le {γ : ℝ → G} (hγ : IsCkCurve E 1 γ) {a b : ℝ} (hab : a ≤ b) :
+    (leftFinsler (quotSeminorm ν 𝔨)).length γ a b ≤ (leftFinsler ν).length γ a b := by
+  rw [length_eq_integral _ hγ (fun r ↦ hasLogDerivAt_leftTriv_velocity hγ r),
+    length_eq_integral ν hγ (fun r ↦ hasLogDerivAt_leftTriv_velocity hγ r)]
+  exact intervalIntegral.integral_mono_on hab
+    (((quotSeminorm ν 𝔨).continuous.comp (continuous_leftTriv_velocity hγ)).intervalIntegrable
+      _ _)
+    ((ν.continuous.comp (continuous_leftTriv_velocity hγ)).intervalIntegrable _ _)
+    fun r _ ↦ quotSeminorm_le _
+
+/-- **[Lar19, Theorem 3.29]**: for a `C¹` arc `Γ` of `G` from `g` to `h`, the following are
+equivalent: (1) the length of `Γ` is the distance from `g` to the coset `h K`; (2) the projection
+of `Γ` is short in `M = G ⧸ K`, and `Γ` is an isometric lift of it. -/
+theorem length_eq_iInf_dist_iff (hexp : IsExp E exp) (hν : IsAdInvariantOn K ν)
+    (hK : ∀ z ∈ 𝔨, exp z ∈ K) {γ : ℝ → G} (hγ : IsCkCurve E 1 γ) {a b : ℝ} (hab : a ≤ b) :
+    ENNReal.ofReal ((leftFinsler ν).length γ a b) =
+        ⨅ k : K, (leftFinsler ν).dist (γ a) (γ b * k) ↔
+      ENNReal.ofReal ((leftFinsler (quotSeminorm ν 𝔨)).length γ a b) =
+          pathDist ν 𝔨 K (γ a : G ⧸ K) (γ b : G ⧸ K) ∧
+        (leftFinsler (quotSeminorm ν 𝔨)).length γ a b = (leftFinsler ν).length γ a b := by
+  rw [← pathDist_mk (𝔨 := 𝔨) hexp hν hK (γ a) (γ b)]
+  have h1 := length_quotSeminorm_le (ν := ν) (𝔨 := 𝔨) hγ hab
+  have h2 : pathDist ν 𝔨 K (γ a : G ⧸ K) (γ b : G ⧸ K) ≤
+      ENNReal.ofReal ((leftFinsler (quotSeminorm ν 𝔨)).length γ a b) := by
+    rw [pathDist, quotDist_mk]
+    refine iInf_le_of_le 1 (iInf_le_of_le 1 ?_)
+    simpa using FinslerLengthStructure.dist_le
+      (leftFinsler (G := G) (quotSeminorm ν 𝔨)).toFinslerLengthStructure hγ hab
+  constructor
+  · intro h
+    have h4 : (leftFinsler ν).length γ a b ≤ (leftFinsler (quotSeminorm ν 𝔨)).length γ a b :=
+      (ENNReal.ofReal_le_ofReal_iff
+        ((leftFinsler (G := G) (quotSeminorm ν 𝔨)).toFinslerLengthStructure.length_nonneg
+          γ hab)).1 (h.trans_le h2)
+    have e := le_antisymm h1 h4
+    exact ⟨by rw [e]; exact h, e⟩
+  · rintro ⟨h, e⟩
+    rw [← e]; exact h
+
+/-- **[Lar19, Remark 3.30]**: the velocities of an isometric lift are minimal vectors. -/
+theorem isMinimalVector_of_length_eq {γ : ℝ → G} (hγ : IsCkCurve E 1 γ) {a b : ℝ} (hab : a < b)
+    (h : (leftFinsler (quotSeminorm ν 𝔨)).length γ a b = (leftFinsler ν).length γ a b) :
+    ∀ t ∈ Icc a b, IsMinimalVector ν 𝔨 (leftTriv E (velocity E γ t)) := by
+  intro t ht
+  by_contra hne
+  have hlt : quotSeminorm ν 𝔨 (leftTriv E (velocity E γ t)) < ν (leftTriv E (velocity E γ t)) :=
+    lt_of_le_of_ne (quotSeminorm_le _) fun e ↦ hne e.symm
+  have hlt' := intervalIntegral.integral_lt_integral_of_continuousOn_of_le_of_exists_lt hab
+    ((quotSeminorm ν 𝔨).continuous.comp (continuous_leftTriv_velocity hγ)).continuousOn
+    (ν.continuous.comp (continuous_leftTriv_velocity hγ)).continuousOn
+    (fun r _ ↦ quotSeminorm_le _) ⟨t, ht, hlt⟩
+  rw [length_eq_integral _ hγ (fun r ↦ hasLogDerivAt_leftTriv_velocity hγ r),
+    length_eq_integral ν hγ (fun r ↦ hasLogDerivAt_leftTriv_velocity hγ r)] at h
+  exact hlt'.ne h
+
+/-- **[Lar19, Remark 3.30]**: an isometric lift is isometric on every subinterval. -/
+theorem length_eq_of_subinterval {γ : ℝ → G} (hγ : IsCkCurve E 1 γ) {a b s u : ℝ}
+    (h : (leftFinsler (quotSeminorm ν 𝔨)).length γ a b = (leftFinsler ν).length γ a b)
+    (has : a ≤ s) (hsu : s ≤ u) (hub : u ≤ b) :
+    (leftFinsler (quotSeminorm ν 𝔨)).length γ s u = (leftFinsler ν).length γ s u := by
+  rw [length_eq_integral _ hγ (fun r ↦ hasLogDerivAt_leftTriv_velocity hγ r),
+    length_eq_integral ν hγ (fun r ↦ hasLogDerivAt_leftTriv_velocity hγ r)]
+  rcases (has.trans (hsu.trans hub)).eq_or_lt with hab | hab
+  · obtain rfl : s = u := le_antisymm hsu (by linarith)
+    simp
+  · refine intervalIntegral.integral_congr fun r hr ↦ ?_
+    rw [uIcc_of_le hsu] at hr
+    exact (isMinimalVector_of_length_eq hγ hab h r ⟨has.trans hr.1, hr.2.trans hub⟩).symm
+
+/-- **[Lar19, Theorem 3.29 and Remark 3.30]**: if the length of `Γ` is the distance from `Γ(a)` to
+the coset `Γ(b) K`, then the velocities of `Γ` are minimal vectors. -/
+theorem isMinimalVector_of_length_eq_iInf_dist (hexp : IsExp E exp) (hν : IsAdInvariantOn K ν)
+    (hK : ∀ z ∈ 𝔨, exp z ∈ K) {γ : ℝ → G} (hγ : IsCkCurve E 1 γ) {a b : ℝ} (hab : a < b)
+    (h : ENNReal.ofReal ((leftFinsler ν).length γ a b) =
+      ⨅ k : K, (leftFinsler ν).dist (γ a) (γ b * k)) :
+    ∀ t ∈ Icc a b, IsMinimalVector ν 𝔨 (leftTriv E (velocity E γ t)) :=
+  isMinimalVector_of_length_eq hγ hab
+    ((length_eq_iInf_dist_iff (𝔨 := 𝔨) hexp hν hK hγ hab.le).1 h).2
 
 end LocallyConvex.LieGroups.MBLieGroup

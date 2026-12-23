@@ -305,6 +305,13 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms MBLieGroup.exists_mem_dist_le_of_reach
 #print axioms MBLieGroup.pathDist_eq_coDist
 #print axioms MBLieGroup.pathDist_mk
+#print axioms MBLieGroup.eq_of_pathDist_eq_zero
+#print axioms MBLieGroup.completeSpace_pathDist
+#print axioms MBLieGroup.length_quotSeminorm_le
+#print axioms MBLieGroup.length_eq_iInf_dist_iff
+#print axioms MBLieGroup.isMinimalVector_of_length_eq
+#print axioms MBLieGroup.length_eq_of_subinterval
+#print axioms MBLieGroup.isMinimalVector_of_length_eq_iInf_dist
 -- Equality cases, null elements, small subgroups (`Metric/Rigidity.lean`)
 #print axioms MBLieGroup.nullSubgroup
 #print axioms MBLieGroup.isClosed_nullSubgroup
