@@ -289,6 +289,15 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms IsRightInvariantDist.eq_of_quotDist_eq_zero
 #print axioms IsRightInvariantDist.completeSpace_quotient
 #print axioms MBLieGroup.isRightInvariantDist_leftFinsler
+-- The quotient seminorm and the two quotient distances (`Metric/QuotientSeminorm.lean`)
+#print axioms MBLieGroup.quotSeminorm
+#print axioms MBLieGroup.quotSeminorm_le_add
+#print axioms MBLieGroup.quotSeminorm_add_mem
+#print axioms MBLieGroup.IsAdInvariantOn.dist_mul_right
+#print axioms MBLieGroup.IsAdInvariantOn.isRightInvariantDist
+#print axioms MBLieGroup.IsAdInvariantOn.quotSeminorm
+#print axioms MBLieGroup.dist_quotSeminorm_le
+#print axioms MBLieGroup.pathDist_le_coDist
 -- Equality cases, null elements, small subgroups (`Metric/Rigidity.lean`)
 #print axioms MBLieGroup.nullSubgroup
 #print axioms MBLieGroup.isClosed_nullSubgroup

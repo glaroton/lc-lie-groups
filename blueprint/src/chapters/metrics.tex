@@ -630,6 +630,61 @@ $\int_a^b |\dot\Gamma| = |\Gamma_b - \Gamma_a|$.
   $d(g_n, g_{n+1}) < 2^{-n}$, which converges; the projection does not increase distances.
 \end{proof}
 
+\section{The quotient seminorm on a homogeneous space}
+
+Let $K$ be a subgroup of the Lie group $G$, $\mathfrak{k} \subseteq L(G)$ a subspace and $\nu$ a
+Finsler seminorm on $L(G)$. The homogeneous space $M = G/K$ carries no manifold structure here:
+a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]{Lar19}.
+
+\begin{definition}[Quotient seminorm]
+  \label{def:quotient-seminorm}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.quotSeminorm,
+    LocallyConvex.LieGroups.MBLieGroup.quotSeminorm_le_add,
+    LocallyConvex.LieGroups.MBLieGroup.quotSeminorm_add_mem}
+  \leanok
+  $q(v) = \inf\{\nu(v - z) : z \in \mathfrak{k}\}$ is a Finsler seminorm on $L(G)$ that vanishes
+  on $\mathfrak{k}$, with $q \le \nu$ and $q(v) \le q(w) + \nu(v - w)$
+  \cite[Definition~3.17, Proposition~3.18(2), (3.2)]{Lar19}.
+\end{definition}
+
+\begin{proposition}[Invariance under $\operatorname{Ad}(K)$]
+  \label{prop:ad-k-invariant}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.IsAdInvariantOn,
+    LocallyConvex.LieGroups.MBLieGroup.IsAdInvariantOn.dist_mul_right,
+    LocallyConvex.LieGroups.MBLieGroup.IsAdInvariantOn.isRightInvariantDist,
+    LocallyConvex.LieGroups.MBLieGroup.IsAdInvariantOn.quotSeminorm}
+  \leanok
+  \uses{def:quotient-seminorm, def:quotient-distance}
+  If $\nu(\operatorname{Ad}(k) v) = \nu(v)$ for $k \in K$, the left invariant distance of $\nu$
+  is invariant for right translations by $K$ \cite[Remark~3.7]{Lar19}. If moreover
+  $\operatorname{Ad}(k)\mathfrak{k} \subseteq \mathfrak{k}$ for $k \in K$
+  \cite[Remark~3.15]{Lar19}, then $q$ is $\operatorname{Ad}(K)$-invariant.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  Right translations act on the left trivialization through $\operatorname{Ad}$.
+\end{proof}
+
+\begin{proposition}[Comparison of the quotient distances]
+  \label{prop:pathdist-le}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.coDist,
+    LocallyConvex.LieGroups.MBLieGroup.pathDist,
+    LocallyConvex.LieGroups.MBLieGroup.dist_quotSeminorm_le,
+    LocallyConvex.LieGroups.MBLieGroup.pathDist_le_coDist}
+  \leanok
+  \uses{def:quotient-seminorm, def:quotient-distance}
+  Let $\dot d$ be the quotient distance of the left invariant distance of $\nu$, and $d_M$ the
+  quotient distance of the left invariant distance of $q$, that is, the infimum of the
+  $q$-lengths of the curves of $G$ joining two cosets \cite[Definition~3.20]{Lar19}. Then
+  $d_M \le \dot d$ \cite[Lemma~3.22]{Lar19}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  $q \le \nu$.
+\end{proof}
+
 \section{Equality cases, null elements and small subgroups}
 
 \begin{proposition}[Null elements]

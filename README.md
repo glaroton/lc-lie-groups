@@ -602,6 +602,16 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   [Lar19, (3.1)], triangle inequality, invariance under `G` when `d` is left invariant
   [Lar19, Remark 3.11], and completeness of `G ⧸ K` when `(G, d)` is complete, for symmetric
   `d` [Lar19, Theorem 3.12]. No smooth structure is used.
+* `MBLieGroup.quotSeminorm`, `MBLieGroup.IsAdInvariantOn`, `MBLieGroup.coDist`,
+  `MBLieGroup.pathDist`, `MBLieGroup.pathDist_le_coDist` (`Metric/QuotientSeminorm.lean`): the
+  homogeneous space `M = G ⧸ K` for a left invariant metric whose seminorm is `Ad(K)`-invariant
+  [Lar19, §3.1–§3.4]. `M` carries no manifold structure: its `C¹` curves are the projections of
+  `C¹` curves of `G` [Lar19, Remark 3.2]. The **quotient seminorm**
+  `q(v) = inf {ν(v - z) : z ∈ 𝔨}` [Lar19, Definition 3.17, Proposition 3.18(2)] is a Finsler
+  seminorm on `L(G)` with `q(v) ≤ q(w) + ν(v - w)` [Lar19, (3.2)], `Ad(K)`-invariant when
+  `Ad(K) 𝔨 ⊆ 𝔨`; the distance `d_M` of [Lar19, Definition 3.20] is the quotient distance of the
+  left invariant metric of `q`, and `d_M ≤ ḋ` [Lar19, Lemma 3.22]. The equality
+  [Lar19, Theorem 3.26] is not formalized yet.
 * `MBLieGroup.nullSubgroup`, `MBLieGroup.IsExpBall.dist_exp_exp_eq_iff`,
   `MBLieGroup.IsExpBall.eq_exp_of_short_of_exposed`, `MBLieGroup.IsExpChart.eq_bot_of_subset`
   (`Metric/Rigidity.lean`): the closed normal subgroup of null elements `K_μ = exp(N)`
