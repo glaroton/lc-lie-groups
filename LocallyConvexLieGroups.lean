@@ -58,6 +58,7 @@ public import LocallyConvexLieGroups.Metric.RelativeMinimality
 public import LocallyConvexLieGroups.Metric.NullQuotient
 public import LocallyConvexLieGroups.Metric.NormalSubgroup
 public import LocallyConvexLieGroups.Metric.NullSubgroup
+public import LocallyConvexLieGroups.Metric.QuotientDist
 public import LocallyConvexLieGroups.Metric.Rigidity
 public import LocallyConvexLieGroups.Metric.UnitGroupBound
 public import LocallyConvexLieGroups.Metric.UnitaryBall

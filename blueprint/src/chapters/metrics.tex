@@ -575,6 +575,61 @@ $\int_a^b |\dot\Gamma| = |\Gamma_b - \Gamma_a|$.
   and $\gamma(u) = \gamma(a)e^{z + x}$ with $|z + x| = L(\gamma|_{[a, u]})$.
 \end{proof}
 
+\section{The quotient distance}
+
+\begin{definition}[Quotient distance]
+  \label{def:quotient-distance}
+  \lean{LocallyConvex.LieGroups.IsRightInvariantDist,
+    LocallyConvex.LieGroups.quotDist}
+  \leanok
+  Let $K$ be a subgroup of a group $G$ and $d : G \times G \to [0, \infty]$ with $d(g, g) = 0$,
+  the triangle inequality and $d(gk, hk) = d(g, h)$ for $k \in K$; $d$ need not be symmetric. The
+  quotient distance on $G/K$ is $\dot d(gK, hK) = \inf\{d(gk_1, hk_2) : k_1, k_2 \in K\}$
+  \cite[Definition~3.9]{Lar19}.
+\end{definition}
+
+\begin{proposition}[Properties of the quotient distance]
+  \label{prop:quotient-distance}
+  \lean{LocallyConvex.LieGroups.IsRightInvariantDist.quotDist_mk_eq_iInf_right,
+    LocallyConvex.LieGroups.IsRightInvariantDist.quotDist_mk_eq_iInf_left,
+    LocallyConvex.LieGroups.IsRightInvariantDist.quotDist_mk_le,
+    LocallyConvex.LieGroups.IsRightInvariantDist.quotDist_self,
+    LocallyConvex.LieGroups.IsRightInvariantDist.quotDist_triangle,
+    LocallyConvex.LieGroups.IsRightInvariantDist.quotDist_comm,
+    LocallyConvex.LieGroups.IsRightInvariantDist.quotDist_mk_eq_iInf_inv_mul,
+    LocallyConvex.LieGroups.IsRightInvariantDist.quotDist_smul,
+    LocallyConvex.LieGroups.IsRightInvariantDist.eq_of_quotDist_eq_zero,
+    LocallyConvex.LieGroups.MBLieGroup.isRightInvariantDist_leftFinsler}
+  \leanok
+  \uses{def:quotient-distance}
+  $\dot d(gK, hK) = \inf_k d(g, hk) = \inf_k d(gk, h) \le d(g, h)$ \cite[(3.1)]{Lar19}; $\dot d$
+  vanishes on the diagonal and satisfies the triangle inequality, and it is symmetric if $d$ is.
+  If $d$ is left invariant, then $\dot d(gK, hK) = \inf_k d(k, g^{-1}h)$ and $\dot d$ is invariant
+  for the action of $G$ \cite[Remark~3.11]{Lar19}. If $\inf_k d(g, hk) = 0$ only for $g \in hK$,
+  then $\dot d$ separates points. The distance of an $\operatorname{Ad}$-invariant seminorm
+  satisfies the hypotheses for every subgroup.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  Reindex the infima by right translations of $K$.
+\end{proof}
+
+\begin{theorem}[Completeness of the quotient]
+  \label{thm:quotient-complete}
+  \lean{LocallyConvex.LieGroups.IsRightInvariantDist.completeSpace_quotient}
+  \leanok
+  \uses{prop:quotient-distance}
+  If $d$ is symmetric and $(G, d)$ is complete, then $(G/K, \dot d)$ is complete
+  \cite[Theorem~3.12]{Lar19}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  A sequence with $\dot d(x_n, x_{n+1}) < 2^{-n}$ lifts step by step to a sequence of $G$ with
+  $d(g_n, g_{n+1}) < 2^{-n}$, which converges; the projection does not increase distances.
+\end{proof}
+
 \section{Equality cases, null elements and small subgroups}
 
 \begin{proposition}[Null elements]

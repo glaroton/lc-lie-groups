@@ -277,6 +277,18 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms MBLieGroup.IsExpChart.le_length
 #print axioms MBLieGroup.IsExpChart.length_exp_comp_le_of_short
 #print axioms MBLieGroup.IsExpChart.exists_exp_of_short
+-- The quotient distance (`Metric/QuotientDist.lean`)
+#print axioms quotDist
+#print axioms IsRightInvariantDist.quotDist_mk_eq_iInf_right
+#print axioms IsRightInvariantDist.quotDist_mk_eq_iInf_left
+#print axioms IsRightInvariantDist.quotDist_mk_le
+#print axioms IsRightInvariantDist.quotDist_triangle
+#print axioms IsRightInvariantDist.quotDist_comm
+#print axioms IsRightInvariantDist.quotDist_mk_eq_iInf_inv_mul
+#print axioms IsRightInvariantDist.quotDist_smul
+#print axioms IsRightInvariantDist.eq_of_quotDist_eq_zero
+#print axioms IsRightInvariantDist.completeSpace_quotient
+#print axioms MBLieGroup.isRightInvariantDist_leftFinsler
 -- Equality cases, null elements, small subgroups (`Metric/Rigidity.lean`)
 #print axioms MBLieGroup.nullSubgroup
 #print axioms MBLieGroup.isClosed_nullSubgroup

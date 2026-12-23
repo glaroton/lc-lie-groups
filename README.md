@@ -595,6 +595,13 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   [Lar19, Corollary 4.23, Theorem 4.28], and **relative minimality** in locally exponential
   groups [Lar19, Theorems 4.30, 4.31]: `e^Γ` is shortest among paths in `exp(U)`, and for
   strictly convex seminorms a globally short path ends at `γ(a) e^z` with `|z| = L(γ)`.
+* `quotDist`, `IsRightInvariantDist.quotDist_mk_eq_iInf_right`,
+  `IsRightInvariantDist.completeSpace_quotient` (`Metric/QuotientDist.lean`): the **quotient
+  distance** `ḋ(gK, hK) = inf d(g k₁, h k₂)` on `G ⧸ K` for a distance on a group that is right
+  invariant for the subgroup `K` [Lar19, Definition 3.9]; `ḋ(gK, hK) = inf_k d(g, h k) ≤ d(g, h)`
+  [Lar19, (3.1)], triangle inequality, invariance under `G` when `d` is left invariant
+  [Lar19, Remark 3.11], and completeness of `G ⧸ K` when `(G, d)` is complete, for symmetric
+  `d` [Lar19, Theorem 3.12]. No smooth structure is used.
 * `MBLieGroup.nullSubgroup`, `MBLieGroup.IsExpBall.dist_exp_exp_eq_iff`,
   `MBLieGroup.IsExpBall.eq_exp_of_short_of_exposed`, `MBLieGroup.IsExpChart.eq_bot_of_subset`
   (`Metric/Rigidity.lean`): the closed normal subgroup of null elements `K_μ = exp(N)`

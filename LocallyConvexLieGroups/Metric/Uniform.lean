@@ -7,6 +7,7 @@ module
 
 public import LocallyConvexLieGroups.Metric.LeftInvariant
 public import LocallyConvexLieGroups.LieAlgebra.Adjoint
+public import LocallyConvexLieGroups.Metric.QuotientDist
 
 /-!
 # Uniform and bi-invariant Finsler metrics on Lie groups
@@ -187,6 +188,14 @@ theorem dist_mul_right (hν : IsAdInvariant G ν) (g x y : G) :
       (fun p ↦ (leftFinsler_tangentMap_mul_right_of_isAdInvariant hν g p).le) x y
   refine le_antisymm (hle g x y) ?_
   simpa using hle g⁻¹ (x * g) (y * g)
+
+/-- The distance of an `Ad`-invariant seminorm satisfies the hypotheses of the quotient distance
+([Lar19, Definition 3.9]) for every subgroup `K`. -/
+theorem isRightInvariantDist_leftFinsler (hν : IsAdInvariant G ν) (K : Subgroup G) :
+    IsRightInvariantDist (leftFinsler (G := G) ν).dist K where
+  self := (leftFinsler (G := G) ν).toFinslerLengthStructure.dist_self
+  triangle := (leftFinsler (G := G) ν).toFinslerLengthStructure.dist_triangle
+  mul_right k _ g h := dist_mul_right hν k g h
 
 /-- **The left invariant metric is right invariant iff the seminorm is `Ad`-invariant**
 ([Lar19, Remark 3.7]): evaluate the right invariance at `(1, v)`. -/
