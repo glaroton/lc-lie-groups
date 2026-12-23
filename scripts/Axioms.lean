@@ -324,6 +324,17 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms MBLieGroup.continuous_quotSeminorm_velocity
 #print axioms MBLieGroup.coDist_smul
 #print axioms MBLieGroup.pathDist_smul
+-- The quotient Finsler metric on a homogeneous manifold (`Metric/QuotientManifold.lean`)
+#print axioms MBLieGroup.quotientLengthStructure
+#print axioms MBLieGroup.quotientFinslerMetric
+#print axioms MBLieGroup.length_comp_eq_length_quotSeminorm
+#print axioms MBLieGroup.dist_le_pathDist
+#print axioms MBLieGroup.pathDist_le_length
+#print axioms MBLieGroup.pathDist_le_of_reach
+#print axioms MBLieGroup.dist_eq_pathDist
+#print axioms MBLieGroup.dist_eq_iInf_dist
+#print axioms MBLieGroup.isHomogeneousProjection_id
+#print axioms MBLieGroup.isQuotientField_id
 -- Equality cases, null elements, small subgroups (`Metric/Rigidity.lean`)
 #print axioms MBLieGroup.nullSubgroup
 #print axioms MBLieGroup.isClosed_nullSubgroup

@@ -825,6 +825,50 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   \in \mathfrak{k}$.
 \end{proof}
 
+\begin{definition}[Homogeneous projection and quotient metric]
+  \label{def:homogeneous-projection}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.IsHomogeneousProjection,
+    LocallyConvex.LieGroups.MBLieGroup.IsQuotientField}
+  \leanok
+  \uses{def:quotient-seminorm}
+  A \emph{homogeneous projection} is a $C^1$ surjection $\pi : G \to M$ onto a manifold, with
+  $\pi(g) = \pi(h)$ if and only if $g^{-1}h \in K$, such that every $C^1$ curve of $M$ has, near
+  each time, a $C^1$ lift to $G$ \cite[Definition~3.1, Remark~3.2]{Lar19}. A field $\mu$ of
+  Finsler seminorms on $M$ is the \emph{quotient metric} of $\nu$ if
+  $\mu(\pi_*\dot g) = q(g^{-1}\dot g)$ \cite[Definition~3.17]{Lar19}.
+\end{definition}
+
+\begin{theorem}[The quotient metric on the manifold $M$]
+  \label{thm:quotient-manifold}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.quotientLengthStructure,
+    LocallyConvex.LieGroups.MBLieGroup.quotientFinslerMetric,
+    LocallyConvex.LieGroups.MBLieGroup.length_comp_eq_length_quotSeminorm,
+    LocallyConvex.LieGroups.MBLieGroup.dist_le_pathDist,
+    LocallyConvex.LieGroups.MBLieGroup.pathDist_le_length,
+    LocallyConvex.LieGroups.MBLieGroup.pathDist_le_of_reach,
+    LocallyConvex.LieGroups.MBLieGroup.dist_eq_pathDist,
+    LocallyConvex.LieGroups.MBLieGroup.dist_eq_iInf_dist,
+    LocallyConvex.LieGroups.MBLieGroup.isHomogeneousProjection_id,
+    LocallyConvex.LieGroups.MBLieGroup.isQuotientField_id}
+  \leanok
+  \uses{def:homogeneous-projection, prop:same-tangent, thm:quotient-distances-equal}
+  Let $\pi : G \to M$ be a homogeneous projection and $\mu$ the quotient metric of an
+  $\operatorname{Ad}(K)$-invariant $\nu$, with $\mathfrak{k}$ stable. Then $\mu$ is a Finsler
+  length structure \cite[Lemma~3.19(1)]{Lar19}, and a Finsler metric if $\pi_*$ is a quotient map
+  \cite[Lemma~3.19(2)]{Lar19}; $L_\mu(\pi \circ \Gamma) = L_q(\Gamma)$; and
+  $d_\mu(\pi g, \pi h) = d_M(gK, hK)$. If moreover $G$ has an exponential map with
+  $\exp(\mathfrak{k}) \subseteq K$, then $d_\mu(\pi g, \pi h) = \inf_{k \in K} d_\nu(g, hk)$
+  \cite[Theorem~3.26(2)]{Lar19}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Curves of $G$ project to curves of $M$ of the same length, hence $d_\mu \le d_M$. Conversely,
+  the local lifts of an arc $\gamma$ of $M$ give $d_M(\gamma(s), \gamma(u)) \le L_\mu(\gamma|_{[s,u]})$
+  for $s \le u$ close to each $t$, and these bounds are added by real induction with the triangle
+  inequality of $d_M$; the lifts need not match.
+\end{proof}
+
 \section{Equality cases, null elements and small subgroups}
 
 \begin{proposition}[Null elements]

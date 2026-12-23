@@ -639,6 +639,17 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   [Lar19, Proposition 3.18(3), Lemma 3.19(1), (3)]. The identities of [Lar19, Lemma 3.14] and
   Lemma 3.19(2), which involve the tangent maps of `G → M`, need `M` as a manifold and are not
   formalized.
+* `MBLieGroup.IsHomogeneousProjection`, `MBLieGroup.IsQuotientField`,
+  `MBLieGroup.quotientLengthStructure`, `MBLieGroup.quotientFinslerMetric`,
+  `MBLieGroup.dist_eq_pathDist`, `MBLieGroup.dist_eq_iInf_dist`
+  (`Metric/QuotientManifold.lean`): **the bridge to `M` as a manifold**
+  [Lar19, Definition 3.1]. Let `π : G → M` be a `C¹` surjection onto a manifold whose fibers are
+  the cosets of `K` and along which `C¹` curves lift locally, and let `μ` be a field of Finsler
+  seminorms on `M` with `μ(π_* ġ) = inf {ν(g⁻¹ ġ - z) : z ∈ 𝔨}` [Lar19, Definition 3.17]. Then
+  `μ` is a Finsler length structure [Lar19, Lemma 3.19(1)], a Finsler metric if `π_*` is a
+  quotient map [Lar19, Lemma 3.19(2)], and its Finsler distance is the distance `d_M` of `G ⧸ K`
+  defined by lifting; hence `d_μ(π g, π h) = inf_k d(g, h k)` [Lar19, Theorem 3.26(2)]. The
+  existence of `μ` and the local lifting of curves are hypotheses.
 * `MBLieGroup.nullSubgroup`, `MBLieGroup.IsExpBall.dist_exp_exp_eq_iff`,
   `MBLieGroup.IsExpBall.eq_exp_of_short_of_exposed`, `MBLieGroup.IsExpChart.eq_bot_of_subset`
   (`Metric/Rigidity.lean`): the closed normal subgroup of null elements `K_μ = exp(N)`
