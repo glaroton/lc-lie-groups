@@ -91,7 +91,8 @@ theorem quotSeminormFun_nonneg (v : E) : 0 ≤ quotSeminormFun ν 𝔨 v := le_c
 
 omit [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] [LocallyConvexSpace ℝ E] [T2Space E] in
 /-- **[Lar19, (3.2)]**, one-sided: `q(v) ≤ q(w) + ν(v - w)`. -/
-theorem quotSeminormFun_le_add (v w : E) : quotSeminormFun ν 𝔨 v ≤ quotSeminormFun ν 𝔨 w + ν (v - w) := by
+theorem quotSeminormFun_le_add (v w : E) :
+    quotSeminormFun ν 𝔨 v ≤ quotSeminormFun ν 𝔨 w + ν (v - w) := by
   have h : quotSeminormFun ν 𝔨 v - ν (v - w) ≤ quotSeminormFun ν 𝔨 w := le_ciInf fun z ↦ by
     have h1 := quotSeminormFun_le_sub (ν := ν) v z
     have h2 := ν.add_le (v - w) (w - z)
@@ -138,9 +139,11 @@ noncomputable def quotSeminorm : FinslerSeminorm E where
       ν.continuous.comp (continuous_id.sub continuous_const)
     have hc' : Continuous fun v : E ↦ ν (w - v) :=
       ν.continuous.comp (continuous_const.sub continuous_id)
-    have h1 : Tendsto (fun v : E ↦ quotSeminormFun ν 𝔨 w + ν (v - w)) (𝓝 w) (𝓝 (quotSeminormFun ν 𝔨 w)) := by
+    have h1 : Tendsto (fun v : E ↦ quotSeminormFun ν 𝔨 w + ν (v - w)) (𝓝 w)
+        (𝓝 (quotSeminormFun ν 𝔨 w)) := by
       simpa using (tendsto_const_nhds (x := quotSeminormFun ν 𝔨 w)).add (hc.tendsto w)
-    have h2 : Tendsto (fun v : E ↦ quotSeminormFun ν 𝔨 w - ν (w - v)) (𝓝 w) (𝓝 (quotSeminormFun ν 𝔨 w)) := by
+    have h2 : Tendsto (fun v : E ↦ quotSeminormFun ν 𝔨 w - ν (w - v)) (𝓝 w)
+        (𝓝 (quotSeminormFun ν 𝔨 w)) := by
       simpa using (tendsto_const_nhds (x := quotSeminormFun ν 𝔨 w)).sub (hc'.tendsto w)
     exact tendsto_of_tendsto_of_tendsto_of_le_of_le h2 h1
       (fun v ↦ by have := quotSeminormFun_le_add (ν := ν) (𝔨 := 𝔨) w v; simp only; linarith)
