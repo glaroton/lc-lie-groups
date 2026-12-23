@@ -610,8 +610,13 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   `q(v) = inf {ν(v - z) : z ∈ 𝔨}` [Lar19, Definition 3.17, Proposition 3.18(2)] is a Finsler
   seminorm on `L(G)` with `q(v) ≤ q(w) + ν(v - w)` [Lar19, (3.2)], `Ad(K)`-invariant when
   `Ad(K) 𝔨 ⊆ 𝔨`; the distance `d_M` of [Lar19, Definition 3.20] is the quotient distance of the
-  left invariant metric of `q`, and `d_M ≤ ḋ` [Lar19, Lemma 3.22]. The equality
-  [Lar19, Theorem 3.26] is not formalized yet.
+  left invariant metric of `q`, and `d_M ≤ ḋ` [Lar19, Lemma 3.22].
+* `MBLieGroup.exists_mem_dist_le_of_reach`, `MBLieGroup.pathDist_eq_coDist`,
+  `MBLieGroup.pathDist_mk` (`Metric/QuotientLift.lean`): **almost isometric lifts**
+  [Lar19, Theorem 3.25] and the equality `d_M = ḋ`, `d_M(gK, hK) = inf_k d(g, h k)`
+  [Lar19, Theorem 3.26(1), (2)], for a group with an exponential map and `exp(𝔨) ⊆ K`. A lift is
+  corrected arc by arc with one-parameter groups `exp(-t z)`, `z ∈ 𝔨`; the mismatch at the
+  junctions lies in `K` and is absorbed by the right invariance. Regularity of `K` is not used.
 * `MBLieGroup.nullSubgroup`, `MBLieGroup.IsExpBall.dist_exp_exp_eq_iff`,
   `MBLieGroup.IsExpBall.eq_exp_of_short_of_exposed`, `MBLieGroup.IsExpChart.eq_bot_of_subset`
   (`Metric/Rigidity.lean`): the closed normal subgroup of null elements `K_μ = exp(N)`

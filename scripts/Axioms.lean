@@ -298,6 +298,13 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms MBLieGroup.IsAdInvariantOn.quotSeminorm
 #print axioms MBLieGroup.dist_quotSeminorm_le
 #print axioms MBLieGroup.pathDist_le_coDist
+-- Almost isometric lifts and `d_M = ḋ` (`Metric/QuotientLift.lean`)
+#print axioms MBLieGroup.hasLogDerivAt_leftTriv_velocity
+#print axioms MBLieGroup.exists_mem_dist_le_integral_sub
+#print axioms MBLieGroup.exists_mem_dist_le_integral_quotSeminorm
+#print axioms MBLieGroup.exists_mem_dist_le_of_reach
+#print axioms MBLieGroup.pathDist_eq_coDist
+#print axioms MBLieGroup.pathDist_mk
 -- Equality cases, null elements, small subgroups (`Metric/Rigidity.lean`)
 #print axioms MBLieGroup.nullSubgroup
 #print axioms MBLieGroup.isClosed_nullSubgroup

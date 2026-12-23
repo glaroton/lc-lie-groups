@@ -685,6 +685,46 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   $q \le \nu$.
 \end{proof}
 
+\begin{theorem}[Almost isometric lifts]
+  \label{thm:almost-isometric-lifts}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.hasLogDerivAt_leftTriv_velocity,
+    LocallyConvex.LieGroups.MBLieGroup.exists_mem_dist_le_integral_sub,
+    LocallyConvex.LieGroups.MBLieGroup.exists_mem_dist_le_integral_quotSeminorm,
+    LocallyConvex.LieGroups.MBLieGroup.exists_mem_dist_le_of_reach}
+  \leanok
+  \uses{prop:ad-k-invariant, prop:pathdist-le}
+  Let $G$ have an exponential map with $\exp(\mathfrak{k}) \subseteq K$, and let $\nu$ be
+  $\operatorname{Ad}(K)$-invariant. If $y$ is reached from $x$ by a piecewise $C^1$ path of
+  $q$-length $L$, then for every $\varepsilon > 0$ there is $k \in K$ with
+  $d_\nu(x, yk) \le L + \varepsilon$ \cite[Theorem~3.25]{Lar19}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  For $z \in \mathfrak{k}$ the curve $t \mapsto \gamma(t)e^{-tz}$ has logarithmic derivative
+  $\operatorname{Ad}(e^{tz})(\gamma^{-1}\dot\gamma - z)$, of seminorm $\nu(\gamma^{-1}\dot\gamma - z)$.
+  Near each $t_0$ choose $z$ with $\nu(\gamma^{-1}\dot\gamma - z) < q(\gamma^{-1}\dot\gamma) +
+  \varepsilon$; the arcs are glued by real induction on the interval, the mismatch at the junctions
+  being an element of $K$, absorbed by the right invariance of $d_\nu$. In \cite{Lar19} the
+  correction is a single curve of $K$, obtained by integrating a polygonal path of
+  $\mathfrak{k}$, which uses that $K$ is regular.
+\end{proof}
+
+\begin{theorem}[Equality of the quotient distances]
+  \label{thm:quotient-distances-equal}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.pathDist_eq_coDist,
+    LocallyConvex.LieGroups.MBLieGroup.pathDist_mk}
+  \leanok
+  \uses{thm:almost-isometric-lifts}
+  Under the hypotheses of Theorem~\ref{thm:almost-isometric-lifts}, $d_M = \dot d$, that is,
+  $d_M(gK, hK) = \inf_{k \in K} d_\nu(g, hk)$ \cite[Theorem~3.26(1), (2)]{Lar19}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Proposition~\ref{prop:pathdist-le} and Theorem~\ref{thm:almost-isometric-lifts}.
+\end{proof}
+
 \section{Equality cases, null elements and small subgroups}
 
 \begin{proposition}[Null elements]
