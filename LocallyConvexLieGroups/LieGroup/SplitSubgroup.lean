@@ -32,6 +32,9 @@ of `0` in `𝔪` is a slice. Hence `G / K` is a manifold modeled on `𝔪`
 
 ## Main results
 
+* `MBLieGroup.IsExp.exists_openPartialHomeomorph`: on a Banach–Lie group, `exp` is a local
+  homeomorphism at `0`.
+* `MBLieGroup.IsSplitLieSubgroup.of_log`: the criterion `K ∩ exp(U) = exp(U ∩ 𝔨)`.
 * `MBLieGroup.IsSplitLieSubgroup.exists_isLocalSlice`, `IsSplitLieSubgroup.exists_isSlice`: a
   split Lie subgroup has a slice `x ↦ exp(x)`, `x ∈ V ⊆ 𝔪`.
 
@@ -240,6 +243,70 @@ theorem exists_isLocalSlice (hexp : IsExp E exp) (hK : IsSplitLieSubgroup exp K 
     have hs2 : (x', (0 : 𝔨)) ∈ ψ.source := hbox ⟨hx'.1, h0W₀⟩
     have e' : ψ (x, y) = ψ (x', 0) := by rw [hψm _ hs1, hψm _ hs2, e]
     exact (Prod.mk.inj (ψ.injOn hs1 hs2 e')).1
+
+end IsSplitLieSubgroup
+
+omit [MBLieGroup E G] in
+/-- **On a Banach–Lie group, `exp` is a local homeomorphism at `0`**: in the chart `φ` at `1`,
+`φ ∘ exp` restricts to a homeomorphism between open sets, on a neighborhood of `0`. -/
+theorem IsExp.exists_openPartialHomeomorph [CompleteSpace E] {exp : E → G} (hexp : IsExp E exp) :
+    ∃ ψ : OpenPartialHomeomorph E E, (0 : E) ∈ ψ.source ∧
+      ψ.source ⊆ exp ⁻¹' (chartAt E (1 : G)).source ∧
+      ⇑ψ = fun y ↦ chartAt E (1 : G) (exp y) := by
+  set e : E → E := fun y ↦ chartAt E (1 : G) (exp y)
+  have hO : IsOpen (exp ⁻¹' (chartAt E (1 : G)).source) :=
+    (chartAt E (1 : G)).open_source.preimage hexp.continuous
+  have h0 : (0 : E) ∈ exp ⁻¹' (chartAt E (1 : G)).source := by
+    change exp 0 ∈ (chartAt E (1 : G)).source
+    rw [hexp.exp_zero]; exact mem_chart_source E (1 : G)
+  have hF : ContDiffOn ℝ ∞ e (exp ⁻¹' (chartAt E (1 : G)).source) :=
+    (smoothMBOn_iff_contDiffOn hO).1 fun k ↦ hexp.contDiffMBOn_chart k
+  have hd : HasFDerivAt e (fderiv ℝ e 0) 0 :=
+    ((hF.contDiffAt (hO.mem_nhds h0)).differentiableAt (by simp)).hasFDerivAt
+  have hA : fderiv ℝ e 0 = ((ContinuousLinearEquiv.refl ℝ E : E ≃L[ℝ] E) : E →L[ℝ] E) := by
+    refine ContinuousLinearMap.ext fun v ↦ ?_
+    rw [← dMB_eq_fderiv hO (hF.of_le (by simp)) h0]
+    exact hexp.dMB_chart v
+  rw [hA] at hd
+  obtain ⟨ψ, h0ψ, hψU, hψf, -, -⟩ := exists_openPartialHomeomorph_of_contDiffOn hO hF h0 hd
+  exact ⟨ψ, h0ψ, hψU, hψf⟩
+
+omit [MBLieGroup E G] in
+/-- **A criterion for split Lie subgroups** of a Banach–Lie group: `E = 𝔪 ⊕ 𝔨` topologically,
+`exp(𝔨) ⊆ K`, and `exp v ∈ K` only if `v ∈ 𝔨`, for `v` in a neighborhood of `0`. That is,
+`K ∩ exp(U) = exp(U ∩ 𝔨)` for a small neighborhood `U` of `0`. -/
+theorem IsSplitLieSubgroup.of_log [CompleteSpace E] {exp : E → G} (hexp : IsExp E exp)
+    {K : Subgroup G} {𝔨 𝔪 : Submodule ℝ E} (hc : Submodule.IsTopCompl 𝔪 𝔨)
+    (hmem : ∀ y ∈ 𝔨, exp y ∈ K) {U : Set E} (hU : U ∈ 𝓝 (0 : E))
+    (h : ∀ v ∈ U, exp v ∈ K → v ∈ 𝔨) : IsSplitLieSubgroup exp K 𝔨 𝔪 := by
+  refine ⟨hc, hmem, fun W hW ↦ ?_⟩
+  obtain ⟨ψ, h0ψ, hψU, hψf⟩ := hexp.exists_openPartialHomeomorph
+  obtain ⟨W', hW', hWW'⟩ := (mem_nhds_subtype _ _ _).1 hW
+  set S := interior (ψ.source ∩ U ∩ W')
+  have hS : IsOpen S := isOpen_interior
+  have h0S : (0 : E) ∈ S :=
+    mem_interior_iff_mem_nhds.2
+      (inter_mem (inter_mem (ψ.open_source.mem_nhds h0ψ) hU) hW')
+  have hSsub : S ⊆ ψ.source := fun v hv ↦ (interior_subset hv).1.1
+  set N := (chartAt E (1 : G)).source ∩ chartAt E (1 : G) ⁻¹' (ψ '' S)
+  have hN : IsOpen N :=
+    (chartAt E (1 : G)).continuousOn.isOpen_inter_preimage (chartAt E (1 : G)).open_source
+      (ψ.isOpen_image_of_subset_source hS hSsub)
+  have h1N : (1 : G) ∈ N := by
+    refine ⟨mem_chart_source E (1 : G), 0, h0S, ?_⟩
+    rw [hψf]
+    change chartAt E (1 : G) (exp 0) = _
+    rw [hexp.exp_zero]
+  refine ⟨N, hN.mem_nhds h1N, fun k hk hkN ↦ ?_⟩
+  obtain ⟨v, hvS, hv⟩ := hkN.2
+  rw [hψf] at hv
+  have hkv : exp v = k := (chartAt E (1 : G)).injOn (hψU (hSsub hvS)) hkN.1 hv
+  have hv𝔨 : v ∈ 𝔨 := h v (interior_subset hvS).1.2 (by rw [hkv]; exact hk)
+  exact ⟨⟨v, hv𝔨⟩, hWW' (interior_subset hvS).2, hkv⟩
+
+namespace IsSplitLieSubgroup
+
+variable [CompleteSpace E] {exp : E → G} {K : Subgroup G} {𝔨 𝔪 : Submodule ℝ E}
 
 /-- **A split Lie subgroup of a Banach–Lie group has a slice**: `G / K` is a manifold modeled
 on the complement `𝔪` of the Lie algebra of `K` ([Upm85, Theorem 8.19]). -/

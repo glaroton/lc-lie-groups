@@ -211,7 +211,8 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms MBLieGroup.dist_mul_right
 #print axioms MBLieGroup.tendsto_dist_mul
 #print axioms MBLieGroup.tendsto_dist_inv
--- The product rule and the derivative of `exp` (`Regular/ProductRule.lean`, `Exponential/Derivative.lean`)
+-- The product rule and the derivative of `exp` (`Regular/ProductRule.lean`,
+-- `Exponential/Derivative.lean`)
 #print axioms MBLieGroup.HasLogDerivAt.mul
 #print axioms MBLieGroup.IsExp.dexp_eq_leftTriv
 #print axioms MBLieGroup.IsExp.dexp_add
@@ -404,7 +405,8 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms MBLieGroup.IsSlice.dist_quotientMetric_eq_iInf
 #print axioms MBLieGroup.IsSlice.continuous_dist_quotientMetric
 #print axioms MBLieGroup.IsLocalSlice.isSlice
--- Split Lie subgroups of Banach–Lie groups (`LieGroup/SplitSubgroup.lean`, `Metric/QuotientSplit.lean`)
+-- Split Lie subgroups of Banach–Lie groups (`LieGroup/SplitSubgroup.lean`,
+-- `Metric/QuotientSplit.lean`)
 #print axioms MBLieGroup.isSplitLieSubgroup_bot
 #print axioms MBLieGroup.IsSplitLieSubgroup.dMB_chart_exp_mul_exp
 #print axioms MBLieGroup.IsSplitLieSubgroup.exists_isLocalSlice
@@ -414,6 +416,18 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms MBLieGroup.IsSlice.dist_quotientMetric_of_split
 #print axioms MBLieGroup.IsSplitLieSubgroup.exists_isSlice_lieKer
 #print axioms MBLieGroup.IsSplitLieSubgroup.isAdStable
+-- Fixed points of involutions (`LieGroup/SymmetricSubgroup.lean`, `LieGroup/SymmetryOrbit.lean`)
+#print axioms MBLieGroup.IsExp.exists_openPartialHomeomorph
+#print axioms MBLieGroup.IsSplitLieSubgroup.of_log
+#print axioms MBLieGroup.IsHom.lieEnd_lieEnd
+#print axioms MBLieGroup.IsHom.isCompl_fixedSpace
+#print axioms MBLieGroup.IsHom.isTopCompl_fixedSpace
+#print axioms MBLieGroup.isSplitLieSubgroup_eqLocus
+#print axioms MBLieGroup.isSplitLieSubgroup_centralizer
+#print axioms UnitGroup.isSplitLieSubgroup_centralizer
+#print axioms UnitGroup.mem_fixedSpace_conj
+#print axioms UnitGroup.mem_antiFixedSpace_conj
+#print axioms UnitaryGroup.isSplitLieSubgroup_centralizer
 -- Equality cases, null elements, small subgroups (`Metric/Rigidity.lean`)
 #print axioms MBLieGroup.nullSubgroup
 #print axioms MBLieGroup.isClosed_nullSubgroup

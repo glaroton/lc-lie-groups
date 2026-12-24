@@ -711,6 +711,17 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   subgroup `ker π_{*1} = 𝔨`, `Ad(K) 𝔨 ⊆ 𝔨`, and for every `Ad(K)`-invariant seminorm `ν` the
   quotient metric of `G / K` has distance `d_μ(g K, h K) = inf {d_ν(g, h k) : k ∈ K}`
   [Lar19, Theorem 3.26(2)], with no further hypotheses: the setting of [Lar19, Remark 3.3].
+* `MBLieGroup.IsSplitLieSubgroup.of_log`, `MBLieGroup.isSplitLieSubgroup_eqLocus`,
+  `MBLieGroup.isSplitLieSubgroup_centralizer` (`LieGroup/SplitSubgroup.lean`,
+  `LieGroup/SymmetricSubgroup.lean`): **the fixed point subgroup `G^σ` of an involutive
+  automorphism `σ` of a Banach–Lie group with exponential map is a split Lie subgroup**, with
+  `𝔨 = {v : L(σ) v = v}` and `𝔪 = {v : L(σ) v = -v}`; in particular the centralizer of a symmetry
+  `s`, `s² = 1`. That `G^σ` is locally `exp(𝔨)` follows from the naturality of `exp` and its
+  local injectivity (`MBLieGroup.IsExp.exists_openPartialHomeomorph`). Hence `G / G^σ` is a
+  manifold modeled on `𝔪`, with the distance formula above for its quotient metrics.
+  `UnitGroup.isSplitLieSubgroup_centralizer`, `UnitaryGroup.isSplitLieSubgroup_centralizer`
+  (`LieGroup/SymmetryOrbit.lean`): the centralizers of a symmetry in `A^×` and in `U(A)`, whose
+  quotients are the conjugacy classes of `s` (Grassmannians, for `s = 2p - 1`).
 * `MBLieGroup.nullSubgroup`, `MBLieGroup.IsExpBall.dist_exp_exp_eq_iff`,
   `MBLieGroup.IsExpBall.eq_exp_of_short_of_exposed`, `MBLieGroup.IsExpChart.eq_bot_of_subset`
   (`Metric/Rigidity.lean`): the closed normal subgroup of null elements `K_μ = exp(N)`

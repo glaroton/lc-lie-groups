@@ -46,6 +46,8 @@ public import LocallyConvexLieGroups.LieGroup.HomogeneousSpace
 public import LocallyConvexLieGroups.LieGroup.Quotient
 public import LocallyConvexLieGroups.LieGroup.Semidirect
 public import LocallyConvexLieGroups.LieGroup.SplitSubgroup
+public import LocallyConvexLieGroups.LieGroup.SymmetricSubgroup
+public import LocallyConvexLieGroups.LieGroup.SymmetryOrbit
 public import LocallyConvexLieGroups.LieGroup.Units
 public import LocallyConvexLieGroups.LieGroup.Unitary
 public import LocallyConvexLieGroups.LieGroup.UnitaryExp

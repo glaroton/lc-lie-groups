@@ -1091,6 +1091,36 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   diffeomorphism on $\mathfrak{m}$.
 \end{proof}
 
+\begin{theorem}[Fixed points of an involution]
+  \label{thm:symmetric-subgroup}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.IsExp.exists_openPartialHomeomorph,
+    LocallyConvex.LieGroups.MBLieGroup.IsSplitLieSubgroup.of_log,
+    LocallyConvex.LieGroups.MBLieGroup.IsHom.lieEnd_lieEnd,
+    LocallyConvex.LieGroups.MBLieGroup.IsHom.isTopCompl_fixedSpace,
+    LocallyConvex.LieGroups.MBLieGroup.isSplitLieSubgroup_eqLocus,
+    LocallyConvex.LieGroups.MBLieGroup.isSplitLieSubgroup_centralizer,
+    LocallyConvex.LieGroups.UnitGroup.isSplitLieSubgroup_centralizer,
+    LocallyConvex.LieGroups.UnitaryGroup.isSplitLieSubgroup_centralizer}
+  \leanok
+  \uses{thm:quotient-split}
+  Let $G$ be a Lie group modeled on a Banach space $E$ with exponential map, and $\sigma$ an
+  involutive automorphism of $G$, $\theta = L(\sigma)$. Then
+  $G^\sigma = \{g : \sigma(g) = g\}$ is a split Lie subgroup, with
+  $\mathfrak{k} = \ker(\theta - 1)$ and $\mathfrak{m} = \ker(\theta + 1)$. In particular this
+  holds for the centralizer of a symmetry $s \in G$, $s^2 = 1$; for instance in the group of
+  units of a Banach algebra and in the unitary group of a Banach $*$-algebra.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Since $\theta^2 = 1$, $v = \tfrac12(v - \theta v) + \tfrac12(v + \theta v)$ gives
+  $E = \mathfrak{m} \oplus \mathfrak{k}$ with closed summands. By naturality
+  $\sigma(\exp v) = \exp(\theta v)$, hence $\exp(\mathfrak{k}) \subseteq G^\sigma$. By the
+  inverse function theorem $\exp$ is injective on a neighborhood $U$ of $0$; if
+  $v, \theta v \in U$ and $\exp v \in G^\sigma$ then $\exp(\theta v) = \exp v$ and
+  $\theta v = v$.
+\end{proof}
+
 \section{Equality cases, null elements and small subgroups}
 
 \begin{proposition}[Null elements]
