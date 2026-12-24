@@ -744,6 +744,11 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   [Lar19, Definition 3.27], `ν(v) = inf {ν(v - z) : z ∈ 𝔨}`, and `t ↦ exp(t v)` is an isometric
   lift of its projection to `G / G^σ`. That the projection is short is a global statement, not
   formalized.
+* `UnitaryGroup.norm_val_sub_val_le`, `UnitaryGroup.completeSpace_dist`,
+  `UnitaryGroup.completeSpace_orbit` (`Metric/UnitaryComplete.lean`): in a C⋆-algebra
+  `‖u - v‖ ≤ d(u, v)` if `d(u, v) < π`, **`U(A)` is complete for the bi-invariant distance of the
+  operator norm**, and the unitary orbit of a symmetry is complete for the quotient distance
+  [Lar19, Theorem 3.26(4)].
 * `MBLieGroup.DistControlsNhds`, `MBLieGroup.IsSlice.eq_of_dist_quotientMetric_eq_zero`,
   `MBLieGroup.IsExpBall.distControlsNhds` (`Metric/QuotientSeparation.lean`):
   **[Lar19, Theorem 3.26(3)] on `G / K`**: the distance of the quotient metric separates points

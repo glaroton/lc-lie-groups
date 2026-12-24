@@ -1156,6 +1156,27 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   separation, the ball of radius $r < \pi$ of $d$ around $1$ is $\exp(\{\|X\| < r\})$.
 \end{proof}
 
+\begin{theorem}[Completeness of the unitary group and of the orbit of a symmetry]
+  \label{thm:unitary-complete}
+  \lean{LocallyConvex.LieGroups.UnitaryGroup.norm_val_exp_sub_one_le,
+    LocallyConvex.LieGroups.UnitaryGroup.norm_val_sub_val_le,
+    LocallyConvex.LieGroups.UnitaryGroup.completeSpace_dist,
+    LocallyConvex.LieGroups.UnitaryGroup.completeSpace_orbit}
+  \leanok
+  \uses{thm:unitary-orbit}
+  Let $A$ be a unital $C^*$-algebra and $d$ the bi-invariant distance of $U(A)$ for the operator
+  norm. If $d(u, v) < \pi$ then $\|u - v\| \le d(u, v)$; $(U(A), d)$ is complete, and so is the
+  unitary orbit of a symmetry with the quotient distance.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  $\|e^X - 1\|^2 = 2(1 - \cos\|X\|) \le \|X\|^2$ for $\|X\| \le \pi$. A $d$-Cauchy sequence
+  $u_n$ converges in norm to a unitary $u$; for $n$ large $u_n^{-1}u$ is in the domain of $\log$
+  and $d(u_n, u) = \|\log(u_n^{-1}u)\| = \lim_m \|\log(u_n^{-1}u_m)\| = \lim_m d(u_n, u_m)$.
+  The quotient is complete by Theorem 3.26(4).
+\end{proof}
+
 \begin{theorem}[Minimal vectors of a symmetric decomposition]
   \label{thm:symmetric-minimal}
   \lean{LocallyConvex.LieGroups.MBLieGroup.IsHom.isMinimalVector_of_mem_antiFixedSpace,

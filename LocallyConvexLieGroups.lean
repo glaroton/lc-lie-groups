@@ -80,6 +80,7 @@ public import LocallyConvexLieGroups.Metric.Rigidity
 public import LocallyConvexLieGroups.Metric.UnitGroupBound
 public import LocallyConvexLieGroups.Metric.SymmetricSpace
 public import LocallyConvexLieGroups.Metric.UnitaryBall
+public import LocallyConvexLieGroups.Metric.UnitaryComplete
 public import LocallyConvexLieGroups.Metric.UnitaryOrbit
 public import LocallyConvexLieGroups.Metric.ShortPaths
 public import LocallyConvexLieGroups.Metric.Uniform

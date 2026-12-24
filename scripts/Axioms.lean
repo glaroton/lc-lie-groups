@@ -449,6 +449,9 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms UnitaryGroup.isMinimalVector_of_mem_antiFixedSpace
 #print axioms UnitaryGroup.distControlsNhds
 #print axioms UnitaryGroup.exists_isSlice_centralizer
+#print axioms UnitaryGroup.norm_val_sub_val_le
+#print axioms UnitaryGroup.completeSpace_dist
+#print axioms UnitaryGroup.completeSpace_orbit
 -- Equality cases, null elements, small subgroups (`Metric/Rigidity.lean`)
 #print axioms MBLieGroup.nullSubgroup
 #print axioms MBLieGroup.isClosed_nullSubgroup
