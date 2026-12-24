@@ -42,13 +42,17 @@ completeness is used here: the slice is the hypothesis.
 * `MBLieGroup.IsSlice.smoothMBM_proj`: `G → G / K` is smooth.
 * `MBLieGroup.IsSlice.smoothMBMOn_section`: `y ↦ g s(χ_g(y))` is a smooth local section.
 * `MBLieGroup.IsSlice.smoothMBM_act`: the action of each `a ∈ G` is smooth.
+* `MBLieGroup.IsSlice.isClosed_subgroup`, `MBLieGroup.IsSlice.t2Space`: `K` is closed and
+  `G / K` is Hausdorff.
 
 ## Infinite-dimensional subtleties
 
 * The existence of a slice is a hypothesis. A closed subgroup of a Banach–Lie group need not have
   one, even if it is a Lie subgroup: its Lie algebra need not be complemented.
-* `K` need not be closed in the definition; for `G / K` to be Hausdorff it has to be. Hausdorff
-  is not part of the manifold structure here.
+* Closedness of `K` is not a hypothesis: a subgroup with a slice is closed
+  (`IsSlice.isClosed_subgroup`), since near `1` it is the fiber `{τ = τ(1)}` and the model `F`
+  is Hausdorff. Hence `G / K` is Hausdorff (`IsSlice.t2Space`); as for Lie groups, Hausdorff is
+  not part of the definition of a manifold here.
 
 ## References
 
@@ -431,6 +435,69 @@ theorem smoothMBM_act (a : G) : SmoothMBM F F (hS.act a) := by
   refine contMDiffMBOn_congr (hS.chart g).open_source h2 fun y hy ↦ ?_
   change hS.act a y = hS.proj (a * (g * s (hS.chart g y)))
   rw [hS.proj_mul, hS.proj_section g hy]
+
+omit [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] [LocallyConvexSpace ℝ E] [T2Space E]
+  [IsTopologicalAddGroup F] [ContinuousSMul ℝ F] [LocallyConvexSpace ℝ F] [T2Space F]
+  [MBLieGroup E G] in
+/-- An element of the domain of the slice is in `K` if and only if its transversal coordinate
+is that of `1`. -/
+theorem mem_iff_τ_eq {g : G} (hg : g ∈ sliceDom K V s) : g ∈ K ↔ τ g = τ 1 := by
+  constructor
+  · intro hk
+    have h := hS.τ_mul_right hS.one_mem hk
+    rwa [one_mul] at h
+  · intro h
+    have h1 := hS.inv_mul_mem hg
+    have h2 := hS.inv_mul_mem hS.one_mem
+    rw [mul_one] at h2
+    rw [h] at h1
+    have h3 := K.mul_mem (K.inv_mem h2) h1
+    simpa using h3
+
+omit [IsTopologicalAddGroup F] [ContinuousSMul ℝ F] [LocallyConvexSpace ℝ F] in
+/-- **A subgroup with a slice is closed.** -/
+theorem isClosed_subgroup : IsClosed (K : Set G) := by
+  have := isTopologicalGroup E G
+  rw [← closure_subset_iff_isClosed]
+  intro g hg
+  have hO : IsOpen (sliceDom K V s ∩ τ ⁻¹' {τ 1}ᶜ) :=
+    (hS.smooth_τ 0).1.isOpen_inter_preimage hS.isOpen_dom isOpen_compl_singleton
+  have hsub : ∀ y ∈ closure (K : Set G), y ∈ sliceDom K V s → y ∈ K := by
+    intro y hy hyd
+    by_contra hyK
+    have hyO : y ∈ sliceDom K V s ∩ τ ⁻¹' {τ 1}ᶜ :=
+      ⟨hyd, fun h ↦ hyK ((hS.mem_iff_τ_eq hyd).2 h)⟩
+    obtain ⟨z, hzO, hzK⟩ := mem_closure_iff.1 hy _ hO hyO
+    exact hzO.2 ((hS.mem_iff_τ_eq hzO.1).1 hzK)
+  have hN : IsOpen {a : G | a⁻¹ * g ∈ sliceDom K V s} :=
+    hS.isOpen_dom.preimage (continuous_inv.mul continuous_const)
+  have hgN : g ∈ {a : G | a⁻¹ * g ∈ sliceDom K V s} := by
+    change g⁻¹ * g ∈ sliceDom K V s
+    rw [inv_mul_cancel]; exact hS.one_mem
+  obtain ⟨k, hkN, hkK⟩ := mem_closure_iff.1 hg _ hN hgN
+  have hcl : k⁻¹ * g ∈ closure (K : Set G) :=
+    K.topologicalClosure.mul_mem (K.topologicalClosure.inv_mem (subset_closure hkK)) hg
+  have h := K.mul_mem hkK (hsub _ hcl hkN)
+  simpa using h
+
+omit [IsTopologicalAddGroup F] [ContinuousSMul ℝ F] [LocallyConvexSpace ℝ F] in
+/-- **`G / K` is Hausdorff**, for a subgroup `K` with a slice. -/
+theorem t2Space : T2Space hS.Space := by
+  have := isTopologicalGroup E G
+  refine ⟨fun x y hxy ↦ ?_⟩
+  obtain ⟨g, rfl⟩ := hS.proj_surjective x
+  obtain ⟨h, rfl⟩ := hS.proj_surjective y
+  have hgh : g⁻¹ * h ∉ K := fun hk ↦ hxy ((hS.proj_eq_iff g h).2 hk)
+  have hW : IsOpen {p : G × G | p.1⁻¹ * p.2 ∈ (K : Set G)ᶜ} :=
+    hS.isClosed_subgroup.isOpen_compl.preimage (continuous_fst.inv.mul continuous_snd)
+  obtain ⟨U, U', hU, hU', hgU, hhU', hsub⟩ := isOpen_prod_iff.1 hW g h hgh
+  refine ⟨hS.proj '' U, hS.proj '' U', hS.isOpenMap_proj U hU, hS.isOpenMap_proj U' hU',
+    ⟨g, hgU, rfl⟩, ⟨h, hhU', rfl⟩, ?_⟩
+  rw [Set.disjoint_left]
+  rintro _ ⟨a, ha, rfl⟩ ⟨b, hb, hab⟩
+  exact hsub (mk_mem_prod ha hb) ((hS.proj_eq_iff a b).1 hab.symm)
+
+instance instT2Space : T2Space hS.Space := hS.t2Space
 
 end IsSlice
 

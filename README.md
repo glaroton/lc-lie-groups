@@ -688,7 +688,8 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   need not be normal or discrete. `G / K` is a manifold modeled on the space of `V`, the
   projection is smooth with smooth local sections and `G` acts by smooth maps. This is the
   situation of a split Banach–Lie subgroup [Upm85, Theorem 8.19]; here the slice is the
-  hypothesis and no completeness is used.
+  hypothesis and no completeness is used. A subgroup with a slice is closed and `G / K` is
+  Hausdorff (`MBLieGroup.IsSlice.isClosed_subgroup`, `MBLieGroup.IsSlice.t2Space`).
 * `MBLieGroup.IsSlice.isHomogeneousProjection`, `MBLieGroup.IsSlice.hasQuotientDifferential`,
   `MBLieGroup.IsSlice.isAdStable_lieKer`, `MBLieGroup.IsSlice.quotientMetric`,
   `MBLieGroup.IsSlice.dist_quotientMetric_eq_iInf`,
