@@ -34,6 +34,9 @@ Therefore, for a seminorm `ν` on the model of `G` invariant under `Ad(K)`, the 
 
 * `MBLieGroup.IsSlice.isHomogeneousProjection`, `IsSlice.hasQuotientDifferential`,
   `IsSlice.isAdStable_lieKer`.
+* `MBLieGroup.IsSlice.tangentMap_proj_mul_left`, `IsSlice.tangentMap_proj_mul_right`,
+  `IsSlice.tangentMap_proj_mul_right_of_mem`, `IsSlice.act_proj_eq_iff`,
+  `IsSlice.tangentMap_orbit_eq_iff`: [Lar19, Lemma 3.14(1), (2), (5), (6), (7)].
 * `MBLieGroup.IsSlice.dist_quotientMetric`: `d_μ = d_M`.
 * `MBLieGroup.IsSlice.dist_quotientMetric_act`: `d_μ` is invariant for the action of `G`.
 * `MBLieGroup.IsSlice.exp_mem_of_mem_lieKer`: `exp(𝔨) ⊆ K` ([Lar19, Remark 3.5(3)]).
@@ -293,6 +296,55 @@ theorem tangentMap_proj_Ad {k : G} (hk : k ∈ K) (v : E) :
     (⟨1, v⟩ : TangentBundle E G)
   rw [a, e] at b
   exact b.trans (c.symm.trans (hS.tangentMap_proj_mul_left k _))
+
+/-- **[Lar19, Lemma 3.14(2)]**: `π_* (v g) = (ℓ_g)_* π_* (Ad(g⁻¹) v)` for `g ∈ G` and
+`v ∈ T_1 G`. -/
+theorem tangentMap_proj_mul_right (g : G) (v : E) :
+    tangentMap E F hS.proj (tangentMap E E (fun x : G ↦ x * g) ⟨1, v⟩) =
+      tangentMap F F (hS.act g) (tangentMap E F hS.proj ⟨1, (Ad E g⁻¹ v : E)⟩) := by
+  have e : (fun x : G ↦ x * g) = (fun x : G ↦ g * x) ∘ fun k : G ↦ g⁻¹ * k * g⁻¹⁻¹ := by
+    funext x
+    change x * g = g * (g⁻¹ * x * g⁻¹⁻¹)
+    group
+  have a := tangentMap_conj_one (E := E) g⁻¹ v
+  have b := tangentMap_comp (smoothMBM_mul_left (E := E) g 1) (smoothMBM_conj (E := E) g⁻¹ 1)
+    (⟨1, v⟩ : TangentBundle E G)
+  rw [a] at b
+  rw [e, ← b]
+  exact hS.tangentMap_proj_mul_left g _
+
+/-- **[Lar19, Lemma 3.14(5)]**: `π_* (ġ u) = π_* ġ` for `u ∈ K`. -/
+theorem tangentMap_proj_mul_right_of_mem {u : G} (hu : u ∈ K) (p : TangentBundle E G) :
+    tangentMap E F hS.proj (tangentMap E E (fun x : G ↦ x * u) p) = tangentMap E F hS.proj p := by
+  have e : hS.proj ∘ (fun x : G ↦ x * u) = hS.proj := by
+    funext x
+    refine (hS.proj_eq_iff _ _).2 ?_
+    have : (x * u)⁻¹ * x = u⁻¹ := by group
+    rw [this]; exact K.inv_mem hu
+  rw [tangentMap_comp (hS.smoothMBM_proj 1) (smoothMBM_mul_right (E := E) u 1), e]
+
+omit [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] [LocallyConvexSpace ℝ E] [T2Space E]
+  [IsTopologicalAddGroup F] [ContinuousSMul ℝ F] [LocallyConvexSpace ℝ F] [T2Space F]
+  [MBLieGroup E G] in
+/-- **[Lar19, Lemma 3.14(6)]**: the isotropy group of `a K` is `a K a⁻¹`. -/
+theorem act_proj_eq_iff (g a : G) : hS.act g (hS.proj a) = hS.proj a ↔ a⁻¹ * g * a ∈ K := by
+  rw [← hS.proj_mul, hS.proj_eq_iff]
+  have e : (g * a)⁻¹ * a = (a⁻¹ * g * a)⁻¹ := by group
+  rw [e, K.inv_mem_iff]
+
+/-- **[Lar19, Lemma 3.14(7)]**: the kernel at `1` of the differential of the orbit map
+`g ↦ g · a K` is `Ad(a) 𝔨`. -/
+theorem tangentMap_orbit_eq_iff (a : G) (v w : E) :
+    tangentMap E F (fun g : G ↦ hS.proj (g * a)) (⟨1, v⟩ : TangentBundle E G) =
+        tangentMap E F (fun g : G ↦ hS.proj (g * a)) ⟨1, w⟩ ↔
+      (Ad E a⁻¹ v : E) - (Ad E a⁻¹ w : E) ∈ hS.lieKer := by
+  have h : ∀ u : E, tangentMap E F (fun g : G ↦ hS.proj (g * a)) (⟨1, u⟩ : TangentBundle E G) =
+      tangentMap F F (hS.act a) (tangentMap E F hS.proj ⟨1, (Ad E a⁻¹ u : E)⟩) := fun u ↦
+    (tangentMap_comp (hS.smoothMBM_proj 1) (smoothMBM_mul_right (E := E) a 1)
+      (⟨1, u⟩ : TangentBundle E G)).symm.trans (hS.tangentMap_proj_mul_right a u)
+  rw [h v, h w]
+  exact ⟨fun e ↦ (hS.tangentMap_proj_one_eq_iff _ _).1 (hS.tangentMap_act_injective a e),
+    fun e ↦ congrArg _ ((hS.tangentMap_proj_one_eq_iff _ _).2 e)⟩
 
 /-- **`Ad(k) 𝔨 ⊆ 𝔨`** for `k ∈ K` ([Lar19, Remark 3.15]). -/
 theorem isAdStable_lieKer : IsAdStable K hS.lieKer := by

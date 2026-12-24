@@ -1027,6 +1027,10 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
     LocallyConvex.LieGroups.MBLieGroup.IsSlice.dist_quotientMetric,
     LocallyConvex.LieGroups.MBLieGroup.IsSlice.dist_quotientMetric_act,
     LocallyConvex.LieGroups.MBLieGroup.IsSlice.exp_mem_of_mem_lieKer,
+    LocallyConvex.LieGroups.MBLieGroup.IsSlice.tangentMap_proj_mul_right,
+    LocallyConvex.LieGroups.MBLieGroup.IsSlice.tangentMap_proj_mul_right_of_mem,
+    LocallyConvex.LieGroups.MBLieGroup.IsSlice.act_proj_eq_iff,
+    LocallyConvex.LieGroups.MBLieGroup.IsSlice.tangentMap_orbit_eq_iff,
     LocallyConvex.LieGroups.MBLieGroup.IsSlice.dist_quotientMetric_eq_iInf,
     LocallyConvex.LieGroups.MBLieGroup.IsSlice.continuous_dist_quotientMetric}
   \leanok
@@ -1121,6 +1125,28 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   inverse function theorem $\exp$ is injective on a neighborhood $U$ of $0$; if
   $v, \theta v \in U$ and $\exp v \in G^\sigma$ then $\exp(\theta v) = \exp v$ and
   $\theta v = v$.
+\end{proof}
+
+\begin{theorem}[Unitary orbit of a symmetry]
+  \label{thm:unitary-orbit}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.IsSplitLieSubgroup.exists_isSlice_dist,
+    LocallyConvex.LieGroups.UnitaryGroup.mem_fixedSpace_conj,
+    LocallyConvex.LieGroups.UnitaryGroup.mem_antiFixedSpace_conj,
+    LocallyConvex.LieGroups.UnitaryGroup.exists_isSlice_centralizer}
+  \leanok
+  \uses{thm:symmetric-subgroup, thm:quotient-split}
+  Let $A$ be a unital $C^*$-algebra and $s \in U(A)$ with $s^2 = 1$, with centralizer $Z(s)$
+  in $U(A)$. Then $U(A)/Z(s)$ is a manifold modeled on
+  $\mathfrak{m} = \{X^* = -X : sXs^* = -X\}$, with
+  $\ker \pi_{*1} = \mathfrak{k} = \{X^* = -X : sXs^* = X\}$, and the quotient metric of the
+  operator norm has distance
+  \[ d(gZ(s), hZ(s)) = \inf_{k \in Z(s)} d(g, hk), \]
+  where $d$ is the bi-invariant distance of $U(A)$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The operator norm is $\operatorname{Ad}$-invariant; apply the previous theorems.
 \end{proof}
 
 \section{Equality cases, null elements and small subgroups}

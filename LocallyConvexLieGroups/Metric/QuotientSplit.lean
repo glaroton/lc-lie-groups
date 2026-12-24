@@ -29,6 +29,7 @@ every slice). This is the setting of [Lar19, Remark 3.3].
 * `MBLieGroup.IsSplitLieSubgroup.exists_isSlice_lieKer`: a split Lie subgroup has a slice with
   `ker π_{*1} = 𝔨`.
 * `MBLieGroup.IsSplitLieSubgroup.isAdStable`: `Ad(K) 𝔨 ⊆ 𝔨`.
+* `MBLieGroup.IsSplitLieSubgroup.exists_isSlice_dist`: [Lar19, Theorem 3.26(2)] on `G / K`.
 
 ## Infinite-dimensional subtleties
 
@@ -236,6 +237,17 @@ theorem isAdStable (hexp : IsExp E exp) (hK : IsSplitLieSubgroup exp K 𝔨 𝔪
   obtain ⟨V, τ, hS, -, e⟩ := hK.exists_isSlice_lieKer hexp
   rw [← e]
   exact hS.isAdStable_lieKer
+
+/-- **[Lar19, Theorem 3.26(2)] for a split Lie subgroup of a Banach–Lie group**: `G / K` is a
+manifold modeled on `𝔪`, with `ker π_{*1} = 𝔨`, and for every `Ad(K)`-invariant seminorm `ν` the
+distance of its quotient metric is `d_μ(g K, h K) = inf {d_ν(g, h k) : k ∈ K}`. -/
+theorem exists_isSlice_dist (hexp : IsExp E exp) (hK : IsSplitLieSubgroup exp K 𝔨 𝔪)
+    {ν : FinslerSeminorm E} (hν : IsAdInvariantOn K ν) :
+    ∃ (V : Set 𝔪) (τ : G → 𝔪) (hS : IsSlice E 𝔪 K V (fun x : 𝔪 ↦ exp (x : E)) τ),
+      hS.lieKer = 𝔨 ∧ ∀ g h : G, (hS.quotientMetric hν).dist (hS.proj g) (hS.proj h) =
+        ⨅ k : K, (leftFinsler ν).dist g (h * k) := by
+  obtain ⟨V, τ, hS, -, e⟩ := hK.exists_isSlice_lieKer hexp
+  exact ⟨V, τ, hS, e, fun g h ↦ hS.dist_quotientMetric_eq_iInf hexp hν g h⟩
 
 end IsSplitLieSubgroup
 

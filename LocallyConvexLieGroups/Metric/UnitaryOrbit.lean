@@ -1,0 +1,98 @@
+/-
+Copyright (c) 2026 glaroton. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: glaroton
+-/
+module
+
+public import LocallyConvexLieGroups.LieGroup.SymmetryOrbit
+public import LocallyConvexLieGroups.Metric.QuotientSplit
+public import LocallyConvexLieGroups.Metric.UnitaryBall
+
+/-!
+# The unitary orbit of a symmetry in a C⋆-algebra
+
+Let `A` be a unital C⋆-algebra and `s ∈ U(A)` a symmetry, `s² = 1` (equivalently `s = 2p - 1`
+for an orthogonal projection `p`). The centralizer `Z(s)` of `s` in `U(A)` is a split Lie
+subgroup, with Lie algebra the skew-adjoint elements commuting with `s`, and complement the
+skew-adjoint elements anticommuting with `s`. Hence the unitary orbit of `s`,
+
+`U(A) / Z(s) ≃ {u s u* : u ∈ U(A)}`
+
+(the Grassmannian of `p`, when `s = 2p - 1`) is a manifold modeled on
+`𝔪 = {X* = -X : s X = -X s}`. The operator norm is `Ad`-invariant, and its quotient metric on
+the orbit has distance
+
+`d(g Z(s), h Z(s)) = inf {d(g, h k) : k ∈ Z(s)}`
+
+([Lar19, Theorem 3.26(2)]), where `d` is the bi-invariant distance of `U(A)`.
+
+## Main results
+
+* `UnitaryGroup.mem_fixedSpace_conj`, `UnitaryGroup.mem_antiFixedSpace_conj`: the Lie algebra of
+  `Z(s)` and its complement.
+* `UnitaryGroup.exists_isSlice_centralizer`: the manifold `U(A) / Z(s)` and the distance of its
+  quotient metric.
+
+## Infinite-dimensional subtleties
+
+* The quotient metric is `μ(π_* (g X)) = inf {‖X - Z‖ : Z ∈ 𝔨}`, the quotient norm of
+  `𝔲(A) / 𝔨`; it is not claimed to be the norm of `𝔪` (the projection onto `𝔪` along `𝔨`,
+  `X ↦ (X - s X s)/2`, has norm one, so both norms agree on `𝔪`, but this is not proved here).
+* Nothing is claimed here on the existence of minimizing curves in the orbit.
+
+## References
+
+* [G. Larotonda, *Metric geometry of infinite-dimensional Lie groups and their homogeneous
+  spaces*][Lar19]
+* [H. Upmeier, *Symmetric Banach Manifolds and Jordan C\*-Algebras*][Upm85]
+-/
+
+@[expose] public section
+
+open Set
+open LocallyConvex.Analysis LocallyConvex.Manifolds
+
+namespace LocallyConvex.LieGroups.UnitaryGroup
+
+universe u
+
+variable {A : Type u} [CStarAlgebra A]
+
+theorem coe_lieEnd_conjHom (s : UnitaryGroup A) (X : skewAdjoint.submodule ℝ A) :
+    (((MBLieGroup.isHom_conjHom (skewAdjoint.submodule ℝ A) s).lieEnd X :
+      skewAdjoint.submodule ℝ A) : A) = val s * X * star (val s) :=
+  coe_Ad s X
+
+/-- The Lie algebra of the centralizer of `s`: the skew-adjoint `X` with `s X s* = X`. -/
+theorem mem_fixedSpace_conj {s : UnitaryGroup A} {X : skewAdjoint.submodule ℝ A} :
+    X ∈ (MBLieGroup.isHom_conjHom (skewAdjoint.submodule ℝ A) s).fixedSpace ↔
+      val s * X * star (val s) = X := by
+  rw [MBLieGroup.IsHom.mem_fixedSpace, Subtype.ext_iff, coe_lieEnd_conjHom]
+
+/-- The complement: the skew-adjoint `X` with `s X s* = -X`. -/
+theorem mem_antiFixedSpace_conj {s : UnitaryGroup A} {X : skewAdjoint.submodule ℝ A} :
+    X ∈ (MBLieGroup.isHom_conjHom (skewAdjoint.submodule ℝ A) s).antiFixedSpace ↔
+      val s * X * star (val s) = -(X : A) := by
+  rw [MBLieGroup.IsHom.mem_antiFixedSpace, Subtype.ext_iff, coe_lieEnd_conjHom]
+  rfl
+
+/-- **The unitary orbit of a symmetry `s` of a C⋆-algebra**: `U(A) / Z(s)` is a manifold modeled
+on `𝔪 = {X : s X s* = -X}`, with `ker π_{*1} = 𝔨 = {X : s X s* = X}`, and the distance of the
+quotient metric of the operator norm is `inf {d(g, h k) : k ∈ Z(s)}`
+([Lar19, Theorem 3.26(2)]). -/
+theorem exists_isSlice_centralizer {s : UnitaryGroup A} (hs : s * s = 1) :
+    ∃ (V : Set (MBLieGroup.isHom_conjHom (skewAdjoint.submodule ℝ A) s).antiFixedSpace)
+      (τ : UnitaryGroup A → (MBLieGroup.isHom_conjHom (skewAdjoint.submodule ℝ A) s).antiFixedSpace)
+      (hS : MBLieGroup.IsSlice (skewAdjoint.submodule ℝ A)
+        (MBLieGroup.isHom_conjHom (skewAdjoint.submodule ℝ A) s).antiFixedSpace
+        (Subgroup.centralizer {s}) V (fun x ↦ exp (x : skewAdjoint.submodule ℝ A)) τ),
+      hS.lieKer = (MBLieGroup.isHom_conjHom (skewAdjoint.submodule ℝ A) s).fixedSpace ∧
+      ∀ g h : UnitaryGroup A,
+        (hS.quotientMetric (isAdInvariant.isAdInvariantOn (K := Subgroup.centralizer {s}))).dist
+          (hS.proj g) (hS.proj h) =
+        ⨅ k : Subgroup.centralizer {s}, (MBLieGroup.leftFinsler
+          (MBLieGroup.normFinsler (skewAdjoint.submodule ℝ A))).dist g (h * k) :=
+  (isSplitLieSubgroup_centralizer hs).exists_isSlice_dist isExp_exp _
+
+end LocallyConvex.LieGroups.UnitaryGroup

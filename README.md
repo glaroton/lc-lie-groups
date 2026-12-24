@@ -694,7 +694,10 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   `MBLieGroup.IsSlice.dist_quotientMetric_eq_iInf`,
   `MBLieGroup.IsSlice.continuous_dist_quotientMetric` (`Metric/QuotientSlice.lean`): with
   `𝔨 = ker π_{*1}`, the hypotheses of [Lar19, §3] hold for `G → G / K`: the kernel of `π_{*g}`
-  is `g 𝔨` [Lar19, Lemma 3.16], `Ad(K) 𝔨 ⊆ 𝔨` [Lar19, Remark 3.15], the quotient metric of an
+  is `g 𝔨` [Lar19, Lemma 3.16], `Ad(K) 𝔨 ⊆ 𝔨` [Lar19, Remark 3.15], the identities of
+  [Lar19, Lemma 3.14(1), (2), (5), (6), (7)] hold (`IsSlice.tangentMap_proj_mul_left`,
+  `IsSlice.tangentMap_proj_mul_right`, `IsSlice.tangentMap_proj_mul_right_of_mem`,
+  `IsSlice.act_proj_eq_iff`, `IsSlice.tangentMap_orbit_eq_iff`), the quotient metric of an
   `Ad(K)`-invariant seminorm exists, its distance is `G`-invariant and continuous
   [Lar19, Theorem 3.26(5)], and it is `inf_k d_ν(g, h k)` [Lar19, Theorem 3.26(2)] if `G` has an
   exponential map: `exp(𝔨) ⊆ K` holds (`MBLieGroup.IsSlice.exp_mem_of_mem_lieKer`,
@@ -724,6 +727,12 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   `UnitGroup.isSplitLieSubgroup_centralizer`, `UnitaryGroup.isSplitLieSubgroup_centralizer`
   (`LieGroup/SymmetryOrbit.lean`): the centralizers of a symmetry in `A^×` and in `U(A)`, whose
   quotients are the conjugacy classes of `s` (Grassmannians, for `s = 2p - 1`).
+* `MBLieGroup.IsSplitLieSubgroup.exists_isSlice_dist` (`Metric/QuotientSplit.lean`),
+  `UnitaryGroup.exists_isSlice_centralizer` (`Metric/UnitaryOrbit.lean`): **the unitary orbit of
+  a symmetry `s` of a C⋆-algebra**, `U(A) / Z(s)`, is a manifold modeled on
+  `𝔪 = {X* = -X : s X s* = -X}`, with `ker π_{*1} = {X* = -X : s X s* = X}`, and the quotient
+  metric of the operator norm has distance `d(g Z(s), h Z(s)) = inf {d(g, h k) : k ∈ Z(s)}`
+  [Lar19, Theorem 3.26(2)], for the bi-invariant distance `d` of `U(A)`.
 * `MBLieGroup.nullSubgroup`, `MBLieGroup.IsExpBall.dist_exp_exp_eq_iff`,
   `MBLieGroup.IsExpBall.eq_exp_of_short_of_exposed`, `MBLieGroup.IsExpChart.eq_bot_of_subset`
   (`Metric/Rigidity.lean`): the closed normal subgroup of null elements `K_μ = exp(N)`

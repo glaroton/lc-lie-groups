@@ -402,6 +402,10 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms MBLieGroup.IsSlice.quotientMetric
 #print axioms MBLieGroup.IsSlice.dist_quotientMetric
 #print axioms MBLieGroup.IsSlice.dist_quotientMetric_act
+#print axioms MBLieGroup.IsSlice.tangentMap_proj_mul_right
+#print axioms MBLieGroup.IsSlice.tangentMap_proj_mul_right_of_mem
+#print axioms MBLieGroup.IsSlice.act_proj_eq_iff
+#print axioms MBLieGroup.IsSlice.tangentMap_orbit_eq_iff
 #print axioms MBLieGroup.IsSlice.hasDirDerivAt_proj_exp
 #print axioms MBLieGroup.IsSlice.exp_mem_of_mem_lieKer
 #print axioms MBLieGroup.IsSlice.dist_quotientMetric_eq_iInf
@@ -429,6 +433,10 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms UnitGroup.mem_fixedSpace_conj
 #print axioms UnitGroup.mem_antiFixedSpace_conj
 #print axioms UnitaryGroup.isSplitLieSubgroup_centralizer
+#print axioms MBLieGroup.IsSplitLieSubgroup.exists_isSlice_dist
+#print axioms UnitaryGroup.mem_fixedSpace_conj
+#print axioms UnitaryGroup.mem_antiFixedSpace_conj
+#print axioms UnitaryGroup.exists_isSlice_centralizer
 -- Equality cases, null elements, small subgroups (`Metric/Rigidity.lean`)
 #print axioms MBLieGroup.nullSubgroup
 #print axioms MBLieGroup.isClosed_nullSubgroup
