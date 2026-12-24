@@ -358,6 +358,31 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms MBLieGroup.isQuotientField_quotientField
 #print axioms MBLieGroup.IsQuotientField.eq_of_surjective
 #print axioms MBLieGroup.dist_quotientField
+-- Projections with local sections (`Metric/QuotientSection.lean`)
+#print axioms LocallyConvex.LieGroups.tangentMap_comp_of_eventuallyEq_of_mem
+#print axioms MBLieGroup.exists_lift_of_sections
+#print axioms MBLieGroup.isHomogeneousProjection_of_sections
+#print axioms MBLieGroup.fiberMap_fiberMap_section
+#print axioms MBLieGroup.isOpenMap_fiberMap_of_sections
+#print axioms MBLieGroup.surjective_tangentMap_of_sections
+#print axioms MBLieGroup.hasQuotientDifferential_of_sections
+-- Morphisms with local sections (`Metric/QuotientHom.lean`)
+#print axioms MBLieGroup.IsHom.tangentMap_one
+#print axioms MBLieGroup.IsHom.leftTriv_tangentMap
+#print axioms MBLieGroup.IsHom.isAdStable_lieKer
+#print axioms MBLieGroup.IsHom.exp_mem_ker
+#print axioms MBLieGroup.IsHom.isHomogeneousProjection
+#print axioms MBLieGroup.IsHom.hasQuotientDifferential
+#print axioms MBLieGroup.IsHom.quotSeminormHom_lieMap
+#print axioms MBLieGroup.IsHom.isQuotientField_leftFinsler
+#print axioms MBLieGroup.IsHom.dist_eq_pathDist
+#print axioms MBLieGroup.IsHom.dist_eq_iInf_dist
+-- Semidirect products and products (`Metric/QuotientSemidirect.lean`)
+#print axioms LocallyConvex.LieGroups.SDProd.dist_proj
+#print axioms LocallyConvex.LieGroups.SDProd.dist_proj_eq_iInf
+#print axioms MBLieGroup.dist_fst
+#print axioms MBLieGroup.dist_fst_eq_iInf
+#print axioms MBLieGroup.dist_tangentGroup_proj
 -- Equality cases, null elements, small subgroups (`Metric/Rigidity.lean`)
 #print axioms MBLieGroup.nullSubgroup
 #print axioms MBLieGroup.isClosed_nullSubgroup

@@ -668,6 +668,19 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   (`Metric/QuotientContinuity.lean`): **continuity of the quotient distance** for the topology of
   the manifold `M` [Lar19, Theorem 3.26(5)], if `π` is open or `π_*` is a quotient map; in
   particular on `G/Γ`.
+* `MBLieGroup.HasLocalSections`, `MBLieGroup.isHomogeneousProjection_of_sections`,
+  `MBLieGroup.hasQuotientDifferential_of_sections` (`Metric/QuotientSection.lean`): if `π` has
+  `C¹` **local sections** [Lar19, Remark 3.3], then `C¹` curves lift locally, `π_*` is surjective
+  and each `T_g G → T_{π g} M` is open.
+* `MBLieGroup.IsHom.isHomogeneousProjection`, `MBLieGroup.IsHom.hasQuotientDifferential`,
+  `MBLieGroup.IsHom.isQuotientField_leftFinsler`, `MBLieGroup.IsHom.dist_eq_iInf_dist`
+  (`Metric/QuotientHom.lean`): **a morphism of Lie groups `φ : G → H` with local sections**
+  makes `H = G / ker φ` a homogeneous space with a non-discrete subgroup. The quotient metric is
+  the left invariant metric of `H` of the seminorm `ν̃(L(φ) v) = inf {ν(v - z) : L(φ) z = 0}`,
+  and `d_ν̃(φ g, φ h) = inf {d_ν(g, h k) : k ∈ ker φ}` [Lar19, Theorem 3.26(2)].
+* `SDProd.dist_proj_eq_iInf`, `MBLieGroup.dist_fst_eq_iInf`, `MBLieGroup.dist_tangentGroup_proj`
+  (`Metric/QuotientSemidirect.lean`): the cases `N ⋊ G → G`, `G × H → G` and the tangent group
+  `T(G) → G`.
 * `MBLieGroup.nullSubgroup`, `MBLieGroup.IsExpBall.dist_exp_exp_eq_iff`,
   `MBLieGroup.IsExpBall.eq_exp_of_short_of_exposed`, `MBLieGroup.IsExpChart.eq_bot_of_subset`
   (`Metric/Rigidity.lean`): the closed normal subgroup of null elements `K_μ = exp(N)`

@@ -943,6 +943,71 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   $\pi \times \pi$ is a quotient map.
 \end{proof}
 
+\begin{theorem}[Projections with local sections]
+  \label{thm:quotient-sections}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.HasLocalSections,
+    LocallyConvex.LieGroups.tangentMap_comp_of_eventuallyEq_of_mem,
+    LocallyConvex.LieGroups.MBLieGroup.exists_lift_of_sections,
+    LocallyConvex.LieGroups.MBLieGroup.isHomogeneousProjection_of_sections,
+    LocallyConvex.LieGroups.MBLieGroup.fiberMap_fiberMap_section,
+    LocallyConvex.LieGroups.MBLieGroup.isOpenMap_fiberMap_of_sections,
+    LocallyConvex.LieGroups.MBLieGroup.surjective_tangentMap_of_sections,
+    LocallyConvex.LieGroups.MBLieGroup.hasQuotientDifferential_of_sections}
+  \leanok
+  \uses{thm:quotient-field, thm:quotient-discrete}
+  Let $\pi : G \to M$ be a $C^1$ map with fibers $gK$ and $C^1$ local sections. Then $C^1$ curves
+  of $M$ lift locally, $\pi_*$ is surjective and each $\pi_{*g}$ is open. If moreover
+  $\ker \pi_{*g} \subseteq g\mathfrak{k}$, the differential of $\pi$ is a quotient by
+  $g\mathfrak{k}$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Translating a section on the right by an element of $K$ gives a section $\sigma$ through $g$,
+  and $\pi_{*g}\sigma_{*\pi g} = \mathrm{id}$ by the chain rule. A continuous linear map with a
+  continuous linear right inverse is open.
+\end{proof}
+
+\begin{theorem}[Morphisms with local sections]
+  \label{thm:quotient-hom}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.IsHom.lieKer,
+    LocallyConvex.LieGroups.MBLieGroup.IsHom.tangentMap_one,
+    LocallyConvex.LieGroups.MBLieGroup.IsHom.leftTriv_tangentMap,
+    LocallyConvex.LieGroups.MBLieGroup.IsHom.isAdStable_lieKer,
+    LocallyConvex.LieGroups.MBLieGroup.IsHom.exp_mem_ker,
+    LocallyConvex.LieGroups.MBLieGroup.IsHom.isHomogeneousProjection,
+    LocallyConvex.LieGroups.MBLieGroup.IsHom.hasQuotientDifferential,
+    LocallyConvex.LieGroups.MBLieGroup.IsHom.quotSeminormHom,
+    LocallyConvex.LieGroups.MBLieGroup.IsHom.quotSeminormHom_lieMap,
+    LocallyConvex.LieGroups.MBLieGroup.IsHom.isQuotientField_leftFinsler,
+    LocallyConvex.LieGroups.MBLieGroup.IsHom.dist_eq_pathDist,
+    LocallyConvex.LieGroups.MBLieGroup.IsHom.dist_eq_iInf_dist,
+    LocallyConvex.LieGroups.SDProd.dist_proj,
+    LocallyConvex.LieGroups.SDProd.dist_proj_eq_iInf,
+    LocallyConvex.LieGroups.MBLieGroup.dist_fst,
+    LocallyConvex.LieGroups.MBLieGroup.dist_fst_eq_iInf,
+    LocallyConvex.LieGroups.MBLieGroup.dist_tangentGroup_proj}
+  \leanok
+  \uses{thm:quotient-sections, thm:quotient-distances-equal}
+  Let $\varphi : G \to H$ be a morphism of Lie groups with $C^1$ local sections and $\nu$ an
+  $\operatorname{Ad}(\ker\varphi)$-invariant seminorm. Then $H = G/\ker\varphi$ satisfies the
+  hypotheses of this section with $\mathfrak{k} = \ker L(\varphi)$, the quotient metric is the left
+  invariant metric of the seminorm $\tilde\nu(L(\varphi)v) = \inf_{z \in \mathfrak{k}} \nu(v - z)$,
+  and
+  \[ d_{\tilde\nu}(\varphi(g), \varphi(h)) = \inf_{k \in \ker\varphi} d_\nu(g, hk). \]
+  This applies to $N \rtimes G \to G$, to $G \times H \to G$ and to the tangent group
+  $T(G) \to G$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Since $\varphi \circ \lambda_{g^{-1}} = \lambda_{\varphi(g)^{-1}} \circ \varphi$, the differential
+  of $\varphi$ in the left trivializations is $L(\varphi)$; this gives the kernel condition.
+  $\operatorname{Ad}$-stability follows from $\varphi \circ c_k = \varphi$ for $k \in \ker\varphi$,
+  and $\exp(\mathfrak{k}) \subseteq \ker\varphi$ since $t \mapsto \varphi(\exp(tz))$ has zero
+  logarithmic derivative.
+\end{proof}
+
 \section{Equality cases, null elements and small subgroups}
 
 \begin{proposition}[Null elements]
