@@ -1165,7 +1165,10 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
     LocallyConvex.LieGroups.UnitGroup.isAdInvariantOn_unitary,
     LocallyConvex.LieGroups.UnitGroup.isMinimalVector_of_isSelfAdjoint,
     LocallyConvex.LieGroups.UnitGroup.quotSeminorm_skewAdjoint,
-    LocallyConvex.LieGroups.UnitGroup.exists_isSlice_unitary}
+    LocallyConvex.LieGroups.UnitGroup.exists_isSlice_unitary,
+    LocallyConvex.LieGroups.UnitGroup.inv_mul_mem_eqLocus_starInv_iff,
+    LocallyConvex.LieGroups.UnitGroup.mk_eq_mk_iff,
+    LocallyConvex.LieGroups.UnitGroup.exists_val_mul_star_eq}
   \leanok
   \uses{thm:symmetric-subgroup, thm:symmetric-minimal, thm:quotient-split}
   Let $A$ be a real Banach $*$-algebra. Then $\sigma(g) = (g^*)^{-1}$ is an involutive
@@ -1174,7 +1177,8 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   self-adjoint ones. If $A$ is a $C^*$-algebra, the operator norm is invariant for the adjoint
   action of the unitaries, $\inf\{\|v - z\| : z^* = -z\} = \|(v + v^*)/2\|$
   \cite[Lemma 5.4]{Lar19}, and the distance of the quotient metric on $A^\times / U(A)$ is
-  $\inf\{d(g, hu) : u \in U(A)\}$.
+  $\inf\{d(g, hu) : u \in U(A)\}$. The map $gU(A) \mapsto gg^*$ is a bijection onto the positive
+  invertible elements of $A$.
 \end{theorem}
 
 \begin{proof}

@@ -33,14 +33,19 @@ vectors.
   elements, with `ker π_{*1}` the skew-adjoint elements, and the distance of the quotient metric
   is `inf {d(g, h u) : u ∈ U(A)}` ([Lar19, Theorem 3.26(2)]).
 
+* `UnitGroup.mk_eq_mk_iff`, `UnitGroup.exists_val_mul_star_eq`: `g U(A) ↦ g g*` is a bijection
+  onto the positive invertible elements.
+
 ## Subtleties
 
 * For the uniform norm the proof of the lemma is elementary (the projection `v ↦ Re v` has norm
   one, since `‖v*‖ = ‖v‖`). For a general symmetric norm of an ideal, [Lar19, Lemma 5.4] uses
   an inequality of Thompson; this is not formalized.
-* The identification of `A^× / U(A)` with the positive invertible elements, the expression of
-  the quotient metric at `p = g g*` in [Lar19, Theorem 5.5], and the minimality of
-  `t ↦ g e^{tv}` ([Lar19, Theorem 5.6]) are not formalized.
+* The identification of `A^× / U(A)` with the positive invertible elements is given as a
+  bijection of sets (`UnitGroup.mk_eq_mk_iff`, `UnitGroup.exists_val_mul_star_eq`); that it is a
+  diffeomorphism onto the open cone of the self-adjoint elements is not formalized. Neither are
+  the expression of the quotient metric at `p = g g*` in [Lar19, Theorem 5.5] and the minimality
+  of `t ↦ g e^{tv}` ([Lar19, Theorem 5.6]).
 * Nothing is claimed on the separation of points or the completeness of this quotient distance:
   the left-invariant distance of `A^×` is not bi-invariant, and the results of [Lar19, §4] do not
   apply to it.
@@ -123,5 +128,30 @@ theorem exists_isSlice_unitary :
         ⨅ k : (starInv (A := A)).eqLocus (MonoidHom.id _),
           (MBLieGroup.leftFinsler (MBLieGroup.normFinsler A)).dist g (h * k) :=
   isSplitLieSubgroup_unitary.exists_isSlice_dist isExp_exp isAdInvariantOn_unitary
+
+/-! ### The quotient as the cone of positive invertible elements -/
+
+/-- The classes of `A^× / U(A)` are the fibers of `g ↦ g g*`. -/
+theorem mk_eq_mk_iff (g h : UnitGroup A) :
+    (QuotientGroup.mk g : UnitGroup A ⧸ (starInv (A := A)).eqLocus (MonoidHom.id _)) =
+      QuotientGroup.mk h ↔ val g * star (val g) = val h * star (val h) :=
+  QuotientGroup.eq.trans (inv_mul_mem_eqLocus_starInv_iff g h)
+
+variable [PartialOrder A] [StarOrderedRing A]
+
+/-- `g g*` is positive and invertible. -/
+theorem val_mul_star_nonneg (g : UnitGroup A) :
+    0 ≤ val g * star (val g) ∧ IsUnit (val g * star (val g)) :=
+  ⟨mul_star_self_nonneg _, (isUnit_val g).mul (isUnit_val g).star⟩
+
+/-- **Each positive invertible element is `g g*`** for some invertible `g` (its square root).
+Together with `UnitGroup.mk_eq_mk_iff`, the map `g U(A) ↦ g g*` is a bijection from `A^× / U(A)`
+onto the positive invertible elements of `A` ([Lar19, §5.5]). -/
+theorem exists_val_mul_star_eq {p : A} (hp : 0 ≤ p) (hu : IsUnit p) :
+    ∃ g : UnitGroup A, val g * star (val g) = p := by
+  obtain ⟨w, hw⟩ := (CFC.isUnit_sqrt_iff p hp).2 hu
+  refine ⟨w, ?_⟩
+  change (w : A) * star (w : A) = p
+  rw [hw, (CFC.sqrt_nonneg p).isSelfAdjoint.star_eq, CFC.sqrt_mul_sqrt_self p hp]
 
 end LocallyConvex.LieGroups.UnitGroup

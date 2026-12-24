@@ -454,6 +454,9 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms UnitGroup.isMinimalVector_of_isSelfAdjoint
 #print axioms UnitGroup.quotSeminorm_skewAdjoint
 #print axioms UnitGroup.exists_isSlice_unitary
+#print axioms UnitGroup.inv_mul_mem_eqLocus_starInv_iff
+#print axioms UnitGroup.mk_eq_mk_iff
+#print axioms UnitGroup.exists_val_mul_star_eq
 #print axioms UnitaryGroup.distControlsNhds
 #print axioms UnitaryGroup.exists_isSlice_centralizer
 #print axioms UnitaryGroup.norm_val_sub_val_le

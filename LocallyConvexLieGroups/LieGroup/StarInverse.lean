@@ -28,6 +28,7 @@ C⋆-algebra, the cone of positive invertible elements `{g g* : g ∈ A^×}`
 * `UnitGroup.isHom_starInv`, `UnitGroup.lieEnd_starInv`: `σ` is a morphism of Lie groups, with
   `L(σ) v = -v*`.
 * `UnitGroup.isSplitLieSubgroup_unitary`: the unitary elements are a split Lie subgroup of `A^×`.
+* `UnitGroup.inv_mul_mem_eqLocus_starInv_iff`: `g U(A) = h U(A)` iff `g g* = h h*`.
 
 ## References
 
@@ -82,6 +83,18 @@ omit [NormedAlgebra ℝ A] [CompleteSpace A] [StarModule ℝ A] [ContinuousStar 
 theorem mem_eqLocus_starInv {g : UnitGroup A} :
     g ∈ (starInv (A := A)).eqLocus (MonoidHom.id _) ↔ star (val g) * val g = 1 :=
   starInvUnits_eq_iff (A := A) g
+
+omit [NormedAlgebra ℝ A] [CompleteSpace A] [StarModule ℝ A] [ContinuousStar A] in
+/-- `g` and `h` are in the same class modulo the unitary elements iff `g g* = h h*`. -/
+theorem inv_mul_mem_eqLocus_starInv_iff (g h : UnitGroup A) :
+    g⁻¹ * h ∈ (starInv (A := A)).eqLocus (MonoidHom.id _) ↔
+      val g * star (val g) = val h * star (val h) := by
+  have key : ∀ g h : Aˣ, starInvUnits (g⁻¹ * h) = g⁻¹ * h ↔ g * star g = h * star h := by
+    intro g h
+    change (star (g⁻¹ * h))⁻¹ = g⁻¹ * h ↔ _
+    rw [star_mul, mul_inv_rev, star_inv, inv_inv, mul_inv_eq_iff_eq_mul, mul_assoc,
+      eq_inv_mul_iff_mul_eq]
+  exact (key g h).trans Units.ext_iff
 
 omit [NormedAlgebra ℝ A] [StarModule ℝ A] in
 theorem continuous_starInv : Continuous (starInv (A := A)) := by
