@@ -32,6 +32,7 @@ seminorm `q(v) = inf {ν(v - z) : z ∈ 𝔨}`; see `LocallyConvexLieGroups.Metr
 * `MBLieGroup.length_eq_iInf_dist_iff`: **[Lar19, Theorem 3.29]**: a `C¹` arc `Γ` of `G`
   realizes the distance to the coset of its endpoint if and only if its projection is short in
   `M` and `Γ` is an isometric lift.
+* `MBLieGroup.ChainLengths.eq_iInf_dist_iff`: **[Lar19, Theorem 3.29]** for piecewise `C¹` paths.
 * `MBLieGroup.IsMinimalVector.length_exp_eq`: `t ↦ exp(t v)` is an isometric lift, for a minimal
   vector `v`.
 * `MBLieGroup.isMinimalVector_of_length_eq`, `MBLieGroup.length_eq_of_subinterval`,
@@ -45,7 +46,10 @@ seminorm `q(v) = inf {ν(v - z) : z ∈ 𝔨}`; see `LocallyConvexLieGroups.Metr
   strictly coarser.
 * Completeness is stated for reversible `ν` only: for an asymmetric distance there are several
   notions of Cauchy sequence, and [Lar19, Theorem 3.12] is formalized in the symmetric case.
-* [Lar19, Theorem 3.29] is stated for a single `C¹` arc, not for a chain of arcs.
+* [Lar19, Theorem 3.29] is stated for a single `C¹` arc (`length_eq_iInf_dist_iff`) and for a
+  piecewise `C¹` path (`ChainLengths.eq_iInf_dist_iff`). A piecewise `C¹` path is a chain of
+  `C¹` arcs, with no parametrization on a single interval; `ChainLengths` records its length and
+  the length of its projection.
 * [Lar19, Theorem 3.26(5)] needs the manifold structure of `M` and is not in this file.
 
 ## Implementation notes
@@ -355,6 +359,69 @@ theorem length_eq_iInf_dist_iff (hexp : IsExp E exp) (hν : IsAdInvariantOn K ν
     exact ⟨by rw [e]; exact h, e⟩
   · rintro ⟨h, e⟩
     rw [← e]; exact h
+
+/-! ### Theorem 3.29 for piecewise `C¹` paths -/
+
+variable (ν 𝔨) in
+/-- `ChainLengths ν 𝔨 x y L L'`: there is a **chain of `C¹` arcs** of `G` from `x` to `y`
+(a piecewise `C¹` path) of length `L` for `ν`, whose projection to `M = G ⧸ K` has length `L'`,
+that is, of length `L'` for the quotient seminorm. -/
+inductive ChainLengths : G → G → ℝ → ℝ → Prop
+  | refl (x : G) : ChainLengths x x 0 0
+  | cons {γ : ℝ → G} {a b : ℝ} {y : G} {L L' : ℝ} : IsCkCurve E 1 γ → a ≤ b →
+      ChainLengths (γ b) y L L' →
+      ChainLengths (γ a) y ((leftFinsler ν).length γ a b + L)
+        ((leftFinsler (quotSeminorm ν 𝔨)).length γ a b + L')
+
+namespace ChainLengths
+
+/-- A single `C¹` arc is a chain. -/
+theorem single {γ : ℝ → G} (hγ : IsCkCurve E 1 γ) {a b : ℝ} (hab : a ≤ b) :
+    ChainLengths ν 𝔨 (γ a) (γ b) ((leftFinsler ν).length γ a b)
+      ((leftFinsler (quotSeminorm ν 𝔨)).length γ a b) := by
+  simpa using ChainLengths.cons hγ hab (ChainLengths.refl (ν := ν) (𝔨 := 𝔨) (γ b))
+
+theorem reach {x y : G} {L L' : ℝ} (h : ChainLengths ν 𝔨 x y L L') :
+    (leftFinsler (G := G) ν).toFinslerLengthStructure.Reach x y L := by
+  induction h with
+  | refl x => exact FinslerLengthStructure.Reach.refl x
+  | cons hγ hab _ ih => exact FinslerLengthStructure.Reach.cons hγ hab ih
+
+theorem reach_quot {x y : G} {L L' : ℝ} (h : ChainLengths ν 𝔨 x y L L') :
+    (leftFinsler (G := G) (quotSeminorm ν 𝔨)).toFinslerLengthStructure.Reach x y L' := by
+  induction h with
+  | refl x => exact FinslerLengthStructure.Reach.refl x
+  | cons hγ hab _ ih => exact FinslerLengthStructure.Reach.cons hγ hab ih
+
+/-- **[Lar19, (3.3)]** for chains: the length of the projection is at most the length. -/
+theorem le {x y : G} {L L' : ℝ} (h : ChainLengths ν 𝔨 x y L L') : L' ≤ L := by
+  induction h with
+  | refl x => exact le_rfl
+  | cons hγ hab _ ih => exact add_le_add (length_quotSeminorm_le hγ hab) ih
+
+/-- **[Lar19, Theorem 3.29] for piecewise `C¹` paths**: for a chain of `C¹` arcs `Γ` of `G` from
+`g` to `h`, of length `L`, whose projection has length `L'`, the following are equivalent:
+(1) `L` is the distance from `g` to the coset `h K`; (2) the projection of `Γ` is short in
+`M = G ⧸ K`, and `Γ` is an isometric lift of it. -/
+theorem eq_iInf_dist_iff (hexp : IsExp E exp) (hν : IsAdInvariantOn K ν)
+    (hK : ∀ z ∈ 𝔨, exp z ∈ K) {g h : G} {L L' : ℝ} (hc : ChainLengths ν 𝔨 g h L L') :
+    ENNReal.ofReal L = ⨅ k : K, (leftFinsler ν).dist g (h * k) ↔
+      ENNReal.ofReal L' = pathDist ν 𝔨 K (g : G ⧸ K) (h : G ⧸ K) ∧ L' = L := by
+  rw [← pathDist_mk (𝔨 := 𝔨) hexp hν hK g h]
+  have h1 := hc.le
+  have h2 : pathDist ν 𝔨 K (g : G ⧸ K) (h : G ⧸ K) ≤ ENNReal.ofReal L' := by
+    rw [pathDist, quotDist_mk]
+    refine iInf_le_of_le 1 (iInf_le_of_le 1 ?_)
+    simpa using FinslerLengthStructure.dist_le_of_reach _ hc.reach_quot
+  constructor
+  · intro e
+    have h4 : L ≤ L' := (ENNReal.ofReal_le_ofReal_iff hc.reach_quot.nonneg).1 (e.trans_le h2)
+    have e' := le_antisymm h1 h4
+    exact ⟨by rw [e']; exact e, e'⟩
+  · rintro ⟨e, e'⟩
+    rw [← e']; exact e
+
+end ChainLengths
 
 /-- **One-parameter groups with minimal velocity are isometric lifts** ([Lar19, Definition 3.27
 and Theorem 3.29]): for a minimal vector `v`, the curve `t ↦ exp(t v)` and its projection to

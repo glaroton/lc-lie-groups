@@ -626,7 +626,9 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   (`Metric/QuotientLift.lean`): **geodesics of `G/K`** [Lar19, §3.5]. A `C¹` arc `Γ` of `G`
   realizes the distance from `Γ(a)` to the coset `Γ(b) K` if and only if its projection is short
   in `M` and `Γ` is an isometric lift [Lar19, Theorem 3.29]; then its velocities are minimal
-  vectors, and `Γ` is an isometric lift on every subinterval [Lar19, Remark 3.30].
+  vectors, and `Γ` is an isometric lift on every subinterval [Lar19, Remark 3.30]. The same
+  equivalence holds for piecewise `C¹` paths, as chains of `C¹` arcs
+  (`MBLieGroup.ChainLengths`, `MBLieGroup.ChainLengths.eq_iInf_dist_iff`).
 * `MBLieGroup.SameTangent`, `MBLieGroup.sameTangent_equivalence`,
   `MBLieGroup.SameTangent.quotSeminorm_eq`, `MBLieGroup.sameTangent_of_mk_eq`,
   `MBLieGroup.length_quotSeminorm_eq_of_mk_eq`, `MBLieGroup.pathDist_smul`

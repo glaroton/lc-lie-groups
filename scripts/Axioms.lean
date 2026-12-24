@@ -310,6 +310,8 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms MBLieGroup.completeSpace_pathDist
 #print axioms MBLieGroup.length_quotSeminorm_le
 #print axioms MBLieGroup.length_eq_iInf_dist_iff
+#print axioms MBLieGroup.ChainLengths.le
+#print axioms MBLieGroup.ChainLengths.eq_iInf_dist_iff
 #print axioms MBLieGroup.isMinimalVector_of_length_eq
 #print axioms MBLieGroup.length_eq_of_subinterval
 #print axioms MBLieGroup.isMinimalVector_of_length_eq_iInf_dist

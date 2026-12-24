@@ -758,6 +758,8 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   \label{thm:quotient-geodesics}
   \lean{LocallyConvex.LieGroups.MBLieGroup.length_quotSeminorm_le,
     LocallyConvex.LieGroups.MBLieGroup.length_eq_iInf_dist_iff,
+    LocallyConvex.LieGroups.MBLieGroup.ChainLengths,
+    LocallyConvex.LieGroups.MBLieGroup.ChainLengths.eq_iInf_dist_iff,
     LocallyConvex.LieGroups.MBLieGroup.isMinimalVector_of_length_eq,
     LocallyConvex.LieGroups.MBLieGroup.length_eq_of_subinterval,
     LocallyConvex.LieGroups.MBLieGroup.isMinimalVector_of_length_eq_iInf_dist,
@@ -766,7 +768,8 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   \uses{thm:quotient-distances-equal, def:minimal-vector}
   Let $\Gamma : [a, b] \to G$ be a $C^1$ arc. Then
   $L_\nu(\Gamma) = \inf_{k \in K} d_\nu(\Gamma(a), \Gamma(b)k)$ if and only if the projection of
-  $\Gamma$ is short in $M$ and $L_q(\Gamma) = L_\nu(\Gamma)$ \cite[Theorem~3.29]{Lar19}. In that
+  $\Gamma$ is short in $M$ and $L_q(\Gamma) = L_\nu(\Gamma)$ \cite[Theorem~3.29]{Lar19}; the
+  same holds for a piecewise $C^1$ path, as a chain of $C^1$ arcs. In that
   case $\Gamma^{-1}\dot\Gamma$ is a minimal vector at every $t \in [a, b]$, and
   $L_q(\Gamma|_I) = L_\nu(\Gamma|_I)$ for every subinterval $I$ \cite[Remark~3.30]{Lar19}.
 \end{theorem}
