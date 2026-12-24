@@ -57,6 +57,7 @@ public import LocallyConvexLieGroups.LieGroup.Unitary
 public import LocallyConvexLieGroups.LieGroup.UnitaryExp
 public import LocallyConvexLieGroups.LieGroup.Vector
 public import LocallyConvexLieGroups.Metric.BiInvariant
+public import LocallyConvexLieGroups.Metric.CartanEmbedding
 public import LocallyConvexLieGroups.Metric.ContinuousGauge
 public import LocallyConvexLieGroups.Metric.Exponential
 public import LocallyConvexLieGroups.Metric.GlobalUniqueness
@@ -104,6 +105,7 @@ public import LocallyConvexLieGroups.Metric.UnitaryOrbitMetric
 public import LocallyConvexLieGroups.Metric.UnitaryOrbitSmooth
 public import LocallyConvexLieGroups.Metric.UnitaryComplete
 public import LocallyConvexLieGroups.Metric.UnitaryOrbit
+public import LocallyConvexLieGroups.Metric.UnitaryOrbitGeodesics
 public import LocallyConvexLieGroups.Metric.ShortPaths
 public import LocallyConvexLieGroups.Metric.Uniform
 public import LocallyConvexLieGroups.Metric.Uniqueness

@@ -1580,6 +1580,32 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   is $1$ for $r = s$: the orbit map has continuous local sections.
 \end{proof}
 
+\begin{theorem}[Minimality of geodesics by the Cartan embedding]
+  \label{thm:cartan-embedding}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.IsHom.dist_map_le,
+    LocallyConvex.LieGroups.MBLieGroup.IsHom.dist_one_mul_inv_map_le,
+    LocallyConvex.LieGroups.MBLieGroup.IsHom.le_dist_exp_mul,
+    LocallyConvex.LieGroups.MBLieGroup.IsHom.iInf_dist_exp_mul_eq,
+    LocallyConvex.LieGroups.UnitaryGroup.le_dist_exp_mul_centralizer,
+    LocallyConvex.LieGroups.UnitaryGroup.iInf_dist_exp_mul_centralizer,
+    LocallyConvex.LieGroups.UnitaryGroup.exists_isSlice_centralizer_dist_exp}
+  \leanok
+  \uses{thm:unitary-orbit, thm:local-minimality}
+  Let $\sigma$ be an automorphism of $G$ and $\nu$ an $\operatorname{Ad}$-invariant reversible
+  seminorm with $\nu \circ L(\sigma) = \nu$. Then $d(1, u\sigma(u)^{-1}) \le 2\,d(1, u)$. If
+  $L(\sigma)X = -X$ and $2X$ is in an exponential ball, then
+  $\inf\{d(g, g e^X k) : \sigma(k) = k\} = \nu(X)$. For the unitary orbit of a symmetry $s$ of a
+  $C^*$-algebra, the distance of the quotient metric between $gZ(s)$ and $ge^XZ(s)$ is $\|X\|$
+  if $sXs^* = -X$ and $\|X\| < \pi/2$ (Porta--Recht).
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  $d(1, u\sigma(u)^{-1}) \le d(1, u) + d(u, u\sigma(u)^{-1})$ and
+  $d(u, u\sigma(u)^{-1}) = d(1, \sigma(u)^{-1}) = d(\sigma(u), 1) \le d(u, 1) = d(1, u)$. For
+  $u = e^Xk$, $u\sigma(u)^{-1} = e^{2X}$ and $d(1, e^{2X}) = 2\nu(X)$.
+\end{proof}
+
 \begin{theorem}[The quotient $A^\times / U(A)$]
   \label{thm:positive-cone}
   \lean{LocallyConvex.LieGroups.UnitGroup.starInv,

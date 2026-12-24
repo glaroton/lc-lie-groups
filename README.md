@@ -833,6 +833,16 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   metric of the operator norm has distance `d(g Z(s), h Z(s)) = inf {d(g, h k) : k ∈ Z(s)}`
   [Lar19, Theorem 3.26(2)], for the bi-invariant distance `d` of `U(A)`, which separates the
   points of the orbit.
+* `MBLieGroup.IsHom.dist_one_mul_inv_map_le`, `MBLieGroup.IsHom.le_dist_exp_mul`,
+  `MBLieGroup.IsHom.iInf_dist_exp_mul_eq` (`Metric/CartanEmbedding.lean`),
+  `UnitaryGroup.iInf_dist_exp_mul_centralizer`,
+  `UnitaryGroup.exists_isSlice_centralizer_dist_exp` (`Metric/UnitaryOrbitGeodesics.lean`):
+  **minimality of geodesics in a symmetric quotient, by the Cartan embedding**
+  `u ↦ u σ(u)⁻¹`, which at most doubles the distance to `1` for a bi-invariant reversible
+  metric with `ν ∘ L(σ) = ν`: if `L(σ) X = -X` and `2X` is in the exponential ball of
+  [Lar19, Theorem 4.11], then `inf {d(g, g e^X k) : σ(k) = k} = ν(X)`. For the unitary orbit
+  of a symmetry of a C⋆-algebra, the geodesics of length `< π/2` for the quotient metric
+  (`< π` in the norm of `A` on the symmetries) are minimizing [PR87].
 * `MBLieGroup.IsHom.isMinimalVector_of_mem_antiFixedSpace` (`Metric/SymmetricSpace.lean`),
   `MBLieGroup.IsMinimalVector.length_exp_eq` (`Metric/QuotientLift.lean`),
   `UnitaryGroup.isMinimalVector_of_mem_antiFixedSpace`: for an involution `σ` and a reversible

@@ -590,6 +590,13 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms UnitaryGroup.distControlsNhds
 #print axioms UnitaryGroup.exists_isSlice_centralizer
 #print axioms UnitaryGroup.lieKer_centralizer_eq
+#print axioms MBLieGroup.IsHom.dist_map_le
+#print axioms MBLieGroup.IsHom.dist_one_mul_inv_map_le
+#print axioms MBLieGroup.IsHom.le_dist_exp_mul
+#print axioms MBLieGroup.IsHom.iInf_dist_exp_mul_eq
+#print axioms UnitaryGroup.le_dist_exp_mul_centralizer
+#print axioms UnitaryGroup.iInf_dist_exp_mul_centralizer
+#print axioms UnitaryGroup.exists_isSlice_centralizer_dist_exp
 #print axioms UnitaryGroup.norm_val_sub_val_le
 #print axioms UnitaryGroup.completeSpace_dist
 #print axioms UnitaryGroup.completeSpace_orbit
