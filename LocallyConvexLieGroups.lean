@@ -45,6 +45,7 @@ public import LocallyConvexLieGroups.LieGroup.Prod
 public import LocallyConvexLieGroups.LieGroup.HomogeneousSpace
 public import LocallyConvexLieGroups.LieGroup.Quotient
 public import LocallyConvexLieGroups.LieGroup.Semidirect
+public import LocallyConvexLieGroups.LieGroup.SplitSubgroup
 public import LocallyConvexLieGroups.LieGroup.Units
 public import LocallyConvexLieGroups.LieGroup.Unitary
 public import LocallyConvexLieGroups.LieGroup.UnitaryExp
@@ -69,6 +70,7 @@ public import LocallyConvexLieGroups.Metric.QuotientManifold
 public import LocallyConvexLieGroups.Metric.QuotientSection
 public import LocallyConvexLieGroups.Metric.QuotientSemidirect
 public import LocallyConvexLieGroups.Metric.QuotientSlice
+public import LocallyConvexLieGroups.Metric.QuotientSplit
 public import LocallyConvexLieGroups.Metric.QuotientSeminorm
 public import LocallyConvexLieGroups.Metric.QuotientTangent
 public import LocallyConvexLieGroups.Metric.Rigidity

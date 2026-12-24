@@ -31,6 +31,8 @@ completeness is used here: the slice is the hypothesis.
 * `MBLieGroup.IsSlice E F K V s τ`: a slice.
 * `MBLieGroup.IsSlice.quotChart g`: the chart of `G / K` at `g K` (`IsSlice.chart g` on
   `IsSlice.Space`).
+* `MBLieGroup.IsLocalSlice E F K V s Ω τ₀`: a local slice, where the transversal coordinate `τ₀`
+  is given only on a neighborhood `Ω` of `1`; `IsLocalSlice.isSlice` makes it a slice.
 * `MBLieGroup.IsSlice.Space`: the type `G ⧸ K` with its manifold structure; `IsSlice.proj` the
   projection, `IsSlice.act a` the action of `a ∈ G`.
 
@@ -431,6 +433,107 @@ theorem smoothMBM_act (a : G) : SmoothMBM F F (hS.act a) := by
   rw [hS.proj_mul, hS.proj_section g hy]
 
 end IsSlice
+
+/-! ### Slices from a local product decomposition -/
+
+variable (E F) in
+/-- **A local slice for `K`**: a smooth `s : V → G` and a smooth `τ₀ : Ω → V` on an open
+neighborhood `Ω` of `1` containing `s(V)`, such that every `g ∈ Ω` is `s(τ₀ g) k` with `k ∈ K`,
+and `s(x) K = s(y) K` only if `x = y`. In contrast with `IsSlice`, nothing is asked on the
+whole set `s(V) K`. -/
+structure IsLocalSlice (K : Subgroup G) (V : Set F) (s : F → G) (Ω : Set G) (τ₀ : G → F) :
+    Prop where
+  isOpen : IsOpen V
+  smooth_s : SmoothMBMOn F E s V
+  isOpen_dom : IsOpen Ω
+  one_mem : (1 : G) ∈ Ω
+  smooth_τ : SmoothMBMOn E F τ₀ Ω
+  τ_mem : ∀ g ∈ Ω, τ₀ g ∈ V
+  s_mem : ∀ x ∈ V, s x ∈ Ω
+  inv_mul_mem : ∀ g ∈ Ω, (s (τ₀ g))⁻¹ * g ∈ K
+  inj : ∀ x ∈ V, ∀ y ∈ V, (s x)⁻¹ * s y ∈ K → x = y
+
+open Classical in
+/-- The transversal coordinate on `s(V) K`: `sliceCoord K V s (s(x) k) = x`. -/
+noncomputable def sliceCoord (K : Subgroup G) (V : Set F) (s : F → G) (g : G) : F :=
+  if h : ∃ x ∈ V, (s x)⁻¹ * g ∈ K then h.choose else 0
+
+namespace IsLocalSlice
+
+variable {K : Subgroup G} {V : Set F} {s : F → G} {Ω : Set G} {τ₀ : G → F}
+  (hL : IsLocalSlice E F K V s Ω τ₀)
+
+include hL
+
+omit [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] [LocallyConvexSpace ℝ E] [T2Space E]
+  [IsTopologicalAddGroup F] [ContinuousSMul ℝ F] [LocallyConvexSpace ℝ F] [T2Space F]
+  [MBLieGroup E G] in
+theorem sliceCoord_eq {g : G} {x : F} (hx : x ∈ V) (hk : (s x)⁻¹ * g ∈ K) :
+    sliceCoord K V s g = x := by
+  have h : ∃ x ∈ V, (s x)⁻¹ * g ∈ K := ⟨x, hx, hk⟩
+  unfold sliceCoord
+  rw [dite_eq_left_of_eq_true (eq_true h)]
+  refine hL.inj _ h.choose_spec.1 _ hx ?_
+  have e : (s h.choose)⁻¹ * s x = (s h.choose)⁻¹ * g * ((s x)⁻¹ * g)⁻¹ := by group
+  rw [e]
+  exact K.mul_mem h.choose_spec.2 (K.inv_mem hk)
+
+omit [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] [LocallyConvexSpace ℝ E] [T2Space E]
+  [IsTopologicalAddGroup F] [ContinuousSMul ℝ F] [LocallyConvexSpace ℝ F] [T2Space F]
+  [MBLieGroup E G] in
+/-- `s(V) K = Ω K`. -/
+theorem mem_sliceDom_iff {g : G} : g ∈ sliceDom K V s ↔ ∃ k ∈ K, g * k⁻¹ ∈ Ω := by
+  constructor
+  · rintro ⟨x, hx, hk⟩
+    refine ⟨(s x)⁻¹ * g, hk, ?_⟩
+    have e : g * ((s x)⁻¹ * g)⁻¹ = s x := by group
+    rw [e]
+    exact hL.s_mem x hx
+  · rintro ⟨k, hk, hΩ⟩
+    refine ⟨τ₀ (g * k⁻¹), hL.τ_mem _ hΩ, ?_⟩
+    have e : (s (τ₀ (g * k⁻¹)))⁻¹ * g = (s (τ₀ (g * k⁻¹)))⁻¹ * (g * k⁻¹) * k := by group
+    rw [e]
+    exact K.mul_mem (hL.inv_mul_mem _ hΩ) hk
+
+omit [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] [LocallyConvexSpace ℝ E] [T2Space E]
+  [IsTopologicalAddGroup F] [ContinuousSMul ℝ F] [LocallyConvexSpace ℝ F] [T2Space F]
+  [MBLieGroup E G] in
+/-- On `Ω k`, `k ∈ K`, the transversal coordinate is `g ↦ τ₀(g k⁻¹)`. -/
+theorem sliceCoord_eq_of_mul_inv_mem {g k : G} (hk : k ∈ K) (hΩ : g * k⁻¹ ∈ Ω) :
+    sliceCoord K V s g = τ₀ (g * k⁻¹) := by
+  refine hL.sliceCoord_eq (hL.τ_mem _ hΩ) ?_
+  have e : (s (τ₀ (g * k⁻¹)))⁻¹ * g = (s (τ₀ (g * k⁻¹)))⁻¹ * (g * k⁻¹) * k := by group
+  rw [e]
+  exact K.mul_mem (hL.inv_mul_mem _ hΩ) hk
+
+/-- **A local slice is a slice**: `s(V) K = Ω K` is open, and the transversal coordinate is
+smooth there, since on `Ω k` it is `τ₀ ∘ ρ_{k⁻¹}`. -/
+theorem isSlice : IsSlice E F K V s (sliceCoord K V s) := by
+  have := isTopologicalGroup E G
+  have hopen : ∀ k : G, IsOpen {g : G | g * k⁻¹ ∈ Ω} := fun k ↦
+    hL.isOpen_dom.preimage (continuous_id.mul continuous_const)
+  have hdom : sliceDom K V s = ⋃ k : K, {g : G | g * (k : G)⁻¹ ∈ Ω} := by
+    ext g
+    rw [hL.mem_sliceDom_iff, mem_iUnion]
+    exact ⟨fun ⟨k, hk, h⟩ ↦ ⟨⟨k, hk⟩, h⟩, fun ⟨k, h⟩ ↦ ⟨k, k.2, h⟩⟩
+  have hdomOpen : IsOpen (sliceDom K V s) := by
+    rw [hdom]
+    exact isOpen_iUnion fun k ↦ hopen k
+  refine ⟨hL.isOpen, hL.smooth_s, hdomOpen, ?_, ?_, ?_⟩
+  · intro n
+    refine ContMDiffMBOn.of_local hdomOpen fun g hg ↦ ?_
+    obtain ⟨k, hk, hΩ⟩ := hL.mem_sliceDom_iff.1 hg
+    refine ⟨{h : G | h * k⁻¹ ∈ Ω}, hopen k, hΩ, ?_⟩
+    have h1 : ContMDiffMBOn (E := E) (F := F) n (τ₀ ∘ fun h : G ↦ h * k⁻¹)
+        {h : G | h * k⁻¹ ∈ Ω} :=
+      ContMDiffMBOn.comp (hopen k) hL.isOpen_dom (hL.smooth_τ n)
+        (contMDiffMBOn_mono (smoothMBM_mul_right (E := E) k⁻¹ n) (subset_univ _)) fun h hh ↦ hh
+    exact contMDiffMBOn_congr (hopen k) h1 fun h hh ↦ hL.sliceCoord_eq_of_mul_inv_mem hk hh
+  · intro x hx k hk
+    exact hL.sliceCoord_eq hx (by rw [inv_mul_cancel_left]; exact hk)
+  · exact hL.mem_sliceDom_iff.2 ⟨1, K.one_mem, by rw [inv_one, mul_one]; exact hL.one_mem⟩
+
+end IsLocalSlice
 
 end MBLieGroup
 

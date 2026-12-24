@@ -403,6 +403,17 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms MBLieGroup.IsSlice.dist_quotientMetric_act
 #print axioms MBLieGroup.IsSlice.dist_quotientMetric_eq_iInf
 #print axioms MBLieGroup.IsSlice.continuous_dist_quotientMetric
+#print axioms MBLieGroup.IsLocalSlice.isSlice
+-- Split Lie subgroups of Banach–Lie groups (`LieGroup/SplitSubgroup.lean`, `Metric/QuotientSplit.lean`)
+#print axioms MBLieGroup.isSplitLieSubgroup_bot
+#print axioms MBLieGroup.IsSplitLieSubgroup.dMB_chart_exp_mul_exp
+#print axioms MBLieGroup.IsSplitLieSubgroup.exists_isLocalSlice
+#print axioms MBLieGroup.IsSplitLieSubgroup.exists_isSlice
+#print axioms MBLieGroup.IsSlice.fiberMap_proj_one
+#print axioms MBLieGroup.IsSlice.lieKer_eq
+#print axioms MBLieGroup.IsSlice.dist_quotientMetric_of_split
+#print axioms MBLieGroup.IsSplitLieSubgroup.exists_isSlice_lieKer
+#print axioms MBLieGroup.IsSplitLieSubgroup.isAdStable
 -- Equality cases, null elements, small subgroups (`Metric/Rigidity.lean`)
 #print axioms MBLieGroup.nullSubgroup
 #print axioms MBLieGroup.isClosed_nullSubgroup

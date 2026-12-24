@@ -1052,6 +1052,45 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   $\operatorname{Ad}(K)$-stability.
 \end{proof}
 
+\begin{theorem}[Split Lie subgroups of Banach--Lie groups]
+  \label{thm:quotient-split}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.IsLocalSlice,
+    LocallyConvex.LieGroups.MBLieGroup.IsLocalSlice.isSlice,
+    LocallyConvex.LieGroups.MBLieGroup.IsSplitLieSubgroup,
+    LocallyConvex.LieGroups.MBLieGroup.isSplitLieSubgroup_bot,
+    LocallyConvex.LieGroups.MBLieGroup.IsSplitLieSubgroup.dMB_chart_exp_mul_exp,
+    LocallyConvex.LieGroups.MBLieGroup.IsSplitLieSubgroup.exists_isLocalSlice,
+    LocallyConvex.LieGroups.MBLieGroup.IsSplitLieSubgroup.exists_isSlice,
+    LocallyConvex.LieGroups.MBLieGroup.IsSlice.fiberMap_proj_one,
+    LocallyConvex.LieGroups.MBLieGroup.IsSlice.lieKer_eq,
+    LocallyConvex.LieGroups.MBLieGroup.IsSplitLieSubgroup.exists_isSlice_lieKer,
+    LocallyConvex.LieGroups.MBLieGroup.IsSplitLieSubgroup.isAdStable,
+    LocallyConvex.LieGroups.MBLieGroup.IsSlice.dist_quotientMetric_of_split}
+  \leanok
+  \uses{thm:quotient-slice}
+  Let $G$ be a Lie group modeled on a Banach space $E$ with exponential map, and $K$ a subgroup
+  such that $E = \mathfrak{m} \oplus \mathfrak{k}$ topologically,
+  $\exp(\mathfrak{k}) \subseteq K$, and every element of $K$ close to $1$ is $\exp y$ with
+  $y \in \mathfrak{k}$ small. Then $x \mapsto \exp x$, on a neighborhood of $0$ in
+  $\mathfrak{m}$, is a slice for $K$; hence $G/K$ is a manifold modeled on $\mathfrak{m}$,
+  $\ker \pi_{*1} = \mathfrak{k}$, $\operatorname{Ad}(K)\mathfrak{k} \subseteq \mathfrak{k}$, and
+  for every $\operatorname{Ad}(K)$-invariant seminorm $\nu$ the quotient metric of $G/K$ has
+  distance
+  \[ d_\mu(gK, hK) = \inf_{k \in K} d_\nu(g, hk). \]
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The differential at $0$ of $(x, y) \mapsto \exp(x)\exp(y)$ is $(x, y) \mapsto x + y$, an
+  isomorphism of $\mathfrak{m} \times \mathfrak{k}$ onto $E$; the inverse function theorem gives
+  a local product decomposition $g = \exp(x)\exp(y)$ near $1$. If
+  $\exp(x)^{-1}\exp(x') \in K$ with $x, x'$ small, it is $\exp y$ with $y \in \mathfrak{k}$ small,
+  and $x = x'$ by the injectivity of the decomposition. The set $\exp(V)K$ is a union of right
+  translates of an open set, and the transversal coordinate is smooth there. Finally
+  $\pi \circ \exp$ is constant along $\mathfrak{k}$ and, composed with a chart, it is a local
+  diffeomorphism on $\mathfrak{m}$.
+\end{proof}
+
 \section{Equality cases, null elements and small subgroups}
 
 \begin{proposition}[Null elements]
