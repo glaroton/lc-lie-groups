@@ -447,6 +447,13 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms MBLieGroup.IsHom.isMinimalVector_of_mem_antiFixedSpace
 #print axioms MBLieGroup.IsHom.length_exp_eq_of_mem_antiFixedSpace
 #print axioms UnitaryGroup.isMinimalVector_of_mem_antiFixedSpace
+#print axioms UnitGroup.isHom_starInv
+#print axioms UnitGroup.lieEnd_starInv
+#print axioms UnitGroup.isSplitLieSubgroup_unitary
+#print axioms UnitGroup.isAdInvariantOn_unitary
+#print axioms UnitGroup.isMinimalVector_of_isSelfAdjoint
+#print axioms UnitGroup.quotSeminorm_skewAdjoint
+#print axioms UnitGroup.exists_isSlice_unitary
 #print axioms UnitaryGroup.distControlsNhds
 #print axioms UnitaryGroup.exists_isSlice_centralizer
 #print axioms UnitaryGroup.norm_val_sub_val_le

@@ -1156,6 +1156,34 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   separation, the ball of radius $r < \pi$ of $d$ around $1$ is $\exp(\{\|X\| < r\})$.
 \end{proof}
 
+\begin{theorem}[The quotient $A^\times / U(A)$]
+  \label{thm:positive-cone}
+  \lean{LocallyConvex.LieGroups.UnitGroup.starInv,
+    LocallyConvex.LieGroups.UnitGroup.isHom_starInv,
+    LocallyConvex.LieGroups.UnitGroup.lieEnd_starInv,
+    LocallyConvex.LieGroups.UnitGroup.isSplitLieSubgroup_unitary,
+    LocallyConvex.LieGroups.UnitGroup.isAdInvariantOn_unitary,
+    LocallyConvex.LieGroups.UnitGroup.isMinimalVector_of_isSelfAdjoint,
+    LocallyConvex.LieGroups.UnitGroup.quotSeminorm_skewAdjoint,
+    LocallyConvex.LieGroups.UnitGroup.exists_isSlice_unitary}
+  \leanok
+  \uses{thm:symmetric-subgroup, thm:symmetric-minimal, thm:quotient-split}
+  Let $A$ be a real Banach $*$-algebra. Then $\sigma(g) = (g^*)^{-1}$ is an involutive
+  automorphism of the Lie group $A^\times$ with $L(\sigma)v = -v^*$, and the unitary elements
+  are a split Lie subgroup, with Lie algebra the skew-adjoint elements and complement the
+  self-adjoint ones. If $A$ is a $C^*$-algebra, the operator norm is invariant for the adjoint
+  action of the unitaries, $\inf\{\|v - z\| : z^* = -z\} = \|(v + v^*)/2\|$
+  \cite[Lemma 5.4]{Lar19}, and the distance of the quotient metric on $A^\times / U(A)$ is
+  $\inf\{d(g, hu) : u \in U(A)\}$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  In the chart $g \mapsto g - 1$ the map $\sigma$ is $a \mapsto ((a + 1)^{-1})^* - 1$, with
+  derivative $v \mapsto -v^*$ at $0$. The projection $v \mapsto (v + v^*)/2$ onto the
+  self-adjoint elements along the skew-adjoint ones has norm one.
+\end{proof}
+
 \begin{theorem}[Completeness of the unitary group and of the orbit of a symmetry]
   \label{thm:unitary-complete}
   \lean{LocallyConvex.LieGroups.UnitaryGroup.norm_val_exp_sub_one_le,

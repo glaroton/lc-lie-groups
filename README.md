@@ -744,6 +744,17 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   [Lar19, Definition 3.27], `ν(v) = inf {ν(v - z) : z ∈ 𝔨}`, and `t ↦ exp(t v)` is an isometric
   lift of its projection to `G / G^σ`. That the projection is short is a global statement, not
   formalized.
+* `UnitGroup.starInv`, `UnitGroup.isHom_starInv`, `UnitGroup.lieEnd_starInv`,
+  `UnitGroup.isSplitLieSubgroup_unitary` (`LieGroup/StarInverse.lean`): in a real Banach
+  `*`-algebra, `σ(g) = (g*)⁻¹` is an involutive automorphism of the Lie group `A^×` with
+  `L(σ) v = -v*`, so **the unitary elements are a split Lie subgroup of `A^×`** (Lie algebra the
+  skew-adjoint elements, complement the self-adjoint ones).
+* `UnitGroup.isAdInvariantOn_unitary`, `UnitGroup.isMinimalVector_of_isSelfAdjoint`,
+  `UnitGroup.quotSeminorm_skewAdjoint`, `UnitGroup.exists_isSlice_unitary`
+  (`Metric/PositiveCone.lean`): for a C⋆-algebra, **the quotient `A^× / U(A)` with the quotient
+  of the left-invariant metric of the operator norm** [Lar19, §5.5.1]: self-adjoint elements are
+  minimal vectors, `inf {‖v - z‖ : z* = -z} = ‖(v + v*)/2‖` [Lar19, Lemma 5.4] (uniform norm),
+  and the distance is `inf {d(g, h u) : u ∈ U(A)}`.
 * `UnitaryGroup.norm_val_sub_val_le`, `UnitaryGroup.completeSpace_dist`,
   `UnitaryGroup.completeSpace_orbit` (`Metric/UnitaryComplete.lean`): in a C⋆-algebra
   `‖u - v‖ ≤ d(u, v)` if `d(u, v) < π`, **`U(A)` is complete for the bi-invariant distance of the

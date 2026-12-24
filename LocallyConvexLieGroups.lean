@@ -47,6 +47,7 @@ public import LocallyConvexLieGroups.LieGroup.Quotient
 public import LocallyConvexLieGroups.LieGroup.Semidirect
 public import LocallyConvexLieGroups.LieGroup.SplitSubgroup
 public import LocallyConvexLieGroups.LieGroup.SymmetricSubgroup
+public import LocallyConvexLieGroups.LieGroup.StarInverse
 public import LocallyConvexLieGroups.LieGroup.SymmetryOrbit
 public import LocallyConvexLieGroups.LieGroup.Units
 public import LocallyConvexLieGroups.LieGroup.Unitary
@@ -78,6 +79,7 @@ public import LocallyConvexLieGroups.Metric.QuotientSeminorm
 public import LocallyConvexLieGroups.Metric.QuotientTangent
 public import LocallyConvexLieGroups.Metric.Rigidity
 public import LocallyConvexLieGroups.Metric.UnitGroupBound
+public import LocallyConvexLieGroups.Metric.PositiveCone
 public import LocallyConvexLieGroups.Metric.SymmetricSpace
 public import LocallyConvexLieGroups.Metric.UnitaryBall
 public import LocallyConvexLieGroups.Metric.UnitaryComplete
