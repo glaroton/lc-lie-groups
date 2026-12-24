@@ -40,17 +40,17 @@ fibers are the cosets of `K`, and `C¹` curves of `M` lift locally to `G`
 
 ## Infinite-dimensional subtleties
 
-* The existence of a field `μ` with `IsQuotientField` is a hypothesis. It needs that
-  `π_*` is surjective on each tangent space with kernel `g 𝔨` ([Lar19, Lemma 3.16]), and, for
-  the continuity of `μ` on each tangent space, that `T_g G → T_{π g} M` is open; there is no open
-  mapping theorem for locally convex spaces.
+* The existence of a field `μ` with `IsQuotientField` is a hypothesis here. It is constructed in
+  `LocallyConvexLieGroups.Metric.QuotientField`, if `π_*` is surjective, with kernel in `g 𝔨`
+  ([Lar19, Lemma 3.16]), and each `T_g G → T_{π g} M` is open; there is no open mapping theorem
+  for locally convex spaces.
 * Local lifting of `C¹` curves is a hypothesis. For Banach manifolds it follows from `π` being a
   submersion; in general it does not follow from surjectivity of the differentials.
 * The lifts of an arc of `M` given by local lifting need not match; as in
   `LocallyConvexLieGroups.Metric.QuotientLift`, the mismatch lies in `K` and the arcs are glued
   by real induction, in `G ⧸ K`.
-* [Lar19, Theorem 3.26(5)] also asserts the continuity of the distance for the manifold
-  topology of `M`; that part is not in this file.
+* [Lar19, Theorem 3.26(5)], the continuity of the distance for the manifold topology of `M`, is
+  in `LocallyConvexLieGroups.Metric.QuotientContinuity`.
 
 ## References
 

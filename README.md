@@ -657,6 +657,17 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   quotient metric on `T(G/Γ)` through smooth local sections, and the Finsler distance of the
   manifold `G/Γ` is `d(gΓ, hΓ) = inf_{γ ∈ Γ} d(g, h γ)` [Lar19, Theorem 3.26(2)]; `Γ` need not be
   normal and no exponential map is assumed.
+* `MBLieGroup.HasQuotientDifferential`, `MBLieGroup.quotientField`,
+  `MBLieGroup.isQuotientField_quotientField`, `MBLieGroup.sameTangent_of_tangentMap_eq`
+  (`Metric/QuotientField.lean`): **existence of the quotient metric** on `TM`
+  [Lar19, Lemma 3.16, Definition 3.17], if `π_*` is surjective, two vectors of `T_g G` with the
+  same image differ by an element of `g 𝔨`, and each `T_g G → T_{π g} M` is open (automatic for
+  Fréchet models, a hypothesis in general).
+* `MBLieGroup.continuous_pathDist_mk`, `MBLieGroup.continuous_dist_of_isOpenMap`,
+  `MBLieGroup.continuous_dist_quotientFinslerMetric`, `MBLieGroup.continuous_dist_discreteQuotient`
+  (`Metric/QuotientContinuity.lean`): **continuity of the quotient distance** for the topology of
+  the manifold `M` [Lar19, Theorem 3.26(5)], if `π` is open or `π_*` is a quotient map; in
+  particular on `G/Γ`.
 * `MBLieGroup.nullSubgroup`, `MBLieGroup.IsExpBall.dist_exp_exp_eq_iff`,
   `MBLieGroup.IsExpBall.eq_exp_of_short_of_exposed`, `MBLieGroup.IsExpChart.eq_bot_of_subset`
   (`Metric/Rigidity.lean`): the closed normal subgroup of null elements `K_μ = exp(N)`

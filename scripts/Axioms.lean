@@ -344,6 +344,20 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms MBLieGroup.discreteQuotientField
 #print axioms MBLieGroup.isQuotientField_mk
 #print axioms MBLieGroup.dist_discreteQuotient
+-- Continuity of the quotient distance (`Metric/QuotientContinuity.lean`)
+#print axioms LocallyConvex.LieGroups.continuous_of_triangle_of_tendsto
+#print axioms MBLieGroup.continuous_pathDist_mk
+#print axioms MBLieGroup.continuous_dist_of_isOpenMap
+#print axioms MBLieGroup.continuous_dist_quotientFinslerMetric
+#print axioms MBLieGroup.continuous_dist_discreteQuotient
+-- Existence of the quotient metric (`Metric/QuotientField.lean`)
+#print axioms MBLieGroup.fiberMap_add
+#print axioms MBLieGroup.sameTangent_of_tangentMap_eq
+#print axioms MBLieGroup.exists_fiberMap_eq
+#print axioms MBLieGroup.quotientField
+#print axioms MBLieGroup.isQuotientField_quotientField
+#print axioms MBLieGroup.IsQuotientField.eq_of_surjective
+#print axioms MBLieGroup.dist_quotientField
 -- Equality cases, null elements, small subgroups (`Metric/Rigidity.lean`)
 #print axioms MBLieGroup.nullSubgroup
 #print axioms MBLieGroup.isClosed_nullSubgroup

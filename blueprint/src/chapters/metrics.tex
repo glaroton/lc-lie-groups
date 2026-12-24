@@ -897,6 +897,52 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   $\mathfrak{k} = 0$.
 \end{proof}
 
+\begin{theorem}[Existence of the quotient metric]
+  \label{thm:quotient-field}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.HasQuotientDifferential,
+    LocallyConvex.LieGroups.MBLieGroup.sameTangent_of_tangentMap_eq,
+    LocallyConvex.LieGroups.MBLieGroup.quotientField,
+    LocallyConvex.LieGroups.MBLieGroup.isQuotientField_quotientField,
+    LocallyConvex.LieGroups.MBLieGroup.IsQuotientField.eq_of_surjective,
+    LocallyConvex.LieGroups.MBLieGroup.dist_quotientField}
+  \leanok
+  \uses{thm:quotient-manifold, prop:same-tangent}
+  Let $\pi : G \to M$ be a homogeneous projection such that $\pi_*$ is surjective, two vectors
+  of $T_gG$ with the same image differ by an element of $g\mathfrak{k}$, and each
+  $\pi_{*g} : T_gG \to T_{\pi g}M$ is open. Then the quotient metric
+  $\mu(\pi_* \dot g) = q(g^{-1}\dot g)$ is well defined on $TM$, it is a seminorm continuous on
+  each tangent space, and it is unique.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  If $\pi_*\dot g = \pi_*\dot h$ then $h = gk$ with $k \in K$; translating $\dot h$ by $k^{-1}$ on the
+  right does not change its image, so $g^{-1}\dot g - \operatorname{Ad}_k(h^{-1}\dot h) \in
+  \mathfrak{k}$, and $q$ takes the same value by Proposition~\ref{prop:same-tangent}. Continuity
+  on a tangent space holds since $\pi_{*g}$ is a quotient map.
+\end{proof}
+
+\begin{theorem}[Continuity of the quotient distance]
+  \label{thm:quotient-continuity}
+  \lean{LocallyConvex.LieGroups.continuous_of_triangle_of_tendsto,
+    LocallyConvex.LieGroups.MBLieGroup.continuous_pathDist_mk,
+    LocallyConvex.LieGroups.MBLieGroup.continuous_dist_of_isOpenMap,
+    LocallyConvex.LieGroups.MBLieGroup.continuous_dist_quotientFinslerMetric,
+    LocallyConvex.LieGroups.MBLieGroup.continuous_dist_discreteQuotient}
+  \leanok
+  \uses{thm:quotient-manifold, thm:quotient-discrete}
+  The map $(g, h) \mapsto d_M(gK, hK)$ is continuous on $G \times G$. If $\pi : G \to M$ is open,
+  or $\pi_*$ is a quotient map, the distance of the quotient metric is continuous on
+  $M \times M$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Since $d_M(gK, hK) \le d_q(g, h)$ and $d_q$ is continuous, $d_M(g_0K, gK)$ and $d_M(gK, g_0K)$
+  tend to $0$ as $g \to g_0$; continuity follows from the triangle inequality. If $\pi$ is open,
+  $\pi \times \pi$ is a quotient map.
+\end{proof}
+
 \section{Equality cases, null elements and small subgroups}
 
 \begin{proposition}[Null elements]
