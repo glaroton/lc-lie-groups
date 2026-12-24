@@ -7,6 +7,7 @@ module
 
 public import LocallyConvexLieGroups.LieGroup.SymmetryOrbit
 public import LocallyConvexLieGroups.Metric.QuotientSplit
+public import LocallyConvexLieGroups.Metric.QuotientSeparation
 public import LocallyConvexLieGroups.Metric.UnitaryBall
 
 /-!
@@ -25,12 +26,14 @@ the orbit has distance
 
 `d(g Z(s), h Z(s)) = inf {d(g, h k) : k ∈ Z(s)}`
 
-([Lar19, Theorem 3.26(2)]), where `d` is the bi-invariant distance of `U(A)`.
+([Lar19, Theorem 3.26(2)]), where `d` is the bi-invariant distance of `U(A)`; this distance
+separates the points of the orbit ([Lar19, Theorem 3.26(3)]).
 
 ## Main results
 
 * `UnitaryGroup.mem_fixedSpace_conj`, `UnitaryGroup.mem_antiFixedSpace_conj`: the Lie algebra of
   `Z(s)` and its complement.
+* `UnitaryGroup.distControlsNhds`: the bi-invariant distance of `U(A)` controls its topology.
 * `UnitaryGroup.exists_isSlice_centralizer`: the manifold `U(A) / Z(s)` and the distance of its
   quotient metric.
 
@@ -77,10 +80,19 @@ theorem mem_antiFixedSpace_conj {s : UnitaryGroup A} {X : skewAdjoint.submodule 
   rw [MBLieGroup.IsHom.mem_antiFixedSpace, Subtype.ext_iff, coe_lieEnd_conjHom]
   rfl
 
+/-- **The distance of the operator norm controls the topology of `U(A)`**: each neighborhood of
+`1` contains a ball of the bi-invariant distance. -/
+theorem distControlsNhds :
+    MBLieGroup.DistControlsNhds (UnitaryGroup A)
+      (MBLieGroup.normFinsler (skewAdjoint.submodule ℝ A)) :=
+  isExpBall.distControlsNhds isExp_exp isAdInvariant fun U hU ↦ by
+    obtain ⟨r, hr, hsub⟩ := Metric.mem_nhds_iff.1 hU
+    exact ⟨r, hr, fun v hv ↦ hsub (mem_ball_zero_iff.2 hv)⟩
+
 /-- **The unitary orbit of a symmetry `s` of a C⋆-algebra**: `U(A) / Z(s)` is a manifold modeled
-on `𝔪 = {X : s X s* = -X}`, with `ker π_{*1} = 𝔨 = {X : s X s* = X}`, and the distance of the
+on `𝔪 = {X : s X s* = -X}`, with `ker π_{*1} = 𝔨 = {X : s X s* = X}`, the distance of the
 quotient metric of the operator norm is `inf {d(g, h k) : k ∈ Z(s)}`
-([Lar19, Theorem 3.26(2)]). -/
+([Lar19, Theorem 3.26(2)]), and it separates points ([Lar19, Theorem 3.26(3)]). -/
 theorem exists_isSlice_centralizer {s : UnitaryGroup A} (hs : s * s = 1) :
     ∃ (V : Set (MBLieGroup.isHom_conjHom (skewAdjoint.submodule ℝ A) s).antiFixedSpace)
       (τ : UnitaryGroup A → (MBLieGroup.isHom_conjHom (skewAdjoint.submodule ℝ A) s).antiFixedSpace)
@@ -88,11 +100,18 @@ theorem exists_isSlice_centralizer {s : UnitaryGroup A} (hs : s * s = 1) :
         (MBLieGroup.isHom_conjHom (skewAdjoint.submodule ℝ A) s).antiFixedSpace
         (Subgroup.centralizer {s}) V (fun x ↦ exp (x : skewAdjoint.submodule ℝ A)) τ),
       hS.lieKer = (MBLieGroup.isHom_conjHom (skewAdjoint.submodule ℝ A) s).fixedSpace ∧
-      ∀ g h : UnitaryGroup A,
+      (∀ g h : UnitaryGroup A,
         (hS.quotientMetric (isAdInvariant.isAdInvariantOn (K := Subgroup.centralizer {s}))).dist
           (hS.proj g) (hS.proj h) =
         ⨅ k : Subgroup.centralizer {s}, (MBLieGroup.leftFinsler
-          (MBLieGroup.normFinsler (skewAdjoint.submodule ℝ A))).dist g (h * k) :=
-  (isSplitLieSubgroup_centralizer hs).exists_isSlice_dist isExp_exp _
+          (MBLieGroup.normFinsler (skewAdjoint.submodule ℝ A))).dist g (h * k)) ∧
+      ∀ x y : hS.Space,
+        (hS.quotientMetric (isAdInvariant.isAdInvariantOn (K := Subgroup.centralizer {s}))).dist
+          x y = 0 → x = y := by
+  obtain ⟨V, τ, hS, e, hd⟩ :=
+    (isSplitLieSubgroup_centralizer hs).exists_isSlice_dist isExp_exp
+      (isAdInvariant.isAdInvariantOn (K := Subgroup.centralizer {s}))
+  exact ⟨V, τ, hS, e, hd, fun x y hxy ↦
+    hS.eq_of_dist_quotientMetric_eq_zero isExp_exp _ distControlsNhds hxy⟩
 
 end LocallyConvex.LieGroups.UnitaryGroup

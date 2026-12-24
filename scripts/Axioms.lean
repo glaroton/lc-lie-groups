@@ -438,6 +438,10 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms MBLieGroup.IsSplitLieSubgroup.exists_isSlice_dist
 #print axioms UnitaryGroup.mem_fixedSpace_conj
 #print axioms UnitaryGroup.mem_antiFixedSpace_conj
+#print axioms MBLieGroup.IsSlice.inv_mul_mem_of_iInf_dist_eq_zero
+#print axioms MBLieGroup.IsSlice.eq_of_dist_quotientMetric_eq_zero
+#print axioms MBLieGroup.IsExpBall.distControlsNhds
+#print axioms UnitaryGroup.distControlsNhds
 #print axioms UnitaryGroup.exists_isSlice_centralizer
 -- Equality cases, null elements, small subgroups (`Metric/Rigidity.lean`)
 #print axioms MBLieGroup.nullSubgroup

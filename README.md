@@ -733,7 +733,15 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   a symmetry `s` of a C⋆-algebra**, `U(A) / Z(s)`, is a manifold modeled on
   `𝔪 = {X* = -X : s X s* = -X}`, with `ker π_{*1} = {X* = -X : s X s* = X}`, and the quotient
   metric of the operator norm has distance `d(g Z(s), h Z(s)) = inf {d(g, h k) : k ∈ Z(s)}`
-  [Lar19, Theorem 3.26(2)], for the bi-invariant distance `d` of `U(A)`.
+  [Lar19, Theorem 3.26(2)], for the bi-invariant distance `d` of `U(A)`, which separates the
+  points of the orbit.
+* `MBLieGroup.DistControlsNhds`, `MBLieGroup.IsSlice.eq_of_dist_quotientMetric_eq_zero`,
+  `MBLieGroup.IsExpBall.distControlsNhds` (`Metric/QuotientSeparation.lean`):
+  **[Lar19, Theorem 3.26(3)] on `G / K`**: the distance of the quotient metric separates points
+  if each neighborhood of `1` in `G` contains a ball of `d_ν`; the cosets of `K` are then closed
+  for `d_ν` [Lar19, Remark 3.10], since a subgroup with a slice is closed. The hypothesis holds
+  when `exp` is a chart on a ball of `ν` [Lar19, Theorem 4.11] and small balls of `ν` are small
+  in the model; it fails for weak metrics.
 * `MBLieGroup.nullSubgroup`, `MBLieGroup.IsExpBall.dist_exp_exp_eq_iff`,
   `MBLieGroup.IsExpBall.eq_exp_of_short_of_exposed`, `MBLieGroup.IsExpChart.eq_bot_of_subset`
   (`Metric/Rigidity.lean`): the closed normal subgroup of null elements `K_μ = exp(N)`

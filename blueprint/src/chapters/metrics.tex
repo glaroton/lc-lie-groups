@@ -1143,12 +1143,37 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   $\ker \pi_{*1} = \mathfrak{k} = \{X^* = -X : sXs^* = X\}$, and the quotient metric of the
   operator norm has distance
   \[ d(gZ(s), hZ(s)) = \inf_{k \in Z(s)} d(g, hk), \]
-  where $d$ is the bi-invariant distance of $U(A)$.
+  where $d$ is the bi-invariant distance of $U(A)$. This distance separates the points of the
+  orbit.
 \end{theorem}
 
 \begin{proof}
   \leanok
-  The operator norm is $\operatorname{Ad}$-invariant; apply the previous theorems.
+  The operator norm is $\operatorname{Ad}$-invariant; apply the previous theorems. For the
+  separation, the ball of radius $r < \pi$ of $d$ around $1$ is $\exp(\{\|X\| < r\})$.
+\end{proof}
+
+\begin{theorem}[The quotient distance of $G/K$ separates points]
+  \label{thm:quotient-separation}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.DistControlsNhds,
+    LocallyConvex.LieGroups.MBLieGroup.IsSlice.inv_mul_mem_of_iInf_dist_eq_zero,
+    LocallyConvex.LieGroups.MBLieGroup.IsSlice.eq_of_dist_quotientMetric_eq_zero,
+    LocallyConvex.LieGroups.MBLieGroup.IsExpBall.distControlsNhds,
+    LocallyConvex.LieGroups.UnitaryGroup.distControlsNhds}
+  \leanok
+  \uses{thm:quotient-slice}
+  Let $K$ be a subgroup of $G$ with a slice, $G$ with an exponential map, and $\nu$ an
+  $\operatorname{Ad}(K)$-invariant seminorm such that each neighborhood of $1$ in $G$ contains a
+  ball $\{u : d_\nu(1, u) < \varepsilon\}$. Then $\inf_k d_\nu(g, hk) = 0$ only if $g \in hK$,
+  and the distance of the quotient metric separates the points of $G/K$. The hypothesis holds if
+  $\exp$ is a chart on a ball of $\nu$ and small balls of $\nu$ are small in the model.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  $K$ is closed. If $h^{-1}g \notin K$, there is $\varepsilon > 0$ such that
+  $h^{-1}g u \notin K$ whenever $d_\nu(1, u) < \varepsilon$; but
+  $d_\nu(g, hk) = d_\nu(1, g^{-1}hk)$ and $h^{-1}g(g^{-1}hk) = k \in K$.
 \end{proof}
 
 \section{Equality cases, null elements and small subgroups}
