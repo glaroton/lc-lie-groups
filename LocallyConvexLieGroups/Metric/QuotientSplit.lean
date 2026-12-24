@@ -19,7 +19,8 @@ under `Ad(K)`, the quotient metric `μ(π_* ġ) = inf {ν(g⁻¹ ġ - z) : z ∈
 
 `d_μ(g K, h K) = inf {d_ν(g, h k) : k ∈ K}`
 
-([Lar19, Theorem 3.26(2)]). This is the setting of [Lar19, Remark 3.3].
+([Lar19, Theorem 3.26(2)]; `MBLieGroup.IsSlice.dist_quotientMetric_eq_iInf`, which holds for
+every slice). This is the setting of [Lar19, Remark 3.3].
 
 ## Main results
 
@@ -28,7 +29,6 @@ under `Ad(K)`, the quotient metric `μ(π_* ġ) = inf {ν(g⁻¹ ġ - z) : z ∈
 * `MBLieGroup.IsSplitLieSubgroup.exists_isSlice_lieKer`: a split Lie subgroup has a slice with
   `ker π_{*1} = 𝔨`.
 * `MBLieGroup.IsSplitLieSubgroup.isAdStable`: `Ad(K) 𝔨 ⊆ 𝔨`.
-* `MBLieGroup.IsSlice.dist_quotientMetric_of_split`: [Lar19, Theorem 3.26(2)] on `G / K`.
 
 ## Infinite-dimensional subtleties
 
@@ -214,18 +214,6 @@ theorem lieKer_eq (hexp : IsExp E exp) (hc : IsCompl 𝔪 𝔨) (h0 : (0 : 𝔪)
     exact hy
   · intro hv
     exact hS.dMB_expRep_of_exp_mem hexp fun t ↦ hexpK _ (𝔨.smul_mem t hv)
-
-/-- **[Lar19, Theorem 3.26(2)] for a split Lie subgroup**: on the manifold `G / K`, the distance
-of the quotient metric of an `Ad(K)`-invariant seminorm `ν` is
-`d_μ(g K, h K) = inf {d_ν(g, h k) : k ∈ K}`. -/
-theorem dist_quotientMetric_of_split (hexp : IsExp E exp)
-    (hK : IsSplitLieSubgroup exp K 𝔨 𝔪) (h0 : (0 : 𝔪) ∈ V) {ν : FinslerSeminorm E}
-    (hν : IsAdInvariantOn K ν) (g h : G) :
-    (hS.quotientMetric hν).dist (hS.proj g) (hS.proj h) =
-      ⨅ k : K, (leftFinsler ν).dist g (h * k) :=
-  hS.dist_quotientMetric_eq_iInf hexp hν
-    (fun z hz ↦ hK.exp_mem z
-      (by rwa [hS.lieKer_eq hexp hK.isTopCompl.isCompl h0 hK.exp_mem] at hz)) g h
 
 end IsSlice
 

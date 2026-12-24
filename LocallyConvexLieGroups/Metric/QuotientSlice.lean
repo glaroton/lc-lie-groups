@@ -22,7 +22,7 @@ hypotheses of [Lar19, §3] are verified for `π`, with `𝔨 = ker π_{*1}`:
 
 Therefore, for a seminorm `ν` on the model of `G` invariant under `Ad(K)`, the quotient metric
 `μ` exists on `M`, its distance is the distance `d_M` defined by lifting, it is continuous on
-`M × M`, and `d_μ(g K, h K) = inf_k d_ν(g, h k)` if `exp(𝔨) ⊆ K`.
+`M × M`, and `d_μ(g K, h K) = inf_k d_ν(g, h k)` if `G` has an exponential map.
 
 ## Main definitions
 
@@ -36,16 +36,19 @@ Therefore, for a seminorm `ν` on the model of `G` invariant under `Ad(K)`, the 
   `IsSlice.isAdStable_lieKer`.
 * `MBLieGroup.IsSlice.dist_quotientMetric`: `d_μ = d_M`.
 * `MBLieGroup.IsSlice.dist_quotientMetric_act`: `d_μ` is invariant for the action of `G`.
-* `MBLieGroup.IsSlice.dist_quotientMetric_eq_iInf`: `d_μ(g K, h K) = inf_k d_ν(g, h k)`.
+* `MBLieGroup.IsSlice.exp_mem_of_mem_lieKer`: `exp(𝔨) ⊆ K` ([Lar19, Remark 3.5(3)]).
+* `MBLieGroup.IsSlice.dist_quotientMetric_eq_iInf`: `d_μ(g K, h K) = inf_k d_ν(g, h k)`
+  ([Lar19, Theorem 3.26(2)]).
 * `MBLieGroup.IsSlice.continuous_dist_quotientMetric`: [Lar19, Theorem 3.26(5)].
 
 ## Infinite-dimensional subtleties
 
-* `exp(𝔨) ⊆ K` is a hypothesis of the formula with the infimum: it is not derived from the
-  slice (it would follow from the uniqueness of curves of `M` with zero velocity, which is not
-  available in a general locally convex manifold). For a Banach–Lie subgroup `K` of a
-  Banach–Lie group it holds: `ker π_{*1} = {X : exp(t X) ∈ K for all t}`
-  ([Upm85, Theorem 8.19]).
+* `exp(𝔨) ⊆ K` is not a hypothesis: for `v ∈ 𝔨` the curve `t ↦ π(exp(t v))` has vanishing
+  derivative, and such a curve of a locally convex manifold is constant
+  ([Lar19, Remark 3.5(3)]). This uses only the Hahn–Banach theorem (the mean value theorem),
+  not the uniqueness of solutions of differential equations, which is not available here.
+  The converse inclusion, `{X : exp(t X) ∈ K for all t} ⊆ ker π_{*1}`, is immediate; for a
+  Banach–Lie subgroup see [Upm85, Theorem 8.19].
 * The quotient metric is a Finsler length structure: it is continuous along `C¹` curves. Its
   continuity on `TM` is not claimed.
 
@@ -124,6 +127,116 @@ noncomputable def lieKer : Submodule ℝ E where
     rw [fiberMap_smul (hS.smoothMBM_proj 1), ha, smul_zero]
 
 theorem mem_lieKer {v : E} : v ∈ hS.lieKer ↔ fiberMap E F hS.proj 1 v = 0 := Iff.rfl
+
+/-- For `v ∈ 𝔨 = ker π_{*1}`, the curve `t ↦ π(exp(t v))` has vanishing derivative, in the chart
+at each of its points. -/
+theorem hasDirDerivAt_proj_exp {exp : E → G} (hexp : IsExp E exp) {v : E} (hv : v ∈ hS.lieKer)
+    (r : ℝ) :
+    HasDirDerivAt (fun t : ℝ ↦ chartAt F (hS.act (exp (r • v)) (hS.proj 1))
+      (hS.proj (exp (t • v)))) r 1 0 := by
+  set a := exp (r • v)
+  set χ := chartAt E (1 : G)
+  set c₀ := chartAt F (hS.proj 1)
+  set c := chartAt F (hS.act a (hS.proj 1))
+  have hf : Continuous fun t : ℝ ↦ hS.proj (exp (t • v)) :=
+    (continuousOn_univ.1 (hS.smoothMBM_proj 0).1).comp (hexp.isOneParam v).continuous
+  -- `h(t) = c₀(π(exp(t v)))` has derivative `π_{*1} v = 0` at `0`
+  set P : E → F := c₀ ∘ hS.proj ∘ χ.symm
+  set D := chartDomain hS.proj univ χ c₀
+  have hD : IsOpen D := isOpen_chartDomain isOpen_univ (hS.smoothMBM_proj 1).1 _ c₀
+  have hP : ContDiffMBOn 1 P D := (hS.smoothMBM_proj 1).2 1 (mem_univ 1)
+  have hc := (hexp.isOneParam v).hasDirDerivAt
+  have hmem : (fun t : ℝ ↦ χ (exp (t • v))) 0 ∈ D := by
+    simp only [zero_smul, hexp.exp_zero]
+    exact mem_fiberMapDom hS.proj 1
+  have hd := hP.hasDirDerivAt_comp hD hc hmem
+  simp only [zero_smul, hexp.exp_zero] at hd
+  have hv0 : dMB P (χ 1, v) = 0 := hv
+  rw [hv0] at hd
+  have h0src : (fun t : ℝ ↦ exp (t • v)) 0 ∈ χ.source := by
+    simp only [zero_smul, hexp.exp_zero]
+    exact mem_chart_source E 1
+  have hh : HasDirDerivAt (fun t : ℝ ↦ c₀ (hS.proj (exp (t • v)))) 0 1 0 := by
+    refine hd.congr_of_eventuallyEq ?_
+    filter_upwards [((hexp.isOneParam v).continuous.continuousAt (x := 0)).preimage_mem_nhds
+      (χ.open_source.mem_nhds h0src)] with t ht
+    change c₀ (hS.proj (χ.symm (χ (exp (t • v))))) = _
+    rw [χ.left_inv ht]
+  -- compose with `ℓ_a` read in charts
+  set Φ : F → F := c ∘ hS.act a ∘ c₀.symm
+  set DΦ := chartDomain (hS.act a) univ c₀ c
+  have hDΦ : IsOpen DΦ := isOpen_chartDomain isOpen_univ (hS.smoothMBM_act a 1).1 _ c
+  have hΦ : ContDiffMBOn 1 Φ DΦ := (hS.smoothMBM_act a 1).2 (hS.proj 1) (mem_univ _)
+  have h0Φ : c₀ (hS.proj 1) ∈ DΦ := by
+    refine ⟨c₀.map_source (mem_chart_source F (hS.proj 1)), mem_univ _, ?_⟩
+    change hS.act a (c₀.symm (c₀ (hS.proj 1))) ∈ c.source
+    rw [c₀.left_inv (mem_chart_source F (hS.proj 1))]
+    exact mem_chart_source F _
+  have hmemΦ : (fun t : ℝ ↦ c₀ (hS.proj (exp (t • v)))) 0 ∈ DΦ := by
+    simp only [zero_smul, hexp.exp_zero]
+    exact h0Φ
+  have hd2 := hΦ.hasDirDerivAt_comp hDΦ hh hmemΦ
+  have hz := hΦ.dMB_smul hmemΦ 0 (0 : F)
+  rw [zero_smul, zero_smul] at hz
+  rw [hz] at hd2
+  refine hasDirDerivAt_shift (hd2.congr_of_eventuallyEq ?_)
+  have h0c : (fun t : ℝ ↦ hS.proj (exp (t • v))) 0 ∈ c₀.source := by
+    simp only [zero_smul, hexp.exp_zero]
+    exact mem_chart_source F (hS.proj 1)
+  filter_upwards [(hf.continuousAt (x := 0)).preimage_mem_nhds
+    (c₀.open_source.mem_nhds h0c)] with t ht
+  change c (hS.act a (c₀.symm (c₀ (hS.proj (exp (t • v)))))) = c (hS.proj (exp ((r + t) • v)))
+  rw [c₀.left_inv ht, hexp.map_add_smul]
+  rfl
+
+/-- **`exp(𝔨) ⊆ K`** for `𝔨 = ker π_{*1}` ([Lar19, Remark 3.5(3)]): for `v ∈ 𝔨` the curve
+`t ↦ π(exp(t v))` has vanishing derivative, hence it is constant. -/
+theorem exp_mem_of_mem_lieKer {exp : E → G} (hexp : IsExp E exp) {v : E} (hv : v ∈ hS.lieKer) :
+    exp v ∈ K := by
+  set f : ℝ → hS.Space := fun t ↦ hS.proj (exp (t • v))
+  have hf : Continuous f :=
+    (continuousOn_univ.1 (hS.smoothMBM_proj 0).1).comp (hexp.isOneParam v).continuous
+  have hloc : IsLocallyConstant f := by
+    refine (IsLocallyConstant.iff_eventually_eq f).2 fun t ↦ ?_
+    set c := chartAt F (f t)
+    have ht : f t ∈ c.source := mem_chart_source F (f t)
+    obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.1
+      ((hf.continuousAt (x := t)).preimage_mem_nhds (c.open_source.mem_nhds ht))
+    filter_upwards [Metric.ball_mem_nhds t hε] with r hr
+    have hder : ∀ r' ∈ Metric.ball t ε, HasDirDerivAt (fun t' : ℝ ↦ c (f t')) r' 1 0 := by
+      intro r' hr'
+      set c' := chartAt F (hS.act (exp (r' • v)) (hS.proj 1))
+      have hfr' : f r' = hS.act (exp (r' • v)) (hS.proj 1) := by
+        change hS.proj (exp (r' • v)) = hS.proj (exp (r' • v) * 1)
+        rw [mul_one]
+      have h1 := hS.hasDirDerivAt_proj_exp hexp hv r'
+      set T : F → F := c ∘ c'.symm
+      set DT := c'.target ∩ c'.symm ⁻¹' c.source
+      have hDT : IsOpen DT := c'.isOpen_inter_preimage_symm c.open_source
+      have hT : SmoothMBOn T DT :=
+        smoothMBOn_transition (_root_.chart_mem_atlas F _) (_root_.chart_mem_atlas F (f t))
+      have hsrc' : f r' ∈ c'.source := by rw [hfr']; exact mem_chart_source F _
+      have hmemT : (fun t' : ℝ ↦ c' (f t')) r' ∈ DT := by
+        refine ⟨c'.map_source hsrc', ?_⟩
+        change c'.symm (c' (f r')) ∈ c.source
+        rw [c'.left_inv hsrc']
+        exact hball hr'
+      have h2 := (hT 1).hasDirDerivAt_comp hDT h1 hmemT
+      have hz := (hT 1).dMB_smul hmemT 0 (0 : F)
+      rw [zero_smul, zero_smul] at hz
+      rw [hz] at h2
+      refine h2.congr_of_eventuallyEq ?_
+      filter_upwards [(hf.continuousAt (x := r')).preimage_mem_nhds
+        (c'.open_source.mem_nhds hsrc')] with t' ht'
+      change c (c'.symm (c' (f t'))) = c (f t')
+      rw [c'.left_inv ht']
+    have he := eq_of_hasDirDerivAt_zero Metric.isOpen_ball
+      (convex_ball t ε).isPreconnected hder hr (Metric.mem_ball_self hε)
+    exact c.injOn (hball hr) ht he
+  have h01 : f 1 = f 0 := hloc.apply_eq_of_preconnectedSpace 1 0
+  have h := (hS.proj_eq_iff _ _).1 h01
+  simp only [one_smul, zero_smul, hexp.exp_zero] at h
+  simpa using K.inv_mem h
 
 /-- Two vectors at `1` have the same image by `π_*` if and only if they differ by an element
 of `𝔨`. -/
@@ -220,13 +333,14 @@ theorem dist_quotientMetric_act (hν : IsAdInvariantOn K ν) (a : G) (x y : hS.S
   rw [← hS.proj_mul, ← hS.proj_mul, hS.dist_quotientMetric hν, hS.dist_quotientMetric hν]
   exact pathDist_smul hν hS.isAdStable_lieKer a (g : G ⧸ K) (h : G ⧸ K)
 
-/-- **[Lar19, Theorem 3.26(2)] on `G / K`**: `d_μ(g K, h K) = inf {d_ν(g, h k) : k ∈ K}`, if
-`exp(𝔨) ⊆ K`. -/
+/-- **[Lar19, Theorem 3.26(2)] on `G / K`**: `d_μ(g K, h K) = inf {d_ν(g, h k) : k ∈ K}`, for a
+group with an exponential map. -/
 theorem dist_quotientMetric_eq_iInf {exp : E → G} (hexp : IsExp E exp)
-    (hν : IsAdInvariantOn K ν) (hK : ∀ z ∈ hS.lieKer, exp z ∈ K) (g h : G) :
+    (hν : IsAdInvariantOn K ν) (g h : G) :
     (hS.quotientMetric hν).dist (hS.proj g) (hS.proj h) =
       ⨅ k : K, (leftFinsler ν).dist g (h * k) := by
-  rw [hS.dist_quotientMetric hν, pathDist_mk hexp hν hK]
+  rw [hS.dist_quotientMetric hν,
+    pathDist_mk hexp hν fun z hz ↦ hS.exp_mem_of_mem_lieKer hexp hz]
 
 /-- **[Lar19, Theorem 3.26(5)] on `G / K`**: the distance of the quotient metric is continuous
 on `M × M`. -/

@@ -20,7 +20,7 @@ Two instances of `MBLieGroup.isSplitLieSubgroup_centralizer`, for a real Banach 
   split Lie subgroup.
 
 Hence the conjugacy class of `s` (the orbit `{g s g⁻¹}`, a Grassmannian when `s = 2p - 1` for an
-idempotent `p`) is a manifold `G / Z(s)`, and `MBLieGroup.IsSlice.dist_quotientMetric_of_split`
+idempotent `p`) is a manifold `G / Z(s)`, and `MBLieGroup.IsSlice.dist_quotientMetric_eq_iInf`
 gives the distance of its quotient metrics.
 
 ## Main results

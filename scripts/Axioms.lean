@@ -402,6 +402,8 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms MBLieGroup.IsSlice.quotientMetric
 #print axioms MBLieGroup.IsSlice.dist_quotientMetric
 #print axioms MBLieGroup.IsSlice.dist_quotientMetric_act
+#print axioms MBLieGroup.IsSlice.hasDirDerivAt_proj_exp
+#print axioms MBLieGroup.IsSlice.exp_mem_of_mem_lieKer
 #print axioms MBLieGroup.IsSlice.dist_quotientMetric_eq_iInf
 #print axioms MBLieGroup.IsSlice.continuous_dist_quotientMetric
 #print axioms MBLieGroup.IsLocalSlice.isSlice
@@ -413,7 +415,6 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms MBLieGroup.IsSplitLieSubgroup.exists_isSlice
 #print axioms MBLieGroup.IsSlice.fiberMap_proj_one
 #print axioms MBLieGroup.IsSlice.lieKer_eq
-#print axioms MBLieGroup.IsSlice.dist_quotientMetric_of_split
 #print axioms MBLieGroup.IsSplitLieSubgroup.exists_isSlice_lieKer
 #print axioms MBLieGroup.IsSplitLieSubgroup.isAdStable
 -- Fixed points of involutions (`LieGroup/SymmetricSubgroup.lean`, `LieGroup/SymmetryOrbit.lean`)

@@ -1026,6 +1026,7 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
     LocallyConvex.LieGroups.MBLieGroup.IsSlice.quotientMetric,
     LocallyConvex.LieGroups.MBLieGroup.IsSlice.dist_quotientMetric,
     LocallyConvex.LieGroups.MBLieGroup.IsSlice.dist_quotientMetric_act,
+    LocallyConvex.LieGroups.MBLieGroup.IsSlice.exp_mem_of_mem_lieKer,
     LocallyConvex.LieGroups.MBLieGroup.IsSlice.dist_quotientMetric_eq_iInf,
     LocallyConvex.LieGroups.MBLieGroup.IsSlice.continuous_dist_quotientMetric}
   \leanok
@@ -1039,7 +1040,9 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   $\operatorname{Ad}(K)$-invariant seminorm $\nu$, the quotient metric exists on $G/K$, its
   distance is $G$-invariant and continuous, it is the distance defined by lifting, and
   \[ d_\mu(gK, hK) = \inf_{k \in K} d_\nu(g, hk) \]
-  if $\exp(\mathfrak{k}) \subseteq K$. No completeness is used: the slice is the hypothesis. For
+  if $G$ has an exponential map: then $\exp(\mathfrak{k}) \subseteq K$, since for
+  $v \in \mathfrak{k}$ the curve $t \mapsto \pi(\exp(tv))$ has vanishing derivative, hence it is
+  constant. No completeness is used: the slice is the hypothesis. For
   a split Banach--Lie subgroup it is given by the inverse function theorem (Upmeier, \emph{Symmetric
   Banach Manifolds and Jordan $C^*$-Algebras}, Theorem~8.19).
 \end{theorem}
@@ -1064,8 +1067,7 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
     LocallyConvex.LieGroups.MBLieGroup.IsSlice.fiberMap_proj_one,
     LocallyConvex.LieGroups.MBLieGroup.IsSlice.lieKer_eq,
     LocallyConvex.LieGroups.MBLieGroup.IsSplitLieSubgroup.exists_isSlice_lieKer,
-    LocallyConvex.LieGroups.MBLieGroup.IsSplitLieSubgroup.isAdStable,
-    LocallyConvex.LieGroups.MBLieGroup.IsSlice.dist_quotientMetric_of_split}
+    LocallyConvex.LieGroups.MBLieGroup.IsSplitLieSubgroup.isAdStable}
   \leanok
   \uses{thm:quotient-slice}
   Let $G$ be a Lie group modeled on a Banach space $E$ with exponential map, and $K$ a subgroup

@@ -696,8 +696,9 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   `𝔨 = ker π_{*1}`, the hypotheses of [Lar19, §3] hold for `G → G / K`: the kernel of `π_{*g}`
   is `g 𝔨` [Lar19, Lemma 3.16], `Ad(K) 𝔨 ⊆ 𝔨` [Lar19, Remark 3.15], the quotient metric of an
   `Ad(K)`-invariant seminorm exists, its distance is `G`-invariant and continuous
-  [Lar19, Theorem 3.26(5)], and it is `inf_k d_ν(g, h k)` if `exp(𝔨) ⊆ K`
-  [Lar19, Theorem 3.26(2)].
+  [Lar19, Theorem 3.26(5)], and it is `inf_k d_ν(g, h k)` [Lar19, Theorem 3.26(2)] if `G` has an
+  exponential map: `exp(𝔨) ⊆ K` holds (`MBLieGroup.IsSlice.exp_mem_of_mem_lieKer`,
+  [Lar19, Remark 3.5(3)]), since a curve with vanishing derivative is constant.
 * `MBLieGroup.IsLocalSlice.isSlice` (`LieGroup/HomogeneousSpace.lean`),
   `MBLieGroup.IsSplitLieSubgroup`, `MBLieGroup.IsSplitLieSubgroup.exists_isSlice`
   (`LieGroup/SplitSubgroup.lean`): **a split Lie subgroup of a Banach–Lie group has a slice**
@@ -706,11 +707,12 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   modeled on `𝔪` [Upm85, Theorem 8.19]. Here `K` is a split Lie subgroup if `E = 𝔪 ⊕ 𝔨`
   topologically, `exp(𝔨) ⊆ K` and the elements of `K` close to `1` are `exp y` with `y ∈ 𝔨`
   small. Completeness of the model is used.
-* `MBLieGroup.IsSlice.lieKer_eq`, `MBLieGroup.IsSplitLieSubgroup.isAdStable`,
-  `MBLieGroup.IsSlice.dist_quotientMetric_of_split` (`Metric/QuotientSplit.lean`): for such a
-  subgroup `ker π_{*1} = 𝔨`, `Ad(K) 𝔨 ⊆ 𝔨`, and for every `Ad(K)`-invariant seminorm `ν` the
-  quotient metric of `G / K` has distance `d_μ(g K, h K) = inf {d_ν(g, h k) : k ∈ K}`
-  [Lar19, Theorem 3.26(2)], with no further hypotheses: the setting of [Lar19, Remark 3.3].
+* `MBLieGroup.IsSlice.lieKer_eq`, `MBLieGroup.IsSplitLieSubgroup.isAdStable`
+  (`Metric/QuotientSplit.lean`): for such a subgroup `ker π_{*1} = 𝔨` and `Ad(K) 𝔨 ⊆ 𝔨`; hence
+  for every `Ad(K)`-invariant seminorm `ν` the quotient metric of `G / K` is
+  `μ(π_* ġ) = inf {ν(g⁻¹ ġ - z) : z ∈ 𝔨}`, with distance
+  `d_μ(g K, h K) = inf {d_ν(g, h k) : k ∈ K}` [Lar19, Theorem 3.26(2)]: the setting of
+  [Lar19, Remark 3.3].
 * `MBLieGroup.IsSplitLieSubgroup.of_log`, `MBLieGroup.isSplitLieSubgroup_eqLocus`,
   `MBLieGroup.isSplitLieSubgroup_centralizer` (`LieGroup/SplitSubgroup.lean`,
   `LieGroup/SymmetricSubgroup.lean`): **the fixed point subgroup `G^σ` of an involutive
