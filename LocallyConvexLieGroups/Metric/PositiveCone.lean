@@ -9,7 +9,7 @@ public import LocallyConvexLieGroups.LieGroup.StarInverse
 public import LocallyConvexLieGroups.Metric.SymmetricSpace
 public import LocallyConvexLieGroups.Metric.QuotientSplit
 public import LocallyConvexLieGroups.Metric.UnitaryBall
-public import LocallyConvexLieGroups.Metric.LeftInvariantBounded
+public import LocallyConvexLieGroups.Metric.LeftInvariantComplete
 
 /-!
 # The quotient `GL(A) / U(A)` of a C⋆-algebra, with the left-invariant metric
@@ -34,6 +34,8 @@ vectors.
   elements, with `ker π_{*1}` the skew-adjoint elements, the distance of the quotient metric
   is `inf {d(g, h u) : u ∈ U(A)}` ([Lar19, Theorem 3.26(2)]), and it separates points
   ([Lar19, Theorem 3.26(3)]).
+* `UnitGroup.completeSpace_quotient`: `A^× / U(A)` is complete for the quotient distance
+  ([Lar19, Theorem 3.26(4)]).
 * `UnitGroup.mk_eq_mk_iff`, `UnitGroup.exists_val_mul_star_eq`: `g U(A) ↦ g g*` is a bijection
   onto the positive invertible elements.
 
@@ -50,7 +52,8 @@ vectors.
 * The quotient distance separates points since the left invariant metric of a norm of a
   Banach–Lie group is bounded below (`MBLieGroup.distControlsNhds_of_norm_le`); the results of
   [Lar19, §4] do not apply, since the left-invariant distance of `A^×` is not bi-invariant.
-  Nothing is claimed on the completeness of this quotient distance.
+  For the same reason `A^×` is complete for this distance
+  (`MBLieGroup.completeSpace_dist_of_norm_le`), and so is the quotient.
 
 ## References
 
@@ -140,6 +143,17 @@ theorem exists_isSlice_unitary :
       (isAdInvariantOn_unitary (A := A))
   exact ⟨V, τ, hS, e, hd, fun x y hxy ↦
     hS.eq_of_dist_quotientMetric_eq_zero isExp_exp _ distControlsNhds hxy⟩
+
+/-- **`A^× / U(A)` is complete for the quotient distance** of the left invariant metric of the
+operator norm ([Lar19, Theorem 3.26(4)]). -/
+theorem completeSpace_quotient :
+    @CompleteSpace (UnitGroup A ⧸ (starInv (A := A)).eqLocus (MonoidHom.id _))
+      (MBLieGroup.pathPseudoEMetricSpace (𝔨 := (isHom_starInv (A := A)).fixedSpace) isExp_exp
+        isAdInvariantOn_unitary (isSplitLieSubgroup_unitary (A := A)).exp_mem
+        (fun v ↦ norm_neg v)).toUniformSpace :=
+  MBLieGroup.completeSpace_pathDist_of_norm_le isExp_exp isAdInvariantOn_unitary
+    (isSplitLieSubgroup_unitary (A := A)).exp_mem (fun v ↦ norm_neg v) one_pos
+    fun v ↦ (one_mul ‖v‖).ge
 
 /-! ### The quotient as the cone of positive invertible elements -/
 

@@ -777,6 +777,13 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   for a split Lie subgroup the quotient distance of `G / K` is `inf {d(g, h k) : k ∈ K}` and
   separates points [Lar19, Theorem 3.26(2), (3)], with no exponential ball. In particular for
   `A^× / U(A)` (`UnitGroup.distControlsNhds`).
+* `MBLieGroup.exists_tendsto_of_cauchy`, `MBLieGroup.completeSpace_dist_of_norm_le`,
+  `MBLieGroup.completeSpace_pathDist_of_norm_le` (`Metric/LeftInvariantComplete.lean`):
+  **a Banach–Lie group is complete for the left invariant distance of a seminorm dominating the
+  norm** (the hypothesis of [Lar19, Theorem 3.12]): Cauchy sequences converge in `G` and for the
+  distance (no reversibility needed for the sequence statement). Hence `G ⧸ K` is complete for
+  the quotient distance when `ν` is reversible [Lar19, Theorem 3.26(4)]; in particular
+  `A^× / U(A)` (`UnitGroup.completeSpace_quotient`).
 * `MBLieGroup.nullSubgroup`, `MBLieGroup.IsExpBall.dist_exp_exp_eq_iff`,
   `MBLieGroup.IsExpBall.eq_exp_of_short_of_exposed`, `MBLieGroup.IsExpChart.eq_bot_of_subset`
   (`Metric/Rigidity.lean`): the closed normal subgroup of null elements `K_μ = exp(N)`

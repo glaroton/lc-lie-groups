@@ -1177,7 +1177,7 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   self-adjoint ones. If $A$ is a $C^*$-algebra, the operator norm is invariant for the adjoint
   action of the unitaries, $\inf\{\|v - z\| : z^* = -z\} = \|(v + v^*)/2\|$
   \cite[Lemma 5.4]{Lar19}, and the distance of the quotient metric on $A^\times / U(A)$ is
-  $\inf\{d(g, hu) : u \in U(A)\}$, which separates points. The map $gU(A) \mapsto gg^*$ is a bijection onto the positive
+  $\inf\{d(g, hu) : u \in U(A)\}$, which separates points and is complete. The map $gU(A) \mapsto gg^*$ is a bijection onto the positive
   invertible elements of $A$.
 \end{theorem}
 
@@ -1276,6 +1276,31 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   and $(y, w) \mapsto \partial_2 F((y, \varphi 1), w)$ is continuous and linear in $w$, so it is
   bounded by $C\|w\|$ for $y$ near $\psi p$. The second claim follows since for a metric bounded
   below the curves of small length do not leave a chart.
+\end{proof}
+
+\begin{theorem}[Banach--Lie groups are complete for a left invariant distance]
+  \label{thm:left-invariant-complete}
+  \lean{LocallyConvex.Manifolds.FinslerLengthStructure.reach_norm_sub_le,
+    LocallyConvex.LieGroups.MBLieGroup.exists_tendsto_of_cauchy,
+    LocallyConvex.LieGroups.MBLieGroup.completeSpace_dist_of_norm_le,
+    LocallyConvex.LieGroups.MBLieGroup.completeSpace_pathDist_of_norm_le,
+    LocallyConvex.LieGroups.UnitGroup.completeSpace_quotient}
+  \leanok
+  \uses{thm:left-invariant-bounded}
+  Let $G$ be a Banach--Lie group and $\nu$ a seminorm on its Lie algebra with
+  $\|v\| \le c\,\nu(v)$. Each sequence $(u_n)$ with $d_\nu(u_n, u_m) \to 0$ converges to some
+  $x \in G$, and $d_\nu(u_n, x) \to 0$. If $\nu$ is reversible and invariant for
+  $\operatorname{Ad}(K)$, then $G/K$ is complete for the quotient distance
+  \cite[Theorem 3.26(4)]{Lar19}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  By left invariance we may assume that the sequence lies in a small $d_\nu$-ball around $1$.
+  There the metric is bounded below in a chart $\psi$, so chains of short length stay in the
+  chart and $\|\psi x - \psi y\| \le C\,d_\nu(x, y)$. Then $(\psi u_n)$ is Cauchy in the model,
+  which is complete, and $u_n \to x$ in $G$; finally $d_\nu(u_n, x) \to 0$ since $d_\nu$ is
+  continuous.
 \end{proof}
 
 \section{Equality cases, null elements and small subgroups}

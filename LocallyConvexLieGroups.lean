@@ -73,6 +73,7 @@ public import LocallyConvexLieGroups.Metric.QuotientManifold
 public import LocallyConvexLieGroups.Metric.QuotientSection
 public import LocallyConvexLieGroups.Metric.QuotientSemidirect
 public import LocallyConvexLieGroups.Metric.LeftInvariantBounded
+public import LocallyConvexLieGroups.Metric.LeftInvariantComplete
 public import LocallyConvexLieGroups.Metric.QuotientSeparation
 public import LocallyConvexLieGroups.Metric.QuotientSlice
 public import LocallyConvexLieGroups.Metric.QuotientSplit

@@ -448,6 +448,11 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms MBLieGroup.distControlsNhds_of_norm_le
 #print axioms MBLieGroup.IsSplitLieSubgroup.exists_isSlice_dist_separates
 #print axioms UnitGroup.distControlsNhds
+#print axioms LocallyConvex.Manifolds.FinslerLengthStructure.reach_norm_sub_le
+#print axioms MBLieGroup.exists_tendsto_of_cauchy
+#print axioms MBLieGroup.completeSpace_dist_of_norm_le
+#print axioms MBLieGroup.completeSpace_pathDist_of_norm_le
+#print axioms UnitGroup.completeSpace_quotient
 #print axioms MBLieGroup.IsMinimalVector.length_exp_eq
 #print axioms MBLieGroup.IsHom.isMinimalVector_of_mem_antiFixedSpace
 #print axioms MBLieGroup.IsHom.length_exp_eq_of_mem_antiFixedSpace
