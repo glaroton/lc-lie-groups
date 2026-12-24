@@ -760,7 +760,8 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
     LocallyConvex.LieGroups.MBLieGroup.length_eq_iInf_dist_iff,
     LocallyConvex.LieGroups.MBLieGroup.isMinimalVector_of_length_eq,
     LocallyConvex.LieGroups.MBLieGroup.length_eq_of_subinterval,
-    LocallyConvex.LieGroups.MBLieGroup.isMinimalVector_of_length_eq_iInf_dist}
+    LocallyConvex.LieGroups.MBLieGroup.isMinimalVector_of_length_eq_iInf_dist,
+    LocallyConvex.LieGroups.MBLieGroup.length_eq_iInf_dist_of_subinterval}
   \leanok
   \uses{thm:quotient-distances-equal, def:minimal-vector}
   Let $\Gamma : [a, b] \to G$ be a $C^1$ arc. Then
@@ -1006,6 +1007,49 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   $\operatorname{Ad}$-stability follows from $\varphi \circ c_k = \varphi$ for $k \in \ker\varphi$,
   and $\exp(\mathfrak{k}) \subseteq \ker\varphi$ since $t \mapsto \varphi(\exp(tz))$ has zero
   logarithmic derivative.
+\end{proof}
+
+\begin{theorem}[The manifold $G/K$ from a slice]
+  \label{thm:quotient-slice}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.IsSlice,
+    LocallyConvex.LieGroups.MBLieGroup.IsSlice.quotChart,
+    LocallyConvex.LieGroups.MBLieGroup.IsSlice.smoothMBOn_trans,
+    LocallyConvex.LieGroups.MBLieGroup.IsSlice.instMBManifold,
+    LocallyConvex.LieGroups.MBLieGroup.IsSlice.smoothMBM_proj,
+    LocallyConvex.LieGroups.MBLieGroup.IsSlice.smoothMBMOn_section,
+    LocallyConvex.LieGroups.MBLieGroup.IsSlice.smoothMBM_act,
+    LocallyConvex.LieGroups.MBLieGroup.IsSlice.isHomogeneousProjection,
+    LocallyConvex.LieGroups.MBLieGroup.IsSlice.tangentMap_proj_mul_left,
+    LocallyConvex.LieGroups.MBLieGroup.IsSlice.tangentMap_proj_eq_iff,
+    LocallyConvex.LieGroups.MBLieGroup.IsSlice.hasQuotientDifferential,
+    LocallyConvex.LieGroups.MBLieGroup.IsSlice.isAdStable_lieKer,
+    LocallyConvex.LieGroups.MBLieGroup.IsSlice.quotientMetric,
+    LocallyConvex.LieGroups.MBLieGroup.IsSlice.dist_quotientMetric,
+    LocallyConvex.LieGroups.MBLieGroup.IsSlice.dist_quotientMetric_act,
+    LocallyConvex.LieGroups.MBLieGroup.IsSlice.dist_quotientMetric_eq_iInf,
+    LocallyConvex.LieGroups.MBLieGroup.IsSlice.continuous_dist_quotientMetric}
+  \leanok
+  \uses{thm:quotient-sections, thm:quotient-field, thm:quotient-continuity}
+  Let $K$ be a subgroup of $G$ with a slice: a smooth $s : V \to G$ on an open subset $V$ of a
+  locally convex space $F$, such that $s(V)K$ is an open neighborhood of $1$, and a smooth
+  $\tau : s(V)K \to V$ with $\tau(s(x)k) = x$. Then $G/K$ is a manifold modeled on $F$, with charts
+  $hK \mapsto \tau(g^{-1}h)$; the projection $\pi$ is smooth with smooth local sections, and $G$
+  acts on $G/K$ by smooth maps. With $\mathfrak{k} = \ker \pi_{*1}$, the kernel of $\pi_{*g}$ is
+  $g\mathfrak{k}$ and $\operatorname{Ad}(K)\mathfrak{k} \subseteq \mathfrak{k}$. Hence, for an
+  $\operatorname{Ad}(K)$-invariant seminorm $\nu$, the quotient metric exists on $G/K$, its
+  distance is $G$-invariant and continuous, it is the distance defined by lifting, and
+  \[ d_\mu(gK, hK) = \inf_{k \in K} d_\nu(g, hk) \]
+  if $\exp(\mathfrak{k}) \subseteq K$. No completeness is used: the slice is the hypothesis. For
+  a split Banach--Lie subgroup it is given by the inverse function theorem (Upmeier, \emph{Symmetric
+  Banach Manifolds and Jordan $C^*$-Algebras}, Theorem~8.19).
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The transition maps are $x \mapsto \tau(g'^{-1} g\, s(x))$. Since
+  $\pi \circ L_g = \ell_g \circ \pi$ and $\ell_g$ is a diffeomorphism, the kernel of $\pi_{*g}$ is
+  the left translate of $\ker\pi_{*1}$; for $k \in K$, $\pi \circ c_k = \pi \circ L_k$ gives the
+  $\operatorname{Ad}(K)$-stability.
 \end{proof}
 
 \section{Equality cases, null elements and small subgroups}

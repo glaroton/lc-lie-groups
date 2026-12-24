@@ -312,6 +312,7 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms MBLieGroup.isMinimalVector_of_length_eq
 #print axioms MBLieGroup.length_eq_of_subinterval
 #print axioms MBLieGroup.isMinimalVector_of_length_eq_iInf_dist
+#print axioms MBLieGroup.length_eq_iInf_dist_of_subinterval
 -- Tangent vectors of `G ⧸ K` by lifting (`Metric/QuotientTangent.lean`)
 #print axioms MBLieGroup.isAdStable_of_hasTangentIn
 #print axioms MBLieGroup.sameTangent_equivalence
@@ -383,6 +384,25 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms MBLieGroup.dist_fst
 #print axioms MBLieGroup.dist_fst_eq_iInf
 #print axioms MBLieGroup.dist_tangentGroup_proj
+-- Homogeneous spaces from a slice (`LieGroup/HomogeneousSpace.lean`, `Metric/QuotientSlice.lean`)
+#print axioms MBLieGroup.IsSlice.quotChart
+#print axioms MBLieGroup.IsSlice.smoothMBOn_trans
+#print axioms MBLieGroup.IsSlice.instMBManifold
+#print axioms MBLieGroup.IsSlice.smoothMBM_proj
+#print axioms MBLieGroup.IsSlice.smoothMBMOn_section
+#print axioms MBLieGroup.IsSlice.smoothMBM_act
+#print axioms MBLieGroup.IsSlice.hasLocalSections
+#print axioms MBLieGroup.IsSlice.isHomogeneousProjection
+#print axioms MBLieGroup.IsSlice.tangentMap_proj_mul_left
+#print axioms MBLieGroup.IsSlice.tangentMap_proj_eq_iff
+#print axioms MBLieGroup.IsSlice.hasQuotientDifferential
+#print axioms MBLieGroup.IsSlice.tangentMap_proj_Ad
+#print axioms MBLieGroup.IsSlice.isAdStable_lieKer
+#print axioms MBLieGroup.IsSlice.quotientMetric
+#print axioms MBLieGroup.IsSlice.dist_quotientMetric
+#print axioms MBLieGroup.IsSlice.dist_quotientMetric_act
+#print axioms MBLieGroup.IsSlice.dist_quotientMetric_eq_iInf
+#print axioms MBLieGroup.IsSlice.continuous_dist_quotientMetric
 -- Equality cases, null elements, small subgroups (`Metric/Rigidity.lean`)
 #print axioms MBLieGroup.nullSubgroup
 #print axioms MBLieGroup.isClosed_nullSubgroup

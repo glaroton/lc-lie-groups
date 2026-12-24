@@ -681,6 +681,23 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
 * `SDProd.dist_proj_eq_iInf`, `MBLieGroup.dist_fst_eq_iInf`, `MBLieGroup.dist_tangentGroup_proj`
   (`Metric/QuotientSemidirect.lean`): the cases `N ⋊ G → G`, `G × H → G` and the tangent group
   `T(G) → G`.
+* `MBLieGroup.IsSlice`, `MBLieGroup.IsSlice.instMBManifold`, `MBLieGroup.IsSlice.smoothMBM_proj`,
+  `MBLieGroup.IsSlice.smoothMBMOn_section`, `MBLieGroup.IsSlice.smoothMBM_act`
+  (`LieGroup/HomogeneousSpace.lean`): **the manifold `G / K` for a subgroup `K` with a slice**,
+  a smooth `s : V → G` with `s(V) K` open and a smooth `τ : s(V) K → V`, `τ(s(x) k) = x`. `K`
+  need not be normal or discrete. `G / K` is a manifold modeled on the space of `V`, the
+  projection is smooth with smooth local sections and `G` acts by smooth maps. This is the
+  situation of a split Banach–Lie subgroup [Upm85, Theorem 8.19]; here the slice is the
+  hypothesis and no completeness is used.
+* `MBLieGroup.IsSlice.isHomogeneousProjection`, `MBLieGroup.IsSlice.hasQuotientDifferential`,
+  `MBLieGroup.IsSlice.isAdStable_lieKer`, `MBLieGroup.IsSlice.quotientMetric`,
+  `MBLieGroup.IsSlice.dist_quotientMetric_eq_iInf`,
+  `MBLieGroup.IsSlice.continuous_dist_quotientMetric` (`Metric/QuotientSlice.lean`): with
+  `𝔨 = ker π_{*1}`, the hypotheses of [Lar19, §3] hold for `G → G / K`: the kernel of `π_{*g}`
+  is `g 𝔨` [Lar19, Lemma 3.16], `Ad(K) 𝔨 ⊆ 𝔨` [Lar19, Remark 3.15], the quotient metric of an
+  `Ad(K)`-invariant seminorm exists, its distance is `G`-invariant and continuous
+  [Lar19, Theorem 3.26(5)], and it is `inf_k d_ν(g, h k)` if `exp(𝔨) ⊆ K`
+  [Lar19, Theorem 3.26(2)].
 * `MBLieGroup.nullSubgroup`, `MBLieGroup.IsExpBall.dist_exp_exp_eq_iff`,
   `MBLieGroup.IsExpBall.eq_exp_of_short_of_exposed`, `MBLieGroup.IsExpChart.eq_bot_of_subset`
   (`Metric/Rigidity.lean`): the closed normal subgroup of null elements `K_μ = exp(N)`

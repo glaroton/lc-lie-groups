@@ -42,6 +42,7 @@ public import LocallyConvexLieGroups.LieGroup.Basic
 public import LocallyConvexLieGroups.LieGroup.OfVaryingAtlas
 public import LocallyConvexLieGroups.LieGroup.OpenSubgroup
 public import LocallyConvexLieGroups.LieGroup.Prod
+public import LocallyConvexLieGroups.LieGroup.HomogeneousSpace
 public import LocallyConvexLieGroups.LieGroup.Quotient
 public import LocallyConvexLieGroups.LieGroup.Semidirect
 public import LocallyConvexLieGroups.LieGroup.Units
@@ -67,6 +68,7 @@ public import LocallyConvexLieGroups.Metric.QuotientLift
 public import LocallyConvexLieGroups.Metric.QuotientManifold
 public import LocallyConvexLieGroups.Metric.QuotientSection
 public import LocallyConvexLieGroups.Metric.QuotientSemidirect
+public import LocallyConvexLieGroups.Metric.QuotientSlice
 public import LocallyConvexLieGroups.Metric.QuotientSeminorm
 public import LocallyConvexLieGroups.Metric.QuotientTangent
 public import LocallyConvexLieGroups.Metric.Rigidity

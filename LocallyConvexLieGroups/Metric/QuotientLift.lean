@@ -32,8 +32,8 @@ seminorm `q(v) = inf {ν(v - z) : z ∈ 𝔨}`; see `LocallyConvexLieGroups.Metr
 * `MBLieGroup.length_eq_iInf_dist_iff`: **[Lar19, Theorem 3.29]**: a `C¹` arc `Γ` of `G`
   realizes the distance to the coset of its endpoint if and only if its projection is short in
   `M` and `Γ` is an isometric lift.
-* `MBLieGroup.isMinimalVector_of_length_eq`, `MBLieGroup.length_eq_of_subinterval`:
-  **[Lar19, Remark 3.30]**.
+* `MBLieGroup.isMinimalVector_of_length_eq`, `MBLieGroup.length_eq_of_subinterval`,
+  `MBLieGroup.length_eq_iInf_dist_of_subinterval`: **[Lar19, Remark 3.30]**.
 
 ## Infinite-dimensional and asymmetric subtleties
 
@@ -393,5 +393,40 @@ theorem isMinimalVector_of_length_eq_iInf_dist (hexp : IsExp E exp) (hν : IsAdI
     ∀ t ∈ Icc a b, IsMinimalVector ν 𝔨 (leftTriv E (velocity E γ t)) :=
   isMinimalVector_of_length_eq hγ hab
     ((length_eq_iInf_dist_iff (𝔨 := 𝔨) hexp hν hK hγ hab.le).1 h).2
+
+/-- **[Lar19, Remark 3.30]**: if the length of `Γ` is the distance from `Γ(a)` to the coset
+`Γ(b) K`, the same holds on every subinterval: the length of `Γ` on `[s, u]` is the distance
+from `Γ(s)` to the coset `Γ(u) K`. In particular `d(Γ(t), Γ(b)) = d(Γ(t), Γ(b) K)`. No
+exponential map is needed. -/
+theorem length_eq_iInf_dist_of_subinterval (hν : IsAdInvariantOn K ν) {γ : ℝ → G}
+    (hγ : IsCkCurve E 1 γ) {a b s u : ℝ}
+    (h : ENNReal.ofReal ((leftFinsler ν).length γ a b) =
+      ⨅ k : K, (leftFinsler ν).dist (γ a) (γ b * k))
+    (has : a ≤ s) (hsu : s ≤ u) (hub : u ≤ b) :
+    ENNReal.ofReal ((leftFinsler ν).length γ s u) =
+      ⨅ k : K, (leftFinsler ν).dist (γ s) (γ u * k) := by
+  set μ := (leftFinsler (G := G) ν).toFinslerLengthStructure with hμ
+  refine le_antisymm (le_iInf fun k ↦ ?_) (iInf_le_of_le 1 ?_)
+  · have hsum : ENNReal.ofReal (μ.length γ a b) = ENNReal.ofReal (μ.length γ a s) +
+        ENNReal.ofReal (μ.length γ s u) + ENNReal.ofReal (μ.length γ u b) := by
+      rw [← μ.length_add hγ a s b, ← μ.length_add hγ s u b,
+        ENNReal.ofReal_add (μ.length_nonneg γ has)
+          (add_nonneg (μ.length_nonneg γ hsu) (μ.length_nonneg γ hub)),
+        ENNReal.ofReal_add (μ.length_nonneg γ hsu) (μ.length_nonneg γ hub), add_assoc]
+    have h1 : ENNReal.ofReal (μ.length γ a b) ≤ ENNReal.ofReal (μ.length γ a s) +
+        μ.dist (γ s) (γ u * k) + ENNReal.ofReal (μ.length γ u b) :=
+      calc ENNReal.ofReal (μ.length γ a b) ≤ μ.dist (γ a) (γ b * k) := h.trans_le (iInf_le _ k)
+        _ ≤ μ.dist (γ a) (γ u * k) + μ.dist (γ u * k) (γ b * k) := μ.dist_triangle _ _ _
+        _ ≤ μ.dist (γ a) (γ s) + μ.dist (γ s) (γ u * k) + μ.dist (γ u * k) (γ b * k) :=
+          add_le_add_left (μ.dist_triangle _ _ _) _
+        _ ≤ _ := by
+          have e : μ.dist (γ u * k) (γ b * k) = μ.dist (γ u) (γ b) :=
+            hν.isRightInvariantDist.mul_right k k.2 (γ u) (γ b)
+          rw [e]
+          exact add_le_add (add_le_add_left (μ.dist_le hγ has) _) (μ.dist_le hγ hub)
+    rw [hsum, add_assoc, add_assoc, ENNReal.add_le_add_iff_left ENNReal.ofReal_ne_top,
+      ENNReal.add_le_add_iff_right ENNReal.ofReal_ne_top] at h1
+    exact h1
+  · simpa using μ.dist_le hγ hsu
 
 end LocallyConvex.LieGroups.MBLieGroup
