@@ -32,6 +32,8 @@ seminorm `q(v) = inf {ν(v - z) : z ∈ 𝔨}`; see `LocallyConvexLieGroups.Metr
 * `MBLieGroup.length_eq_iInf_dist_iff`: **[Lar19, Theorem 3.29]**: a `C¹` arc `Γ` of `G`
   realizes the distance to the coset of its endpoint if and only if its projection is short in
   `M` and `Γ` is an isometric lift.
+* `MBLieGroup.IsMinimalVector.length_exp_eq`: `t ↦ exp(t v)` is an isometric lift, for a minimal
+  vector `v`.
 * `MBLieGroup.isMinimalVector_of_length_eq`, `MBLieGroup.length_eq_of_subinterval`,
   `MBLieGroup.length_eq_iInf_dist_of_subinterval`: **[Lar19, Remark 3.30]**.
 
@@ -353,6 +355,18 @@ theorem length_eq_iInf_dist_iff (hexp : IsExp E exp) (hν : IsAdInvariantOn K ν
     exact ⟨by rw [e]; exact h, e⟩
   · rintro ⟨h, e⟩
     rw [← e]; exact h
+
+/-- **One-parameter groups with minimal velocity are isometric lifts** ([Lar19, Definition 3.27
+and Theorem 3.29]): for a minimal vector `v`, the curve `t ↦ exp(t v)` and its projection to
+`M = G ⧸ K` have the same length. -/
+theorem IsMinimalVector.length_exp_eq (hexp : IsExp E exp) {v : E}
+    (hv : IsMinimalVector ν 𝔨 v) (a b : ℝ) :
+    (leftFinsler (quotSeminorm ν 𝔨)).length (fun t : ℝ ↦ exp (t • v)) a b =
+      (leftFinsler ν).length (fun t : ℝ ↦ exp (t • v)) a b := by
+  have hseg : IsCkCurve E 1 (fun t : ℝ ↦ exp (t • v)) :=
+    (isCkCurve_self (by simpa using contDiffMBOn_affine (0 : E) v)).comp (hexp.smooth 1)
+  rw [length_eq_integral _ hseg (fun t ↦ hexp.hasLogDerivAt_smul v t),
+    length_eq_integral ν hseg (fun t ↦ hexp.hasLogDerivAt_smul v t), hv]
 
 /-- **[Lar19, Remark 3.30]**: the velocities of an isometric lift are minimal vectors. -/
 theorem isMinimalVector_of_length_eq {γ : ℝ → G} (hγ : IsCkCurve E 1 γ) {a b : ℝ} (hab : a < b)

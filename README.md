@@ -735,6 +735,13 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   metric of the operator norm has distance `d(g Z(s), h Z(s)) = inf {d(g, h k) : k ∈ Z(s)}`
   [Lar19, Theorem 3.26(2)], for the bi-invariant distance `d` of `U(A)`, which separates the
   points of the orbit.
+* `MBLieGroup.IsHom.isMinimalVector_of_mem_antiFixedSpace` (`Metric/SymmetricSpace.lean`),
+  `MBLieGroup.IsMinimalVector.length_exp_eq` (`Metric/QuotientLift.lean`),
+  `UnitaryGroup.isMinimalVector_of_mem_antiFixedSpace`: for an involution `σ` and a reversible
+  seminorm `ν` invariant under `L(σ)`, **every `v ∈ 𝔪` is a minimal vector**
+  [Lar19, Definition 3.27], `ν(v) = inf {ν(v - z) : z ∈ 𝔨}`, and `t ↦ exp(t v)` is an isometric
+  lift of its projection to `G / G^σ`. That the projection is short is a global statement, not
+  formalized.
 * `MBLieGroup.DistControlsNhds`, `MBLieGroup.IsSlice.eq_of_dist_quotientMetric_eq_zero`,
   `MBLieGroup.IsExpBall.distControlsNhds` (`Metric/QuotientSeparation.lean`):
   **[Lar19, Theorem 3.26(3)] on `G / K`**: the distance of the quotient metric separates points

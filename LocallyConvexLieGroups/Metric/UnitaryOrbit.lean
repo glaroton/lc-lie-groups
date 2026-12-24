@@ -8,6 +8,7 @@ module
 public import LocallyConvexLieGroups.LieGroup.SymmetryOrbit
 public import LocallyConvexLieGroups.Metric.QuotientSplit
 public import LocallyConvexLieGroups.Metric.QuotientSeparation
+public import LocallyConvexLieGroups.Metric.SymmetricSpace
 public import LocallyConvexLieGroups.Metric.UnitaryBall
 
 /-!
@@ -33,6 +34,8 @@ separates the points of the orbit ([Lar19, Theorem 3.26(3)]).
 
 * `UnitaryGroup.mem_fixedSpace_conj`, `UnitaryGroup.mem_antiFixedSpace_conj`: the Lie algebra of
   `Z(s)` and its complement.
+* `UnitaryGroup.isMinimalVector_of_mem_antiFixedSpace`: the elements of `𝔪` are minimal
+  vectors.
 * `UnitaryGroup.distControlsNhds`: the bi-invariant distance of `U(A)` controls its topology.
 * `UnitaryGroup.exists_isSlice_centralizer`: the manifold `U(A) / Z(s)` and the distance of its
   quotient metric.
@@ -40,9 +43,11 @@ separates the points of the orbit ([Lar19, Theorem 3.26(3)]).
 ## Infinite-dimensional subtleties
 
 * The quotient metric is `μ(π_* (g X)) = inf {‖X - Z‖ : Z ∈ 𝔨}`, the quotient norm of
-  `𝔲(A) / 𝔨`; it is not claimed to be the norm of `𝔪` (the projection onto `𝔪` along `𝔨`,
-  `X ↦ (X - s X s)/2`, has norm one, so both norms agree on `𝔪`, but this is not proved here).
-* Nothing is claimed here on the existence of minimizing curves in the orbit.
+  `𝔲(A) / 𝔨`. On `𝔪` it is the operator norm (`UnitaryGroup.isMinimalVector_of_mem_antiFixedSpace`),
+  since the projection onto `𝔪` along `𝔨`, `X ↦ (X - s X s)/2`, has norm one.
+* Nothing is claimed here on the existence of minimizing curves in the orbit: that
+  `t ↦ e^{tX} Z(s)`, `X ∈ 𝔪`, is short for `‖X‖ ≤ π/2` is a global statement
+  ([Lar19, Theorem 3.29] reduces it to `d(1, e^X) = inf_k d(1, e^X k)`), not formalized.
 
 ## References
 
@@ -79,6 +84,18 @@ theorem mem_antiFixedSpace_conj {s : UnitaryGroup A} {X : skewAdjoint.submodule 
       val s * X * star (val s) = -(X : A) := by
   rw [MBLieGroup.IsHom.mem_antiFixedSpace, Subtype.ext_iff, coe_lieEnd_conjHom]
   rfl
+
+/-- **The skew-adjoint elements anticommuting with `s` are minimal vectors** for the operator
+norm ([Lar19, Definition 3.27]): `‖X‖ = inf {‖X - Z‖ : Z ∈ 𝔨}` for `X ∈ 𝔪`. Hence the quotient
+norm of `𝔲(A) / 𝔨` is the operator norm on `𝔪`, and `t ↦ e^{tX}` is an isometric lift of its
+projection to the orbit. -/
+theorem isMinimalVector_of_mem_antiFixedSpace {s : UnitaryGroup A}
+    {X : skewAdjoint.submodule ℝ A}
+    (hX : X ∈ (MBLieGroup.isHom_conjHom (skewAdjoint.submodule ℝ A) s).antiFixedSpace) :
+    MBLieGroup.IsMinimalVector (MBLieGroup.normFinsler (skewAdjoint.submodule ℝ A))
+      (MBLieGroup.isHom_conjHom (skewAdjoint.submodule ℝ A) s).fixedSpace X :=
+  (MBLieGroup.isHom_conjHom (skewAdjoint.submodule ℝ A) s).isMinimalVector_of_mem_antiFixedSpace
+    (fun v ↦ isAdInvariant s v) (fun v ↦ norm_neg v) hX
 
 /-- **The distance of the operator norm controls the topology of `U(A)`**: each neighborhood of
 `1` contains a ball of the bi-invariant distance. -/

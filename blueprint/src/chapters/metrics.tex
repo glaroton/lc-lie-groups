@@ -1153,6 +1153,26 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   separation, the ball of radius $r < \pi$ of $d$ around $1$ is $\exp(\{\|X\| < r\})$.
 \end{proof}
 
+\begin{theorem}[Minimal vectors of a symmetric decomposition]
+  \label{thm:symmetric-minimal}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.IsHom.isMinimalVector_of_mem_antiFixedSpace,
+    LocallyConvex.LieGroups.MBLieGroup.IsMinimalVector.length_exp_eq,
+    LocallyConvex.LieGroups.MBLieGroup.IsHom.length_exp_eq_of_mem_antiFixedSpace,
+    LocallyConvex.LieGroups.UnitaryGroup.isMinimalVector_of_mem_antiFixedSpace}
+  \leanok
+  \uses{thm:symmetric-subgroup}
+  Let $\sigma$ be an involution of $G$, $\theta = L(\sigma)$, and $\nu$ a reversible seminorm
+  with $\nu \circ \theta = \nu$. Then $\nu(v) = \inf_{z \in \mathfrak{k}} \nu(v - z)$ for every
+  $v \in \mathfrak{m}$, and $t \mapsto \exp(tv)$ has the same length as its projection to
+  $G/G^\sigma$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  $\theta(v - z) = -(v + z)$, hence $\nu(v + z) = \nu(v - z)$ and
+  $2\nu(v) \le \nu(v - z) + \nu(v + z)$.
+\end{proof}
+
 \begin{theorem}[The quotient distance of $G/K$ separates points]
   \label{thm:quotient-separation}
   \lean{LocallyConvex.LieGroups.MBLieGroup.DistControlsNhds,
