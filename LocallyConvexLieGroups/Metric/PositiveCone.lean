@@ -9,6 +9,7 @@ public import LocallyConvexLieGroups.LieGroup.StarInverse
 public import LocallyConvexLieGroups.Metric.SymmetricSpace
 public import LocallyConvexLieGroups.Metric.QuotientSplit
 public import LocallyConvexLieGroups.Metric.UnitaryBall
+public import LocallyConvexLieGroups.Metric.LeftInvariantBounded
 
 /-!
 # The quotient `GL(A) / U(A)` of a C⋆-algebra, with the left-invariant metric
@@ -30,9 +31,9 @@ vectors.
 * `UnitGroup.quotSeminorm_skewAdjoint`: `inf {‖v - z‖ : z* = -z} = ‖(v + v*)/2‖`
   ([Lar19, Lemma 5.4], uniform norm).
 * `UnitGroup.exists_isSlice_unitary`: `A^× / U(A)` is a manifold modeled on the self-adjoint
-  elements, with `ker π_{*1}` the skew-adjoint elements, and the distance of the quotient metric
-  is `inf {d(g, h u) : u ∈ U(A)}` ([Lar19, Theorem 3.26(2)]).
-
+  elements, with `ker π_{*1}` the skew-adjoint elements, the distance of the quotient metric
+  is `inf {d(g, h u) : u ∈ U(A)}` ([Lar19, Theorem 3.26(2)]), and it separates points
+  ([Lar19, Theorem 3.26(3)]).
 * `UnitGroup.mk_eq_mk_iff`, `UnitGroup.exists_val_mul_star_eq`: `g U(A) ↦ g g*` is a bijection
   onto the positive invertible elements.
 
@@ -46,9 +47,10 @@ vectors.
   diffeomorphism onto the open cone of the self-adjoint elements is not formalized. Neither are
   the expression of the quotient metric at `p = g g*` in [Lar19, Theorem 5.5] and the minimality
   of `t ↦ g e^{tv}` ([Lar19, Theorem 5.6]).
-* Nothing is claimed on the separation of points or the completeness of this quotient distance:
-  the left-invariant distance of `A^×` is not bi-invariant, and the results of [Lar19, §4] do not
-  apply to it.
+* The quotient distance separates points since the left invariant metric of a norm of a
+  Banach–Lie group is bounded below (`MBLieGroup.distControlsNhds_of_norm_le`); the results of
+  [Lar19, §4] do not apply, since the left-invariant distance of `A^×` is not bi-invariant.
+  Nothing is claimed on the completeness of this quotient distance.
 
 ## References
 
@@ -113,21 +115,31 @@ theorem quotSeminorm_skewAdjoint (v : A) :
   rw [MBLieGroup.quotSeminorm_add_mem _ hz]
   exact (isMinimalVector_of_isSelfAdjoint hre).symm
 
+/-- **The left invariant distance of the operator norm controls the topology of `A^×`.** -/
+theorem distControlsNhds :
+    MBLieGroup.DistControlsNhds (UnitGroup A) (MBLieGroup.normFinsler A) :=
+  MBLieGroup.distControlsNhds_of_norm_le one_pos fun v ↦ (one_mul ‖v‖).ge
+
 /-- **The quotient `A^× / U(A)` of a C⋆-algebra**: it is a manifold modeled on the self-adjoint
-elements, with `ker π_{*1}` the skew-adjoint elements, and the distance of the quotient metric of
+elements, with `ker π_{*1}` the skew-adjoint elements, the distance of the quotient metric of
 the left-invariant metric of the operator norm is `inf {d(g, h u) : u ∈ U(A)}`
-([Lar19, Theorem 3.26(2)]). -/
+([Lar19, Theorem 3.26(2)]), and it separates points ([Lar19, Theorem 3.26(3)]). -/
 theorem exists_isSlice_unitary :
     ∃ (V : Set (isHom_starInv (A := A)).antiFixedSpace)
       (τ : UnitGroup A → (isHom_starInv (A := A)).antiFixedSpace)
       (hS : MBLieGroup.IsSlice A (isHom_starInv (A := A)).antiFixedSpace
         ((starInv (A := A)).eqLocus (MonoidHom.id _)) V (fun x ↦ expUnit (x : A)) τ),
       hS.lieKer = (isHom_starInv (A := A)).fixedSpace ∧
-      ∀ g h : UnitGroup A,
+      (∀ g h : UnitGroup A,
         (hS.quotientMetric isAdInvariantOn_unitary).dist (hS.proj g) (hS.proj h) =
         ⨅ k : (starInv (A := A)).eqLocus (MonoidHom.id _),
-          (MBLieGroup.leftFinsler (MBLieGroup.normFinsler A)).dist g (h * k) :=
-  isSplitLieSubgroup_unitary.exists_isSlice_dist isExp_exp isAdInvariantOn_unitary
+          (MBLieGroup.leftFinsler (MBLieGroup.normFinsler A)).dist g (h * k)) ∧
+      ∀ x y : hS.Space, (hS.quotientMetric isAdInvariantOn_unitary).dist x y = 0 → x = y := by
+  obtain ⟨V, τ, hS, e, hd⟩ :=
+    (isSplitLieSubgroup_unitary (A := A)).exists_isSlice_dist isExp_exp
+      (isAdInvariantOn_unitary (A := A))
+  exact ⟨V, τ, hS, e, hd, fun x y hxy ↦
+    hS.eq_of_dist_quotientMetric_eq_zero isExp_exp _ distControlsNhds hxy⟩
 
 /-! ### The quotient as the cone of positive invertible elements -/
 

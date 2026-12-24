@@ -1177,7 +1177,7 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   self-adjoint ones. If $A$ is a $C^*$-algebra, the operator norm is invariant for the adjoint
   action of the unitaries, $\inf\{\|v - z\| : z^* = -z\} = \|(v + v^*)/2\|$
   \cite[Lemma 5.4]{Lar19}, and the distance of the quotient metric on $A^\times / U(A)$ is
-  $\inf\{d(g, hu) : u \in U(A)\}$. The map $gU(A) \mapsto gg^*$ is a bijection onto the positive
+  $\inf\{d(g, hu) : u \in U(A)\}$, which separates points. The map $gU(A) \mapsto gg^*$ is a bijection onto the positive
   invertible elements of $A$.
 \end{theorem}
 
@@ -1250,6 +1250,32 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   $K$ is closed. If $h^{-1}g \notin K$, there is $\varepsilon > 0$ such that
   $h^{-1}g u \notin K$ whenever $d_\nu(1, u) < \varepsilon$; but
   $d_\nu(g, hk) = d_\nu(1, g^{-1}hk)$ and $h^{-1}g(g^{-1}hk) = k \in K$.
+\end{proof}
+
+\begin{theorem}[Left invariant metrics of a Banach--Lie group are bounded below]
+  \label{thm:left-invariant-bounded}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.tangentCoordChange_eq_dMB_mul_left,
+    LocallyConvex.LieGroups.MBLieGroup.isBoundedBelow_leftFinsler,
+    LocallyConvex.LieGroups.MBLieGroup.distControlsNhds_of_norm_le,
+    LocallyConvex.LieGroups.MBLieGroup.IsSplitLieSubgroup.exists_isSlice_dist_separates,
+    LocallyConvex.LieGroups.UnitGroup.distControlsNhds}
+  \leanok
+  \uses{thm:quotient-separation, thm:quotient-split}
+  Let $G$ be a Lie group modeled on a normed space $E$ and $\nu$ a seminorm on its Lie algebra
+  with $\|v\| \le c\,\nu(v)$. Then each $p \in G$ has a neighborhood $U$ in the domain of the
+  chart $\psi$ at $p$ and a constant $C$ with $\|\psi_{*x} v\| \le C\,\nu(x^{-1}v)$ for
+  $x \in U$. If $E$ is complete, each neighborhood of $1$ contains a ball of $d_\nu$; hence for
+  a split Lie subgroup $K$ and $\nu$ invariant for $\operatorname{Ad}(K)$, the quotient distance
+  of $G/K$ is $\inf_k d_\nu(g, hk)$ and separates points.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Let $F$ be the multiplication read in the charts $\psi \times \varphi$ and $\psi$, with
+  $\varphi$ the chart at $1$. Then $\psi_{*x} v = \partial_2 F((\psi x, \varphi 1), x^{-1}v)$,
+  and $(y, w) \mapsto \partial_2 F((y, \varphi 1), w)$ is continuous and linear in $w$, so it is
+  bounded by $C\|w\|$ for $y$ near $\psi p$. The second claim follows since for a metric bounded
+  below the curves of small length do not leave a chart.
 \end{proof}
 
 \section{Equality cases, null elements and small subgroups}

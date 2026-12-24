@@ -769,6 +769,14 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   for `d_ν` [Lar19, Remark 3.10], since a subgroup with a slice is closed. The hypothesis holds
   when `exp` is a chart on a ball of `ν` [Lar19, Theorem 4.11] and small balls of `ν` are small
   in the model; it fails for weak metrics.
+* `MBLieGroup.isBoundedBelow_leftFinsler`, `MBLieGroup.distControlsNhds_of_norm_le`,
+  `MBLieGroup.IsSplitLieSubgroup.exists_isSlice_dist_separates`
+  (`Metric/LeftInvariantBounded.lean`): in a Lie group modeled on a normed space, **the left
+  invariant metric of a seminorm dominating the norm is bounded below** (`‖ψ_{*x} v‖ ≤ C |v|_x`
+  near each point, in a chart); for a Banach–Lie group its distance controls the topology, so
+  for a split Lie subgroup the quotient distance of `G / K` is `inf {d(g, h k) : k ∈ K}` and
+  separates points [Lar19, Theorem 3.26(2), (3)], with no exponential ball. In particular for
+  `A^× / U(A)` (`UnitGroup.distControlsNhds`).
 * `MBLieGroup.nullSubgroup`, `MBLieGroup.IsExpBall.dist_exp_exp_eq_iff`,
   `MBLieGroup.IsExpBall.eq_exp_of_short_of_exposed`, `MBLieGroup.IsExpChart.eq_bot_of_subset`
   (`Metric/Rigidity.lean`): the closed normal subgroup of null elements `K_μ = exp(N)`

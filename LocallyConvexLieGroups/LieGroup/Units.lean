@@ -194,6 +194,8 @@ instance : TopologicalSpace (UnitGroup A) := inferInstanceAs (TopologicalSpace A
 
 instance : IsTopologicalGroup (UnitGroup A) := inferInstanceAs (IsTopologicalGroup Aˣ)
 
+instance [T2Space A] : T2Space (UnitGroup A) := inferInstanceAs (T2Space Aˣ)
+
 variable [ContinuousInverseAlgebra A]
 
 omit [IsTopologicalRing A] in
