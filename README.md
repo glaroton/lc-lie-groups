@@ -704,8 +704,9 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   `MBLieGroup.IsSlice.continuous_dist_quotientMetric` (`Metric/QuotientSlice.lean`): with
   `𝔨 = ker π_{*1}`, the hypotheses of [Lar19, §3] hold for `G → G / K`: the kernel of `π_{*g}`
   is `g 𝔨` [Lar19, Lemma 3.16], `Ad(K) 𝔨 ⊆ 𝔨` [Lar19, Remark 3.15], the identities of
-  [Lar19, Lemma 3.14(1), (2), (5), (6), (7)] hold (`IsSlice.tangentMap_proj_mul_left`,
-  `IsSlice.tangentMap_proj_mul_right`, `IsSlice.tangentMap_proj_mul_right_of_mem`,
+  [Lar19, Lemma 3.14(1)–(7)] hold (`IsSlice.tangentMap_proj_mul_left`,
+  `IsSlice.tangentMap_proj_mul_right`, `IsSlice.tangentMap_orbit`,
+  `IsSlice.tangentMap_act_inv_proj`, `IsSlice.tangentMap_proj_mul_right_of_mem`,
   `IsSlice.act_proj_eq_iff`, `IsSlice.tangentMap_orbit_eq_iff`), the quotient metric of an
   `Ad(K)`-invariant seminorm exists, its distance is `G`-invariant and continuous
   [Lar19, Theorem 3.26(5)], and it is `inf_k d_ν(g, h k)` [Lar19, Theorem 3.26(2)] if `G` has an

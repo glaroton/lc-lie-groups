@@ -35,8 +35,9 @@ Therefore, for a seminorm `ν` on the model of `G` invariant under `Ad(K)`, the 
 * `MBLieGroup.IsSlice.isHomogeneousProjection`, `IsSlice.hasQuotientDifferential`,
   `IsSlice.isAdStable_lieKer`.
 * `MBLieGroup.IsSlice.tangentMap_proj_mul_left`, `IsSlice.tangentMap_proj_mul_right`,
+  `IsSlice.tangentMap_orbit`, `IsSlice.tangentMap_act_inv_proj`,
   `IsSlice.tangentMap_proj_mul_right_of_mem`, `IsSlice.act_proj_eq_iff`,
-  `IsSlice.tangentMap_orbit_eq_iff`: [Lar19, Lemma 3.14(1), (2), (5), (6), (7)].
+  `IsSlice.tangentMap_orbit_eq_iff`: [Lar19, Lemma 3.14(1)–(7)].
 * `MBLieGroup.IsSlice.dist_quotientMetric`: `d_μ = d_M`.
 * `MBLieGroup.IsSlice.dist_quotientMetric_act`: `d_μ` is invariant for the action of `G`.
 * `MBLieGroup.IsSlice.exp_mem_of_mem_lieKer`: `exp(𝔨) ⊆ K` ([Lar19, Remark 3.5(3)]).
@@ -322,6 +323,19 @@ theorem tangentMap_proj_mul_right_of_mem {u : G} (hu : u ∈ K) (p : TangentBund
     have : (x * u)⁻¹ * x = u⁻¹ := by group
     rw [this]; exact K.inv_mem hu
   rw [tangentMap_comp (hS.smoothMBM_proj 1) (smoothMBM_mul_right (E := E) u 1), e]
+
+/-- **[Lar19, Lemma 3.14(3)]**: the differential of the orbit map `π_{a K} : g ↦ g · a K` is
+`(π_{a K})_* = π_* ∘ (R_a)_*`. -/
+theorem tangentMap_orbit (a : G) (p : TangentBundle E G) :
+    tangentMap E F (fun g : G ↦ hS.proj (g * a)) p =
+      tangentMap E F hS.proj (tangentMap E E (fun x : G ↦ x * a) p) :=
+  (tangentMap_comp (hS.smoothMBM_proj 1) (smoothMBM_mul_right (E := E) a 1) p).symm
+
+/-- **[Lar19, Lemma 3.14(4)]**: `(ℓ_{g⁻¹})_* π_* ġ = π_* (g⁻¹ ġ)`. -/
+theorem tangentMap_act_inv_proj (g : G) (p : TangentBundle E G) :
+    tangentMap F F (hS.act g⁻¹) (tangentMap E F hS.proj p) =
+      tangentMap E F hS.proj (tangentMap E E (fun x : G ↦ g⁻¹ * x) p) :=
+  (hS.tangentMap_proj_mul_left g⁻¹ p).symm
 
 omit [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] [LocallyConvexSpace ℝ E] [T2Space E]
   [IsTopologicalAddGroup F] [ContinuousSMul ℝ F] [LocallyConvexSpace ℝ F] [T2Space F]

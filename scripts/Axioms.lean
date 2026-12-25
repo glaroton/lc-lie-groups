@@ -419,6 +419,8 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms MBLieGroup.IsSlice.dist_quotientMetric_act
 #print axioms MBLieGroup.IsSlice.tangentMap_proj_mul_right
 #print axioms MBLieGroup.IsSlice.tangentMap_proj_mul_right_of_mem
+#print axioms MBLieGroup.IsSlice.tangentMap_orbit
+#print axioms MBLieGroup.IsSlice.tangentMap_act_inv_proj
 #print axioms MBLieGroup.IsSlice.act_proj_eq_iff
 #print axioms MBLieGroup.IsSlice.tangentMap_orbit_eq_iff
 #print axioms MBLieGroup.IsSlice.hasDirDerivAt_proj_exp
