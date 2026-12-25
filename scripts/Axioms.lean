@@ -91,6 +91,16 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms MBLieGroup.IsExpBall.of_le
 #print axioms UnitaryGroup.isExpBall_of_le
 #print axioms UnitaryGroup.dist_one_exp_of_le
+-- Symmetric norms and symmetrically normed ideals (`Metric/UnitarySymmetricNorm.lean`,
+-- `Metric/UnitaryIdeal.lean`)
+#print axioms UnitaryGroup.exists_hasFDerivAt_chart_exp_of_isUnit
+#print axioms UnitaryGroup.IsPiBall.isExpBall
+#print axioms UnitaryGroup.IsPiBall.dist_one_exp
+#print axioms UnitaryGroup.isPiBall_of_starAlgHom
+#print axioms IsSymmetricNormIdeal.isPiBall
+#print axioms IsSymmetricNormIdeal.isExpBall
+#print axioms IsSymmetricNormIdeal.dist_one_exp
+#print axioms IsSymmetricNormIdeal.dist_one_exp_skewOfIdeal
 #print axioms quasiLaw_bracket
 #print axioms UnitGroup.lie_eq
 -- Vector groups and products (`LieGroup/Vector.lean`, `LieGroup/Prod.lean`)

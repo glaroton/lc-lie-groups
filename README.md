@@ -1146,6 +1146,19 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   an `Ad`-invariant Finsler norm on `𝔲(A)` with `c ‖X‖ ≤ ν(X)`, `d_ν(1, e^X) = ν(X)` for
   `ν(X) < c π`: one-parameter groups are short. In matrix algebras this covers the weakly
   unitarily invariant norms of [Lar19, §5.1.2].
+* `IsSymmetricNormIdeal.dist_one_exp` (`Metric/UnitaryIdeal.lean`),
+  `UnitaryGroup.IsPiBall.isExpBall` (`Metric/UnitarySymmetricNorm.lean`): **unitary groups of
+  symmetrically normed ideals** ([Lar19, §5.3.1]). For a Banach `*`-algebra `I` with an
+  injective `*`-homomorphism onto a proper ideal of a C⋆-algebra `A`, with `‖x‖ ≤ ‖x‖_I` and
+  `‖u x u*‖_I = ‖x‖_I` (`IsSymmetricNormIdeal`), the unitary group of `ℝ 1 + I` is a Banach–Lie
+  group modeled on the skew-adjoint elements of `I` with the norm of `I`, `exp` is a chart on
+  `{‖x‖_I < π}`, and `d_I(1, e^x) = ‖x‖_I` there. The general statement is for a real Banach
+  `*`-algebra `B` in which `exp` is injective on the ball of radius `π` and `e^X + 1` is
+  invertible (`UnitaryGroup.IsPiBall`); it holds when `B` maps injectively and contractively
+  into a C⋆-algebra and is inverse closed (`UnitaryGroup.isPiBall_of_starAlgHom`). The
+  logarithm is obtained from the inverse function theorem, without functional calculus in
+  `B`. No Schatten ideal is constructed (Mathlib has no Schatten classes), and the radius `π`
+  is not optimal.
 
 In lc-manifolds (`Metric/FinslerTopology.lean`): for any Finsler metric on a manifold modeled
 on a locally convex space, `d(x₀, y) → 0` and `d(y, x₀) → 0` as `y → x₀`, so the distance is
@@ -1154,8 +1167,8 @@ continuous and its topology is coarser than that of the manifold [Lar19, Prop. 2
 
 ## Planned
 
-1. Invariant metrics: other unitarily invariant norms on `U(H)` and its Schatten-class
-   subgroups.
+1. Invariant metrics: the Hilbert–Schmidt operators and the `p`-Schatten ideals as instances
+   of `IsSymmetricNormIdeal`.
 
 The finite-order statements of [GN26, Proposition 13.1.10(a)–(d)] are in lc-manifolds
 (`MappingSpace/Diffeomorphism/FiniteOrder.lean`): `Diff_{C^{ℓ+k}}(K) → Diff_{C^ℓ}(K)` is `C^k`,

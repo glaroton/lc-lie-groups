@@ -294,6 +294,161 @@ theorem bernoulliOp_mem_stab (X : skewAdjoint.submodule ℝ A) :
 
 end UnitaryGroup
 
+/-! ### The derivative of the exponential function in the chart at `1` -/
+
+namespace UnitaryGroup
+
+open Cayley
+
+variable {A : Type u} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A] [StarRing A]
+  [StarModule ℝ A] [ContinuousStar A]
+
+/-- The projection `a ↦ (a - a*)/2` onto the skew-adjoint elements. -/
+def skewProj : A →L[ℝ] skewAdjoint.submodule ℝ A :=
+  ContinuousLinearMap.codRestrict ((2⁻¹ : ℝ) • (ContinuousLinearMap.id ℝ A -
+    (starL' ℝ : A ≃L[ℝ] A).toContinuousLinearMap)) _ fun a ↦ by
+      change star ((2⁻¹ : ℝ) • (a - star a)) = -((2⁻¹ : ℝ) • (a - star a))
+      rw [star_smul, star_sub, star_star, star_trivial, ← smul_neg, neg_sub]
+
+omit [CompleteSpace A] in
+/-- `skewProj` is a projection onto the skew-adjoint elements. -/
+theorem skewProj_coe (X : skewAdjoint.submodule ℝ A) : skewProj (X : A) = X := by
+  apply Subtype.ext
+  change (2⁻¹ : ℝ) • ((X : A) - star (X : A)) = X
+  rw [skewAdjoint.mem_iff.mp X.2, sub_neg_eq_add, ← two_smul ℝ, smul_smul]
+  norm_num
+
+/-- **The derivative of the exponential function in the chart at `1` is invertible on the ball
+of radius `π`**, at the points `X` with `e^X + 1` invertible. In `A` the derivative is
+`Y ↦ 4 (e^X + 1)⁻¹ e^X K Y (e^X + 1)⁻¹`, with
+`K = ∫₀¹ e^{-sX} (·) e^{sX} ds`, and its inverse is
+`Z ↦ B((e^X + 1)* Z (e^X + 1) / 4)`, with `B` the Bernoulli series of `K`, which preserves the
+skew-adjoint elements. -/
+theorem exists_hasFDerivAt_chart_exp_of_isUnit {X₀ : skewAdjoint.submodule ℝ A}
+    (hX₀ : ‖X₀‖ < Real.pi) (hunit : IsUnit (NormedSpace.exp (X₀ : A) + 1)) :
+    ∃ f₀' : skewAdjoint.submodule ℝ A ≃L[ℝ] skewAdjoint.submodule ℝ A,
+      HasFDerivAt (fun X ↦ chartAt (skewAdjoint.submodule ℝ A) (1 : UnitaryGroup A) (exp X))
+        (f₀' : skewAdjoint.submodule ℝ A →L[ℝ] skewAdjoint.submodule ℝ A) X₀ ∧
+      ∀ n : ℕ, ContDiffAt ℝ n
+        (fun X ↦ chartAt (skewAdjoint.submodule ℝ A) (1 : UnitaryGroup A) (exp X)) X₀ := by
+  set u : A := NormedSpace.exp (X₀ : A) with hu_def
+  have hun : u ∈ unitary A := val_mem (exp X₀)
+  obtain ⟨w, hw⟩ : IsUnit (u + 1) := hunit
+  set K := UnitGroup.expIntegral (UnitGroup.negAd (X₀ : A))
+  set B := UnitGroup.bernoulliOp (UnitGroup.negAd (X₀ : A))
+  have hT2 : ‖UnitGroup.negAd (X₀ : A)‖ < 2 * Real.pi := by
+    have h : ‖(X₀ : A)‖ < Real.pi := hX₀
+    exact (UnitGroup.norm_negAd_le _).trans_lt (by linarith)
+  have hKB : ∀ v, K (B v) = v := fun v ↦ by
+    simpa using congrArg (fun T : A →L[ℝ] A ↦ T v) (UnitGroup.expIntegral_mul_bernoulliOp hT2)
+  have hBK : ∀ v, B (K v) = v := fun v ↦ by
+    simpa using congrArg (fun T : A →L[ℝ] A ↦ T v) (UnitGroup.bernoulliOp_mul_expIntegral hT2)
+  -- the derivative of `H a = 2 cay(e^a)` at `X₀`
+  have hE := UnitGroup.hasFDerivAt_exp (X₀ : A)
+  have hI : HasFDerivAt (fun a : A ↦ Ring.inverse (NormedSpace.exp a + 1))
+      ((-ContinuousLinearMap.mulLeftRight ℝ A ↑w⁻¹ ↑w⁻¹).comp
+        ((ContinuousLinearMap.mul ℝ A u).comp K)) (X₀ : A) := by
+    have h1 := hasFDerivAt_ringInverse (𝕜 := ℝ) w
+    rw [hw] at h1
+    exact h1.comp (X₀ : A) (hE.add_const 1)
+  set T : A →L[ℝ] A := (2 : ℝ) • -((2 : ℝ) • ((-ContinuousLinearMap.mulLeftRight ℝ A ↑w⁻¹ ↑w⁻¹).comp
+        ((ContinuousLinearMap.mul ℝ A u).comp K))) with hT_def
+  have hH : HasFDerivAt (fun a : A ↦ (2 : ℝ) • cay (NormedSpace.exp a)) T (X₀ : A) :=
+    ((hI.const_smul (2 : ℝ)).const_sub 1).const_smul (2 : ℝ)
+  have hTv : ∀ v, T v = (4 : ℝ) • (↑w⁻¹ * (u * K v) * ↑w⁻¹) := fun v ↦ by
+    simp only [T, smul_apply, neg_apply,
+      ContinuousLinearMap.comp_apply, ContinuousLinearMap.mulLeftRight_apply,
+      ContinuousLinearMap.mul_apply', smul_neg, neg_neg, smul_smul]
+    norm_num
+  -- the algebra of `w = u + 1`
+  have hsw : star (w : A) = star u * w := by
+    rw [hw, mul_add, Unitary.star_mul_self_of_mem hun, mul_one, star_add, star_one, add_comm]
+  have h1 : u * star (w : A) = w := by
+    rw [hw, star_add, star_one, mul_add, Unitary.mul_star_self_of_mem hun, mul_one, add_comm]
+  have h2 : star (w : A) * ↑w⁻¹ * u = 1 := by
+    rw [hsw, mul_assoc (star u), Units.mul_inv, mul_one, Unitary.star_mul_self_of_mem hun]
+  set g : A →L[ℝ] A := B.comp ((4⁻¹ : ℝ) • ContinuousLinearMap.mulLeftRight ℝ A (star (w : A)) w)
+    with hg_def
+  have hgv : ∀ v, g v = B ((4⁻¹ : ℝ) • (star (w : A) * v * w)) := fun v ↦ by
+    simp only [g, ContinuousLinearMap.comp_apply, smul_apply,
+      ContinuousLinearMap.mulLeftRight_apply]
+  have hTg : ∀ v, T (g v) = v := fun v ↦ by
+    rw [hgv, hTv, hKB]
+    simp only [mul_smul_comm, smul_mul_assoc, smul_smul]
+    norm_num
+    calc (↑w⁻¹ * (u * (star (w : A) * v * w)) * ↑w⁻¹ : A)
+        = ↑w⁻¹ * (u * star (w : A)) * v * (w * ↑w⁻¹) := by simp only [mul_assoc]
+      _ = v := by rw [h1, Units.inv_mul, Units.mul_inv, one_mul, mul_one]
+  have hgT : ∀ v, g (T v) = v := fun v ↦ by
+    rw [hTv, hgv]
+    simp only [mul_smul_comm, smul_mul_assoc, smul_smul]
+    norm_num
+    calc B (star (w : A) * (↑w⁻¹ * (u * K v) * ↑w⁻¹) * w)
+        = B (star (w : A) * ↑w⁻¹ * u * K v * (↑w⁻¹ * w)) := by simp only [mul_assoc]
+      _ = v := by rw [h2, Units.inv_mul, one_mul, mul_one, hBK]
+  -- the map `G X = P(2 cay(e^X))` of `𝔲(A)`, which is the chart near `X₀`
+  set ι := (skewAdjoint.submodule ℝ A).subtypeL
+  set G : skewAdjoint.submodule ℝ A → skewAdjoint.submodule ℝ A :=
+    fun X ↦ skewProj ((2 : ℝ) • cay (NormedSpace.exp (X : A)))
+  have hG : HasFDerivAt G (skewProj.comp (T.comp ι)) X₀ :=
+    skewProj.hasFDerivAt.comp X₀ (hH.comp X₀ ι.hasFDerivAt)
+  have hGc : ∀ n : ℕ, ContDiffAt ℝ n G X₀ := fun n ↦ by
+    have hinv : ContDiffAt ℝ n (fun a : A ↦ Ring.inverse (NormedSpace.exp a + 1)) (X₀ : A) := by
+      have h := contDiffAt_ringInverse ℝ (n := n) w
+      rw [hw] at h
+      exact h.comp (f := fun a : A ↦ NormedSpace.exp a + 1) _
+        ((UnitGroup.contDiff_exp n).contDiffAt.add contDiffAt_const)
+    have hc : ContDiffAt ℝ n (fun a : A ↦ (2 : ℝ) • cay (NormedSpace.exp a)) (X₀ : A) :=
+      (contDiffAt_const.sub (hinv.const_smul (2 : ℝ))).const_smul (2 : ℝ)
+    exact skewProj.contDiff.contDiffAt.comp X₀ (hc.comp X₀ ι.contDiff.contDiffAt)
+  have hN : ∀ᶠ X : skewAdjoint.submodule ℝ A in 𝓝 X₀, IsUnit (NormedSpace.exp (X : A) + 1) := by
+    have hopen : IsOpen {X : skewAdjoint.submodule ℝ A | IsUnit (NormedSpace.exp (X : A) + 1)} :=
+      Units.isOpen.preimage (((UnitGroup.contDiff_exp 0).continuous.comp
+        continuous_subtype_val).add continuous_const)
+    exact hopen.mem_nhds ⟨w, hw⟩
+  have hcoe : ∀ X : skewAdjoint.submodule ℝ A, IsUnit (NormedSpace.exp (X : A) + 1) →
+      ((chartAt (skewAdjoint.submodule ℝ A) (1 : UnitaryGroup A) (exp X) :
+        skewAdjoint.submodule ℝ A) : A) = (2 : ℝ) • cay (NormedSpace.exp (X : A)) := fun X hX ↦ by
+    rw [coe_chartAt_one (by rwa [val_exp]), val_exp]
+  have hev : ∀ᶠ X in 𝓝 X₀,
+      chartAt (skewAdjoint.submodule ℝ A) (1 : UnitaryGroup A) (exp X) = G X := by
+    filter_upwards [hN] with X hX
+    rw [← skewProj_coe (chartAt (skewAdjoint.submodule ℝ A) (1 : UnitaryGroup A) (exp X)),
+      hcoe X hX]
+  -- the derivative `D`, read in `A`, is `T`
+  set D := skewProj.comp (T.comp ι)
+  have hDT : ∀ y : skewAdjoint.submodule ℝ A, (D y : A) = T y := by
+    have h1' : HasFDerivAt (fun X ↦ (G X : A)) (ι.comp D) X₀ := ι.hasFDerivAt.comp X₀ hG
+    have h2' : HasFDerivAt (fun X ↦ (G X : A)) (T.comp ι) X₀ := by
+      refine (hH.comp X₀ ι.hasFDerivAt).congr_of_eventuallyEq ?_
+      filter_upwards [hev, hN] with X hX hX'
+      rw [← hX, hcoe X hX']
+      rfl
+    intro y
+    exact congrArg (fun L : skewAdjoint.submodule ℝ A →L[ℝ] A ↦ L y) (h1'.unique h2')
+  -- its inverse
+  have hmem : ∀ z : skewAdjoint.submodule ℝ A, g z ∈ skewAdjoint.submodule ℝ A := fun z ↦ by
+    rw [hgv]
+    refine bernoulliOp_mem_stab X₀ _ (Submodule.smul_mem _ _ ?_)
+    change star (star (w : A) * z * w) = -(star (w : A) * z * w)
+    rw [star_mul, star_mul, star_star, skewAdjoint.mem_iff.mp z.2]
+    noncomm_ring
+  set g' : skewAdjoint.submodule ℝ A →L[ℝ] skewAdjoint.submodule ℝ A :=
+    (g.comp ι).codRestrict _ hmem
+  have hleft : Function.LeftInverse g' D := fun y ↦ by
+    apply Subtype.ext
+    change g (D y : A) = y
+    rw [hDT, hgT]
+  have hright : Function.RightInverse g' D := fun z ↦ by
+    apply Subtype.ext
+    rw [hDT]
+    exact hTg z
+  refine ⟨ContinuousLinearEquiv.equivOfInverse D g' hleft hright, ?_, fun n ↦ ?_⟩
+  · exact hG.congr_of_eventuallyEq hev
+  · exact (hGc n).congr_of_eventuallyEq hev
+
+end UnitaryGroup
+
 /-! ### The logarithm of a C⋆-algebra -/
 
 namespace UnitaryGroup
@@ -443,19 +598,6 @@ open Complex Cayley
 
 variable {A : Type u} [CStarAlgebra A]
 
-/-- The projection `a ↦ (a - a*)/2` onto the skew-adjoint elements. -/
-def skewProj : A →L[ℝ] skewAdjoint.submodule ℝ A :=
-  ContinuousLinearMap.codRestrict ((2⁻¹ : ℝ) • (ContinuousLinearMap.id ℝ A -
-    (starL' ℝ : A ≃L[ℝ] A).toContinuousLinearMap)) _ fun a ↦ by
-      change star ((2⁻¹ : ℝ) • (a - star a)) = -((2⁻¹ : ℝ) • (a - star a))
-      rw [star_smul, star_sub, star_star, star_trivial, ← smul_neg, neg_sub]
-
-theorem skewProj_coe (X : skewAdjoint.submodule ℝ A) : skewProj (X : A) = X := by
-  apply Subtype.ext
-  change (2⁻¹ : ℝ) • ((X : A) - star (X : A)) = X
-  rw [skewAdjoint.mem_iff.mp X.2, sub_neg_eq_add, ← two_smul ℝ, smul_smul]
-  norm_num
-
 theorem ballTwo_subset_source :
     ballTwo ⊆ (chartAt (skewAdjoint.submodule ℝ A) (1 : UnitaryGroup A)).source := fun u hu ↦ by
   change val u ∈ (chart (1 : (unitary A : Set A))).source
@@ -465,132 +607,15 @@ theorem ballTwo_subset_source :
   exact isUnit_add_one hu
 
 /-- **The derivative of the exponential function in the chart at `1` is invertible on the ball
-of radius `π`.** In `A` the derivative is `Y ↦ 4 (e^X + 1)⁻¹ e^X K Y (e^X + 1)⁻¹`, with
-`K = ∫₀¹ e^{-sX} (·) e^{sX} ds`, and its inverse is
-`Z ↦ B((e^X + 1)* Z (e^X + 1) / 4)`, with `B` the Bernoulli series of `K`, which preserves the
-skew-adjoint elements. -/
+of radius `π`**, in a C⋆-algebra. -/
 theorem exists_hasFDerivAt_chart_exp {X₀ : skewAdjoint.submodule ℝ A}
     (hX₀ : ‖X₀‖ < Real.pi) :
     ∃ f₀' : skewAdjoint.submodule ℝ A ≃L[ℝ] skewAdjoint.submodule ℝ A,
       HasFDerivAt (fun X ↦ chartAt (skewAdjoint.submodule ℝ A) (1 : UnitaryGroup A) (exp X))
         (f₀' : skewAdjoint.submodule ℝ A →L[ℝ] skewAdjoint.submodule ℝ A) X₀ ∧
       ∀ n : ℕ, ContDiffAt ℝ n
-        (fun X ↦ chartAt (skewAdjoint.submodule ℝ A) (1 : UnitaryGroup A) (exp X)) X₀ := by
-  set u : A := NormedSpace.exp (X₀ : A) with hu_def
-  have hun : u ∈ unitary A := val_mem (exp X₀)
-  obtain ⟨w, hw⟩ : IsUnit (u + 1) := isUnit_add_one (norm_exp_sub_one hX₀)
-  set K := UnitGroup.expIntegral (UnitGroup.negAd (X₀ : A))
-  set B := UnitGroup.bernoulliOp (UnitGroup.negAd (X₀ : A))
-  have hT2 : ‖UnitGroup.negAd (X₀ : A)‖ < 2 * Real.pi := by
-    have h : ‖(X₀ : A)‖ < Real.pi := hX₀
-    exact (UnitGroup.norm_negAd_le _).trans_lt (by linarith)
-  have hKB : ∀ v, K (B v) = v := fun v ↦ by
-    simpa using congrArg (fun T : A →L[ℝ] A ↦ T v) (UnitGroup.expIntegral_mul_bernoulliOp hT2)
-  have hBK : ∀ v, B (K v) = v := fun v ↦ by
-    simpa using congrArg (fun T : A →L[ℝ] A ↦ T v) (UnitGroup.bernoulliOp_mul_expIntegral hT2)
-  -- the derivative of `H a = 2 cay(e^a)` at `X₀`
-  have hE := UnitGroup.hasFDerivAt_exp (X₀ : A)
-  have hI : HasFDerivAt (fun a : A ↦ Ring.inverse (NormedSpace.exp a + 1))
-      ((-ContinuousLinearMap.mulLeftRight ℝ A ↑w⁻¹ ↑w⁻¹).comp
-        ((ContinuousLinearMap.mul ℝ A u).comp K)) (X₀ : A) := by
-    have h1 := hasFDerivAt_ringInverse (𝕜 := ℝ) w
-    rw [hw] at h1
-    exact h1.comp (X₀ : A) (hE.add_const 1)
-  set T : A →L[ℝ] A := (2 : ℝ) • -((2 : ℝ) • ((-ContinuousLinearMap.mulLeftRight ℝ A ↑w⁻¹ ↑w⁻¹).comp
-        ((ContinuousLinearMap.mul ℝ A u).comp K))) with hT_def
-  have hH : HasFDerivAt (fun a : A ↦ (2 : ℝ) • cay (NormedSpace.exp a)) T (X₀ : A) :=
-    ((hI.const_smul (2 : ℝ)).const_sub 1).const_smul (2 : ℝ)
-  have hTv : ∀ v, T v = (4 : ℝ) • (↑w⁻¹ * (u * K v) * ↑w⁻¹) := fun v ↦ by
-    simp only [T, smul_apply, neg_apply,
-      ContinuousLinearMap.comp_apply, ContinuousLinearMap.mulLeftRight_apply,
-      ContinuousLinearMap.mul_apply', smul_neg, neg_neg, smul_smul]
-    norm_num
-  -- the algebra of `w = u + 1`
-  have hsw : star (w : A) = star u * w := by
-    rw [hw, mul_add, Unitary.star_mul_self_of_mem hun, mul_one, star_add, star_one, add_comm]
-  have h1 : u * star (w : A) = w := by
-    rw [hw, star_add, star_one, mul_add, Unitary.mul_star_self_of_mem hun, mul_one, add_comm]
-  have h2 : star (w : A) * ↑w⁻¹ * u = 1 := by
-    rw [hsw, mul_assoc (star u), Units.mul_inv, mul_one, Unitary.star_mul_self_of_mem hun]
-  set g : A →L[ℝ] A := B.comp ((4⁻¹ : ℝ) • ContinuousLinearMap.mulLeftRight ℝ A (star (w : A)) w)
-    with hg_def
-  have hgv : ∀ v, g v = B ((4⁻¹ : ℝ) • (star (w : A) * v * w)) := fun v ↦ by
-    simp only [g, ContinuousLinearMap.comp_apply, smul_apply,
-      ContinuousLinearMap.mulLeftRight_apply]
-  have hTg : ∀ v, T (g v) = v := fun v ↦ by
-    rw [hgv, hTv, hKB]
-    simp only [mul_smul_comm, smul_mul_assoc, smul_smul]
-    norm_num
-    calc (↑w⁻¹ * (u * (star (w : A) * v * w)) * ↑w⁻¹ : A)
-        = ↑w⁻¹ * (u * star (w : A)) * v * (w * ↑w⁻¹) := by simp only [mul_assoc]
-      _ = v := by rw [h1, Units.inv_mul, Units.mul_inv, one_mul, mul_one]
-  have hgT : ∀ v, g (T v) = v := fun v ↦ by
-    rw [hTv, hgv]
-    simp only [mul_smul_comm, smul_mul_assoc, smul_smul]
-    norm_num
-    calc B (star (w : A) * (↑w⁻¹ * (u * K v) * ↑w⁻¹) * w)
-        = B (star (w : A) * ↑w⁻¹ * u * K v * (↑w⁻¹ * w)) := by simp only [mul_assoc]
-      _ = v := by rw [h2, Units.inv_mul, one_mul, mul_one, hBK]
-  -- the map `G X = P(2 cay(e^X))` of `𝔲(A)`, which is the chart near `X₀`
-  set ι := (skewAdjoint.submodule ℝ A).subtypeL
-  set G : skewAdjoint.submodule ℝ A → skewAdjoint.submodule ℝ A :=
-    fun X ↦ skewProj ((2 : ℝ) • cay (NormedSpace.exp (X : A)))
-  have hG : HasFDerivAt G (skewProj.comp (T.comp ι)) X₀ :=
-    skewProj.hasFDerivAt.comp X₀ (hH.comp X₀ ι.hasFDerivAt)
-  have hGc : ∀ n : ℕ, ContDiffAt ℝ n G X₀ := fun n ↦ by
-    have hinv : ContDiffAt ℝ n (fun a : A ↦ Ring.inverse (NormedSpace.exp a + 1)) (X₀ : A) := by
-      have h := contDiffAt_ringInverse ℝ (n := n) w
-      rw [hw] at h
-      exact h.comp (f := fun a : A ↦ NormedSpace.exp a + 1) _
-        ((UnitGroup.contDiff_exp n).contDiffAt.add contDiffAt_const)
-    have hc : ContDiffAt ℝ n (fun a : A ↦ (2 : ℝ) • cay (NormedSpace.exp a)) (X₀ : A) :=
-      (contDiffAt_const.sub (hinv.const_smul (2 : ℝ))).const_smul (2 : ℝ)
-    exact skewProj.contDiff.contDiffAt.comp X₀ (hc.comp X₀ ι.contDiff.contDiffAt)
-  have hN : ∀ᶠ X : skewAdjoint.submodule ℝ A in 𝓝 X₀, IsUnit (NormedSpace.exp (X : A) + 1) := by
-    have hopen : IsOpen {X : skewAdjoint.submodule ℝ A | IsUnit (NormedSpace.exp (X : A) + 1)} :=
-      Units.isOpen.preimage (((UnitGroup.contDiff_exp 0).continuous.comp
-        continuous_subtype_val).add continuous_const)
-    exact hopen.mem_nhds ⟨w, hw⟩
-  have hcoe : ∀ X : skewAdjoint.submodule ℝ A, IsUnit (NormedSpace.exp (X : A) + 1) →
-      ((chartAt (skewAdjoint.submodule ℝ A) (1 : UnitaryGroup A) (exp X) :
-        skewAdjoint.submodule ℝ A) : A) = (2 : ℝ) • cay (NormedSpace.exp (X : A)) := fun X hX ↦ by
-    rw [coe_chartAt_one (by rwa [val_exp]), val_exp]
-  have hev : ∀ᶠ X in 𝓝 X₀,
-      chartAt (skewAdjoint.submodule ℝ A) (1 : UnitaryGroup A) (exp X) = G X := by
-    filter_upwards [hN] with X hX
-    rw [← skewProj_coe (chartAt (skewAdjoint.submodule ℝ A) (1 : UnitaryGroup A) (exp X)),
-      hcoe X hX]
-  -- the derivative `D`, read in `A`, is `T`
-  set D := skewProj.comp (T.comp ι)
-  have hDT : ∀ y : skewAdjoint.submodule ℝ A, (D y : A) = T y := by
-    have h1' : HasFDerivAt (fun X ↦ (G X : A)) (ι.comp D) X₀ := ι.hasFDerivAt.comp X₀ hG
-    have h2' : HasFDerivAt (fun X ↦ (G X : A)) (T.comp ι) X₀ := by
-      refine (hH.comp X₀ ι.hasFDerivAt).congr_of_eventuallyEq ?_
-      filter_upwards [hev, hN] with X hX hX'
-      rw [← hX, hcoe X hX']
-      rfl
-    intro y
-    exact congrArg (fun L : skewAdjoint.submodule ℝ A →L[ℝ] A ↦ L y) (h1'.unique h2')
-  -- its inverse
-  have hmem : ∀ z : skewAdjoint.submodule ℝ A, g z ∈ skewAdjoint.submodule ℝ A := fun z ↦ by
-    rw [hgv]
-    refine bernoulliOp_mem_stab X₀ _ (Submodule.smul_mem _ _ ?_)
-    change star (star (w : A) * z * w) = -(star (w : A) * z * w)
-    rw [star_mul, star_mul, star_star, skewAdjoint.mem_iff.mp z.2]
-    noncomm_ring
-  set g' : skewAdjoint.submodule ℝ A →L[ℝ] skewAdjoint.submodule ℝ A :=
-    (g.comp ι).codRestrict _ hmem
-  have hleft : Function.LeftInverse g' D := fun y ↦ by
-    apply Subtype.ext
-    change g (D y : A) = y
-    rw [hDT, hgT]
-  have hright : Function.RightInverse g' D := fun z ↦ by
-    apply Subtype.ext
-    rw [hDT]
-    exact hTg z
-  refine ⟨ContinuousLinearEquiv.equivOfInverse D g' hleft hright, ?_, fun n ↦ ?_⟩
-  · exact hG.congr_of_eventuallyEq hev
-  · exact (hGc n).congr_of_eventuallyEq hev
+        (fun X ↦ chartAt (skewAdjoint.submodule ℝ A) (1 : UnitaryGroup A) (exp X)) X₀ :=
+  exists_hasFDerivAt_chart_exp_of_isUnit hX₀ (isUnit_add_one (norm_exp_sub_one hX₀))
 
 /-- The exponential function read in the chart at `1`, as a partial homeomorphism from
 `ψ({‖u - 1‖ < 2})` onto the ball of radius `π`, with inverse `log ∘ ψ⁻¹`. -/

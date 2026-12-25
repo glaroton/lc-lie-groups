@@ -2387,3 +2387,45 @@ $\mu = |g^{-1}\,\cdot\,|$, and they are proved in this way.
   $\nu_0(\log\gamma) \leq r/c < R_0$ there, so $\gamma(t) \in \exp(\{\nu_0 < R_0\})$, and
   $\nu(\log\gamma(t)) \leq r$ by continuity.
 \end{proof}
+
+\begin{theorem}[Unitary groups of symmetrically normed ideals {\cite[\S 5.3.1]{Lar19}}]
+  \label{thm:unitary-ideal}
+  \lean{LocallyConvex.LieGroups.UnitaryGroup.IsPiBall,
+    LocallyConvex.LieGroups.UnitaryGroup.exists_hasFDerivAt_chart_exp_of_isUnit,
+    LocallyConvex.LieGroups.UnitaryGroup.IsPiBall.isExpBall,
+    LocallyConvex.LieGroups.UnitaryGroup.IsPiBall.dist_one_exp,
+    LocallyConvex.LieGroups.UnitaryGroup.isPiBall_of_starAlgHom,
+    LocallyConvex.LieGroups.IsSymmetricNormIdeal,
+    LocallyConvex.LieGroups.unitizationHom,
+    LocallyConvex.LieGroups.IsSymmetricNormIdeal.isPiBall,
+    LocallyConvex.LieGroups.IsSymmetricNormIdeal.isExpBall,
+    LocallyConvex.LieGroups.IsSymmetricNormIdeal.dist_one_exp,
+    LocallyConvex.LieGroups.IsSymmetricNormIdeal.dist_one_exp_skewOfIdeal}
+  \leanok
+  \uses{thm:unitary-exp-ball, cor:exp-ball-dist}
+  Let $I$ be a symmetrically normed ideal of a $C^*$-algebra $A$: a Banach $*$-algebra with an
+  injective $*$-homomorphism onto a proper ideal of $A$, with $\|x\| \leq \|x\|_I$ and
+  $\|uxu^*\|_I = \|x\|_I$ for $u$ unitary in $A$. Let $B = \mathbb{R}1 + I$ with the norm
+  $|\lambda| + \|x\|_I$. Then $U(B)$ is a Banach--Lie group modeled on the skew-adjoint elements
+  of $I$ with the norm of $I$, the exponential function is a chart on $\{\|x\|_I < \pi\}$ in
+  the sense of Definition 4.8 of \cite{Lar19}, and
+  \[ d_I(1, e^x) = \|x\|_I \qquad (\|x\|_I < \pi). \]
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Let $B$ be a real Banach $*$-algebra such that $\exp$ is injective on the ball of radius
+  $\pi$ of $\mathfrak{u}(B)$ and $e^X + 1$ is invertible there. In the Cayley chart at $1$ the
+  derivative of $\exp$ at $X$ is invertible, its inverse given by the Bernoulli series of
+  $\operatorname{ad} X$, which converges for $\|X\| < \pi$. Hence $\exp$ is an open embedding
+  of the ball, with smooth inverse by the inverse function theorem, and the bound on the
+  inverse of the logarithmic derivative gives the limit hypothesis along curves. Both
+  hypotheses hold if there is an injective $*$-homomorphism $j \colon B \to A$ into a
+  $C^*$-algebra with $\|j(b)\| \leq \|b\|$ and $B$ inverse closed in $A$: then $j(e^X) =
+  e^{j(X)}$ with $\|j(X)\| < \pi$, where the exponential of $U(A)$ is injective and
+  $e^{j(X)} + 1$ is invertible. For $B = \mathbb{R}1 + I$: $j(\lambda + x) = \lambda + x$ is
+  injective since $1 \notin I$, and if $\lambda + x$ is invertible in $A$ then $\lambda \neq 0$
+  and $(\lambda + x)^{-1} = \lambda^{-1} - \lambda^{-1}x(\lambda + x)^{-1} \in B$. The
+  skew-adjoint elements of $B$ are in $I$, and the norm is invariant under conjugation by the
+  unitaries of $B$, which are unitaries of $A$.
+\end{proof}
