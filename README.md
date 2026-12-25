@@ -710,6 +710,15 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   `g_t` in `A^×` and `p_t = g_t g_t*`, the speed of `π ∘ g` for the quotient metric is
   `‖Re (g⁻¹ g')‖ = (1/2) ‖p^{-1/2} p' p^{-1/2}‖`. The geodesics of that theorem are not
   formalized here.
+* `CStarAlgebra.contDiff_sqrt_comp`, `UnitGroup.quotientMetric_velocity_cone`,
+  `UnitGroup.dist_cone_le` (`Metric/PositiveConeCurves.lean`): **curves in the cone**: for a
+  `C¹` curve `p_t` of positive invertible elements, `t ↦ p_t^{1/2}` is a `C¹` curve of `A^×`,
+  the corresponding curve of `A^× / U(A)` has speed `(1/2) ‖p^{-1/2} p' p^{-1/2}‖` for the
+  quotient metric, and the quotient distance between the points corresponding to `p_a` and
+  `p_b` is at most `∫_a^b (1/2) ‖p^{-1/2} p' p^{-1/2}‖`. For `w* = w` the curve
+  `t ↦ π(g e^{tw})` has constant speed `‖w‖` and `d(π(g), π(g e^w)) ≤ ‖w‖`
+  (`UnitGroup.quotientMetric_velocity_proj_mul_expUnit`, `UnitGroup.dist_proj_mul_expUnit_le`);
+  that these curves are short ([Lar19, Theorem 5.6]) is not in `main`.
 * `CStarAlgebra.exists_contDiffOn_eq_polarUnitary`,
   `UnitaryGroup.exists_smoothMBMOn_leftInverse_orbitMap` (`Metric/UnitaryOrbitSmooth.lean`):
   **the orbit map `g Z(s) ↦ g s g*` of a symmetry has smooth local left inverses**: near each

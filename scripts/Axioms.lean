@@ -415,6 +415,15 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms UnitGroup.hasDerivAt_val_mul_star
 #print axioms UnitGroup.quotientMetric_velocity_proj
 #print axioms UnitGroup.quotientMetric_velocity_proj_eq
+#print axioms CStarAlgebra.contDiff_sqrt_comp
+#print axioms UnitGroup.isCkCurve_toUnit_sqrt
+#print axioms UnitGroup.coneMap_proj_toUnit_sqrt
+#print axioms UnitGroup.quotientMetric_velocity_cone
+#print axioms UnitGroup.dist_cone_le
+#print axioms UnitGroup.isCkCurve_mul_expUnit
+#print axioms UnitGroup.leftTriv_velocity_mul_expUnit
+#print axioms UnitGroup.quotientMetric_velocity_proj_mul_expUnit
+#print axioms UnitGroup.dist_proj_mul_expUnit_le
 #print axioms CStarAlgebra.exists_contDiffOn_eq_polarUnitary
 #print axioms UnitaryGroup.exists_smoothMBMOn_leftInverse_orbitMap_one
 #print axioms UnitaryGroup.exists_smoothMBMOn_leftInverse_orbitMap

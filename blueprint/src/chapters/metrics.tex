@@ -1337,6 +1337,35 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   $\dot p = g(x + x^*)g^*$ with $x = g^{-1}\dot g$, and $p^{-1/2}g$ is unitary.
 \end{proof}
 
+\begin{corollary}[Curves in the cone]
+  \label{cor:cone-curves}
+  \lean{CStarAlgebra.contDiff_sqrt_comp,
+    LocallyConvex.LieGroups.UnitGroup.isCkCurve_toUnit_sqrt,
+    LocallyConvex.LieGroups.UnitGroup.coneMap_proj_toUnit_sqrt,
+    LocallyConvex.LieGroups.UnitGroup.quotientMetric_velocity_cone,
+    LocallyConvex.LieGroups.UnitGroup.dist_cone_le,
+    LocallyConvex.LieGroups.UnitGroup.isCkCurve_mul_expUnit,
+    LocallyConvex.LieGroups.UnitGroup.leftTriv_velocity_mul_expUnit,
+    LocallyConvex.LieGroups.UnitGroup.quotientMetric_velocity_proj_mul_expUnit,
+    LocallyConvex.LieGroups.UnitGroup.dist_proj_mul_expUnit_le}
+  \leanok
+  \uses{prop:cone-metric, lem:sqrt-smooth}
+  Let $p_t$ be a $C^1$ curve of positive invertible elements of a unital $C^*$-algebra. Then
+  $t \mapsto p_t^{1/2}$ is a $C^1$ curve of $A^\times$, the curve $\pi(p_t^{1/2})$ of
+  $A^\times/U(A)$ corresponds to $p$ by $gU(A) \mapsto gg^*$, its speed for the quotient metric
+  is $\tfrac12\|p^{-1/2}\dot p\,p^{-1/2}\|$, and for $a \leq b$ the quotient distance between
+  the points corresponding to $p_a$ and $p_b$ is at most
+  $\int_a^b \tfrac12\|p^{-1/2}\dot p\,p^{-1/2}\|\,dt$. For $g \in A^\times$ and $w^* = w$ the
+  curve $t \mapsto \pi(ge^{tw})$ has constant speed $\|w\|$, and
+  $d(\pi(g), \pi(ge^w)) \leq \|w\|$.
+\end{corollary}
+
+\begin{proof}
+  \leanok
+  The square root is locally the restriction of a smooth map, so $p^{1/2}$ is $C^1$; apply
+  Proposition~\ref{prop:cone-metric} to $g_t = p_t^{1/2}$.
+\end{proof}
+
 \begin{proposition}[The orbit map has smooth local inverses]
   \label{prop:orbit-smooth-inverse}
   \lean{CStarAlgebra.exists_contDiffOn_eq_polarUnitary,
