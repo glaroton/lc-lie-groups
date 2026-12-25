@@ -2457,3 +2457,62 @@ $\mu = |g^{-1}\,\cdot\,|$, and they are proved in this way.
   $(Tb_i)_i$, which gives completeness. The identity is not in $B_2(H)$ since
   $\sum_i \|b_i\|^2 = \infty$.
 \end{proof}
+
+\begin{theorem}[Means of unitaries {\cite{KP85}}]
+  \label{thm:mean-unitaries}
+  \lean{CStarAlgebra.exists_unitary_add_eq_two_smul, CStarAlgebra.exists_unitary_add_eq_of_isUnit,
+    CStarAlgebra.exists_unitary_add_eq_unitary_add,
+    CStarAlgebra.exists_sum_unitary_eq_nsmul}
+  \leanok
+  Let $A$ be a unital C$^*$-algebra and $x \in A$ with $\|x\| < 1 - 2/n$. Then $x$ is the mean
+  of $n$ unitaries of $A$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  A self-adjoint contraction $a$ is the mean of the unitaries $a \pm i\sqrt{1 - a^2}$. If $z$ is
+  invertible with $\|z\| \leq 2$ and $z = v|z|$ is its polar decomposition, then $|z|/2$ is
+  the mean of two unitaries $w_1, w_2$ and $z = vw_1 + vw_2$. If $u$ is unitary and $\|y\| < 1$
+  then $u + y = u(1 + u^*y)$ is invertible of norm at most $2$, hence the sum of two unitaries.
+  By induction on $k$, $v + ky$ is the sum of $k + 1$ unitaries for each unitary $v$: write
+  $v + y = u_1 + u_2$ and apply the inductive hypothesis to $u_2 + (k-1)y$. Take $n = k + 1$,
+  $v = 1$ and $y = (nx - 1)/k$, which has norm less than $1$.
+\end{proof}
+
+\begin{theorem}[The $p$-Schatten unitary groups {\cite[\S 5.3]{Lar19}}]
+  \label{thm:unitary-schatten}
+  \lean{LocallyConvex.LieGroups.schattenENorm, LocallyConvex.LieGroups.schattenENorm_add_le,
+    LocallyConvex.LieGroups.schattenENorm_star,
+    LocallyConvex.LieGroups.schattenENorm_unitary_mul,
+    LocallyConvex.LieGroups.nnnorm_le_schattenENorm,
+    LocallyConvex.LieGroups.schattenENorm_mul_le,
+    LocallyConvex.LieGroups.schattenENorm_le_of_tendsto,
+    LocallyConvex.LieGroups.schattenENorm_one, LocallyConvex.LieGroups.Schatten,
+    LocallyConvex.LieGroups.Schatten.instCompleteSpace,
+    LocallyConvex.LieGroups.isSymmetricNormIdeal_schatten,
+    LocallyConvex.LieGroups.Schatten.dist_one_exp}
+  \leanok
+  \uses{thm:unitary-ideal, thm:mean-unitaries}
+  Let $H$ be an infinite-dimensional complex Hilbert space and $1 \leq p < \infty$. For
+  $T \in B(H)$ let
+  \[ \|T\|_p = \sup \Big(\sum_{i=1}^n |\langle Te_i, f_i\rangle|^p\Big)^{1/p}, \]
+  the supremum over the pairs of finite orthonormal families $(e_i)$, $(f_i)$ of the same
+  length \cite[Propositions 3.6.5 and 3.7.2]{Sim15}. The operators with $\|T\|_p < \infty$ are
+  a symmetrically normed ideal $B_p(H)$ of $B(H)$. Hence $d_p(1, e^x) = \|x\|_p$ for
+  $x \in B_p(H)$ skew-adjoint with $\|x\|_p < \pi$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The triangle inequality is Minkowski's inequality for each pair of families. Exchanging the
+  families gives $\|T^*\|_p = \|T\|_p$, and unitaries preserve orthonormal families, so
+  $\|uTv\|_p = \|T\|_p$ for $u, v$ unitary. With families of length one,
+  $|\langle Tx, y\rangle| \leq \|T\|_p$ for unit vectors, so $\|T\| \leq \|T\|_p$. If
+  $\|S\| < 1$ then $S$ is a mean of unitaries $u_1, \dots, u_n$, hence
+  $\|ST\|_p \leq \frac{1}{n}\sum_j \|u_jT\|_p = \|T\|_p$; by homogeneity
+  $\|ST\|_p \leq \|S\|\|T\|_p$, and $\|TS\|_p = \|S^*T^*\|_p \leq \|S\|\|T\|_p$. Each sum is
+  continuous in $T$ for the operator norm, so $\|\cdot\|_p$ is lower semicontinuous; a
+  $\|\cdot\|_p$-Cauchy sequence $(T_n)$ converges in operator norm to some $T$, and
+  $\|T - T_n\|_p \leq \liminf_m \|T_m - T_n\|_p$, which gives completeness. With
+  $e = f$ of length $n$, $\|1\|_p \geq n^{1/p}$, so the identity is not in $B_p(H)$.
+\end{proof}

@@ -33,7 +33,9 @@ public import LocallyConvexLieGroups.Exponential.Unique
 public import LocallyConvexLieGroups.ForMathlib.ExpDerivative
 public import LocallyConvexLieGroups.ForMathlib.ExtremePointRay
 public import LocallyConvexLieGroups.ForMathlib.HilbertSchmidt
+public import LocallyConvexLieGroups.ForMathlib.MeanUnitaries
 public import LocallyConvexLieGroups.ForMathlib.PolarDecomposition
+public import LocallyConvexLieGroups.ForMathlib.Schatten
 public import LocallyConvexLieGroups.ForMathlib.SqrtSmooth
 public import LocallyConvexLieGroups.LieAlgebra.Adjoint
 public import LocallyConvexLieGroups.LieAlgebra.AdjointAction
@@ -110,6 +112,7 @@ public import LocallyConvexLieGroups.Metric.UnitaryBall
 public import LocallyConvexLieGroups.Metric.UnitaryHilbertSchmidt
 public import LocallyConvexLieGroups.Metric.UnitaryIdeal
 public import LocallyConvexLieGroups.Metric.UnitaryInvariantNorms
+public import LocallyConvexLieGroups.Metric.UnitarySchatten
 public import LocallyConvexLieGroups.Metric.UnitaryOrbitDistance
 public import LocallyConvexLieGroups.Metric.UnitaryOrbitMetric
 public import LocallyConvexLieGroups.Metric.UnitaryOrbitSmooth

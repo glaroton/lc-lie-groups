@@ -1167,6 +1167,20 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   the adjoint (`hsSq_star`) and under unitary conjugation (`hsSq_unitary_conj`), the ideal
   property, `‖T‖ ≤ ‖T‖₂` (`HilbertSchmidt.opNorm_le`), and completeness. The independence of
   the basis is not proved.
+* `isSymmetricNormIdeal_schatten`, `Schatten.dist_one_exp` (`Metric/UnitarySchatten.lean`):
+  **the `p`-Schatten unitary groups**, `1 ≤ p < ∞`. For an infinite-dimensional complex Hilbert
+  space, the `p`-Schatten operators `B_p(H)` are a symmetrically normed ideal of `B(H)`, so
+  `d_p(1, e^x) = ‖x‖_p` for `x ∈ B_p(H)` skew-adjoint with `‖x‖_p < π`. The ideals are built in
+  `ForMathlib/Schatten.lean` without singular values, from the variational formula
+  `‖T‖_p = sup (∑ᵢ |⟨fᵢ, T eᵢ⟩|ᵖ)^{1/p}` over the pairs of finite orthonormal families
+  [Sim15, Propositions 3.6.5 and 3.7.2] (`schattenENorm`): Minkowski's inequality, invariance
+  under the adjoint and under multiplication by unitaries, `‖T‖ ≤ ‖T‖_p`, the ideal property
+  `‖S T‖_p ≤ ‖S‖ ‖T‖_p` (`schattenENorm_mul_le`), lower semicontinuity and completeness. The
+  ideal property uses that a strict contraction of a unital C⋆-algebra is a mean of unitaries
+  (`CStarAlgebra.exists_sum_unitary_eq_nsmul` in `ForMathlib/MeanUnitaries.lean`, the
+  Russo–Dye theorem in the form of [KP85]). The identification of this norm with the `ℓᵖ` norm
+  of the singular values, and of `Schatten H 2` with the Hilbert–Schmidt operators above, is
+  not formalized.
 
 In lc-manifolds (`Metric/FinslerTopology.lean`): for any Finsler metric on a manifold modeled
 on a locally convex space, `d(x₀, y) → 0` and `d(y, x₀) → 0` as `y → x₀`, so the distance is
@@ -1175,8 +1189,9 @@ continuous and its topology is coarser than that of the manifold [Lar19, Prop. 2
 
 ## Planned
 
-1. Invariant metrics: the `p`-Schatten ideals, `p ≠ 2`, as instances of
-   `IsSymmetricNormIdeal` (they need singular values of compact operators).
+1. Invariant metrics: the optimal radius for the symmetrically normed ideals (every element
+   of the group is reached by a short one-parameter group [Lar19, §5.3.1]); singular values of
+   compact operators, to identify `schattenENorm` with the classical Schatten norm.
 
 The finite-order statements of [GN26, Proposition 13.1.10(a)–(d)] are in lc-manifolds
 (`MappingSpace/Diffeomorphism/FiniteOrder.lean`): `Diff_{C^{ℓ+k}}(K) → Diff_{C^ℓ}(K)` is `C^k`,
@@ -1205,6 +1220,10 @@ from source on the first `lake build`.
 * [Lar26] G. Larotonda, *Estructuras geométricas para las variedades de Banach*, 2nd ed.,
   unpublished book manuscript, version 3 of 15 August 2026,
   [PDF at the author's page](https://mate.dm.uba.ar/~glaroton/Estructuras_v3.pdf).
+* [KP85] R. V. Kadison, G. K. Pedersen, *Means and convex combinations of unitary operators*,
+  Math. Scand. 57 (1985), 249–266.
+* [Sim15] B. Simon, *Operator Theory. A Comprehensive Course in Analysis, Part 4*, Amer. Math.
+  Soc., 2015.
 * [Nee06] K.-H. Neeb, *Towards a Lie theory of locally convex groups*, Jpn. J. Math. 1 (2006),
   291–468.
 * [Bel06] D. Beltiță, *Smooth Homogeneous Structures in Operator Theory*, Chapman & Hall/CRC

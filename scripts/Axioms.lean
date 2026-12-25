@@ -109,6 +109,21 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms HilbertSchmidt.instCompleteSpace
 #print axioms isSymmetricNormIdeal_hilbertSchmidt
 #print axioms HilbertSchmidt.dist_one_exp
+-- Schatten ideals (`ForMathlib/MeanUnitaries.lean`, `ForMathlib/Schatten.lean`,
+-- `Metric/UnitarySchatten.lean`)
+#print axioms CStarAlgebra.exists_sum_unitary_eq_nsmul
+#print axioms schattenENorm_add_le
+#print axioms schattenENorm_star
+#print axioms schattenENorm_unitary_mul
+#print axioms nnnorm_le_schattenENorm
+#print axioms schattenENorm_mul_le
+#print axioms schattenENorm_mul_le'
+#print axioms schattenENorm_le_of_tendsto
+#print axioms schattenENorm_one
+#print axioms Schatten.opNorm_le
+#print axioms Schatten.instCompleteSpace
+#print axioms isSymmetricNormIdeal_schatten
+#print axioms Schatten.dist_one_exp
 #print axioms quasiLaw_bracket
 #print axioms UnitGroup.lie_eq
 -- Vector groups and products (`LieGroup/Vector.lean`, `LieGroup/Prod.lean`)
