@@ -254,8 +254,12 @@ brackets (`localBracket_transition`, `localBracket_jacobi`) do the rest.
   smooth vector field (`MBLieGroup.derivedVectorField`).
 * `MBLieGroup.derivedLieHom`: **the derived action is a homomorphism of Lie algebras**
   `σ̇ : L(G) →ₗ⁅ℝ⁆ V(M)` [GN26, Proposition 5.2.1(ii)], into the Lie algebra
-  `SmoothVectorField F M` of lc-manifolds. Its continuity for the compact-open `C^∞` topology
-  of `V(M)` is not stated.
+  `SmoothVectorField F M` of lc-manifolds.
+* `MBLieGroup.continuous_derivedLieHom`, `MBLieGroup.derivedCLM`: **the derived action is
+  continuous** for the compact-open `C^∞` topology of `V(M)`: in every chart of the atlas the
+  local representatives of `σ̇(x)` are jointly smooth in `(x, y)`
+  (`MBLieGroup.contDiffMBOn_dMB_actRep`), and the exponential law of lc-analysis applies. No
+  local compactness of `M` or completeness is assumed.
 
 
 ### `LieAlgebra/DerivedRepresentation.lean`
@@ -1137,10 +1141,9 @@ continuous and its topology is coarser than that of the manifold [Lar19, Prop. 2
 1. Examples: for `Diff(K)`, the finite-order statements of
    [GN26, Proposition 13.1.10(a), (b)] (`Diff_{C^{ℓ+k}}(K) → Diff_{C^ℓ}(K)` is `C^k`), and the
    compatibility of the translated atlas with the restricted atlas of `C^∞(K, K)`.
-2. Lie algebras: continuity of the derived action `L(G) → V(M)`.
-3. Exponential functions: the exponential function of unit groups of Mackey complete continuous
+2. Exponential functions: the exponential function of unit groups of Mackey complete continuous
    inverse algebras [GN26, Example 5.6.9].
-4. Invariant metrics: other unitarily invariant norms on `U(H)` and its Schatten-class
+3. Invariant metrics: other unitarily invariant norms on `U(H)` and its Schatten-class
    subgroups.
 
 ## Building

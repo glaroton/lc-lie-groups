@@ -827,3 +827,9 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms MBLieGroup.derivedRep_Ad
 #print axioms MBLieGroup.derivedRepHom_Ad
 #print axioms MBLieGroup.vec_derivedVectorField_Ad
+-- Continuity of the derived action (`LieAlgebra/SmoothAction.lean`)
+#print axioms MBLieGroup.contDiffMBOn_dMB_actRep
+#print axioms MBLieGroup.contDiffMBOn_localRep_derivedField
+#print axioms MBLieGroup.continuous_derivedVectorField
+#print axioms MBLieGroup.continuous_derivedLieHom
+#print axioms MBLieGroup.derivedCLM

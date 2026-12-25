@@ -243,6 +243,27 @@ needs the multiplication of $G$ near the identity, read in the chart.
   orbit maps are smooth, and Theorem~\ref{thm:derived-action} applies.
 \end{proof}
 
+\begin{theorem}[The derived action is continuous]
+  \label{thm:derived-action-continuous}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.contDiffMBOn_dMB_actRep,
+    LocallyConvex.LieGroups.MBLieGroup.continuous_derivedVectorField,
+    LocallyConvex.LieGroups.MBLieGroup.continuous_derivedLieHom,
+    LocallyConvex.LieGroups.MBLieGroup.derivedCLM}
+  \leanok
+  \uses{thm:derived-action-hom}
+  For a smooth action of $G$ on $M$, the derived action
+  $\dot\sigma : \mathbf{L}(G) \to \mathcal{V}(M)$ is continuous for the compact-open $C^\infty$
+  topology of $\mathcal{V}(M)$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  In a chart $\psi$ of $M$, the local representative
+  $(x, y) \mapsto d_1 S(\varphi(1), y)\,x$ of $\dot\sigma(x)$ is jointly smooth on
+  $\mathbf{L}(G) \times \psi(U)$. By the exponential law, $x \mapsto d_1 S(\varphi(1), \cdot)\,x$
+  is continuous into $C^\ell(\psi(U), F)$ for every $\ell$.
+\end{proof}
+
 \begin{theorem}[The derived representation]
   \label{thm:derived-representation}
   \lean{LocallyConvex.LieGroups.MBLieGroup.derivedRep,

@@ -6,7 +6,8 @@ Authors: glaroton
 module
 
 public import LocallyConvexLieGroups.LieAlgebra.DerivedAction
-public import LocallyConvexManifolds.VectorField.LieAlgebra
+public import LocallyConvexManifolds.VectorField.Topology
+public import LocallyConvexAnalysis.Calculus.ExponentialLaw
 
 /-!
 # Smooth actions of Lie groups and the derived action
@@ -28,6 +29,8 @@ algebra of smooth vector fields on `M`.
 * `MBLieGroup.localRep_derivedField`: in a chart `ψ` of `M`, `σ̇(x)` is the partial derivative
   `y ↦ d₁(ψ((φ⁻¹ b)⁻¹ • ψ⁻¹ y))(φ 1) x` of the action in charts.
 * `MBLieGroup.contMDiffMB_derivedField`: the vector fields `σ̇(x)` are smooth.
+* `MBLieGroup.continuous_derivedLieHom`: the derived action is continuous for the compact-open
+  `C^∞` topology of `V(M)`; `MBLieGroup.derivedCLM` is the continuous linear map.
 * The instance `SmoothMulAction E E G G`: a Lie group acts smoothly on itself by left
   multiplication.
 
@@ -121,21 +124,21 @@ theorem derivedField_eq_mk (x : LieAlg E G) (q : M) :
 variable (E F G) in
 /-- The action `(b, y) ↦ ψ((φ⁻¹ b)⁻¹ • ψ⁻¹ y)` in the charts `φ` of `G` at the identity and `ψ`
 of `M` at `p`. -/
-def actRep (p : M) (q : E × F) : F :=
-  chartAt F p (((chartAt E (1 : G)).symm q.1)⁻¹ • (chartAt F p).symm q.2)
+def actRep (i : atlas F M) (q : E × F) : F :=
+  i.1 (((chartAt E (1 : G)).symm q.1)⁻¹ • (i.1).symm q.2)
 
 variable (E F G) in
 /-- The domain of `actRep`. -/
-def actDom (p : M) : Set (E × F) :=
-  ((chartAt E (1 : G)).target ×ˢ (chartAt F p).target) ∩
-    (fun q : E × F ↦ ((chartAt E (1 : G)).symm q.1)⁻¹ • (chartAt F p).symm q.2) ⁻¹'
-      (chartAt F p).source
+def actDom (i : atlas F M) : Set (E × F) :=
+  ((chartAt E (1 : G)).target ×ˢ (i.1).target) ∩
+    (fun q : E × F ↦ ((chartAt E (1 : G)).symm q.1)⁻¹ • (i.1).symm q.2) ⁻¹'
+      (i.1).source
 
-theorem isOpen_actDom (p : M) : IsOpen (actDom E G F p) := by
+theorem isOpen_actDom (i : atlas F M) : IsOpen (actDom E G F i) := by
   have hc : Continuous (fun q : G × M ↦ q.1⁻¹ • q.2) :=
     continuousOn_univ.1 (smoothMBM_inv_smul E G F M 0).1
   set φ := chartAt E (1 : G)
-  set ψ := chartAt F p
+  set ψ := i.1
   have hc' : ContinuousOn (fun q : E × F ↦ (φ.symm q.1)⁻¹ • ψ.symm q.2)
       (φ.target ×ˢ ψ.target) :=
     hc.comp_continuousOn
@@ -145,11 +148,12 @@ theorem isOpen_actDom (p : M) : IsOpen (actDom E G F p) := by
           fun _ (hq : _ ∈ φ.target ×ˢ ψ.target) ↦ hq.2))
   exact hc'.isOpen_inter_preimage (φ.open_target.prod ψ.open_target) ψ.open_source
 
-theorem smoothMBOn_actRep (p : M) : SmoothMBOn (actRep E G F p) (actDom E G F p) := by
+theorem smoothMBOn_actRep (i : atlas F M) : SmoothMBOn (actRep E G F i) (actDom E G F i) := by
   intro k
   have hk := (smoothMBM_inv_smul E G F M k).contDiffMBOn_chart isOpen_univ
-    (chart_mem_atlas (ModelProd E F) ((1 : G), p)) (chart_mem_atlas F p)
-  refine ContDiffMBOn.congr_of_isOpen (isOpen_actDom p) (fun _ _ ↦ rfl) (hk.mono ?_)
+    (show (chartAt E (1 : G)).prod i.1 ∈ atlas (ModelProd E F) (G × M) from
+      ⟨chartAt E (1 : G), chart_mem_atlas E (1 : G), i.1, i.2, rfl⟩) i.2
+  refine ContDiffMBOn.congr_of_isOpen (isOpen_actDom i) (fun _ _ ↦ rfl) (hk.mono ?_)
   intro q hq
   exact ⟨hq.1, mem_univ _, hq.2⟩
 
@@ -157,58 +161,79 @@ omit [AddCommGroup E] [Module ℝ E] [IsTopologicalAddGroup E] [ContinuousSMul �
   [LocallyConvexSpace ℝ E] [T2Space E] [MBLieGroup E G] [AddCommGroup F] [Module ℝ F]
   [IsTopologicalAddGroup F] [ContinuousSMul ℝ F] [LocallyConvexSpace ℝ F] [T2Space F]
   [MBManifold F M] [SmoothMulAction E F G M] in
-theorem mem_actDom (p : M) {y : F} (hy : y ∈ (chartAt F p).target) :
-    (chartAt E (1 : G) 1, y) ∈ actDom E G F p := by
+theorem mem_actDom (i : atlas F M) {y : F} (hy : y ∈ (i.1).target) :
+    (chartAt E (1 : G) 1, y) ∈ actDom E G F i := by
   refine ⟨⟨(chartAt E (1 : G)).map_source (mem_chart_source E (1 : G)), hy⟩, ?_⟩
-  change ((chartAt E (1 : G)).symm (chartAt E (1 : G) 1))⁻¹ • (chartAt F p).symm y ∈
-    (chartAt F p).source
+  change ((chartAt E (1 : G)).symm (chartAt E (1 : G) 1))⁻¹ • (i.1).symm y ∈
+    (i.1).source
   rw [(chartAt E (1 : G)).left_inv (mem_chart_source E (1 : G)), inv_one, one_smul]
-  exact (chartAt F p).map_target hy
+  exact (i.1).map_target hy
 
-/-- **The local representative of `σ̇(x)` in the chart `ψ` at `p`** is the partial derivative
+/-- **The local representative of `σ̇(x)` in a chart `ψ` of the atlas** is the partial derivative
 of the action in charts: `y ↦ d₁(ψ((φ⁻¹ b)⁻¹ • ψ⁻¹ y))(φ 1) x`. -/
-theorem localRep_derivedField (x : LieAlg E G) (p : M) {y : F}
-    (hy : y ∈ (chartAt F p).target) :
-    localRep ⟨chartAt F p, chart_mem_atlas F p⟩ (derivedField E F x) y =
-      dMB (actRep E G F p) ((chartAt E (1 : G) 1, y), ((x : E), 0)) := by
-  set ψ := chartAt F p
+theorem localRep_derivedField (x : LieAlg E G) (i : atlas F M) {y : F}
+    (hy : y ∈ (i.1).target) :
+    localRep i (derivedField E F x) y =
+      dMB (actRep E G F i) ((chartAt E (1 : G) 1, y), ((x : E), 0)) := by
+  set ψ := i.1
   set φ := chartAt E (1 : G)
   set q := ψ.symm y
   have hq : q ∈ ψ.source := ψ.map_target hy
   have hω : ContMDiffMB E F 1 (fun g : G ↦ g⁻¹ • q) := smoothMBM_inv_smul_const E q 1
   have e1 : (1 : G)⁻¹ • q = q := by rw [inv_one, one_smul]
   have h := dMB_comp_chart hω (chart_mem_atlas E (1 : G)) (chart_mem_atlas F q)
-    (chart_mem_atlas F p) (mem_chart_source E (1 : G))
+    i.2 (mem_chart_source E (1 : G))
     (show (1 : G)⁻¹ • q ∈ (chartAt F q).source by rw [e1]; exact mem_chart_source F q)
     (show (1 : G)⁻¹ • q ∈ ψ.source by rw [e1]; exact hq) (x : E)
   simp only [inv_one, one_smul] at h
-  change (tangentChart ⟨ψ, chart_mem_atlas F p⟩ ψ (derivedField E F x q)).2 = _
+  change (tangentChart i ψ (derivedField E F x q)).2 = _
   rw [derivedField_eq_mk]
   change dMB (ψ ∘ (chartAt F q).symm) (chartAt F q q,
     dMB (chartAt F q ∘ (fun g : G ↦ g⁻¹ • q) ∘ φ.symm) (φ 1, (x : E))) = _
   rw [h]
-  exact (dMB_slice₁ (actRep E G F p) (φ 1) (x : E) y).symm
+  exact (dMB_slice₁ (actRep E G F i) (φ 1) (x : E) y).symm
+
+/-- The local representatives of the derived action are jointly smooth in `(x, y)`. -/
+theorem contDiffMBOn_dMB_actRep (i : atlas F M) (k : ℕ) :
+    ContDiffMBOn k (fun q : E × F ↦
+      dMB (actRep E G F i) ((chartAt E (1 : G) 1, q.2), (q.1, (0 : F))))
+      ((univ : Set E) ×ˢ i.1.target) := by
+  have hd : ContDiffMBOn k (dMB (actRep E G F i)) (actDom E G F i ×ˢ univ) :=
+    (smoothMBOn_actRep (E := E) (F := F) (G := G) i (k + 1)).2.2
+  have ht : IsOpen ((univ : Set E) ×ˢ i.1.target) := isOpen_univ.prod i.1.open_target
+  have haff : ContDiffMBOn k
+      (fun q : E × F ↦ ((chartAt E (1 : G) 1, q.2), (q.1, (0 : F))))
+      ((univ : Set E) ×ˢ i.1.target) :=
+    ContDiffMBOn.prodMk ht
+      (ContDiffMBOn.prodMk ht (contDiffMBOn_const k _ _)
+        ((ContinuousLinearMap.snd ℝ E F).contDiffMBOn k _))
+      (ContDiffMBOn.prodMk ht ((ContinuousLinearMap.fst ℝ E F).contDiffMBOn k _)
+        (contDiffMBOn_const k _ _))
+  have hmaps : MapsTo (fun q : E × F ↦ ((chartAt E (1 : G) 1, q.2), (q.1, (0 : F))))
+      ((univ : Set E) ×ˢ i.1.target) (actDom E G F i ×ˢ univ) := fun q hq ↦
+    ⟨mem_actDom i hq.2, mem_univ _⟩
+  exact ContDiffMBOn.comp (g := dMB (actRep E G F i))
+    (f := fun q : E × F ↦ ((chartAt E (1 : G) 1, q.2), (q.1, (0 : F)))) ht
+    ((isOpen_actDom i).prod isOpen_univ) hd haff hmaps
+
+/-- The local representatives of `σ̇(x)` are smooth. -/
+theorem contDiffMBOn_localRep_derivedField (x : LieAlg E G) (i : atlas F M) (k : ℕ) :
+    ContDiffMBOn k (localRep i (derivedField E F x)) i.1.target := by
+  have ht := i.1.open_target
+  have hpair : ContDiffMBOn k (fun y : F ↦ (((x : E), y) : E × F)) i.1.target :=
+    ContDiffMBOn.prodMk ht (contDiffMBOn_const k _ _)
+      ((ContinuousLinearMap.id ℝ F).contDiffMBOn k _)
+  exact ContDiffMBOn.congr_of_isOpen ht (fun y hy ↦ (localRep_derivedField x i hy).symm)
+    (ContDiffMBOn.comp (g := fun q : E × F ↦
+        dMB (actRep E G F i) ((chartAt E (1 : G) 1, q.2), (q.1, (0 : F))))
+      (f := fun y : F ↦ (((x : E), y) : E × F)) ht (isOpen_univ.prod ht)
+      (contDiffMBOn_dMB_actRep i k) hpair fun y hy ↦ ⟨mem_univ _, hy⟩)
 
 /-- **The vector fields `σ̇(x)` of a smooth action are smooth.** -/
 theorem contMDiffMB_derivedField (x : LieAlg E G) (k : ℕ) :
     ContMDiffMB F (F × F) k (derivedField E F x : M → TangentBundle F M) :=
-  contMDiffMB_of_localRep (isVectorField_derivedField x) fun p ↦ by
-    have hd : ContDiffMBOn k (dMB (actRep E G F p)) (actDom E G F p ×ˢ univ) :=
-      (smoothMBOn_actRep (E := E) (F := F) (G := G) p (k + 1)).2.2
-    have ht := (chartAt F p).open_target
-    have haff : ContDiffMBOn k
-        (fun y : F ↦ ((chartAt E (1 : G) 1, y), ((x : E), (0 : F)))) (chartAt F p).target :=
-      ContDiffMBOn.prodMk ht
-        (ContDiffMBOn.prodMk ht (contDiffMBOn_const k _ _)
-          ((ContinuousLinearMap.id ℝ F).contDiffMBOn k _))
-        (contDiffMBOn_const k _ _)
-    have hmaps : MapsTo (fun y : F ↦ ((chartAt E (1 : G) 1, y), ((x : E), (0 : F))))
-        (chartAt F p).target (actDom E G F p ×ˢ univ) := fun y hy ↦
-      ⟨mem_actDom p hy, mem_univ _⟩
-    exact ContDiffMBOn.congr_of_isOpen ht (fun y hy ↦ (localRep_derivedField x p hy).symm)
-      (ContDiffMBOn.comp (g := dMB (actRep E G F p))
-        (f := fun y : F ↦ ((chartAt E (1 : G) 1, y), ((x : E), (0 : F)))) ht
-        ((isOpen_actDom p).prod isOpen_univ) hd haff hmaps)
+  contMDiffMB_of_localRep (isVectorField_derivedField x) fun p ↦
+    contDiffMBOn_localRep_derivedField x ⟨chartAt F p, chart_mem_atlas F p⟩ k
 
 /-! ### The derived action as a homomorphism of Lie algebras -/
 
@@ -271,6 +296,53 @@ def derivedLieHom : LieAlg E G →ₗ⁅ℝ⁆ SmoothVectorField F M where
 @[simp]
 theorem derivedLieHom_apply (x : LieAlg E G) :
     derivedLieHom E G F M x = derivedVectorField E x :=
+  rfl
+
+/-! ### Continuity of the derived action -/
+
+/-- **The derived action is continuous** for the compact-open `C^∞` topology of `V(M)`: the
+local representatives of `σ̇(x)` are jointly smooth in `(x, y)`, and the exponential law
+([GN26, Theorem 1.7.30], `ContDiffMBMap₂.contDiffMBOn_partialMap`) applies. -/
+theorem continuous_derivedVectorField :
+    Continuous (derivedVectorField E : LieAlg E G → SmoothVectorField F M) := by
+  refine SmoothVectorField.continuous_iff.2 fun ℓ i ↦ ?_
+  have hjoint : ContDiffMBOn₂ 0 ℓ (fun q : E × F ↦ i.1.target.indicator (fun y : F ↦
+      dMB (actRep E G F i) ((chartAt E (1 : G) 1, y), (q.1, (0 : F)))) q.2)
+      (univ : Set E) i.1.target := by
+    refine ContDiffMBOn.contDiffMBOn₂ isOpen_univ i.1.open_target ?_
+    rw [zero_add]
+    exact ContDiffMBOn.congr_of_isOpen (isOpen_univ.prod i.1.open_target)
+      (fun q hq ↦ (indicator_of_mem hq.2 _).symm) (contDiffMBOn_dMB_actRep i ℓ)
+  let g : ContDiffMBMap₂ F 0 ℓ (⊤ : TopologicalSpace.Opens E)
+      (SmoothVectorField.chartTargetOpens i) :=
+    ContDiffMBMap₂.mk _ hjoint fun q hq ↦
+      indicator_of_notMem (fun h ↦ hq ⟨mem_univ _, h⟩) _
+  have hc : Continuous (ContDiffMBMap₂.partialMap g) :=
+    continuousOn_univ.1 (ContDiffMBMap₂.contDiffMBOn_partialMap g)
+  refine hc.congr fun x ↦ ContDiffMBMap.ext fun y ↦ ?_
+  by_cases hy : y ∈ i.1.target
+  · rw [SmoothVectorField.repMap_apply _ _ _ hy]
+    change i.1.target.indicator (fun y : F ↦
+      dMB (actRep E G F i) ((chartAt E (1 : G) 1, y), ((x : E), (0 : F)))) y = _
+    rw [indicator_of_mem hy]
+    exact (localRep_derivedField x i hy).symm
+  · rw [ContDiffMBMap.apply_of_notMem (SmoothVectorField.repMap ℓ i (derivedVectorField E x))
+      (show y ∉ SmoothVectorField.chartTargetOpens i from hy)]
+    exact indicator_of_notMem hy (fun y : F ↦
+      dMB (actRep E G F i) ((chartAt E (1 : G) 1, y), ((x : E), (0 : F))))
+
+/-- **The derived action `σ̇ : L(G) → V(M)` is continuous.** -/
+theorem continuous_derivedLieHom : Continuous (derivedLieHom E G F M) :=
+  continuous_derivedVectorField
+
+variable (E G F M) in
+/-- The derived action, as a continuous linear map `L(G) →L[ℝ] V(M)`. -/
+def derivedCLM : LieAlg E G →L[ℝ] SmoothVectorField F M :=
+  ⟨(derivedLieHom E G F M : LieAlg E G →ₗ[ℝ] SmoothVectorField F M), continuous_derivedLieHom⟩
+
+@[simp]
+theorem derivedCLM_apply (x : LieAlg E G) :
+    derivedCLM E G F M x = derivedVectorField E x :=
   rfl
 
 end MBLieGroup
