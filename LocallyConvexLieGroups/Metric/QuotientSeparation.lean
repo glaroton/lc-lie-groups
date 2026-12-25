@@ -32,6 +32,9 @@ This holds when `exp` is a chart on a ball of `ν` and small balls of `ν` are s
   ([Lar19, Remark 3.10]).
 * `MBLieGroup.IsSlice.eq_of_dist_quotientMetric_eq_zero`: **[Lar19, Theorem 3.26(3)] on
   `G / K`**.
+* `MBLieGroup.IsSlice.exists_dist_quotientMetric_ball_subset`,
+  `MBLieGroup.IsSlice.tendsto_iff_dist_quotientMetric_tendsto_zero`: the quotient distance
+  induces the topology of `G / K`.
 * `MBLieGroup.IsExpBall.distControlsNhds`: the hypothesis holds for an exponential ball.
 
 ## Infinite-dimensional and asymmetric subtleties
@@ -112,6 +115,53 @@ theorem eq_of_dist_quotientMetric_eq_zero {exp : E → G} (hexp : IsExp E exp)
   rw [hS.dist_quotientMetric_eq_iInf hexp hν] at hxy
   have hk := hS.inv_mul_mem_of_iInf_dist_eq_zero hd g h hxy
   exact ((hS.proj_eq_iff h g).2 hk).symm
+
+/-- **Small balls of the quotient distance are small in the topology of `G / K`**: each
+neighborhood of `x` contains a ball `{y : d_μ(x, y) < ε}`, if the distance of `ν` controls the
+topology of `G`. -/
+theorem exists_dist_quotientMetric_ball_subset {exp : E → G} (hexp : IsExp E exp)
+    (hν : IsAdInvariantOn K ν) (hd : DistControlsNhds G ν) {x : hS.Space} {W : Set hS.Space}
+    (hW : W ∈ 𝓝 x) : ∃ ε : ℝ, 0 < ε ∧
+      ∀ y : hS.Space, (hS.quotientMetric hν).dist x y < ENNReal.ofReal ε → y ∈ W := by
+  have := isTopologicalGroup E G
+  obtain ⟨g, rfl⟩ := hS.proj_surjective x
+  have hcont : Continuous fun u : G ↦ hS.proj (g * u) :=
+    (continuousOn_univ.1 (hS.smoothMBM_proj 0).1).comp (continuous_const.mul continuous_id)
+  have h1 : (fun u : G ↦ hS.proj (g * u)) ⁻¹' W ∈ 𝓝 (1 : G) :=
+    hcont.continuousAt.preimage_mem_nhds (by rwa [mul_one])
+  obtain ⟨ε, hε, hball⟩ := hd _ h1
+  refine ⟨ε, hε, fun y hy ↦ ?_⟩
+  obtain ⟨h, rfl⟩ := hS.proj_surjective y
+  rw [hS.dist_quotientMetric_eq_iInf hexp hν] at hy
+  obtain ⟨k, hk⟩ := iInf_lt_iff.1 hy
+  have e : (leftFinsler ν).dist g (h * k) = (leftFinsler ν).dist 1 (g⁻¹ * (h * k)) := by
+    rw [← dist_mul_left (ν := ν) g⁻¹ g (h * k), inv_mul_cancel]
+  rw [e] at hk
+  have hmem : hS.proj (g * (g⁻¹ * (h * k))) ∈ W := hball _ hk
+  rw [mul_inv_cancel_left] at hmem
+  have e2 : hS.proj (h * k) = hS.proj h :=
+    ((hS.proj_eq_iff h (h * k)).2 (by rw [inv_mul_cancel_left]; exact k.2)).symm
+  rwa [e2] at hmem
+
+/-- **The quotient distance induces the topology of `G / K`**, if the distance of `ν` controls
+the topology of `G`: `y_i → x` if and only if `d_μ(x, y_i) → 0`. -/
+theorem tendsto_iff_dist_quotientMetric_tendsto_zero {exp : E → G} (hexp : IsExp E exp)
+    (hν : IsAdInvariantOn K ν) (hd : DistControlsNhds G ν) {ι : Type*} {l : Filter ι}
+    {y : ι → hS.Space} {x : hS.Space} :
+    Tendsto y l (𝓝 x) ↔
+      Tendsto (fun i ↦ (hS.quotientMetric hν).dist x (y i)) l (𝓝 0) := by
+  constructor
+  · intro h
+    have hc := (hS.continuous_dist_quotientMetric hν).tendsto (x, x)
+    have h2 : Tendsto (fun i ↦ (x, y i)) l (𝓝 (x, x)) := tendsto_const_nhds.prodMk_nhds h
+    have h3 := hc.comp h2
+    simpa [Function.comp_def] using h3
+  · intro h
+    rw [tendsto_def]
+    intro W hW
+    obtain ⟨ε, hε, hball⟩ := hS.exists_dist_quotientMetric_ball_subset hexp hν hd hW
+    filter_upwards [h (Iio_mem_nhds (ENNReal.ofReal_pos.2 hε))] with i hi
+    exact hball _ hi
 
 end IsSlice
 

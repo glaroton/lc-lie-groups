@@ -142,4 +142,16 @@ theorem lieKer_centralizer_eq {s₀ : UnitaryGroup A} (hs : s₀ * s₀ = 1) {F 
   obtain ⟨V', τ', hS', e, -⟩ := exists_isSlice_centralizer hs
   exact (hS.lieKer_eq_of_isSlice isExp_exp hS').trans e
 
+/-- **The quotient distance of the operator norm induces the topology of `U(A) / Z(s)`.** -/
+theorem tendsto_iff_dist_tendsto_zero {s₀ : UnitaryGroup A} {F : Type u}
+    [AddCommGroup F] [Module ℝ F] [TopologicalSpace F] [IsTopologicalAddGroup F]
+    [ContinuousSMul ℝ F] [LocallyConvexSpace ℝ F] [T2Space F] {V : Set F}
+    {s : F → UnitaryGroup A} {τ : UnitaryGroup A → F}
+    (hS : MBLieGroup.IsSlice (skewAdjoint.submodule ℝ A) F (Subgroup.centralizer {s₀}) V s τ)
+    {ι : Type*} {l : Filter ι} {y : ι → hS.Space} {x : hS.Space} :
+    Filter.Tendsto y l (nhds x) ↔ Filter.Tendsto
+      (fun i ↦ (hS.quotientMetric (isAdInvariant.isAdInvariantOn
+        (K := Subgroup.centralizer {s₀}))).dist x (y i)) l (nhds 0) :=
+  hS.tendsto_iff_dist_quotientMetric_tendsto_zero isExp_exp _ distControlsNhds
+
 end LocallyConvex.LieGroups.UnitaryGroup

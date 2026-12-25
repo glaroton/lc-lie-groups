@@ -159,6 +159,16 @@ theorem lieKer_eq {F : Type u} [AddCommGroup F] [Module ℝ F] [TopologicalSpace
   obtain ⟨V', τ', hS', e, -⟩ := exists_isSlice_unitary (A := A)
   exact (hS.lieKer_eq_of_isSlice isExp_exp hS').trans e
 
+/-- **The quotient distance of the operator norm induces the topology of `A^× / U(A)`.** -/
+theorem tendsto_iff_dist_tendsto_zero {F : Type u} [AddCommGroup F] [Module ℝ F]
+    [TopologicalSpace F] [IsTopologicalAddGroup F] [ContinuousSMul ℝ F] [LocallyConvexSpace ℝ F]
+    [T2Space F] {V : Set F} {s : F → UnitGroup A} {τ : UnitGroup A → F}
+    (hS : MBLieGroup.IsSlice A F ((starInv (A := A)).eqLocus (MonoidHom.id _)) V s τ)
+    {ι : Type*} {l : Filter ι} {y : ι → hS.Space} {x : hS.Space} :
+    Filter.Tendsto y l (nhds x) ↔ Filter.Tendsto
+      (fun i ↦ (hS.quotientMetric isAdInvariantOn_unitary).dist x (y i)) l (nhds 0) :=
+  hS.tendsto_iff_dist_quotientMetric_tendsto_zero isExp_exp _ distControlsNhds
+
 /-- **`A^× / U(A)` is complete for the quotient distance** of the left invariant metric of the
 operator norm ([Lar19, Theorem 3.26(4)]). -/
 theorem completeSpace_quotient :

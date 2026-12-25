@@ -1622,6 +1622,10 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   \lean{LocallyConvex.LieGroups.MBLieGroup.DistControlsNhds,
     LocallyConvex.LieGroups.MBLieGroup.IsSlice.inv_mul_mem_of_iInf_dist_eq_zero,
     LocallyConvex.LieGroups.MBLieGroup.IsSlice.eq_of_dist_quotientMetric_eq_zero,
+    LocallyConvex.LieGroups.MBLieGroup.IsSlice.exists_dist_quotientMetric_ball_subset,
+    LocallyConvex.LieGroups.MBLieGroup.IsSlice.tendsto_iff_dist_quotientMetric_tendsto_zero,
+    LocallyConvex.LieGroups.UnitGroup.tendsto_iff_dist_tendsto_zero,
+    LocallyConvex.LieGroups.UnitaryGroup.tendsto_iff_dist_tendsto_zero,
     LocallyConvex.LieGroups.MBLieGroup.IsExpBall.distControlsNhds,
     LocallyConvex.LieGroups.UnitaryGroup.distControlsNhds}
   \leanok
@@ -1629,8 +1633,12 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   Let $K$ be a subgroup of $G$ with a slice, $G$ with an exponential map, and $\nu$ an
   $\operatorname{Ad}(K)$-invariant seminorm such that each neighborhood of $1$ in $G$ contains a
   ball $\{u : d_\nu(1, u) < \varepsilon\}$. Then $\inf_k d_\nu(g, hk) = 0$ only if $g \in hK$,
-  and the distance of the quotient metric separates the points of $G/K$. The hypothesis holds if
-  $\exp$ is a chart on a ball of $\nu$ and small balls of $\nu$ are small in the model.
+  and the distance of the quotient metric separates the points of $G/K$. Moreover each
+  neighborhood of $x \in G/K$ contains a ball $\{y : d_\mu(x, y) < \varepsilon\}$, and since
+  $d_\mu$ is continuous it induces the topology of $G/K$: $y_i \to x$ if and only if
+  $d_\mu(x, y_i) \to 0$. The hypothesis holds if
+  $\exp$ is a chart on a ball of $\nu$ and small balls of $\nu$ are small in the model; in
+  particular for the operator norm on $A^\times/U(A)$ and on $U(A)/Z(s)$.
 \end{theorem}
 
 \begin{proof}

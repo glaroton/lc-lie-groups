@@ -853,7 +853,11 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   if each neighborhood of `1` in `G` contains a ball of `d_ν`; the cosets of `K` are then closed
   for `d_ν` [Lar19, Remark 3.10], since a subgroup with a slice is closed. The hypothesis holds
   when `exp` is a chart on a ball of `ν` [Lar19, Theorem 4.11] and small balls of `ν` are small
-  in the model; it fails for weak metrics.
+  in the model; it fails for weak metrics. Under the same hypothesis **the quotient distance
+  induces the topology of `G / K`**: `y_i → x` if and only if `d_μ(x, y_i) → 0`
+  (`MBLieGroup.IsSlice.tendsto_iff_dist_quotientMetric_tendsto_zero`); in particular on
+  `A^× / U(A)` and `U(A) / Z(s)` for the operator norm
+  (`UnitGroup.tendsto_iff_dist_tendsto_zero`, `UnitaryGroup.tendsto_iff_dist_tendsto_zero`).
 * `MBLieGroup.isBoundedBelow_leftFinsler`, `MBLieGroup.distControlsNhds_of_norm_le`,
   `MBLieGroup.IsSplitLieSubgroup.exists_isSlice_dist_separates`
   (`Metric/LeftInvariantBounded.lean`): in a Lie group modeled on a normed space, **the left

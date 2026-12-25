@@ -532,6 +532,10 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms UnitaryGroup.mem_antiFixedSpace_conj
 #print axioms MBLieGroup.IsSlice.inv_mul_mem_of_iInf_dist_eq_zero
 #print axioms MBLieGroup.IsSlice.eq_of_dist_quotientMetric_eq_zero
+#print axioms MBLieGroup.IsSlice.exists_dist_quotientMetric_ball_subset
+#print axioms MBLieGroup.IsSlice.tendsto_iff_dist_quotientMetric_tendsto_zero
+#print axioms UnitGroup.tendsto_iff_dist_tendsto_zero
+#print axioms UnitaryGroup.tendsto_iff_dist_tendsto_zero
 #print axioms MBLieGroup.IsExpBall.distControlsNhds
 #print axioms MBLieGroup.tangentCoordChange_eq_dMB_mul_left
 #print axioms MBLieGroup.isBoundedBelow_leftFinsler
