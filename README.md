@@ -696,8 +696,8 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   `UnitGroup.smoothMBM_coneMap`, `UnitaryGroup.smoothMBM_orbitMap`
   (`Metric/QuotientSmoothMaps.lean`): **the universal property of `G / K`**: `f : G / K → N` is
   `C^k` if and only if `f ∘ π` is `C^k`. Hence, in a C⋆-algebra, `g U(A) ↦ g g*` and
-  `g Z(s) ↦ g s g*` are smooth maps `A^× / U(A) → A` and `U(A) / Z(s) → A` (smoothness of the
-  inverses on the images is not formalized).
+  `g Z(s) ↦ g s g*` are smooth equivariant maps `A^× / U(A) → A` and `U(A) / Z(s) → A`
+  (smoothness of the inverses on the images is not formalized).
 * `MBLieGroup.IsSlice.isHomogeneousProjection`, `MBLieGroup.IsSlice.hasQuotientDifferential`,
   `MBLieGroup.IsSlice.isAdStable_lieKer`, `MBLieGroup.IsSlice.quotientMetric`,
   `MBLieGroup.IsSlice.dist_quotientMetric_eq_iInf`,

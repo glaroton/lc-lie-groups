@@ -34,6 +34,8 @@ onto the positive invertible elements and onto the unitary orbit of a symmetry `
 * `UnitGroup.smoothMBM_val`: the inclusion `A^× → A` is smooth.
 * `UnitGroup.smoothMBM_coneMap`, `UnitaryGroup.smoothMBM_orbitMap`: the two maps above are
   smooth, for the manifold structure of the quotient given by any slice.
+* `UnitGroup.coneMap_act`, `UnitaryGroup.orbitMap_act`: they are equivariant for the actions
+  `g · p = g p g*` ([Lar19, (5.3)]).
 
 ## Subtleties
 
@@ -137,6 +139,19 @@ theorem smoothMBM_coneMap {V : Set F} {s : F → UnitGroup A} {τ : UnitGroup A 
   exact (smoothMBM_of_contDiff (f := fun a : A ↦ a * star a) fun k ↦
     contDiff_id.mul (starL' ℝ (A := A)).toContinuousLinearMap.contDiff).comp smoothMBM_val
 
+omit [IsTopologicalAddGroup F] [ContinuousSMul ℝ F] [LocallyConvexSpace ℝ F] [T2Space F] in
+/-- **The map `g U(A) ↦ g g*` is equivariant** for the action `g · p = g p g*` of `A^×` on `A`
+([Lar19, (5.3)]). -/
+theorem coneMap_act {V : Set F} {s : F → UnitGroup A} {τ : UnitGroup A → F}
+    (hS : MBLieGroup.IsSlice A F ((starInv (A := A)).eqLocus (MonoidHom.id _)) V s τ)
+    (g : UnitGroup A) (q : hS.Space) :
+    coneMap (hS.act g q) = val g * coneMap (A := A) q * star (val g) := by
+  obtain ⟨h, rfl⟩ := hS.proj_surjective q
+  rw [← hS.proj_mul]
+  change val (g * h) * star (val (g * h)) = val g * (val h * star (val h)) * star (val g)
+  rw [val_mul, star_mul]
+  simp only [mul_assoc]
+
 end UnitGroup
 
 namespace UnitaryGroup
@@ -155,6 +170,20 @@ theorem smoothMBM_orbitMap (s₀ : UnitaryGroup A) {V : Set F} {s : F → Unitar
   exact (smoothMBM_of_contDiff (f := fun a : A ↦ a * val s₀ * star a) fun k ↦
     (contDiff_id.mul contDiff_const).mul
       (starL' ℝ (A := A)).toContinuousLinearMap.contDiff).comp smoothMBM_val
+
+omit [IsTopologicalAddGroup F] [ContinuousSMul ℝ F] [LocallyConvexSpace ℝ F] [T2Space F] in
+/-- **The orbit map is equivariant** for the action `g · r = g r g*` of `U(A)` on `A`. -/
+theorem orbitMap_act (s₀ : UnitaryGroup A) {V : Set F} {s : F → UnitaryGroup A}
+    {τ : UnitaryGroup A → F}
+    (hS : MBLieGroup.IsSlice (skewAdjoint.submodule ℝ A) F (Subgroup.centralizer {s₀}) V s τ)
+    (g : UnitaryGroup A) (q : hS.Space) :
+    orbitMap s₀ (hS.act g q) = val g * orbitMap s₀ q * star (val g) := by
+  obtain ⟨h, rfl⟩ := hS.proj_surjective q
+  rw [← hS.proj_mul]
+  change val (g * h * s₀ * (g * h)⁻¹) = val g * val (h * s₀ * h⁻¹) * star (val g)
+  rw [← val_inv, ← val_mul, ← val_mul]
+  congr 1
+  group
 
 end UnitaryGroup
 

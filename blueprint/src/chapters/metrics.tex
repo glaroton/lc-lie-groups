@@ -1137,12 +1137,15 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
     LocallyConvex.LieGroups.smoothMBM_of_contDiff,
     LocallyConvex.LieGroups.UnitGroup.smoothMBM_val,
     LocallyConvex.LieGroups.UnitGroup.smoothMBM_coneMap,
-    LocallyConvex.LieGroups.UnitaryGroup.smoothMBM_orbitMap}
+    LocallyConvex.LieGroups.UnitaryGroup.smoothMBM_orbitMap,
+    LocallyConvex.LieGroups.UnitGroup.coneMap_act,
+    LocallyConvex.LieGroups.UnitaryGroup.orbitMap_act}
   \leanok
   \uses{thm:quotient-slice}
   Let $K$ be a subgroup of $G$ with a slice. A map $f : G/K \to N$ into a manifold is $C^k$ if
   and only if $f \circ \pi$ is $C^k$. In a $C^*$-algebra, the maps $gU(A) \mapsto gg^*$ and
-  $gZ(s) \mapsto gsg^*$ are smooth maps from $A^\times/U(A)$ and $U(A)/Z(s)$ into $A$.
+  $gZ(s) \mapsto gsg^*$ are smooth maps from $A^\times/U(A)$ and $U(A)/Z(s)$ into $A$,
+  equivariant for the actions $g \cdot p = gpg^*$.
 \end{proposition}
 
 \begin{proof}
