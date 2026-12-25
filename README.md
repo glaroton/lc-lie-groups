@@ -726,6 +726,13 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   `U(A) / Z(s)`, given near `s` by the unitary part of the polar decomposition of
   `(1 + r s) / 2` ([PR87]), which is smooth near `1`. So `U(A) / Z(s)` is diffeomorphic to the
   unitary orbit of `s`; the orbit is not given a manifold structure of its own.
+* `contMDiffMB_iff_comp_of_leftInverse`, `isCkCurve_iff_comp_of_leftInverse`,
+  `UnitGroup.contMDiffMB_iff_coneMap_comp`, `UnitGroup.isCkCurve_iff_coneMap_comp`,
+  `UnitaryGroup.contMDiffMB_iff_orbitMap_comp`, `UnitaryGroup.isCkCurve_iff_orbitMap_comp`
+  (`Metric/QuotientEmbeddings.lean`): **the cone map and the orbit map are smooth embeddings**:
+  a map (or a curve) into `A^× / U(A)` or `U(A) / Z(s)` is `C^k` if and only if it is `C^k` as
+  a map into `A`. This holds for every smooth map into a Banach space with smooth local left
+  inverses.
 * `MBLieGroup.IsSlice.isHomogeneousProjection`, `MBLieGroup.IsSlice.hasQuotientDifferential`,
   `MBLieGroup.IsSlice.isAdStable_lieKer`, `MBLieGroup.IsSlice.quotientMetric`,
   `MBLieGroup.IsSlice.dist_quotientMetric_eq_iInf`,

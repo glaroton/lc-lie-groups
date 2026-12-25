@@ -427,6 +427,12 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms CStarAlgebra.exists_contDiffOn_eq_polarUnitary
 #print axioms UnitaryGroup.exists_smoothMBMOn_leftInverse_orbitMap_one
 #print axioms UnitaryGroup.exists_smoothMBMOn_leftInverse_orbitMap
+#print axioms contMDiffMB_iff_comp_of_leftInverse
+#print axioms isCkCurve_iff_comp_of_leftInverse
+#print axioms UnitGroup.contMDiffMB_iff_coneMap_comp
+#print axioms UnitGroup.isCkCurve_iff_coneMap_comp
+#print axioms UnitaryGroup.contMDiffMB_iff_orbitMap_comp
+#print axioms UnitaryGroup.isCkCurve_iff_orbitMap_comp
 #print axioms MBLieGroup.IsSlice.hasLocalSections
 #print axioms MBLieGroup.IsSlice.isHomogeneousProjection
 #print axioms MBLieGroup.IsSlice.tangentMap_proj_mul_left

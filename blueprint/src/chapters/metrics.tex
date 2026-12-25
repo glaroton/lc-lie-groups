@@ -1388,6 +1388,28 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   the other points of the orbit, translate with the action of $U(A)$.
 \end{proof}
 
+\begin{theorem}[The cone map and the orbit map are smooth embeddings]
+  \label{thm:quotient-embeddings}
+  \lean{LocallyConvex.LieGroups.contMDiffMB_iff_comp_of_leftInverse,
+    LocallyConvex.LieGroups.isCkCurve_iff_comp_of_leftInverse,
+    LocallyConvex.LieGroups.UnitGroup.contMDiffMB_iff_coneMap_comp,
+    LocallyConvex.LieGroups.UnitGroup.isCkCurve_iff_coneMap_comp,
+    LocallyConvex.LieGroups.UnitaryGroup.contMDiffMB_iff_orbitMap_comp,
+    LocallyConvex.LieGroups.UnitaryGroup.isCkCurve_iff_orbitMap_comp}
+  \leanok
+  \uses{prop:cone-smooth-inverse, prop:orbit-smooth-inverse}
+  Let $\iota : M \to B$ be a smooth map from a manifold into a Banach space with smooth local
+  left inverses defined on open sets of $B$. A map $f : N \to M$ is $C^k$ if and only if
+  $\iota \circ f$ is $C^k$, and a curve $q$ in $M$ is $C^k$ if and only if $\iota \circ q$ is
+  $C^k$. In particular this holds for $gU(A) \mapsto gg^*$ on $A^\times/U(A)$ and for
+  $gZ(s) \mapsto gsg^*$ on $U(A)/Z(s)$, $s$ a symmetry of a unital $C^*$-algebra $A$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Locally $f = \sigma \circ (\iota \circ f)$.
+\end{proof}
+
 \begin{theorem}[Close symmetries are conjugate]
   \label{thm:symmetry-conjugate}
   \lean{LocallyConvex.LieGroups.exists_mem_unitary_mul_eq_mul,

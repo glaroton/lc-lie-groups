@@ -70,6 +70,7 @@ public import LocallyConvexLieGroups.Metric.NullSubgroup
 public import LocallyConvexLieGroups.Metric.QuotientContinuity
 public import LocallyConvexLieGroups.Metric.QuotientDiscrete
 public import LocallyConvexLieGroups.Metric.QuotientDist
+public import LocallyConvexLieGroups.Metric.QuotientEmbeddings
 public import LocallyConvexLieGroups.Metric.QuotientField
 public import LocallyConvexLieGroups.Metric.QuotientHom
 public import LocallyConvexLieGroups.Metric.QuotientLift
