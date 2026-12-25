@@ -857,6 +857,12 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   point of the closed unit ball, then `x` and `y` are nonnegative multiples of `x + y`. This is
   the pointwise form of Mathlib's `sameRay_iff_norm_add` for strictly convex spaces. The file
   depends on Mathlib only.
+* `CStarAlgebra.polarUnitary`, `CStarAlgebra.polarUnitary_mem_unitary`,
+  `CStarAlgebra.eq_polarUnitary_of_mul_eq`, `CStarAlgebra.polarHomeomorph`
+  (`ForMathlib/PolarDecomposition.lean`): **polar decomposition of the invertible elements of a
+  unital C⋆-algebra**: `a = u |a|` with `|a| = (a* a)^{1/2}` and `u = a |a|⁻¹` unitary, unique,
+  and continuous in `a`, so `A^× ≃ U(A) × {p ≥ 0 invertible}` is a homeomorphism. If
+  `a s = r a` with `s`, `r` self-adjoint then `u s = r u`. The file depends on Mathlib only.
 * `UnitGroup.norm_Ad_le`, `UnitGroup.isRUniform_normFinsler`, `UnitGroup.dist_mul_right_le`
   (`Metric/UnitGroupUniform.lean`): in the unit group of a real Banach algebra with `‖1‖ = 1`,
   **the left invariant metric of the norm is R-uniform with `R(g) = ‖g‖ ‖g⁻¹‖`** [Lar19, §5.4],

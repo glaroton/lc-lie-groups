@@ -29,6 +29,7 @@ public import LocallyConvexLieGroups.Exponential.Derivative
 public import LocallyConvexLieGroups.Exponential.Unique
 public import LocallyConvexLieGroups.ForMathlib.ExpDerivative
 public import LocallyConvexLieGroups.ForMathlib.ExtremePointRay
+public import LocallyConvexLieGroups.ForMathlib.PolarDecomposition
 public import LocallyConvexLieGroups.LieAlgebra.Adjoint
 public import LocallyConvexLieGroups.LieAlgebra.AdjointAction
 public import LocallyConvexLieGroups.LieAlgebra.Affine

@@ -567,6 +567,15 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 -- Equality in the triangle inequality at an extreme point (`ForMathlib/ExtremePointRay.lean`)
 #print axioms eq_smul_add_of_norm_add_of_mem_extremePoints
 #print axioms sameRay_of_norm_add_of_mem_extremePoints
+-- Polar decomposition of invertible elements of a C⋆-algebra, Mathlib only
+-- (`ForMathlib/PolarDecomposition.lean`)
+#print axioms CStarAlgebra.polarUnitary_mul_sqrt
+#print axioms CStarAlgebra.polarUnitary_mem_unitary
+#print axioms CStarAlgebra.eq_sqrt_of_unitary_mul_eq
+#print axioms CStarAlgebra.eq_polarUnitary_of_mul_eq
+#print axioms CStarAlgebra.polarUnitary_mul_eq_mul
+#print axioms CStarAlgebra.continuousOn_polarUnitary
+#print axioms CStarAlgebra.polarHomeomorph
 -- The inverse of `δ(exp)` in unit groups of Banach algebras (`Metric/UnitGroupBound.lean`)
 #print axioms UnitGroup.sum_antidiagonal_bernoulli
 #print axioms UnitGroup.abs_bernoulli_div_factorial_le

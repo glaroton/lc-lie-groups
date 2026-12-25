@@ -1243,6 +1243,30 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   separation, the ball of radius $r < \pi$ of $d$ around $1$ is $\exp(\{\|X\| < r\})$.
 \end{proof}
 
+\begin{lemma}[Polar decomposition of invertible elements]
+  \label{lem:polar-decomposition}
+  \lean{CStarAlgebra.polarUnitary,
+    CStarAlgebra.polarUnitary_mul_sqrt,
+    CStarAlgebra.polarUnitary_mem_unitary,
+    CStarAlgebra.eq_sqrt_of_unitary_mul_eq,
+    CStarAlgebra.eq_polarUnitary_of_mul_eq,
+    CStarAlgebra.polarUnitary_mul_eq_mul,
+    CStarAlgebra.continuousOn_polarUnitary,
+    CStarAlgebra.polarHomeomorph}
+  \leanok
+  Let $a$ be an invertible element of a unital $C^*$-algebra, $|a| = (a^*a)^{1/2}$ and
+  $u = a|a|^{-1}$. Then $u$ is unitary, $a = u|a|$, this is the only decomposition of $a$ as a
+  product of a unitary and a positive element, and $a \mapsto (u, |a|)$ is a homeomorphism of
+  $A^\times$ onto $U(A) \times \{p \geq 0 \text{ invertible}\}$. If $as = ra$ with $s$, $r$
+  self-adjoint, then $us = ru$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  $u^*u = |a|^{-1}a^*a|a|^{-1} = 1$ and $u$ is invertible. If $a = vp$ then $a^*a = p^2$. The
+  square root is continuous on the positive elements, and $a^*a$ commutes with $s$.
+\end{proof}
+
 \begin{theorem}[Close symmetries are conjugate]
   \label{thm:symmetry-conjugate}
   \lean{LocallyConvex.LieGroups.exists_mem_unitary_mul_eq_mul,
@@ -1258,7 +1282,7 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
     LocallyConvex.LieGroups.UnitaryGroup.continuous_orbitMap,
     LocallyConvex.LieGroups.UnitaryGroup.isEmbedding_orbitMap}
   \leanok
-  \uses{thm:unitary-orbit}
+  \uses{thm:unitary-orbit, lem:polar-decomposition}
   Let $s$, $r$ be symmetries of a unital $C^*$-algebra with $\|r - s\| < 2$. Then there is a
   unitary $u$ with $usu^* = r$ \cite[(2)]{PR87}; in particular projections $p$, $q$ with
   $\|q - p\| < 1$ are unitarily equivalent. The classes of $U(A)/Z(s)$ are the fibers of

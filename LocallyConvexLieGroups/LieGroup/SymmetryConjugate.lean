@@ -6,6 +6,7 @@ Authors: glaroton
 module
 
 public import LocallyConvexLieGroups.LieGroup.SymmetryOrbit
+public import LocallyConvexLieGroups.ForMathlib.PolarDecomposition
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Isometric
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Commute
@@ -74,15 +75,15 @@ variable [PartialOrder A] [StarOrderedRing A]
 `s`, `r` with `‖r - s‖ < 2` it is a unitary which conjugates `s` to `r`
 (`symmetryIntertwiner_spec`). -/
 noncomputable def symmetryIntertwiner (s r : A) : A :=
-  ((1 / 2 : ℝ) • (1 + r * s)) *
-    Ring.inverse (CFC.sqrt (star ((1 / 2 : ℝ) • (1 + r * s)) * ((1 / 2 : ℝ) • (1 + r * s))))
+  CStarAlgebra.polarUnitary ((1 / 2 : ℝ) • (1 + r * s))
 
 /-- `symmetryIntertwiner s s = 1`. -/
 theorem symmetryIntertwiner_self {s : A} (hs2 : s * s = 1) : symmetryIntertwiner s s = 1 := by
   have h : (1 / 2 : ℝ) • (1 + s * s) = (1 : A) := by
     rw [hs2, ← two_smul ℝ (1 : A), smul_smul]
     norm_num
-  rw [symmetryIntertwiner, h, star_one, mul_one, CFC.sqrt_one, Ring.inverse_one, mul_one]
+  rw [symmetryIntertwiner, h, CStarAlgebra.polarUnitary, star_one, mul_one, CFC.sqrt_one,
+    Ring.inverse_one, mul_one]
 
 /-- `r ↦ symmetryIntertwiner s r` is continuous at `s`. -/
 theorem continuousAt_symmetryIntertwiner {s : A} (hs2 : s * s = 1) :
@@ -130,43 +131,8 @@ theorem symmetryIntertwiner_spec {s r : A} (hs : IsSelfAdjoint s) (hs2 : s * s =
   have hau : IsUnit a := by
     have h := isUnit_one_sub_of_norm_lt_one h3
     rwa [sub_sub_cancel] at h
-  -- `a* a` is positive, invertible, and commutes with `s`
-  set p : A := star a * a with hp
-  have hp0 : 0 ≤ p := star_mul_self_nonneg a
-  have hpu : IsUnit p := hau.star.mul hau
-  have h4 : star a * r = s * star a := by
-    have h := congrArg star h1
-    rw [star_mul, star_mul, hs.star_eq, hr.star_eq] at h
-    exact h.symm
-  have hps : Commute p s := by
-    change p * s = s * p
-    rw [hp, mul_assoc, h1, ← mul_assoc, h4, mul_assoc]
-  -- its square root
-  set q : A := CFC.sqrt p with hq
-  have hqs : Commute q s := hps.cfcₙ_nnreal _
-  have hqq : q * q = p := CFC.sqrt_mul_sqrt_self p hp0
-  have hqsa : star q = q := (CFC.sqrt_nonneg p).isSelfAdjoint.star_eq
-  obtain ⟨w, hw⟩ := (CFC.isUnit_sqrt_iff p hp0).2 hpu
-  have hw' : (w : A) = q := hw
-  have hwsa : star (↑w⁻¹ : A) = ↑w⁻¹ := by
-    have e : star w = w := Units.ext (by rw [Units.coe_star, hw', hqsa])
-    rw [← Units.coe_star, star_inv, e]
-  have hws : Commute (↑w⁻¹ : A) s := by
-    have h : Commute (w : A) s := by rw [hw']; exact hqs
-    exact h.units_inv_left
-  obtain ⟨v, hv⟩ := hau
-  rw [← hw', Ring.inverse_unit]
-  refine ⟨?_, ?_⟩
-  · have hl : star (a * ↑w⁻¹) * (a * ↑w⁻¹) = 1 := by
-      rw [star_mul, hwsa, mul_assoc, ← mul_assoc (star a), ← hp, ← hqq, ← hw', mul_assoc,
-        Units.mul_inv, mul_one, Units.inv_mul]
-    refine ⟨hl, ?_⟩
-    have e : star (a * ↑w⁻¹) = ↑(v * w⁻¹)⁻¹ := by
-      refine Units.eq_inv_of_mul_eq_one_right ?_
-      rw [Units.val_mul, hv]
-      exact hl
-    rw [e, ← hv, ← Units.val_mul, Units.mul_inv]
-  · rw [mul_assoc, hws.eq, ← mul_assoc, h1, mul_assoc]
+  exact ⟨CStarAlgebra.polarUnitary_mem_unitary hau,
+    CStarAlgebra.polarUnitary_mul_eq_mul hau hs hr h1⟩
 
 end Order
 
