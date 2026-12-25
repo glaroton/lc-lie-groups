@@ -101,6 +101,14 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms IsSymmetricNormIdeal.isExpBall
 #print axioms IsSymmetricNormIdeal.dist_one_exp
 #print axioms IsSymmetricNormIdeal.dist_one_exp_skewOfIdeal
+-- The group `U_I` (`Metric/UnitaryIdealGroup.lean`)
+#print axioms fst_eq_one_or_neg_one_of_mem_unitary
+#print axioms fst_exp_skewOfIdeal
+#print axioms unitizationHom_eq_or_eq_neg
+#print axioms IsSymmetricNormIdeal.mem_unitary_iff
+#print axioms IsSymmetricNormIdeal.mem_idealUnitary_iff
+#print axioms IsSymmetricNormIdeal.unitizationHom_exp_skewOfIdeal
+#print axioms IsSymmetricNormIdeal.exists_exp_eq_one_add
 -- Hilbert–Schmidt operators (`ForMathlib/HilbertSchmidt.lean`,
 -- `Metric/UnitaryHilbertSchmidt.lean`)
 #print axioms hsSq_star

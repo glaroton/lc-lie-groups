@@ -1158,6 +1158,13 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   into a C⋆-algebra and is inverse closed (`UnitaryGroup.isPiBall_of_starAlgHom`). The
   logarithm is obtained from the inverse function theorem, without functional calculus in
   `B`. The radius `π` is not optimal.
+* `idealUnitary`, `IsSymmetricNormIdeal.mem_idealUnitary_iff`, `unitizationHom_eq_or_eq_neg`,
+  `IsSymmetricNormIdeal.exists_exp_eq_one_add` (`Metric/UnitaryIdealGroup.lean`): **the group
+  `U_I = {u ∈ U(A) : u - 1 ∈ I}`** of [Lar19, §5.3.1]. The unitaries of `ℝ 1 + I` have scalar
+  part `±1` and are the `±u` with `u ∈ U_I`; `U_I` is the image of those with scalar part `1`,
+  and it contains `e^{ι x}` for `x ∈ I` skew-adjoint, which is the exponential of `U(ℝ 1 + I)`.
+  `U_I` is defined as a subgroup of `U(A)` without topology: the transport of the manifold
+  structure of `U(ℝ 1 + I)` to it is not formalized.
 * `isSymmetricNormIdeal_hilbertSchmidt`, `HilbertSchmidt.dist_one_exp`
   (`Metric/UnitaryHilbertSchmidt.lean`): **the Hilbert–Schmidt unitary group**. For an
   infinite-dimensional complex Hilbert space, the Hilbert–Schmidt operators are a symmetrically

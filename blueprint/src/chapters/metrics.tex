@@ -2430,6 +2430,33 @@ $\mu = |g^{-1}\,\cdot\,|$, and they are proved in this way.
   unitaries of $B$, which are unitaries of $A$.
 \end{proof}
 
+\begin{proposition}[The group $U_I$ {\cite[\S 5.3.1]{Lar19}}]
+  \label{prop:ideal-unitary}
+  \lean{LocallyConvex.LieGroups.scalarPart,
+    LocallyConvex.LieGroups.fst_eq_one_or_neg_one_of_mem_unitary,
+    LocallyConvex.LieGroups.idealUnitary,
+    LocallyConvex.LieGroups.unitizationHom_eq_or_eq_neg,
+    LocallyConvex.LieGroups.IsSymmetricNormIdeal.mem_unitary_iff,
+    LocallyConvex.LieGroups.IsSymmetricNormIdeal.mem_idealUnitary_iff,
+    LocallyConvex.LieGroups.IsSymmetricNormIdeal.unitizationHom_exp_skewOfIdeal,
+    LocallyConvex.LieGroups.IsSymmetricNormIdeal.exists_exp_eq_one_add}
+  \leanok
+  \uses{thm:unitary-ideal}
+  Let $I$ be a symmetrically normed ideal of $A$, $B = \mathbb{R}1 + I$ and
+  $U_I = \{u \in U(A) : u - 1 \in I\}$. Then $\lambda + x \in B$ is unitary if and only if it is
+  unitary in $A$; in that case $\lambda = \pm 1$, so that $U(B) = U_I \cup (-U_I)$ and $U_I$ is
+  the set of unitaries of $B$ with $\lambda = 1$. For $x \in I$ skew-adjoint, the exponential
+  of $U(B)$ at $x$ is $e^x \in U_I$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  The map $\lambda + x \mapsto \lambda + x$ from $B$ to $A$ is an injective $*$-homomorphism,
+  which gives the first claim. The scalar part $\lambda + x \mapsto \lambda$ is a continuous
+  homomorphism of algebras $B \to \mathbb{R}$, compatible with the involution; hence
+  $\lambda^2 = 1$ for a unitary, and the scalar part of $e^x$ is $e^0 = 1$.
+\end{proof}
+
 \begin{theorem}[The Hilbert--Schmidt unitary group {\cite[\S 5.3]{Lar19}}]
   \label{thm:unitary-hilbert-schmidt}
   \lean{LocallyConvex.LieGroups.hsSq, LocallyConvex.LieGroups.hsSq_star,

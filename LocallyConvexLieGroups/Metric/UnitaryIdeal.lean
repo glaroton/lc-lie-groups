@@ -21,8 +21,8 @@ The unitization `B = ℝ 1 + I` with the norm `|λ| + ‖x‖_I` (Mathlib's
 `WithLp 1 (Unitization ℝ I)`) is a real Banach `*`-algebra. Its skew-adjoint elements are the
 skew-adjoint elements of `I`, with the norm of `I`, and its unitary group `U(B)` is a Banach–Lie
 group modeled on them. It contains `U_I = {u unitary : u - 1 ∈ I}` of [Lar19, §5.3.1] as the
-open subgroup of the `λ + x` with `λ = 1` (the other elements have `λ = -1`; this description
-of `U(B)` is not formalized).
+open subgroup of the `λ + x` with `λ = 1` (the other elements have `λ = -1`; see
+`Metric/UnitaryIdealGroup.lean`).
 
 ## Main definitions
 
