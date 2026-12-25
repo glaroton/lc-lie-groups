@@ -120,7 +120,6 @@ theorem coneMap_proj_toUnit_sqrt {V : Set F} {s : F → UnitGroup A} {τ : UnitG
 `(1/2) ‖p^{-1/2} p' p^{-1/2}‖` for the quotient metric. -/
 theorem quotientMetric_velocity_cone {V : Set F} {s : F → UnitGroup A} {τ : UnitGroup A → F}
     (hS : MBLieGroup.IsSlice A F ((starInv (A := A)).eqLocus (MonoidHom.id _)) V s τ)
-    (hker : hS.lieKer = (isHom_starInv (A := A)).fixedSpace)
     {p : ℝ → A} (hp : ContDiff ℝ 1 p) (h0 : ∀ t, 0 ≤ p t) (hu : ∀ t, IsUnit (p t)) (t : ℝ) :
     (hS.quotientMetric isAdInvariantOn_unitary).toFun
         (velocity F (hS.proj ∘ fun t ↦ toUnit (CFC.sqrt (p t))) t) =
@@ -136,7 +135,7 @@ theorem quotientMetric_velocity_cone {V : Set F} {s : F → UnitGroup A} {τ : U
     have h1 : HasDerivAt p (deriv p t) t :=
       ((hp.differentiable (by norm_num)) t).hasDerivAt
     exact h1.congr_of_eventuallyEq (Eventually.of_forall e)
-  have h := quotientMetric_velocity_proj_eq hS hker hγ t hd
+  have h := quotientMetric_velocity_proj_eq hS hγ t hd
   rw [e t] at h
   exact h
 
@@ -146,7 +145,6 @@ positive invertible elements and `a ≤ b`, the quotient distance between the po
 `∫_a^b (1/2) ‖p^{-1/2} p' p^{-1/2}‖`. -/
 theorem dist_cone_le {V : Set F} {s : F → UnitGroup A} {τ : UnitGroup A → F}
     (hS : MBLieGroup.IsSlice A F ((starInv (A := A)).eqLocus (MonoidHom.id _)) V s τ)
-    (hker : hS.lieKer = (isHom_starInv (A := A)).fixedSpace)
     {p : ℝ → A} (hp : ContDiff ℝ 1 p) (h0 : ∀ t, 0 ≤ p t) (hu : ∀ t, IsUnit (p t)) {a b : ℝ}
     (hab : a ≤ b) :
     (hS.quotientMetric isAdInvariantOn_unitary).dist (hS.proj (toUnit (CFC.sqrt (p a))))
@@ -157,7 +155,7 @@ theorem dist_cone_le {V : Set F} {s : F → UnitGroup A} {τ : UnitGroup A → F
   have h := (hS.quotientMetric isAdInvariantOn_unitary).dist_le hγ hab
   refine h.trans_eq (congrArg ENNReal.ofReal ?_)
   exact intervalIntegral.integral_congr fun t _ ↦
-    quotientMetric_velocity_cone hS hker hp h0 hu t
+    quotientMetric_velocity_cone hS hp h0 hu t
 
 /-! ### The curves `t ↦ g e^{tw}`, `w* = w` -/
 
@@ -184,11 +182,10 @@ metric ([Lar19, Theorem 5.5]: in the cone they are `t ↦ g e^{2tw} g*`). -/
 theorem quotientMetric_velocity_proj_mul_expUnit {V : Set F} {s : F → UnitGroup A}
     {τ : UnitGroup A → F}
     (hS : MBLieGroup.IsSlice A F ((starInv (A := A)).eqLocus (MonoidHom.id _)) V s τ)
-    (hker : hS.lieKer = (isHom_starInv (A := A)).fixedSpace)
     (g : UnitGroup A) {w : A} (hw : star w = w) (t : ℝ) :
     (hS.quotientMetric isAdInvariantOn_unitary).toFun
         (velocity F (hS.proj ∘ fun s : ℝ ↦ g * expUnit (s • w)) t) = ‖w‖ := by
-  rw [quotientMetric_velocity_proj hS hker (isCkCurve_mul_expUnit g w) t,
+  rw [quotientMetric_velocity_proj hS (isCkCurve_mul_expUnit g w) t,
     leftTriv_velocity_mul_expUnit, hw, ← two_smul ℝ w, smul_smul]
   norm_num
 
@@ -196,7 +193,6 @@ omit [PartialOrder A] [StarOrderedRing A] in
 /-- **`d(π(g), π(g e^w)) ≤ ‖w‖`** for `w* = w` and the quotient distance of `A^× / U(A)`. -/
 theorem dist_proj_mul_expUnit_le {V : Set F} {s : F → UnitGroup A} {τ : UnitGroup A → F}
     (hS : MBLieGroup.IsSlice A F ((starInv (A := A)).eqLocus (MonoidHom.id _)) V s τ)
-    (hker : hS.lieKer = (isHom_starInv (A := A)).fixedSpace)
     (g : UnitGroup A) {w : A} (hw : star w = w) :
     (hS.quotientMetric isAdInvariantOn_unitary).dist (hS.proj g) (hS.proj (g * expUnit w)) ≤
       ENNReal.ofReal ‖w‖ := by
@@ -210,7 +206,7 @@ theorem dist_proj_mul_expUnit_le {V : Set F} {s : F → UnitGroup A} {τ : UnitG
         ENNReal.ofReal ‖w‖ := by
     refine h.trans_eq (congrArg ENNReal.ofReal ?_)
     refine (intervalIntegral.integral_congr fun t _ ↦
-      quotientMetric_velocity_proj_mul_expUnit hS hker g hw t).trans ?_
+      quotientMetric_velocity_proj_mul_expUnit hS g hw t).trans ?_
     simp
   rwa [e0, mul_one, one_smul] at h'
 
@@ -220,7 +216,7 @@ theorem dist_proj_mul_expUnit_le {V : Set F} {s : F → UnitGroup A} {τ : UnitG
 `t ↦ p^{1/2} (p^{-1/2} q p^{-1/2})^t p^{1/2}` of [Lar19, Theorem 5.5]. -/
 theorem dist_proj_le_norm_log {V : Set F} {s : F → UnitGroup A} {τ : UnitGroup A → F}
     (hS : MBLieGroup.IsSlice A F ((starInv (A := A)).eqLocus (MonoidHom.id _)) V s τ)
-    (hker : hS.lieKer = (isHom_starInv (A := A)).fixedSpace) (g h : UnitGroup A) :
+    (g h : UnitGroup A) :
     (hS.quotientMetric isAdInvariantOn_unitary).dist (hS.proj g) (hS.proj h) ≤
       ENNReal.ofReal ((1 / 2 : ℝ) * ‖CFC.log (val (g⁻¹ * h) * star (val (g⁻¹ * h)))‖) := by
   set k : UnitGroup A := g⁻¹ * h with hk
@@ -235,7 +231,7 @@ theorem dist_proj_le_norm_log {V : Set F} {s : F → UnitGroup A} {τ : UnitGrou
         val k * star (val k)
       rw [NormedSpace.star_exp, hw, ← exp_add' (Commute.refl _), ← add_smul, ← hexp]
       norm_num)
-  have h1 := dist_proj_mul_expUnit_le hS hker g hw
+  have h1 := dist_proj_mul_expUnit_le hS g hw
   have e : hS.proj (g * expUnit ((1 / 2 : ℝ) • L)) = hS.proj h := by
     rw [hS.proj_mul, hproj, ← hS.proj_mul, hk, mul_inv_cancel_left]
   rwa [e, norm_smul, Real.norm_of_nonneg (by norm_num)] at h1

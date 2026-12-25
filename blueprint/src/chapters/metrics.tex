@@ -1098,6 +1098,9 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
     LocallyConvex.LieGroups.MBLieGroup.IsSlice.quotientMetric_velocity_proj,
     LocallyConvex.LieGroups.MBLieGroup.IsSlice.dist_quotientMetric_act,
     LocallyConvex.LieGroups.MBLieGroup.IsSlice.exp_mem_of_mem_lieKer,
+    LocallyConvex.LieGroups.MBLieGroup.IsSlice.mem_lieKer_of_exp_mem,
+    LocallyConvex.LieGroups.MBLieGroup.IsSlice.mem_lieKer_iff_exp_mem,
+    LocallyConvex.LieGroups.MBLieGroup.IsSlice.lieKer_eq_of_isSlice,
     LocallyConvex.LieGroups.MBLieGroup.IsSlice.tangentMap_proj_mul_right,
     LocallyConvex.LieGroups.MBLieGroup.IsSlice.tangentMap_proj_mul_right_of_mem,
     LocallyConvex.LieGroups.MBLieGroup.IsSlice.tangentMap_orbit,
@@ -1119,7 +1122,9 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   \[ d_\mu(gK, hK) = \inf_{k \in K} d_\nu(g, hk) \]
   if $G$ has an exponential map: then $\exp(\mathfrak{k}) \subseteq K$, since for
   $v \in \mathfrak{k}$ the curve $t \mapsto \pi(\exp(tv))$ has vanishing derivative, hence it is
-  constant. No completeness is used: the slice is the hypothesis. For
+  constant. Conversely, if $\exp(tv) \in K$ for all $t$ then $v \in \mathfrak{k}$; hence
+  $\mathfrak{k} = \{v : \exp(tv) \in K \text{ for all } t\}$ does not depend on the slice.
+  No completeness is used: the slice is the hypothesis. For
   a split Banach--Lie subgroup it is given by the inverse function theorem (Upmeier, \emph{Symmetric
   Banach Manifolds and Jordan $C^*$-Algebras}, Theorem~8.19).
 \end{theorem}
@@ -1229,7 +1234,8 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   \lean{LocallyConvex.LieGroups.MBLieGroup.IsSplitLieSubgroup.exists_isSlice_dist,
     LocallyConvex.LieGroups.UnitaryGroup.mem_fixedSpace_conj,
     LocallyConvex.LieGroups.UnitaryGroup.mem_antiFixedSpace_conj,
-    LocallyConvex.LieGroups.UnitaryGroup.exists_isSlice_centralizer}
+    LocallyConvex.LieGroups.UnitaryGroup.exists_isSlice_centralizer,
+    LocallyConvex.LieGroups.UnitaryGroup.lieKer_centralizer_eq}
   \leanok
   \uses{thm:symmetric-subgroup, thm:quotient-split}
   Let $A$ be a unital $C^*$-algebra and $s \in U(A)$ with $s^2 = 1$, with centralizer $Z(s)$
@@ -1513,6 +1519,7 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
     LocallyConvex.LieGroups.UnitGroup.isMinimalVector_of_isSelfAdjoint,
     LocallyConvex.LieGroups.UnitGroup.quotSeminorm_skewAdjoint,
     LocallyConvex.LieGroups.UnitGroup.exists_isSlice_unitary,
+    LocallyConvex.LieGroups.UnitGroup.lieKer_eq,
     LocallyConvex.LieGroups.UnitGroup.inv_mul_mem_eqLocus_starInv_iff,
     LocallyConvex.LieGroups.UnitGroup.mk_eq_mk_iff,
     LocallyConvex.LieGroups.UnitGroup.exists_val_mul_star_eq,

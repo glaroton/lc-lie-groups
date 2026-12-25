@@ -33,8 +33,8 @@ which is [Lar19, Theorem 5.5, (5.5)] for the uniform norm.
 * The statements are for the speed of the curves `π ∘ g`, with `p'` the derivative in `A` of
   `t ↦ g_t g_t*`; each `C¹` curve of the quotient is locally of this form. The tangent bundle of
   the cone is not used.
-* The slice is assumed to have `ker π_{*1}` equal to the skew-adjoint elements, as the one of
-  `UnitGroup.exists_isSlice_unitary`.
+* The statements hold for every slice of `U(A)`: `ker π_{*1}` does not depend on the slice
+  (`UnitGroup.lieKer_eq`).
 * Only the uniform norm is considered; for the symmetric norms of [Lar19, Theorem 5.5] one
   needs the inequality of Thompson used in [Lar19, Lemma 5.4]. The geodesics and their
   minimality in that theorem are not formalized here.
@@ -100,12 +100,11 @@ theorem hasDerivAt_val_mul_star {γ : ℝ → UnitGroup A} (hγ : IsCkCurve A 1 
 `π ∘ g` for the quotient metric is `‖Re (g⁻¹ g')‖`. -/
 theorem quotientMetric_velocity_proj {V : Set F} {s : F → UnitGroup A} {τ : UnitGroup A → F}
     (hS : MBLieGroup.IsSlice A F ((starInv (A := A)).eqLocus (MonoidHom.id _)) V s τ)
-    (hker : hS.lieKer = (isHom_starInv (A := A)).fixedSpace)
     {γ : ℝ → UnitGroup A} (hγ : IsCkCurve A 1 γ) (t : ℝ) :
     (hS.quotientMetric isAdInvariantOn_unitary).toFun (velocity F (hS.proj ∘ γ) t) =
       ‖(1 / 2 : ℝ) • (MBLieGroup.leftTriv A (velocity A γ t) +
         star (MBLieGroup.leftTriv A (velocity A γ t)))‖ := by
-  rw [hS.quotientMetric_velocity_proj isAdInvariantOn_unitary hγ t, hker]
+  rw [hS.quotientMetric_velocity_proj isAdInvariantOn_unitary hγ t, lieKer_eq hS]
   exact quotSeminorm_skewAdjoint _
 
 /-- **[Lar19, Theorem 5.5, (5.5)]** for the uniform norm: if `p_t = g_t g_t*`, the speed of
@@ -113,13 +112,12 @@ theorem quotientMetric_velocity_proj {V : Set F} {s : F → UnitGroup A} {τ : U
 theorem quotientMetric_velocity_proj_eq [PartialOrder A] [StarOrderedRing A] {V : Set F}
     {s : F → UnitGroup A} {τ : UnitGroup A → F}
     (hS : MBLieGroup.IsSlice A F ((starInv (A := A)).eqLocus (MonoidHom.id _)) V s τ)
-    (hker : hS.lieKer = (isHom_starInv (A := A)).fixedSpace)
     {γ : ℝ → UnitGroup A} (hγ : IsCkCurve A 1 γ) (t : ℝ) {p' : A}
     (hp : HasDerivAt (fun s ↦ val (γ s) * star (val (γ s))) p' t) :
     (hS.quotientMetric isAdInvariantOn_unitary).toFun (velocity F (hS.proj ∘ γ) t) =
       (1 / 2 : ℝ) * ‖Ring.inverse (CFC.sqrt (val (γ t) * star (val (γ t)))) * p' *
         Ring.inverse (CFC.sqrt (val (γ t) * star (val (γ t))))‖ := by
-  rw [quotientMetric_velocity_proj hS hker hγ t, hp.unique (hasDerivAt_val_mul_star hγ t),
+  rw [quotientMetric_velocity_proj hS hγ t, hp.unique (hasDerivAt_val_mul_star hγ t),
     CStarAlgebra.norm_inverse_sqrt_conj (isUnit_val (γ t)), norm_smul,
     Real.norm_of_nonneg (by norm_num)]
 

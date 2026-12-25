@@ -474,6 +474,9 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms MBLieGroup.IsSlice.tangentMap_orbit_eq_iff
 #print axioms MBLieGroup.IsSlice.hasDirDerivAt_proj_exp
 #print axioms MBLieGroup.IsSlice.exp_mem_of_mem_lieKer
+#print axioms MBLieGroup.IsSlice.mem_lieKer_of_exp_mem
+#print axioms MBLieGroup.IsSlice.mem_lieKer_iff_exp_mem
+#print axioms MBLieGroup.IsSlice.lieKer_eq_of_isSlice
 #print axioms MBLieGroup.IsSlice.dist_quotientMetric_eq_iInf
 #print axioms MBLieGroup.IsSlice.continuous_dist_quotientMetric
 #print axioms MBLieGroup.IsLocalSlice.isSlice
@@ -541,6 +544,7 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms UnitGroup.isMinimalVector_of_isSelfAdjoint
 #print axioms UnitGroup.quotSeminorm_skewAdjoint
 #print axioms UnitGroup.exists_isSlice_unitary
+#print axioms UnitGroup.lieKer_eq
 #print axioms UnitGroup.inv_mul_mem_eqLocus_starInv_iff
 #print axioms UnitGroup.mk_eq_mk_iff
 #print axioms UnitGroup.exists_val_mul_star_eq
@@ -550,6 +554,7 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms UnitGroup.isEmbedding_coneMap
 #print axioms UnitaryGroup.distControlsNhds
 #print axioms UnitaryGroup.exists_isSlice_centralizer
+#print axioms UnitaryGroup.lieKer_centralizer_eq
 #print axioms UnitaryGroup.norm_val_sub_val_le
 #print axioms UnitaryGroup.completeSpace_dist
 #print axioms UnitaryGroup.completeSpace_orbit

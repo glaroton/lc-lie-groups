@@ -131,4 +131,15 @@ theorem exists_isSlice_centralizer {s : UnitaryGroup A} (hs : s * s = 1) :
   exact ⟨V, τ, hS, e, hd, fun x y hxy ↦
     hS.eq_of_dist_quotientMetric_eq_zero isExp_exp _ distControlsNhds hxy⟩
 
+/-- **`ker π_{*1}` is the space of skew-adjoint elements commuting with `s`**, for every slice
+of `Z(s)` in `U(A)`. -/
+theorem lieKer_centralizer_eq {s₀ : UnitaryGroup A} (hs : s₀ * s₀ = 1) {F : Type u}
+    [AddCommGroup F] [Module ℝ F] [TopologicalSpace F] [IsTopologicalAddGroup F]
+    [ContinuousSMul ℝ F] [LocallyConvexSpace ℝ F] [T2Space F] {V : Set F}
+    {s : F → UnitaryGroup A} {τ : UnitaryGroup A → F}
+    (hS : MBLieGroup.IsSlice (skewAdjoint.submodule ℝ A) F (Subgroup.centralizer {s₀}) V s τ) :
+    hS.lieKer = (MBLieGroup.isHom_conjHom (skewAdjoint.submodule ℝ A) s₀).fixedSpace := by
+  obtain ⟨V', τ', hS', e, -⟩ := exists_isSlice_centralizer hs
+  exact (hS.lieKer_eq_of_isSlice isExp_exp hS').trans e
+
 end LocallyConvex.LieGroups.UnitaryGroup

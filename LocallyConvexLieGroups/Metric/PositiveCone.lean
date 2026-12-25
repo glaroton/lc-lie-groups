@@ -149,6 +149,16 @@ theorem exists_isSlice_unitary :
   exact ⟨V, τ, hS, e, hd, fun x y hxy ↦
     hS.eq_of_dist_quotientMetric_eq_zero isExp_exp _ distControlsNhds hxy⟩
 
+/-- **`ker π_{*1}` is the space of skew-adjoint elements**, for every slice of `U(A)` in
+`A^×`. -/
+theorem lieKer_eq {F : Type u} [AddCommGroup F] [Module ℝ F] [TopologicalSpace F]
+    [IsTopologicalAddGroup F] [ContinuousSMul ℝ F] [LocallyConvexSpace ℝ F] [T2Space F]
+    {V : Set F} {s : F → UnitGroup A} {τ : UnitGroup A → F}
+    (hS : MBLieGroup.IsSlice A F ((starInv (A := A)).eqLocus (MonoidHom.id _)) V s τ) :
+    hS.lieKer = (isHom_starInv (A := A)).fixedSpace := by
+  obtain ⟨V', τ', hS', e, -⟩ := exists_isSlice_unitary (A := A)
+  exact (hS.lieKer_eq_of_isSlice isExp_exp hS').trans e
+
 /-- **`A^× / U(A)` is complete for the quotient distance** of the left invariant metric of the
 operator norm ([Lar19, Theorem 3.26(4)]). -/
 theorem completeSpace_quotient :

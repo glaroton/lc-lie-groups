@@ -41,6 +41,8 @@ Therefore, for a seminorm `ν` on the model of `G` invariant under `Ad(K)`, the 
 * `MBLieGroup.IsSlice.dist_quotientMetric`: `d_μ = d_M`.
 * `MBLieGroup.IsSlice.dist_quotientMetric_act`: `d_μ` is invariant for the action of `G`.
 * `MBLieGroup.IsSlice.exp_mem_of_mem_lieKer`: `exp(𝔨) ⊆ K` ([Lar19, Remark 3.5(3)]).
+* `MBLieGroup.IsSlice.mem_lieKer_iff_exp_mem`, `MBLieGroup.IsSlice.lieKer_eq_of_isSlice`:
+  `𝔨 = {v : exp(t v) ∈ K for all t}`, which does not depend on the slice.
 * `MBLieGroup.IsSlice.dist_quotientMetric_eq_iInf`: `d_μ(g K, h K) = inf_k d_ν(g, h k)`
   ([Lar19, Theorem 3.26(2)]).
 * `MBLieGroup.IsSlice.continuous_dist_quotientMetric`: [Lar19, Theorem 3.26(5)].
@@ -241,6 +243,54 @@ theorem exp_mem_of_mem_lieKer {exp : E → G} (hexp : IsExp E exp) {v : E} (hv :
   have h := (hS.proj_eq_iff _ _).1 h01
   simp only [one_smul, zero_smul, hexp.exp_zero] at h
   simpa using K.inv_mem h
+
+/-- **`𝔨 = ker π_{*1}` contains the generators of the one-parameter groups of `K`**: if
+`exp(t v) ∈ K` for all `t`, then `π_{*1} v = 0`. -/
+theorem mem_lieKer_of_exp_mem {exp : E → G} (hexp : IsExp E exp) {v : E}
+    (hv : ∀ t : ℝ, exp (t • v) ∈ K) : v ∈ hS.lieKer := by
+  set χ := chartAt E (1 : G)
+  set c₀ := chartAt F (hS.proj 1)
+  set P : E → F := c₀ ∘ hS.proj ∘ χ.symm
+  set D := chartDomain hS.proj univ χ c₀
+  have hD : IsOpen D := isOpen_chartDomain isOpen_univ (hS.smoothMBM_proj 1).1 _ c₀
+  have hP : ContDiffMBOn 1 P D := (hS.smoothMBM_proj 1).2 1 (mem_univ 1)
+  have hc := (hexp.isOneParam v).hasDirDerivAt
+  have hmem : (fun t : ℝ ↦ χ (exp (t • v))) 0 ∈ D := by
+    simp only [zero_smul, hexp.exp_zero]
+    exact mem_fiberMapDom hS.proj 1
+  have hd := hP.hasDirDerivAt_comp hD hc hmem
+  simp only [zero_smul, hexp.exp_zero] at hd
+  have h0src : (fun t : ℝ ↦ exp (t • v)) 0 ∈ χ.source := by
+    simp only [zero_smul, hexp.exp_zero]
+    exact mem_chart_source E 1
+  have hconst : HasDirDerivAt (fun _ : ℝ ↦ c₀ (hS.proj 1)) 0 1 (dMB P (χ 1, v)) := by
+    refine hd.congr_of_eventuallyEq ?_
+    filter_upwards [((hexp.isOneParam v).continuous.continuousAt (x := 0)).preimage_mem_nhds
+      (χ.open_source.mem_nhds h0src)] with t ht
+    change c₀ (hS.proj (χ.symm (χ (exp (t • v))))) = _
+    rw [χ.left_inv ht]
+    congr 1
+    exact ((hS.proj_eq_iff _ _).2 (by rw [inv_one, one_mul]; exact hv t)).symm
+  have hzero : HasDirDerivAt (fun _ : ℝ ↦ c₀ (hS.proj 1)) 0 1 (0 : F) := by
+    unfold HasDirDerivAt
+    simp only [sub_self, smul_zero]
+    exact tendsto_const_nhds
+  exact hconst.dMB_eq.symm.trans hzero.dMB_eq
+
+/-- **`𝔨 = ker π_{*1}` is the Lie algebra of `K`** ([Lar19, Remark 3.5(3)]): `v ∈ 𝔨` if and
+only if `exp(t v) ∈ K` for all `t`. -/
+theorem mem_lieKer_iff_exp_mem {exp : E → G} (hexp : IsExp E exp) {v : E} :
+    v ∈ hS.lieKer ↔ ∀ t : ℝ, exp (t • v) ∈ K :=
+  ⟨fun hv t ↦ hS.exp_mem_of_mem_lieKer hexp (hS.lieKer.smul_mem t hv),
+    hS.mem_lieKer_of_exp_mem hexp⟩
+
+/-- **`ker π_{*1}` does not depend on the slice**, in a group with an exponential function. -/
+theorem lieKer_eq_of_isSlice {exp : E → G} (hexp : IsExp E exp) {F' : Type u} [AddCommGroup F']
+    [Module ℝ F'] [TopologicalSpace F'] [IsTopologicalAddGroup F'] [ContinuousSMul ℝ F']
+    [LocallyConvexSpace ℝ F'] [T2Space F'] {V' : Set F'} {s' : F' → G} {τ' : G → F'}
+    (hS' : IsSlice E F' K V' s' τ') : hS.lieKer = hS'.lieKer :=
+  Submodule.ext fun _ ↦
+    (hS.mem_lieKer_iff_exp_mem hexp).trans (hS'.mem_lieKer_iff_exp_mem hexp).symm
 
 /-- Two vectors at `1` have the same image by `π_*` if and only if they differ by an element
 of `𝔨`. -/

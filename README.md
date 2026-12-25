@@ -766,7 +766,12 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   `Ad(K)`-invariant seminorm exists, its distance is `G`-invariant and continuous
   [Lar19, Theorem 3.26(5)], and it is `inf_k d_ν(g, h k)` [Lar19, Theorem 3.26(2)] if `G` has an
   exponential map: `exp(𝔨) ⊆ K` holds (`MBLieGroup.IsSlice.exp_mem_of_mem_lieKer`,
-  [Lar19, Remark 3.5(3)]), since a curve with vanishing derivative is constant.
+  [Lar19, Remark 3.5(3)]), since a curve with vanishing derivative is constant. Conversely
+  `v ∈ 𝔨` if `exp(t v) ∈ K` for all `t` (`MBLieGroup.IsSlice.mem_lieKer_iff_exp_mem`), so that
+  `𝔨 = ker π_{*1}` does not depend on the slice (`MBLieGroup.IsSlice.lieKer_eq_of_isSlice`); in
+  particular it is the space of skew-adjoint elements for every slice of `U(A)` in `A^×`
+  (`UnitGroup.lieKer_eq`), and the skew-adjoint elements commuting with `s` for every slice of
+  `Z(s)` in `U(A)` (`UnitaryGroup.lieKer_centralizer_eq`).
 * `MBLieGroup.IsLocalSlice.isSlice` (`LieGroup/HomogeneousSpace.lean`),
   `MBLieGroup.IsSplitLieSubgroup`, `MBLieGroup.IsSplitLieSubgroup.exists_isSlice`
   (`LieGroup/SplitSubgroup.lean`): **a split Lie subgroup of a Banach–Lie group has a slice**
