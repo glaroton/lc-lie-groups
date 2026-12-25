@@ -167,6 +167,40 @@ theorem ofReal_norm_orbitMap_sub_le_dist {s₀ : UnitaryGroup A} (hs : s₀ * s�
     have h := norm_orbitMap_sub_le_of_reach hs hS L.2
     linarith)
 
+/-- **A lower bound of the distance along the curves `t ↦ π(u e^{tX})`**: for `X` anticommuting
+with `s` and `‖X‖ ≤ π/2`, `sin ‖X‖ ≤ d(π(u), π(u e^X))`. With `dist_proj_mul_exp_le`,
+`sin ‖X‖ ≤ d(π(u), π(u e^X)) ≤ ‖X‖`. -/
+theorem ofReal_sin_norm_le_dist_proj_mul_exp {s₀ : UnitaryGroup A} (hs : s₀ * s₀ = 1)
+    {V : Set F} {s : F → UnitaryGroup A} {τ : UnitaryGroup A → F}
+    (hS : MBLieGroup.IsSlice (skewAdjoint.submodule ℝ A) F (Subgroup.centralizer {s₀}) V s τ)
+    (g : UnitaryGroup A) {X : skewAdjoint.submodule ℝ A}
+    (hX : val s₀ * X * star (val s₀) = -(X : A)) (hπ : ‖X‖ ≤ Real.pi / 2) :
+    ENNReal.ofReal (Real.sin ‖X‖) ≤
+      (hS.quotientMetric (isAdInvariant.isAdInvariantOn
+        (K := Subgroup.centralizer {s₀}))).dist (hS.proj g) (hS.proj (g * exp X)) := by
+  have key := ofReal_norm_orbitMap_sub_le_dist hs hS (hS.proj g) (hS.proj (g * exp X))
+  have e0 : orbitMap s₀ (hS.proj g) = val g * val s₀ * star (val g) := rfl
+  have hn : ‖(2 : ℝ) • X‖ ≤ Real.pi := by
+    rw [norm_smul, Real.norm_ofNat]
+    linarith
+  have e1 : val g * NormedSpace.exp ((2 : ℝ) • (X : A)) * val s₀ * star (val g) -
+      val g * val s₀ * star (val g) =
+      val g * ((val (exp ((2 : ℝ) • X)) - 1) * val s₀) * star (val g) := by
+    rw [val_exp]
+    push_cast
+    noncomm_ring
+  have e2 : ‖val g * ((val (exp ((2 : ℝ) • X)) - 1) * val s₀) * star (val g)‖ =
+      2 * Real.sin ‖X‖ := by
+    rw [CStarRing.norm_mul_mem_unitary _ (Unitary.star_mem (val_mem g)),
+      CStarRing.norm_mem_unitary_mul _ (val_mem g),
+      CStarRing.norm_mul_mem_unitary _ (val_mem s₀), norm_val_exp_sub_one_eq hn, norm_smul,
+      Real.norm_ofNat]
+    congr 2
+    ring
+  rw [orbitMap_proj_mul_exp hS g hX, e0, e1, e2] at key
+  refine le_trans (le_of_eq (congrArg ENNReal.ofReal ?_)) key
+  ring
+
 /-- **On the unitary orbit of a symmetry, the quotient distance induces the norm topology**:
 `u_i s u_i* → u s u*` in norm if and only if `d(u Z(s), u_i Z(s)) → 0`. -/
 theorem tendsto_orbitMap_iff_dist_tendsto_zero {s₀ : UnitaryGroup A} (hs : s₀ * s₀ = 1)

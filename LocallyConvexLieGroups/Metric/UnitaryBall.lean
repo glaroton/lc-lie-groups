@@ -363,6 +363,23 @@ theorem norm_exp_sub_one {X : skewAdjoint.submodule ℝ A} (hX : ‖X‖ < Real.
   rw [val_exp_eq]
   exact h
 
+/-- **`‖e^X - 1‖ = 2 sin(‖X‖/2)`** for a skew-adjoint `X` with `‖X‖ ≤ π`. -/
+theorem norm_val_exp_sub_one_eq {X : skewAdjoint.submodule ℝ A} (hX : ‖X‖ ≤ Real.pi) :
+    ‖val (exp X) - 1‖ = 2 * Real.sin (‖X‖ / 2) := by
+  have h := selfAdjoint.norm_sq_expUnitary_sub_one (x := toSelfAdjoint X)
+    (by rwa [norm_toSelfAdjoint])
+  rw [norm_toSelfAdjoint, ← val_exp_eq] at h
+  have hs : 0 ≤ Real.sin (‖X‖ / 2) :=
+    Real.sin_nonneg_of_nonneg_of_le_pi (by positivity) (by linarith [norm_nonneg X])
+  have hc : Real.cos ‖X‖ = 2 * Real.cos (‖X‖ / 2) ^ 2 - 1 := by
+    rw [← Real.cos_two_mul]
+    congr 1
+    ring
+  have h1 := Real.sin_sq_add_cos_sq (‖X‖ / 2)
+  refine (sq_eq_sq₀ (norm_nonneg _) (by positivity)).1 ?_
+  rw [h, hc]
+  nlinarith
+
 theorem norm_log_lt {u : UnitaryGroup A} (hu : u ∈ ballTwo) : ‖log u‖ < Real.pi := by
   have hmem : toUnitary u ∈ (Unitary.openPartialHomeomorph (A := A)).source := by
     change toUnitary u ∈ Metric.ball (1 : unitary A) 2

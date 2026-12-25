@@ -765,8 +765,13 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   Grassmannian of a projection `p`** of a C⋆-algebra: `s = 2p - 1` is a symmetry, `Z(s)` is the
   group of unitaries commuting with `p`, the speed of `π ∘ u` in `U(A) / Z(s)` for the quotient
   metric of the operator norm is `‖(u p u*)'‖`, and `‖u p u* - v p v*‖ ≤ d(u Z(s), v Z(s))`.
-  `UnitaryGroup.dist_proj_mul_exp_le_projection`: `d(u Z(s), u e^X Z(s)) ≤ ‖X‖` for `X`
-  skew-adjoint and codiagonal with respect to `p`.
+  `UnitaryGroup.dist_proj_mul_exp_le_projection`,
+  `UnitaryGroup.ofReal_sin_norm_le_dist_proj_mul_exp_projection`:
+  `sin ‖X‖ ≤ d(u Z(s), u e^X Z(s)) ≤ ‖X‖` for `X` skew-adjoint and codiagonal with respect to
+  `p` (the lower bound for `‖X‖ ≤ π/2`); in the orbit of any symmetry `s`, for `X`
+  anticommuting with `s` (`UnitaryGroup.ofReal_sin_norm_le_dist_proj_mul_exp`). The lower bound
+  is the chord: `‖e^Y - 1‖ = 2 sin(‖Y‖/2)` for `Y` skew-adjoint with `‖Y‖ ≤ π`
+  (`UnitaryGroup.norm_val_exp_sub_one_eq`). The equality `d = ‖X‖` of [PR87] is not proved.
 * `MBLieGroup.IsSlice.isHomogeneousProjection`, `MBLieGroup.IsSlice.hasQuotientDifferential`,
   `MBLieGroup.IsSlice.isAdStable_lieKer`, `MBLieGroup.IsSlice.quotientMetric`,
   `MBLieGroup.IsSlice.dist_quotientMetric_eq_iInf`,

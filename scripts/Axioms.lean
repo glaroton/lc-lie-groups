@@ -484,6 +484,10 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms UnitaryGroup.quotientMetric_velocity_proj_projection
 #print axioms UnitaryGroup.ofReal_norm_conj_projection_sub_le_dist
 #print axioms UnitaryGroup.dist_proj_mul_exp_le_projection
+#print axioms UnitaryGroup.val_symmetryOf_mul_mul_star_of_codiagonal
+#print axioms UnitaryGroup.ofReal_sin_norm_le_dist_proj_mul_exp_projection
+#print axioms UnitaryGroup.ofReal_sin_norm_le_dist_proj_mul_exp
+#print axioms UnitaryGroup.norm_val_exp_sub_one_eq
 #print axioms UnitaryGroup.tendsto_orbitMap_iff_dist_tendsto_zero
 #print axioms UnitGroup.tendsto_coneMap_iff_dist_tendsto_zero
 #print axioms MBLieGroup.IsSlice.dist_quotientMetric_act

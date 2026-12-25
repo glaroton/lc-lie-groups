@@ -1499,7 +1499,11 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
     LocallyConvex.LieGroups.UnitaryGroup.orbitMap_symmetryOf_proj,
     LocallyConvex.LieGroups.UnitaryGroup.quotientMetric_velocity_proj_projection,
     LocallyConvex.LieGroups.UnitaryGroup.ofReal_norm_conj_projection_sub_le_dist,
-    LocallyConvex.LieGroups.UnitaryGroup.dist_proj_mul_exp_le_projection}
+    LocallyConvex.LieGroups.UnitaryGroup.dist_proj_mul_exp_le_projection,
+    LocallyConvex.LieGroups.UnitaryGroup.val_symmetryOf_mul_mul_star_of_codiagonal,
+    LocallyConvex.LieGroups.UnitaryGroup.ofReal_sin_norm_le_dist_proj_mul_exp_projection,
+    LocallyConvex.LieGroups.UnitaryGroup.ofReal_sin_norm_le_dist_proj_mul_exp,
+    LocallyConvex.LieGroups.UnitaryGroup.norm_val_exp_sub_one_eq}
   \leanok
   \uses{cor:quotient-curves-ambient, prop:orbit-metric}
   Let $p$ be a projection of a unital $C^*$-algebra $A$ and $s = 2p - 1$. Then $s$ is a
@@ -1508,13 +1512,18 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   of $\pi \circ u$ is $\|\frac{d}{dt}(upu^*)\|$ for every $C^1$ curve $u$ of unitaries, and
   \[ \|upu^* - vpv^*\| \leq d(uZ(s), vZ(s)). \]
   If $X^* = -X$ is codiagonal with respect to $p$ ($pX + Xp = X$), then
-  $d(uZ(s), ue^XZ(s)) \leq \|X\|$.
+  \[ \sin\|X\| \leq d(uZ(s), ue^XZ(s)) \leq \|X\|, \]
+  the lower bound for $\|X\| \leq \pi/2$. The same holds in the orbit of any symmetry $s$, for
+  $X$ anticommuting with $s$.
 \end{corollary}
 
 \begin{proof}
   \leanok
   The factor $\tfrac12$ of the orbit of $s$ cancels with $usu^* = 2upu^* - 1$. If
-  $pX + Xp = X$ then $pXp = 0$ and $sXs = 4pXp - 2(pX + Xp) + X = -X$.
+  $pX + Xp = X$ then $pXp = 0$ and $sXs = 4pXp - 2(pX + Xp) + X = -X$. For the lower bound,
+  $ue^Xs(ue^X)^* = ue^{2X}su^*$, so the chord is
+  $\tfrac12\|e^{2X} - 1\| = \sin\|X\|$, since $\|e^Y - 1\| = 2\sin(\|Y\|/2)$ for
+  $Y^* = -Y$ with $\|Y\| \leq \pi$.
 \end{proof}
 
 \begin{theorem}[The cone map and the orbit map are smooth embeddings]
