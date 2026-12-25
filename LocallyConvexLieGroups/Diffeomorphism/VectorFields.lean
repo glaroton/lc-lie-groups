@@ -28,6 +28,9 @@ the statement is an isomorphism of Lie algebras.
 
 * `Diffeo.fieldEquiv_lie`: `x ↦ X` is an anti-isomorphism: `⁅x, y⁆ ↦ ⁅Y, X⁆`, that is,
   `L(Diff(K)) = V(K)^op`.
+* `Diffeo.fieldEquivCLE`, `Diffeo.continuous_lieEquiv`, `Diffeo.continuous_lieEquiv_symm`: the
+  isomorphisms are homeomorphisms, for the compact-open `C^∞` topology of `V(K)`.
+* `Diffeo.continuous_lie_smoothVectorField`: `V(K)` is a topological Lie algebra.
 
 ## Implementation notes
 
@@ -35,8 +38,12 @@ the statement is an isomorphism of Lie algebras.
   its opposite, `V(K)^op ≅ L(Diff(K))` is stated as the isomorphism `x ↦ -X` onto `V(K)`. This is
   the map `σ̇ = -id` of [GN26, Example 5.4.3], the derived action of the left action of `Diff(K)`
   on `K`; the action itself is not used here.
-* `V(K)` carries no topology in lc-manifolds, so the isomorphism is algebraic. The topology of
-  `L(Diff(K))` is that of `Γ_id`.
+* `V(K)` carries the compact-open `C^∞` topology of lc-manifolds
+  (`LocallyConvexManifolds.VectorField.Topology`), and the topology of `L(Diff(K))` is that of
+  the model space `Γ_id`. The two agree under `x ↦ X` (`SecSm.toVectorFieldCLE`), so the
+  isomorphisms are homeomorphisms.
+* The continuity of the bracket of `V(K)` is obtained from that of `L(Diff(K))`, so it is stated
+  for compact `K` with a normalized local addition.
 
 ## References
 
@@ -106,6 +113,39 @@ theorem lieEquiv_apply (hA : A.IsNormalized)
     lieEquiv A hA x = -fieldEquiv A x :=
   rfl
 
+/-- **`L(Diff(K)) ≅ V(K)` as locally convex spaces**: the identification `x ↦ X` is a
+homeomorphism, for the compact-open `C^∞` topology of `V(K)`. -/
+def fieldEquivCLE : MBLieGroup.LieAlg (DiffeoModel A) (Diffeo A) ≃L[ℝ] SmoothVectorField H K where
+  toLinearEquiv := fieldEquiv A
+  continuous_toFun := (SecSm.toVectorFieldCLE (f := fid (H := H)) fid_apply).continuous
+  continuous_invFun := (SecSm.toVectorFieldCLE (f := fid (H := H)) fid_apply).symm.continuous
+
+@[simp]
+theorem coe_fieldEquivCLE : ⇑(fieldEquivCLE A) = fieldEquiv A :=
+  rfl
+
+/-- The isomorphism of Lie algebras `L(Diff(K)) ≅ V(K)`, `x ↦ -X`, is continuous. -/
+theorem continuous_lieEquiv (hA : A.IsNormalized) : Continuous (lieEquiv A hA) :=
+  (fieldEquivCLE A).continuous.neg
+
+/-- The inverse of the isomorphism of Lie algebras `L(Diff(K)) ≅ V(K)` is continuous. -/
+theorem continuous_lieEquiv_symm (hA : A.IsNormalized) : Continuous (lieEquiv A hA).symm :=
+  (fieldEquivCLE A).symm.continuous.comp continuous_neg
+
+/-- **`V(K)` is a topological Lie algebra**, for a compact manifold `K` with a normalized local
+addition: the bracket of vector fields is continuous in the compact-open `C^∞` topology. It is
+the bracket of the Lie group `Diff(K)`, up to the order of the arguments. -/
+theorem continuous_lie_smoothVectorField (hA : A.IsNormalized) :
+    Continuous fun p : SmoothVectorField H K × SmoothVectorField H K ↦ ⁅p.1, p.2⁆ := by
+  have hs : Continuous (fieldEquiv A).symm := (fieldEquivCLE A).symm.continuous
+  have hc : Continuous (fieldEquiv A) := (fieldEquivCLE A).continuous
+  have key : ∀ X Y : SmoothVectorField H K,
+      fieldEquiv A ⁅(fieldEquiv A).symm Y, (fieldEquiv A).symm X⁆ = ⁅X, Y⁆ := fun X Y ↦ by
+    rw [fieldEquiv_lie A hA, LinearEquiv.apply_symm_apply, LinearEquiv.apply_symm_apply]
+  have h0 := (MBLieGroup.LieAlg.continuous_lie (E := DiffeoModel A) (G := Diffeo A)).comp
+    ((hs.comp continuous_snd).prodMk (hs.comp continuous_fst))
+  exact (hc.comp h0).congr fun p ↦ key p.1 p.2
+
 end Diffeo
 
 namespace DiffPlusCircle
@@ -129,6 +169,22 @@ def lieEquiv : MBLieGroup.LieAlg (DiffeoModel UnitCircle.localAddition) DiffPlus
     SmoothVectorField CircleModel UnitCircle :=
   (OpenSubgroup.lieEquiv DiffPlusCircle).trans
     (Diffeo.lieEquiv UnitCircle.localAddition UnitCircle.isNormalized_localAddition)
+
+/-- The isomorphism of Lie algebras `L(Diff⁺(S¹)) ≅ V(S¹)` is continuous. -/
+theorem continuous_lieEquiv : Continuous lieEquiv := by
+  have h1 := Diffeo.continuous_lieEquiv UnitCircle.localAddition
+    UnitCircle.isNormalized_localAddition
+  have h2 := OpenSubgroup.continuous_lieEquiv (E := DiffeoModel UnitCircle.localAddition)
+    DiffPlusCircle
+  exact (h1.comp h2).congr fun _ ↦ rfl
+
+/-- The inverse of the isomorphism of Lie algebras `L(Diff⁺(S¹)) ≅ V(S¹)` is continuous. -/
+theorem continuous_lieEquiv_symm : Continuous lieEquiv.symm := by
+  have h1 := Diffeo.continuous_lieEquiv_symm UnitCircle.localAddition
+    UnitCircle.isNormalized_localAddition
+  have h2 := OpenSubgroup.continuous_lieEquiv_symm (E := DiffeoModel UnitCircle.localAddition)
+    DiffPlusCircle
+  exact (h2.comp h1).congr fun _ ↦ rfl
 
 end DiffPlusCircle
 

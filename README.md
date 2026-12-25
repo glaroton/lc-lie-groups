@@ -480,8 +480,11 @@ brackets (`localBracket_transition`, `localBracket_jacobi`) do the rest.
   [GN26, Theorem 3.4.13]. The linear equivalence `x ↦ X` (the smooth sections along the identity
   are the smooth vector fields) reverses the bracket, `⁅x, y⁆ ↦ ⁅Y, X⁆`; since Mathlib has no
   opposite Lie algebra, the isomorphism is stated as `x ↦ -X`, a `LieEquiv` onto `V(K)`, which
-  is the map `σ̇ = -id` of [GN26, Example 5.4.3]. The same for `Diff⁺(S¹)`. `V(K)` carries no
-  topology, so the isomorphism is algebraic.
+  is the map `σ̇ = -id` of [GN26, Example 5.4.3]. The same for `Diff⁺(S¹)`.
+  `Diffeo.fieldEquivCLE`, `Diffeo.continuous_lieEquiv`, `Diffeo.continuous_lieEquiv_symm`: the
+  isomorphisms are homeomorphisms, for the compact-open `C^∞` topology of `V(K)` (lc-manifolds,
+  [GN26, Definition 4.1.25]); `Diffeo.continuous_lie_smoothVectorField`: **`V(K)` is a
+  topological Lie algebra**, since its bracket is that of the Lie group `Diff(K)`.
 
 ### Regularity of `Diff(K)` (`Diffeomorphism/ParamODE.lean` … `Diffeomorphism/Regular.lean`)
 
@@ -1076,8 +1079,7 @@ continuous and its topology is coarser than that of the manifold [Lar19, Prop. 2
 1. Examples: for `Diff(K)`, the finite-order statements of
    [GN26, Proposition 13.1.10(a), (b)] (`Diff_{C^{ℓ+k}}(K) → Diff_{C^ℓ}(K)` is `C^k`), and the
    compatibility of the translated atlas with the restricted atlas of `C^∞(K, K)`.
-2. Lie algebras: a locally convex topology on `V(K)`, so that `L(Diff(K)) ≅ V(K)^op` is an
-   isomorphism of topological Lie algebras; the derived action of `Diff(K)` on `K`.
+2. Lie algebras: the derived action of `Diff(K)` on `K`.
 3. Exponential functions: the exponential function of unit groups of Mackey complete continuous
    inverse algebras [GN26, Example 5.6.9].
 4. Invariant metrics: other unitarily invariant norms on `U(H)` and its Schatten-class

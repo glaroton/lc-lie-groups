@@ -160,6 +160,14 @@ def lieEquiv : MBLieGroup.LieAlg E U ≃ₗ⁅ℝ⁆ MBLieGroup.LieAlg E G :=
       (MBLieGroup.LieAlg.toModel (E := E) (G := G)).symm with
     map_lie' := fun {x y} ↦ lie_eq U x y }
 
+/-- The isomorphism `L(U) ≅ L(G)` is continuous. -/
+theorem continuous_lieEquiv : Continuous (lieEquiv (E := E) U) :=
+  continuous_id
+
+/-- The inverse of the isomorphism `L(U) ≅ L(G)` is continuous. -/
+theorem continuous_lieEquiv_symm : Continuous (lieEquiv (E := E) U).symm :=
+  continuous_id
+
 end OpenSubgroup
 
 /-! ### The identity component -/

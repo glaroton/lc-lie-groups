@@ -452,6 +452,31 @@ $\delta^2 f(v) = d^2 f(v, v)$. We state the expansions through first and second 
   $X \mapsto -X$ is an isomorphism of a Lie algebra onto its opposite.
 \end{proof}
 
+\begin{theorem}[$\mathbf{L}(\mathrm{Diff}(K)) \cong \mathcal{V}(K)^{\mathrm{op}}$ as topological Lie algebras]
+  \label{thm:lie-diff-iso-top}
+  \lean{LocallyConvex.LieGroups.Diffeo.fieldEquivCLE,
+    LocallyConvex.LieGroups.Diffeo.continuous_lieEquiv,
+    LocallyConvex.LieGroups.Diffeo.continuous_lieEquiv_symm,
+    LocallyConvex.LieGroups.Diffeo.continuous_lie_smoothVectorField,
+    LocallyConvex.LieGroups.OpenSubgroup.continuous_lieEquiv,
+    LocallyConvex.LieGroups.OpenSubgroup.continuous_lieEquiv_symm,
+    LocallyConvex.LieGroups.DiffPlusCircle.continuous_lieEquiv,
+    LocallyConvex.LieGroups.DiffPlusCircle.continuous_lieEquiv_symm}
+  \leanok
+  \uses{thm:lie-diff-iso}
+  Let $\mathcal{V}(K)$ carry the compact-open $C^\infty$ topology
+  \cite[Definition~4.1.25]{GN26}. The isomorphisms of Theorem~\ref{thm:lie-diff-iso} are
+  homeomorphisms, and the bracket of $\mathcal{V}(K)$ is continuous. The same holds for
+  $\mathrm{Diff}^+(S^1)$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The topology of the model space $\Gamma_{\mathrm{id}}$ of $\mathrm{Diff}(K)$ is the
+  compact-open $C^\infty$ topology of $\mathcal{V}(K)$ (lc-manifolds), and the bracket of the
+  Lie algebra of a Lie group is continuous.
+\end{proof}
+
 \begin{proposition}[The universal cover of $\mathrm{Diff}^+(S^1)$]
   \label{prop:circle-cover}
   \lean{LocallyConvex.Manifolds.CInfPer.smoothMBOn_mul,

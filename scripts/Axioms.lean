@@ -783,3 +783,10 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms Diffeo.lieEquiv
 #print axioms DiffPlusCircle.fieldEquiv_lie
 #print axioms DiffPlusCircle.lieEquiv
+#print axioms OpenSubgroup.continuous_lieEquiv
+#print axioms Diffeo.fieldEquivCLE
+#print axioms Diffeo.continuous_lieEquiv
+#print axioms Diffeo.continuous_lieEquiv_symm
+#print axioms Diffeo.continuous_lie_smoothVectorField
+#print axioms DiffPlusCircle.continuous_lieEquiv
+#print axioms DiffPlusCircle.continuous_lieEquiv_symm
