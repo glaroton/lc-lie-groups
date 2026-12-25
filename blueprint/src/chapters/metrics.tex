@@ -1399,13 +1399,19 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
     LocallyConvex.LieGroups.UnitaryGroup.quotSeminorm_centralizer,
     LocallyConvex.LieGroups.UnitaryGroup.quotientMetric_velocity_proj_centralizer,
     LocallyConvex.LieGroups.UnitaryGroup.quotientMetric_velocity_proj_centralizer_eq,
-    LocallyConvex.LieGroups.UnitaryGroup.quotientMetric_velocity_proj_orbitMap}
+    LocallyConvex.LieGroups.UnitaryGroup.quotientMetric_velocity_proj_orbitMap,
+    LocallyConvex.LieGroups.UnitaryGroup.isCkCurve_mul_exp,
+    LocallyConvex.LieGroups.UnitaryGroup.leftTriv_velocity_mul_exp,
+    LocallyConvex.LieGroups.UnitaryGroup.quotientMetric_velocity_proj_mul_exp,
+    LocallyConvex.LieGroups.UnitaryGroup.dist_proj_mul_exp_le}
   \leanok
   \uses{thm:unitary-orbit, prop:quotient-universal}
   Let $s$ be a symmetry of a unital $C^*$-algebra $A$, $u_t$ a $C^1$ curve in $U(A)$,
   $X = u^{-1}\dot u$ and $p_t = u_tsu_t^*$. Then $\dot u = uX$ in $A$, and for the quotient
   metric $\mu$ of the operator norm on $U(A)/Z(s)$ the speed of $\pi \circ u$ is
   \[ \mu = \|\tfrac12(X - sXs)\| = \tfrac12\|\dot p\|. \]
+  In particular, for $u \in U(A)$ and $X^* = -X$ with $sX = -Xs$, the curve
+  $t \mapsto \pi(ue^{tX})$ has constant speed $\|X\|$, and $d(\pi(u), \pi(ue^X)) \leq \|X\|$.
 \end{proposition}
 
 \begin{proof}

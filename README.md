@@ -742,7 +742,10 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   **the quotient metric of the unitary orbit of a symmetry is half of the ambient metric**: a
   `C¹` curve `u_t` of `U(A)` is differentiable in `A` with `u' = u X`, the quotient norm of
   `𝔲(A) / 𝔨` is `‖(X - s X s) / 2‖`, and the speed of `π ∘ u` in `U(A) / Z(s)` for the quotient
-  metric of the operator norm is `(1/2) ‖(u s u*)'‖`. Operator norm only.
+  metric of the operator norm is `(1/2) ‖(u s u*)'‖`. For `X` anticommuting with `s` the curve
+  `t ↦ π(u e^{tX})` has constant speed `‖X‖`, and `d(π(u), π(u e^X)) ≤ ‖X‖`
+  (`UnitaryGroup.dist_proj_mul_exp_le`); that these curves are short for `‖X‖ ≤ π/2`
+  ([PR87]) is not in `main`. Operator norm only.
 * `UnitaryGroup.quotientMetric_velocity_eq`, `UnitaryGroup.length_quotientMetric_eq`,
   `UnitaryGroup.ofReal_norm_orbitMap_sub_le_dist`, `UnitGroup.quotientMetric_velocity_eq`
   (`Metric/UnitaryOrbitDistance.lean`): **curves of the quotients, measured in `A`**: every

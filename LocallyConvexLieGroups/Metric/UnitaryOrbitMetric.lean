@@ -30,6 +30,9 @@ the orbit for the quotient metric is half of its length as a curve of `A`.
 * `UnitaryGroup.quotSeminorm_centralizer`: `inf {‖X - Z‖ : Z ∈ 𝔨} = ‖(X - s X s*) / 2‖`.
 * `UnitaryGroup.quotientMetric_velocity_proj_centralizer`,
   `UnitaryGroup.quotientMetric_velocity_proj_centralizer_eq`: the speed of `π ∘ u`.
+* `UnitaryGroup.quotientMetric_velocity_proj_mul_exp`, `UnitaryGroup.dist_proj_mul_exp_le`: for
+  `X` anticommuting with `s` the curve `t ↦ π(u e^{tX})` has constant speed `‖X‖`, and
+  `d(π(u), π(u e^X)) ≤ ‖X‖`.
 
 ## Subtleties
 
@@ -39,6 +42,8 @@ the orbit for the quotient metric is half of its length as a curve of `A`.
   `UnitaryGroup.exists_isSlice_centralizer`.
 * The speed is computed for curves `π ∘ u` with `u` a `C¹` curve of `U(A)`; every `C¹` curve
   of the quotient is locally of this form ([Lar19, Remark 3.2]).
+* Only the upper bound `d(π(u), π(u e^X)) ≤ ‖X‖` is proved here; the equality for
+  `‖X‖ ≤ π/2` ([PR87]) is not.
 
 ## References
 
@@ -231,5 +236,70 @@ theorem quotientMetric_velocity_proj_orbitMap {s₀ : UnitaryGroup A} (hs : s₀
       (K := Subgroup.centralizer {s₀}))).toFun (velocity F (hS.proj ∘ γ) t) =
       (1 / 2 : ℝ) * ‖p'‖ :=
   quotientMetric_velocity_proj_centralizer_eq hs hS hker hγ t hp
+
+/-! ### The curves `t ↦ u e^{tX}`, `X ∈ 𝔪` -/
+
+omit [AddCommGroup F] [Module ℝ F] [TopologicalSpace F] [IsTopologicalAddGroup F]
+  [ContinuousSMul ℝ F] [LocallyConvexSpace ℝ F] [T2Space F] in
+/-- `t ↦ u e^{tX}` is a `C¹` curve of `U(A)`. -/
+theorem isCkCurve_mul_exp (g : UnitaryGroup A) (X : skewAdjoint.submodule ℝ A) :
+    IsCkCurve (skewAdjoint.submodule ℝ A) 1 fun t : ℝ ↦ g * exp (t • X) := by
+  have hΓ : ContDiffMBOn 1 (fun t : ℝ ↦ t • X) univ :=
+    ContDiffOn.contDiffMBOn isOpen_univ (contDiff_id.smul contDiff_const).contDiffOn
+  exact ((isCkCurve_self hΓ).comp ((isExp_exp (A := A)).smooth 1)).comp
+    (MBLieGroup.smoothMBM_mul_left (E := skewAdjoint.submodule ℝ A) g 1)
+
+omit [AddCommGroup F] [Module ℝ F] [TopologicalSpace F] [IsTopologicalAddGroup F]
+  [ContinuousSMul ℝ F] [LocallyConvexSpace ℝ F] [T2Space F] in
+/-- `u⁻¹ u' = X` for `u_t = u e^{tX}`. -/
+theorem leftTriv_velocity_mul_exp (g : UnitaryGroup A) (X : skewAdjoint.submodule ℝ A)
+    (t : ℝ) :
+    MBLieGroup.leftTriv (skewAdjoint.submodule ℝ A)
+      (velocity (skewAdjoint.submodule ℝ A) (fun r : ℝ ↦ g * exp (r • X)) t) = X := by
+  have := MBLieGroup.isTopologicalGroup (skewAdjoint.submodule ℝ A) (UnitaryGroup A)
+  exact MBLieGroup.leftTriv_velocity (isCkCurve_mul_exp g X)
+    (((isExp_exp (A := A)).hasLogDerivAt_smul X t).mul_left g)
+
+/-- **The curves `t ↦ π(u e^{tX})`, `X` anticommuting with `s`, have constant speed `‖X‖`** for
+the quotient metric of `U(A) / Z(s)`. -/
+theorem quotientMetric_velocity_proj_mul_exp {s₀ : UnitaryGroup A} (hs : s₀ * s₀ = 1)
+    {V : Set F} {s : F → UnitaryGroup A} {τ : UnitaryGroup A → F}
+    (hS : MBLieGroup.IsSlice (skewAdjoint.submodule ℝ A) F (Subgroup.centralizer {s₀}) V s τ)
+    (hker : hS.lieKer = (MBLieGroup.isHom_conjHom (skewAdjoint.submodule ℝ A) s₀).fixedSpace)
+    (g : UnitaryGroup A) {X : skewAdjoint.submodule ℝ A}
+    (hX : val s₀ * X * star (val s₀) = -(X : A)) (t : ℝ) :
+    (hS.quotientMetric (isAdInvariant.isAdInvariantOn
+      (K := Subgroup.centralizer {s₀}))).toFun
+        (velocity F (hS.proj ∘ fun r : ℝ ↦ g * exp (r • X)) t) = ‖X‖ := by
+  rw [quotientMetric_velocity_proj_centralizer hs hS hker (isCkCurve_mul_exp g X) t,
+    leftTriv_velocity_mul_exp, hX, sub_neg_eq_add, ← two_smul ℝ (X : A), smul_smul]
+  norm_num
+
+/-- **`d(π(u), π(u e^X)) ≤ ‖X‖`** for `X` anticommuting with `s` and the quotient distance of
+`U(A) / Z(s)`. -/
+theorem dist_proj_mul_exp_le {s₀ : UnitaryGroup A} (hs : s₀ * s₀ = 1)
+    {V : Set F} {s : F → UnitaryGroup A} {τ : UnitaryGroup A → F}
+    (hS : MBLieGroup.IsSlice (skewAdjoint.submodule ℝ A) F (Subgroup.centralizer {s₀}) V s τ)
+    (hker : hS.lieKer = (MBLieGroup.isHom_conjHom (skewAdjoint.submodule ℝ A) s₀).fixedSpace)
+    (g : UnitaryGroup A) {X : skewAdjoint.submodule ℝ A}
+    (hX : val s₀ * X * star (val s₀) = -(X : A)) :
+    (hS.quotientMetric (isAdInvariant.isAdInvariantOn
+      (K := Subgroup.centralizer {s₀}))).dist (hS.proj g) (hS.proj (g * exp X)) ≤
+      ENNReal.ofReal ‖X‖ := by
+  have hγ := (isCkCurve_mul_exp g X).comp (hS.smoothMBM_proj 1)
+  have h := (hS.quotientMetric (isAdInvariant.isAdInvariantOn
+    (K := Subgroup.centralizer {s₀}))).dist_le hγ zero_le_one
+  have e0 : exp ((0 : ℝ) • X) = (1 : UnitaryGroup A) := by
+    rw [zero_smul]
+    exact (isExp_exp (A := A)).exp_zero
+  have h' : (hS.quotientMetric (isAdInvariant.isAdInvariantOn
+      (K := Subgroup.centralizer {s₀}))).dist
+      (hS.proj (g * exp ((0 : ℝ) • X))) (hS.proj (g * exp ((1 : ℝ) • X))) ≤
+        ENNReal.ofReal ‖X‖ := by
+    refine h.trans_eq (congrArg ENNReal.ofReal ?_)
+    refine (intervalIntegral.integral_congr fun t _ ↦
+      quotientMetric_velocity_proj_mul_exp hs hS hker g hX t).trans ?_
+    simp
+  rwa [e0, mul_one, one_smul] at h'
 
 end LocallyConvex.LieGroups.UnitaryGroup
