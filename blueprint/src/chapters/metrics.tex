@@ -1455,6 +1455,30 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   $\pi \circ g$. The bound follows by integration along a chain of $C^1$ curves.
 \end{proof}
 
+\begin{corollary}[The Grassmannian of a projection]
+  \label{cor:grassmannian}
+  \lean{LocallyConvex.LieGroups.UnitaryGroup.two_smul_sub_one_mem_unitary,
+    LocallyConvex.LieGroups.UnitaryGroup.symmetryOf,
+    LocallyConvex.LieGroups.UnitaryGroup.symmetryOf_mul_self,
+    LocallyConvex.LieGroups.UnitaryGroup.val_mul_symmetryOf_mul_star,
+    LocallyConvex.LieGroups.UnitaryGroup.mem_centralizer_symmetryOf_iff,
+    LocallyConvex.LieGroups.UnitaryGroup.orbitMap_symmetryOf_proj,
+    LocallyConvex.LieGroups.UnitaryGroup.quotientMetric_velocity_proj_projection,
+    LocallyConvex.LieGroups.UnitaryGroup.ofReal_norm_conj_projection_sub_le_dist}
+  \leanok
+  \uses{cor:quotient-curves-ambient, prop:orbit-metric}
+  Let $p$ be a projection of a unital $C^*$-algebra $A$ and $s = 2p - 1$. Then $s$ is a
+  symmetry, $Z(s)$ is the group of unitaries commuting with $p$, and
+  $usu^* = 2upu^* - 1$. For the quotient metric of the operator norm on $U(A)/Z(s)$, the speed
+  of $\pi \circ u$ is $\|\frac{d}{dt}(upu^*)\|$ for every $C^1$ curve $u$ of unitaries, and
+  \[ \|upu^* - vpv^*\| \leq d(uZ(s), vZ(s)). \]
+\end{corollary}
+
+\begin{proof}
+  \leanok
+  The factor $\tfrac12$ of the orbit of $s$ cancels with $usu^* = 2upu^* - 1$.
+\end{proof}
+
 \begin{theorem}[The cone map and the orbit map are smooth embeddings]
   \label{thm:quotient-embeddings}
   \lean{LocallyConvex.LieGroups.contMDiffMB_iff_comp_of_leftInverse,

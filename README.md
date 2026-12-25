@@ -753,6 +753,12 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   `(1/2) ∫ ‖p'‖` for the quotient metric, hence `(1/2) ‖u s u* - v s v*‖ ≤ d(u Z(s), v Z(s))`;
   every `C¹` curve of `A^× / U(A)` with image `p` has speed `(1/2) ‖p^{-1/2} p' p^{-1/2}‖`
   ([Lar19, Theorem 5.5, (5.5)]). Operator norm only; no lower bound is given for the cone.
+* `UnitaryGroup.symmetryOf`, `UnitaryGroup.mem_centralizer_symmetryOf_iff`,
+  `UnitaryGroup.quotientMetric_velocity_proj_projection`,
+  `UnitaryGroup.ofReal_norm_conj_projection_sub_le_dist` (`Metric/Grassmannian.lean`): **the
+  Grassmannian of a projection `p`** of a C⋆-algebra: `s = 2p - 1` is a symmetry, `Z(s)` is the
+  group of unitaries commuting with `p`, the speed of `π ∘ u` in `U(A) / Z(s)` for the quotient
+  metric of the operator norm is `‖(u p u*)'‖`, and `‖u p u* - v p v*‖ ≤ d(u Z(s), v Z(s))`.
 * `MBLieGroup.IsSlice.isHomogeneousProjection`, `MBLieGroup.IsSlice.hasQuotientDifferential`,
   `MBLieGroup.IsSlice.isAdStable_lieKer`, `MBLieGroup.IsSlice.quotientMetric`,
   `MBLieGroup.IsSlice.dist_quotientMetric_eq_iInf`,
