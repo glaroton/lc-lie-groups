@@ -1620,6 +1620,29 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   $g \mapsto gg^*$.
 \end{proof}
 
+\begin{theorem}[Segments with self-adjoint speed are minimizing]
+  \label{thm:positive-cone-geodesics}
+  \lean{LocallyConvex.LieGroups.UnitGroup.le_dist_expUnit_mul,
+    LocallyConvex.LieGroups.UnitGroup.dist_one_expUnit,
+    LocallyConvex.LieGroups.UnitGroup.iInf_dist_expUnit_mul,
+    LocallyConvex.LieGroups.UnitGroup.exists_isSlice_unitary_dist_expUnit}
+  \leanok
+  \uses{thm:positive-cone, lem:unit-group-norm}
+  Let $A$ be a unital $C^*$-algebra and $d$ the distance of the left invariant metric of the
+  operator norm in $A^\times$. If $v^* = v$ then
+  $\|v\| = d(1, e^v) = \inf\{d(g, ge^vk) : k \in U(A)\}$ \cite[Proposition 5.11(1)]{Lar19}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Along a curve $\gamma$ with $\gamma^{-1}\dot\gamma = X$ we have $\dot\gamma = \gamma X$ and
+  $(\gamma^{-1})^{\cdot} = -X\gamma^{-1}$, so by Gronwall's inequality
+  $\|\gamma(b)\| \le \|\gamma(a)\| e^{L(\gamma)}$ and
+  $\|\gamma(b)^{-1}\| \le \|\gamma(a)^{-1}\| e^{L(\gamma)}$. For $h = e^vk$ these norms are
+  $\|e^v\|$ and $\|e^{-v}\|$, and one of them is $e^{\|v\|}$ since $\|v\|$ or $-\|v\|$ is in
+  the spectrum of $v$.
+\end{proof}
+
 \begin{theorem}[Completeness of the unitary group and of the orbit of a symmetry]
   \label{thm:unitary-complete}
   \lean{LocallyConvex.LieGroups.UnitaryGroup.norm_val_exp_sub_one_le,

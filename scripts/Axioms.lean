@@ -581,6 +581,12 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms UnitGroup.continuous_coneMap
 #print axioms UnitGroup.exists_val_eq_sqrt
 #print axioms UnitGroup.isEmbedding_coneMap
+#print axioms UnitGroup.exp_norm_le_max
+#print axioms UnitGroup.val_mem_unitary
+#print axioms UnitGroup.le_dist_expUnit_mul
+#print axioms UnitGroup.dist_one_expUnit
+#print axioms UnitGroup.iInf_dist_expUnit_mul
+#print axioms UnitGroup.exists_isSlice_unitary_dist_expUnit
 #print axioms UnitaryGroup.distControlsNhds
 #print axioms UnitaryGroup.exists_isSlice_centralizer
 #print axioms UnitaryGroup.lieKer_centralizer_eq

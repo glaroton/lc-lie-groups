@@ -854,6 +854,12 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   the positive invertible elements (`UnitGroup.mk_eq_mk_iff`,
   `UnitGroup.exists_val_mul_star_eq`), and a homeomorphism for the quotient topology and the
   norm of `A` (`UnitGroup.isEmbedding_coneMap`; the continuous section is `p ↦ p^{1/2}`).
+* `UnitGroup.dist_one_expUnit`, `UnitGroup.iInf_dist_expUnit_mul`,
+  `UnitGroup.exists_isSlice_unitary_dist_expUnit` (`Metric/PositiveConeGeodesics.lean`): in a
+  C⋆-algebra, for `v* = v`, **`d(1, e^v) = ‖v‖ = d(e^v, U(A))`**: the segments `g e^{tv}` are
+  minimizing in `A^×` for all time, and they are isometric lifts of minimizing paths of
+  `A^× / U(A)` [Lar19, Proposition 5.11(1)] (operator norm only; by the Gronwall bound of
+  `Metric/UnitGroupNorm.lean`).
 * `UnitaryGroup.norm_val_sub_val_le`, `UnitaryGroup.completeSpace_dist`,
   `UnitaryGroup.completeSpace_orbit` (`Metric/UnitaryComplete.lean`): in a C⋆-algebra
   `‖u - v‖ ≤ d(u, v)` if `d(u, v) < π`, **`U(A)` is complete for the bi-invariant distance of the
