@@ -176,6 +176,7 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms VectorGroup.isExp
 #print axioms UnitGroup.isExp_exp
 #print axioms UnitGroup.isExp_expSum
+#print axioms UnitGroup.realAnalyticOn_expSumUnit
 #print axioms UnitGroup.expSum_eq_exp
 #print axioms MBLieGroup.IsOneParam.eq
 #print axioms MBLieGroup.IsExp.unique

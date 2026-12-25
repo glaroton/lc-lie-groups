@@ -750,24 +750,24 @@ $\delta^2 f(v) = d^2 f(v, v)$. We state the expansions through first and second 
   \label{thm:exp-cia}
   \lean{LocallyConvex.LieGroups.UnitGroup.expSumUnit,
     LocallyConvex.LieGroups.UnitGroup.isExp_expSum,
+    LocallyConvex.LieGroups.UnitGroup.realAnalyticOn_expSumUnit,
     LocallyConvex.LieGroups.UnitGroup.expSum_eq_exp}
   \leanok
   \uses{def:exp, thm:unit-group}
   Let $A$ be a Mackey complete continuous inverse algebra. Then the exponential series
   $\exp x = \sum_n x^n / n!$ converges in $A$ and is the exponential function of the Lie group
-  $A^\times$. For a real Banach algebra it is the exponential of
+  $A^\times$, real analytic as a map into $A$. For a real Banach algebra it is the exponential of
   Proposition~\ref{prop:exp-examples}.
 \end{theorem}
 
 \begin{proof}
   \leanok
   The convergence of the series, the functional equation $\exp(x + y) = \exp x \exp y$ for
-  commuting $x$, $y$, the derivative $d\exp(0) = \mathrm{id}$ and the smoothness of $\exp$ are
-  proved in lc-analysis, the smoothness from the Cauchy integral formula
+  commuting $x$, $y$, the derivative $d\exp(0) = \mathrm{id}$ and the analyticity of $\exp$ are
+  proved in lc-analysis, the analyticity from the Cauchy integral formula
   $\exp x = (2\pi i)^{-1} \oint e^{\zeta}(\zeta - x)^{-1}\, d\zeta$ in $A_{\mathbb{C}}$. In the chart
   $x \mapsto x - 1$ the map is $y \mapsto \exp(y) - 1$. Without Mackey completeness the unit group
-  may have no exponential function \cite[Example 5.6.8]{GN26}. Gl\"ockner and Neeb state that
-  $\exp$ is analytic; here it is smooth.
+  may have no exponential function \cite[Example 5.6.8]{GN26}.
 \end{proof}
 
 \begin{theorem}[Uniqueness and naturality]

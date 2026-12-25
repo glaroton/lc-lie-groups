@@ -323,8 +323,9 @@ brackets (`localBracket_transition`, `localBracket_jacobi`) do the rest.
   ([GN26, Example 5.6.9]). The convergence of the series, the functional equation and the
   smoothness are in lc-analysis (`Spaces/InverseAlgebraExp.lean`); for a real Banach algebra the
   series is Mathlib's exponential (`UnitGroup.expSum_eq_exp`). Without Mackey completeness the
-  unit group may have no exponential function ([GN26, Example 5.6.8]). [GN26] states that the
-  exponential function is analytic; here it is smooth.
+  unit group may have no exponential function ([GN26, Example 5.6.8]). The exponential function
+  is real analytic as a map into `A` (`UnitGroup.realAnalyticOn_expSumUnit`); analytic Lie
+  groups are not defined here.
 * `MBLieGroup.IsOneParam.eq` (`Exponential/Unique.lean`): **one-parameter groups are determined
   by their derivative at `0`** ([Bel06, Remark 2.31], for smooth one-parameter groups; see also
   [GN26, Remark 5.6.4, Lemma 5.5.4]); hence `IsExp.unique`, **a Lie
@@ -1155,8 +1156,6 @@ continuous and its topology is coarser than that of the manifold [Lar19, Prop. 2
 
 1. Invariant metrics: other unitarily invariant norms on `U(H)` and its Schatten-class
    subgroups.
-2. Exponential functions: analyticity of the exponential function of the unit group of a Mackey
-   complete continuous inverse algebra [GN26, Example 5.6.9].
 
 The finite-order statements of [GN26, Proposition 13.1.10(a)–(d)] are in lc-manifolds
 (`MappingSpace/Diffeomorphism/FiniteOrder.lean`): `Diff_{C^{ℓ+k}}(K) → Diff_{C^ℓ}(K)` is `C^k`,

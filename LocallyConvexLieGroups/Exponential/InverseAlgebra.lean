@@ -12,7 +12,7 @@ public import LocallyConvexAnalysis.Spaces.InverseAlgebraExp
 # The exponential function of the unit group of a continuous inverse algebra
 
 Let `A` be a Mackey complete continuous inverse algebra. The exponential series
-`exp x = ∑ xⁿ / n!` converges in `A` and defines a smooth map `A → A^×` (lc-analysis,
+`exp x = ∑ xⁿ / n!` converges in `A` and defines a real analytic map `A → A^×` (lc-analysis,
 `Spaces/InverseAlgebraExp.lean`). It is the exponential function of the Lie group `A^×`
 ([GN26, Example 5.6.9]).
 
@@ -24,14 +24,17 @@ Let `A` be a Mackey complete continuous inverse algebra. The exponential series
 
 * `UnitGroup.isExp_expSum`: **the exponential series is the exponential function of `A^×`**,
   for a Mackey complete continuous inverse algebra `A`.
+* `UnitGroup.realAnalyticOn_expSumUnit`: this exponential function is real analytic, as a map
+  into `A`.
 * `UnitGroup.expSum_eq_exp`: for a real Banach algebra the series is Mathlib's `NormedSpace.exp`,
   so that `UnitGroup.isExp_expSum` contains `UnitGroup.isExp_exp`.
 
 ## Implementation notes
 
 Without Mackey completeness there are continuous inverse algebras whose unit group has no
-exponential function ([GN26, Example 5.6.8]). [GN26, Example 5.6.9] states that the exponential
-function is analytic; here it is smooth.
+exponential function ([GN26, Example 5.6.8]). The analyticity is stated for the map
+`x ↦ exp x` with values in `A`, in which `A^×` is open; analytic manifolds and analytic Lie
+groups are not defined in these libraries.
 
 ## References
 
@@ -88,6 +91,12 @@ theorem isExp_expSum : MBLieGroup.IsExp A (expSumUnit (A := A)) where
       unfold HasDirDerivAt at h ⊢
       simpa using h
     exact h'.dMB_eq
+
+/-- The exponential function of the unit group of a Mackey complete continuous inverse algebra
+is real analytic ([GN26, Example 5.6.9]), as a map into `A`. -/
+theorem realAnalyticOn_expSumUnit :
+    RealAnalyticOn (fun x : A ↦ val (expSumUnit x)) univ :=
+  realAnalyticOn_expSum
 
 end CIA
 
