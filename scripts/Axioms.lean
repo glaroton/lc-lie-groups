@@ -445,6 +445,13 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms MBLieGroup.IsSlice.dist_quotientMetric
 #print axioms MBLieGroup.IsSlice.quotientMetric_tangentMap_proj
 #print axioms MBLieGroup.IsSlice.quotientMetric_velocity_proj
+#print axioms UnitaryGroup.hasDerivAt_val
+#print axioms UnitaryGroup.hasDerivAt_val_velocity
+#print axioms UnitaryGroup.hasDerivAt_val_mul_mul_star
+#print axioms UnitaryGroup.quotSeminorm_centralizer
+#print axioms UnitaryGroup.quotientMetric_velocity_proj_centralizer
+#print axioms UnitaryGroup.quotientMetric_velocity_proj_centralizer_eq
+#print axioms UnitaryGroup.quotientMetric_velocity_proj_orbitMap
 #print axioms MBLieGroup.IsSlice.dist_quotientMetric_act
 #print axioms MBLieGroup.IsSlice.tangentMap_proj_mul_right
 #print axioms MBLieGroup.IsSlice.tangentMap_proj_mul_right_of_mem

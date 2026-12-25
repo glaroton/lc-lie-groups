@@ -1391,6 +1391,30 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   the other points of the orbit, translate with the action of $U(A)$.
 \end{proof}
 
+\begin{proposition}[The quotient metric of the unitary orbit]
+  \label{prop:orbit-metric}
+  \lean{LocallyConvex.LieGroups.UnitaryGroup.hasDerivAt_val,
+    LocallyConvex.LieGroups.UnitaryGroup.hasDerivAt_val_velocity,
+    LocallyConvex.LieGroups.UnitaryGroup.hasDerivAt_val_mul_mul_star,
+    LocallyConvex.LieGroups.UnitaryGroup.quotSeminorm_centralizer,
+    LocallyConvex.LieGroups.UnitaryGroup.quotientMetric_velocity_proj_centralizer,
+    LocallyConvex.LieGroups.UnitaryGroup.quotientMetric_velocity_proj_centralizer_eq,
+    LocallyConvex.LieGroups.UnitaryGroup.quotientMetric_velocity_proj_orbitMap}
+  \leanok
+  \uses{thm:unitary-orbit, prop:quotient-universal}
+  Let $s$ be a symmetry of a unital $C^*$-algebra $A$, $u_t$ a $C^1$ curve in $U(A)$,
+  $X = u^{-1}\dot u$ and $p_t = u_tsu_t^*$. Then $\dot u = uX$ in $A$, and for the quotient
+  metric $\mu$ of the operator norm on $U(A)/Z(s)$ the speed of $\pi \circ u$ is
+  \[ \mu = \|\tfrac12(X - sXs)\| = \tfrac12\|\dot p\|. \]
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  $\tfrac12(X - sXs)$ anticommutes with $s$, hence it is a minimal vector, and
+  $\tfrac12(X + sXs)$ commutes with $s$. Moreover $\dot p = u(Xs - sX)u^*$ and
+  $Xs - sX = (X - sXs)s$.
+\end{proof}
+
 \begin{theorem}[The cone map and the orbit map are smooth embeddings]
   \label{thm:quotient-embeddings}
   \lean{LocallyConvex.LieGroups.contMDiffMB_iff_comp_of_leftInverse,

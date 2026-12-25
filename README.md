@@ -736,6 +736,13 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   a map (or a curve) into `A^× / U(A)` or `U(A) / Z(s)` is `C^k` if and only if it is `C^k` as
   a map into `A`. This holds for every smooth map into a Banach space with smooth local left
   inverses.
+* `UnitaryGroup.hasDerivAt_val_velocity`, `UnitaryGroup.quotSeminorm_centralizer`,
+  `UnitaryGroup.quotientMetric_velocity_proj_centralizer`,
+  `UnitaryGroup.quotientMetric_velocity_proj_orbitMap` (`Metric/UnitaryOrbitMetric.lean`):
+  **the quotient metric of the unitary orbit of a symmetry is half of the ambient metric**: a
+  `C¹` curve `u_t` of `U(A)` is differentiable in `A` with `u' = u X`, the quotient norm of
+  `𝔲(A) / 𝔨` is `‖(X - s X s) / 2‖`, and the speed of `π ∘ u` in `U(A) / Z(s)` for the quotient
+  metric of the operator norm is `(1/2) ‖(u s u*)'‖`. Operator norm only.
 * `MBLieGroup.IsSlice.isHomogeneousProjection`, `MBLieGroup.IsSlice.hasQuotientDifferential`,
   `MBLieGroup.IsSlice.isAdStable_lieKer`, `MBLieGroup.IsSlice.quotientMetric`,
   `MBLieGroup.IsSlice.dist_quotientMetric_eq_iInf`,
