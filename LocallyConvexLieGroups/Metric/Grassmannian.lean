@@ -27,6 +27,8 @@ symmetry, the unitaries commuting with `p` are the centralizer `Z(s)`, and the u
 * `UnitaryGroup.orbitMap_symmetryOf_proj`: `ι(u Z(s)) = 2 u p u* - 1`.
 * `UnitaryGroup.quotientMetric_velocity_proj_projection`: the speed of `π ∘ u`.
 * `UnitaryGroup.ofReal_norm_conj_projection_sub_le_dist`: the bound of the distance.
+* `UnitaryGroup.dist_proj_mul_exp_le_projection`: `d(π(u), π(u e^X)) ≤ ‖X‖` for `X`
+  codiagonal.
 
 ## Subtleties
 
@@ -153,5 +155,31 @@ theorem ofReal_norm_conj_projection_sub_le_dist {p : A} (hp : IsStarProjection p
   rw [e, norm_smul, Real.norm_ofNat] at key
   refine le_trans (le_of_eq (congrArg ENNReal.ofReal ?_)) key
   ring
+
+/-- **`d(π(u), π(u e^X)) ≤ ‖X‖` in the Grassmannian of `p`**, for `X` skew-adjoint and
+codiagonal with respect to `p` (`p X + X p = X`). -/
+theorem dist_proj_mul_exp_le_projection {p : A} (hp : IsStarProjection p) {V : Set F}
+    {s : F → UnitaryGroup A} {τ : UnitaryGroup A → F}
+    (hS : MBLieGroup.IsSlice (skewAdjoint.submodule ℝ A) F
+      (Subgroup.centralizer {symmetryOf hp}) V s τ) (g : UnitaryGroup A)
+    {X : skewAdjoint.submodule ℝ A} (hX : p * (X : A) + X * p = X) :
+    (hS.quotientMetric (isAdInvariant.isAdInvariantOn
+      (K := Subgroup.centralizer {symmetryOf hp}))).dist (hS.proj g) (hS.proj (g * exp X)) ≤
+      ENNReal.ofReal ‖X‖ := by
+  refine dist_proj_mul_exp_le (symmetryOf_mul_self hp) hS g ?_
+  have hsa : star ((2 : ℝ) • p - 1) = (2 : ℝ) • p - 1 :=
+    (((IsSelfAdjoint.all (2 : ℝ)).smul hp.isSelfAdjoint).sub (.one A)).star_eq
+  have hpp : p * p = p := hp.isIdempotentElem
+  have hpXp : p * ((X : A) * p) = 0 := by
+    have h := congrArg (fun z ↦ p * z) hX
+    simp only [mul_add] at h
+    rw [← mul_assoc, hpp] at h
+    exact left_eq_add.1 h.symm
+  have e : ((2 : ℝ) • p - 1) * (X : A) * ((2 : ℝ) • p - 1) =
+      (4 : ℝ) • (p * ((X : A) * p)) - (2 : ℝ) • (p * (X : A) + X * p) + X := by
+    simp only [sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, mul_assoc]
+    module
+  rw [val_symmetryOf, hsa, e, hpXp, hX, smul_zero, zero_sub]
+  module
 
 end LocallyConvex.LieGroups.UnitaryGroup

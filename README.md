@@ -765,6 +765,8 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   Grassmannian of a projection `p`** of a C⋆-algebra: `s = 2p - 1` is a symmetry, `Z(s)` is the
   group of unitaries commuting with `p`, the speed of `π ∘ u` in `U(A) / Z(s)` for the quotient
   metric of the operator norm is `‖(u p u*)'‖`, and `‖u p u* - v p v*‖ ≤ d(u Z(s), v Z(s))`.
+  `UnitaryGroup.dist_proj_mul_exp_le_projection`: `d(u Z(s), u e^X Z(s)) ≤ ‖X‖` for `X`
+  skew-adjoint and codiagonal with respect to `p`.
 * `MBLieGroup.IsSlice.isHomogeneousProjection`, `MBLieGroup.IsSlice.hasQuotientDifferential`,
   `MBLieGroup.IsSlice.isAdStable_lieKer`, `MBLieGroup.IsSlice.quotientMetric`,
   `MBLieGroup.IsSlice.dist_quotientMetric_eq_iInf`,
@@ -863,6 +865,10 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   (`MBLieGroup.IsSlice.tendsto_iff_dist_quotientMetric_tendsto_zero`); in particular on
   `A^× / U(A)` and `U(A) / Z(s)` for the operator norm
   (`UnitGroup.tendsto_iff_dist_tendsto_zero`, `UnitaryGroup.tendsto_iff_dist_tendsto_zero`).
+  Through the embeddings into `A`: `g_i g_i* → g g*` in norm if and only if
+  `d(g U(A), g_i U(A)) → 0`, and `u_i s u_i* → u s u*` in norm if and only if
+  `d(u Z(s), u_i Z(s)) → 0` (`UnitGroup.tendsto_coneMap_iff_dist_tendsto_zero`,
+  `UnitaryGroup.tendsto_orbitMap_iff_dist_tendsto_zero`).
 * `MBLieGroup.isBoundedBelow_leftFinsler`, `MBLieGroup.distControlsNhds_of_norm_le`,
   `MBLieGroup.IsSplitLieSubgroup.exists_isSlice_dist_separates`
   (`Metric/LeftInvariantBounded.lean`): in a Lie group modeled on a normed space, **the left

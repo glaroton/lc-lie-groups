@@ -1498,7 +1498,8 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
     LocallyConvex.LieGroups.UnitaryGroup.mem_centralizer_symmetryOf_iff,
     LocallyConvex.LieGroups.UnitaryGroup.orbitMap_symmetryOf_proj,
     LocallyConvex.LieGroups.UnitaryGroup.quotientMetric_velocity_proj_projection,
-    LocallyConvex.LieGroups.UnitaryGroup.ofReal_norm_conj_projection_sub_le_dist}
+    LocallyConvex.LieGroups.UnitaryGroup.ofReal_norm_conj_projection_sub_le_dist,
+    LocallyConvex.LieGroups.UnitaryGroup.dist_proj_mul_exp_le_projection}
   \leanok
   \uses{cor:quotient-curves-ambient, prop:orbit-metric}
   Let $p$ be a projection of a unital $C^*$-algebra $A$ and $s = 2p - 1$. Then $s$ is a
@@ -1506,11 +1507,14 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   $usu^* = 2upu^* - 1$. For the quotient metric of the operator norm on $U(A)/Z(s)$, the speed
   of $\pi \circ u$ is $\|\frac{d}{dt}(upu^*)\|$ for every $C^1$ curve $u$ of unitaries, and
   \[ \|upu^* - vpv^*\| \leq d(uZ(s), vZ(s)). \]
+  If $X^* = -X$ is codiagonal with respect to $p$ ($pX + Xp = X$), then
+  $d(uZ(s), ue^XZ(s)) \leq \|X\|$.
 \end{corollary}
 
 \begin{proof}
   \leanok
-  The factor $\tfrac12$ of the orbit of $s$ cancels with $usu^* = 2upu^* - 1$.
+  The factor $\tfrac12$ of the orbit of $s$ cancels with $usu^* = 2upu^* - 1$. If
+  $pX + Xp = X$ then $pXp = 0$ and $sXs = 4pXp - 2(pX + Xp) + X = -X$.
 \end{proof}
 
 \begin{theorem}[The cone map and the orbit map are smooth embeddings]
@@ -1657,6 +1661,8 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
     LocallyConvex.LieGroups.MBLieGroup.IsSlice.tendsto_iff_dist_quotientMetric_tendsto_zero,
     LocallyConvex.LieGroups.UnitGroup.tendsto_iff_dist_tendsto_zero,
     LocallyConvex.LieGroups.UnitaryGroup.tendsto_iff_dist_tendsto_zero,
+    LocallyConvex.LieGroups.UnitGroup.tendsto_coneMap_iff_dist_tendsto_zero,
+    LocallyConvex.LieGroups.UnitaryGroup.tendsto_orbitMap_iff_dist_tendsto_zero,
     LocallyConvex.LieGroups.MBLieGroup.IsExpBall.distControlsNhds,
     LocallyConvex.LieGroups.UnitaryGroup.distControlsNhds}
   \leanok
@@ -1669,7 +1675,10 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   $d_\mu$ is continuous it induces the topology of $G/K$: $y_i \to x$ if and only if
   $d_\mu(x, y_i) \to 0$. The hypothesis holds if
   $\exp$ is a chart on a ball of $\nu$ and small balls of $\nu$ are small in the model; in
-  particular for the operator norm on $A^\times/U(A)$ and on $U(A)/Z(s)$.
+  particular for the operator norm on $A^\times/U(A)$ and on $U(A)/Z(s)$. Since the cone map
+  and the orbit map are embeddings, $g_i g_i^* \to gg^*$ in norm if and only if
+  $d(gU(A), g_iU(A)) \to 0$, and $u_i s u_i^* \to usu^*$ in norm if and only if
+  $d(uZ(s), u_iZ(s)) \to 0$.
 \end{theorem}
 
 \begin{proof}

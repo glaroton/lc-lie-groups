@@ -276,4 +276,17 @@ theorem isEmbedding_coneMap : Topology.IsEmbedding (coneMap (A := A)) := by
   rw [hw]
   exact hball ⟨hy, hq0⟩
 
+omit [PartialOrder A] [StarOrderedRing A] in
+/-- **On the cone of positive invertible elements, the quotient distance induces the norm
+topology**: `g_i g_i* → g g*` in norm if and only if `d(g U(A), g_i U(A)) → 0`. -/
+theorem tendsto_coneMap_iff_dist_tendsto_zero {F : Type u} [AddCommGroup F] [Module ℝ F]
+    [TopologicalSpace F] [IsTopologicalAddGroup F] [ContinuousSMul ℝ F] [LocallyConvexSpace ℝ F]
+    [T2Space F] {V : Set F} {s : F → UnitGroup A} {τ : UnitGroup A → F}
+    (hS : MBLieGroup.IsSlice A F ((starInv (A := A)).eqLocus (MonoidHom.id _)) V s τ)
+    {ι : Type*} {l : Filter ι} {y : ι → hS.Space} {x : hS.Space} :
+    Filter.Tendsto (fun i ↦ coneMap (y i)) l (𝓝 (coneMap x)) ↔ Filter.Tendsto
+      (fun i ↦ (hS.quotientMetric isAdInvariantOn_unitary).dist x (y i)) l (𝓝 0) := by
+  rw [← tendsto_iff_dist_tendsto_zero hS]
+  exact isEmbedding_coneMap.isInducing.tendsto_nhds_iff.symm
+
 end LocallyConvex.LieGroups.UnitGroup

@@ -167,6 +167,20 @@ theorem ofReal_norm_orbitMap_sub_le_dist {s₀ : UnitaryGroup A} (hs : s₀ * s�
     have h := norm_orbitMap_sub_le_of_reach hs hS L.2
     linarith)
 
+/-- **On the unitary orbit of a symmetry, the quotient distance induces the norm topology**:
+`u_i s u_i* → u s u*` in norm if and only if `d(u Z(s), u_i Z(s)) → 0`. -/
+theorem tendsto_orbitMap_iff_dist_tendsto_zero {s₀ : UnitaryGroup A} (hs : s₀ * s₀ = 1)
+    {V : Set F}
+    {s : F → UnitaryGroup A} {τ : UnitaryGroup A → F}
+    (hS : MBLieGroup.IsSlice (skewAdjoint.submodule ℝ A) F (Subgroup.centralizer {s₀}) V s τ)
+    {ι : Type*} {l : Filter ι} {y : ι → hS.Space} {x : hS.Space} :
+    Filter.Tendsto (fun i ↦ orbitMap s₀ (y i)) l (nhds (orbitMap s₀ x)) ↔ Filter.Tendsto
+      (fun i ↦ (hS.quotientMetric (isAdInvariant.isAdInvariantOn
+        (K := Subgroup.centralizer {s₀}))).dist x (y i)) l (nhds 0) := by
+  rw [← tendsto_iff_dist_tendsto_zero hS]
+  exact (isEmbedding_orbitMap hs).isInducing.tendsto_nhds_iff.symm
+
+
 end UnitaryGroup
 
 namespace UnitGroup
