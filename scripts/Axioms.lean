@@ -790,3 +790,15 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms Diffeo.continuous_lie_smoothVectorField
 #print axioms DiffPlusCircle.continuous_lieEquiv
 #print axioms DiffPlusCircle.continuous_lieEquiv_symm
+-- The derived action (`LieAlgebra/DerivedAction.lean`, `Diffeomorphism/DerivedAction.lean`)
+#print axioms MBLieGroup.contMDiffMB_leftField
+#print axioms MBLieGroup.tangentMap_inv_one
+#print axioms MBLieGroup.derivedField_eq
+#print axioms MBLieGroup.isRelated_leftField_derivedField
+#print axioms MBLieGroup.lieBracket_derivedField
+#print axioms Diffeo.smoothMBM_smul_const
+#print axioms Diffeo.smoothMBM_inv_smul_const
+#print axioms Diffeo.chartAt_one_symm_smul
+#print axioms Diffeo.tangentMap_smul_one
+#print axioms Diffeo.derivedField_eq_lieEquiv
+#print axioms Diffeo.lieBracket_derivedField

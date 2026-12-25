@@ -193,6 +193,32 @@ needs the multiplication of $G$ near the identity, read in the chart.
   \cite[Lemma 3.4.17]{GN26}).
 \end{proof}
 
+\begin{theorem}[The derived action]
+  \label{thm:derived-action}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.contMDiffMB_leftField,
+    LocallyConvex.LieGroups.MBLieGroup.tangentMap_inv_one,
+    LocallyConvex.LieGroups.MBLieGroup.derivedField,
+    LocallyConvex.LieGroups.MBLieGroup.derivedField_eq,
+    LocallyConvex.LieGroups.MBLieGroup.isRelated_leftField_derivedField,
+    LocallyConvex.LieGroups.MBLieGroup.lieBracket_derivedField}
+  \leanok
+  \uses{thm:left-fields}
+  Let $G$ act on a manifold $M$ on the left, and for $x \in \mathbf{L}(G)$ let
+  $\dot\sigma(x)(p) = T_1(g \mapsto g^{-1}.p)\,x = -T_1(g \mapsto g.p)\,x$. If the orbit maps
+  $g \mapsto g^{-1}.p$ are $C^2$ and the vector fields $\dot\sigma(x)$, $\dot\sigma(y)$ are
+  $C^1$, then $[\dot\sigma(x), \dot\sigma(y)] = \dot\sigma([x, y])$
+  \cite[Proposition~5.2.1(ii)]{GN26}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The orbit map $\omega_p(g) = g^{-1}.p$ satisfies $\omega_p \circ \lambda_g =
+  \omega_{g^{-1}.p}$, so $x_l$ and $\dot\sigma(x)$ are $\omega_p$-related. The left invariant
+  vector fields are smooth, brackets of related fields are related, and
+  $[x_l, y_l] = [x, y]_l$ (Theorem~\ref{thm:left-fields}); evaluate at $g = 1$. The sign comes
+  from $T_1(\eta_G) = -\mathrm{id}$.
+\end{proof}
+
 \begin{proposition}[Abelian Lie groups]
   \label{prop:lie-abelian}
   \lean{LocallyConvex.LieGroups.MBLieGroup.LieAlg.lie_eq_zero_of_comm}
@@ -475,6 +501,29 @@ $\delta^2 f(v) = d^2 f(v, v)$. We state the expansions through first and second 
   The topology of the model space $\Gamma_{\mathrm{id}}$ of $\mathrm{Diff}(K)$ is the
   compact-open $C^\infty$ topology of $\mathcal{V}(K)$ (lc-manifolds), and the bracket of the
   Lie algebra of a Lie group is continuous.
+\end{proof}
+
+\begin{theorem}[The derived action of $\mathrm{Diff}(K)$ on $K$]
+  \label{thm:lie-diff-derived}
+  \lean{LocallyConvex.LieGroups.Diffeo.smoothMBM_smul_const,
+    LocallyConvex.LieGroups.Diffeo.smoothMBM_inv_smul_const,
+    LocallyConvex.LieGroups.Diffeo.chartAt_one_symm_smul,
+    LocallyConvex.LieGroups.Diffeo.tangentMap_smul_one,
+    LocallyConvex.LieGroups.Diffeo.derivedField_eq_lieEquiv,
+    LocallyConvex.LieGroups.Diffeo.lieBracket_derivedField}
+  \leanok
+  \uses{thm:derived-action, thm:lie-diff-iso}
+  The group $\mathrm{Diff}(K)$ acts on $K$ by evaluation, with smooth orbit maps. For a
+  normalized local addition, $T_1(g \mapsto g(p))\,x = X(p)$, where $X$ is the vector field with
+  fiber coordinates $x$. Hence the derived action is $\dot\sigma(x) = -X$, the isomorphism of
+  Theorem~\ref{thm:lie-diff-iso} \cite[Example~5.4.3]{GN26}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  In the chart at the identity, $g = \Sigma \circ c$ for $c \in \Gamma_{\mathrm{id}}$ near $0$,
+  so the orbit map reads $c \mapsto \varphi_p(\Sigma(p, c(p)))$ in the chart $\varphi_p$ of $K$
+  at $p$. Its derivative at $0$ is $x \mapsto x(p)$, since the local addition is normalized.
 \end{proof}
 
 \begin{proposition}[The universal cover of $\mathrm{Diff}^+(S^1)$]

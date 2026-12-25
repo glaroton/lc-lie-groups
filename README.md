@@ -233,6 +233,18 @@ brackets (`localBracket_transition`, `localBracket_jacobi`) do the rest.
   vector field lemma ([Bel06, Proposition A.68]; see also [GN26, Lemma 3.4.17]) in the form
   needed.
 
+### `LieAlgebra/DerivedAction.lean`
+
+* `MBLieGroup.contMDiffMB_leftField`: the left invariant vector fields are smooth;
+  `MBLieGroup.tangentMap_inv_one`: `T_1(η_G) x = -x` [GN26, (5.6)].
+* `MBLieGroup.derivedField`, `MBLieGroup.lieBracket_derivedField`: **the derived action**
+  [GN26, Proposition 5.2.1(ii)]: for a left action of `G` on a manifold `M`, the vector fields
+  `σ̇(x)(p) = T_1(g ↦ g⁻¹ • p) x = -T_1(g ↦ g • p) x` (`derivedField_eq`) satisfy
+  `[σ̇(x), σ̇(y)] = σ̇([x, y])`. The fields `x_l` and `σ̇(x)` are related by the orbit maps
+  `g ↦ g⁻¹ • p` (`isRelated_leftField_derivedField`). The action is a `MulAction G M`; the
+  hypotheses are that the orbit maps are `C^2` and the fields `σ̇(x)`, `σ̇(y)` are `C^1`, which
+  hold for a smooth action. No class of smooth actions is introduced.
+
 ### `LieAlgebra/Taylor.lean`
 
 * `LocalGroupLaw.b2`: the second order term `b₂(x, y) = dỹ_l(1) x` of the multiplication;
@@ -485,6 +497,14 @@ brackets (`localBracket_transition`, `localBracket_jacobi`) do the rest.
   isomorphisms are homeomorphisms, for the compact-open `C^∞` topology of `V(K)` (lc-manifolds,
   [GN26, Definition 4.1.25]); `Diffeo.continuous_lie_smoothVectorField`: **`V(K)` is a
   topological Lie algebra**, since its bracket is that of the Lie group `Diff(K)`.
+* `Diffeo.smoothMBM_smul_const`, `Diffeo.tangentMap_smul_one`,
+  `Diffeo.derivedField_eq_lieEquiv`, `Diffeo.lieBracket_derivedField`
+  (`Diffeomorphism/DerivedAction.lean`): **the derived action of `Diff(K)` on `K`**. `Diff(K)`
+  acts on `K` by evaluation, with smooth orbit maps [GN26, Theorem 4.2.2(c)]; for a normalized
+  local addition `T_1(g ↦ g(p)) x = X(p)`, so the derived action is `σ̇(x) = -X`, the
+  isomorphism `Diffeo.lieEquiv` [GN26, Example 5.4.3]. The joint smoothness of
+  `Diff(K) × K → K` as a map of manifolds is not stated (lc-manifolds has it as a `C^{k,ℓ}`
+  map).
 
 ### Regularity of `Diff(K)` (`Diffeomorphism/ParamODE.lean` … `Diffeomorphism/Regular.lean`)
 
@@ -1079,7 +1099,9 @@ continuous and its topology is coarser than that of the manifold [Lar19, Prop. 2
 1. Examples: for `Diff(K)`, the finite-order statements of
    [GN26, Proposition 13.1.10(a), (b)] (`Diff_{C^{ℓ+k}}(K) → Diff_{C^ℓ}(K)` is `C^k`), and the
    compatibility of the translated atlas with the restricted atlas of `C^∞(K, K)`.
-2. Lie algebras: the derived action of `Diff(K)` on `K`.
+2. Lie algebras: a class of smooth actions `G × M → M`, with the derived action as a
+   homomorphism `L(G) → V(M)` of Lie algebras, and the derived representation
+   [GN26, Proposition 5.2.1(iii)].
 3. Exponential functions: the exponential function of unit groups of Mackey complete continuous
    inverse algebras [GN26, Example 5.6.9].
 4. Invariant metrics: other unitarily invariant norms on `U(H)` and its Schatten-class

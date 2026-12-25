@@ -24,6 +24,7 @@ public import LocallyConvexLieGroups.Diffeomorphism.FlowSmooth
 public import LocallyConvexLieGroups.Diffeomorphism.IntCurve
 public import LocallyConvexLieGroups.Diffeomorphism.ParamODE
 public import LocallyConvexLieGroups.Diffeomorphism.Regular
+public import LocallyConvexLieGroups.Diffeomorphism.DerivedAction
 public import LocallyConvexLieGroups.Diffeomorphism.VectorFields
 public import LocallyConvexLieGroups.Exponential.Basic
 public import LocallyConvexLieGroups.Exponential.Derivative
@@ -36,6 +37,7 @@ public import LocallyConvexLieGroups.LieAlgebra.Adjoint
 public import LocallyConvexLieGroups.LieAlgebra.AdjointAction
 public import LocallyConvexLieGroups.LieAlgebra.Affine
 public import LocallyConvexLieGroups.LieAlgebra.Basic
+public import LocallyConvexLieGroups.LieAlgebra.DerivedAction
 public import LocallyConvexLieGroups.LieAlgebra.LeftInvariant
 public import LocallyConvexLieGroups.LieAlgebra.Local
 public import LocallyConvexLieGroups.LieAlgebra.Morphisms
