@@ -552,6 +552,11 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   (`Metric/BiInvariant.lean`): for an `Ad`-invariant seminorm, norming functionals (`φ ≤ ν`,
   `φ(v) = ν(v)`) annihilate brackets [Lar19, Prop. 4.3(3)], without an exponential function,
   and **the Gauss lemma** `φ(e^{-w} exp_{*w} v) = φ(v)` [Lar19, Lemma 4.5].
+  `MBLieGroup.le_sub_lie`, `MBLieGroup.eq_zero_of_lie_eq_self`: `ν(v) ≤ ν(v - [w, v])`, so
+  `1 - ad w` has trivial kernel for a norm [Lar19, Remark 4.4]. `MBLieGroup.IsNorming.add`,
+  `.smul`, `.sum`, `.of_add`, `.apply_lie_eq_zero_of_add`: the vectors normed by one functional
+  form a convex cone where `ν` is additive, and conversely additivity of `ν` on `v`, `w` gives
+  a common norming functional, which vanishes on `[v, w]` [Lar19, Remark 4.20].
   `MBLieGroup.IsExp.sub_le_length`: `|c(b)| - |c(a)| ≤ L(e^c)` [Lar19, Lemma 4.7], by Dini
   derivatives instead of the partitions of the paper.
 * `MBLieGroup.IsExpBall.dist_mul_exp` (`Metric/LocalMinimality.lean`): **one-parameter groups

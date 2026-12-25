@@ -17,6 +17,8 @@ Let `ν` be an `Ad`-invariant Finsler seminorm on `𝔤 = L(G)`, so that the lef
 
 * norming functionals ([Lar19, Def. 4.2]);
 * `φ([w, v]) = 0` for a norming functional `φ` of `v` ([Lar19, Prop. 4.3(3)]);
+* `|v| ≤ |v - [w, v]|` ([Lar19, Remark 4.4]) and the additivity of the seminorm on vectors with
+  a common norming functional ([Lar19, Remark 4.20]);
 * the Gauss lemma ([Lar19, Lemma 4.5]): if `φ` norms `w`, then `φ(e^{λ ad w} v) = φ(v)` and
   `φ(e^{-w} exp_{*w} v) = φ(v)`;
 * [Lar19, Lemma 4.7]: for a `C¹` curve `w` in `𝔤`, `|w(b)| - |w(a)| ≤ L(e^w|[a, b])`.
@@ -158,6 +160,81 @@ theorem IsNorming.apply_lie_eq_zero {ν : FinslerSeminorm E} (hν : IsAdInvarian
       _ = φ v := hφ.2.symm
       _ = φ (AdAction ((1 : G), v)) := by rw [AdAction_one]
   exact hmax.hasDerivAt_eq_zero hD
+
+/-- **[Lar19, Remark 4.4]**: if `ν` is `Ad`-invariant, then `ν(v) ≤ ν(v - [w, v])` for all
+`v`, `w`. -/
+theorem le_sub_lie {ν : FinslerSeminorm E} (hν : IsAdInvariant G ν) (w v : E) :
+    ν v ≤ ν (v - lieE G w v) := by
+  obtain ⟨φ, hφ⟩ := exists_isNorming ν v
+  calc ν v = φ v := hφ.2.symm
+    _ = φ (v - lieE G w v) := by rw [map_sub, hφ.apply_lie_eq_zero hν w, sub_zero]
+    _ ≤ ν (v - lieE G w v) := hφ.1 _
+
+/-- **[Lar19, Remark 4.4]**: if `ν` is an `Ad`-invariant norm, `[w, v] = v` only for `v = 0`;
+that is, `1 - ad w` has trivial kernel. -/
+theorem eq_zero_of_lie_eq_self {ν : FinslerSeminorm E} (hν : IsAdInvariant G ν)
+    (hnorm : ∀ v, ν v = 0 → v = 0) {w v : E} (h : lieE G w v = v) : v = 0 := by
+  have h1 := le_sub_lie hν w v
+  rw [h, sub_self, ν.map_zero] at h1
+  exact hnorm v (le_antisymm h1 (ν.nonneg v))
+
+/-! ### Vectors with a common norming functional ([Lar19, Remark 4.20]) -/
+
+omit [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] [LocallyConvexSpace ℝ E] [T2Space E] in
+/-- **[Lar19, Remark 4.20]**: a functional norming `v` and `w` norms `v + w`. -/
+theorem IsNorming.add {ν : FinslerSeminorm E} {φ : E →L[ℝ] ℝ} {v w : E}
+    (hv : IsNorming ν φ v) (hw : IsNorming ν φ w) : IsNorming ν φ (v + w) := by
+  refine ⟨hv.1, le_antisymm (hv.1 _) ?_⟩
+  calc ν (v + w) ≤ ν v + ν w := ν.add_le v w
+    _ = φ (v + w) := by rw [map_add, hv.2, hw.2]
+
+omit [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] [LocallyConvexSpace ℝ E] [T2Space E] in
+/-- **[Lar19, Remark 4.20]**: the seminorm is additive on vectors with a common norming
+functional. -/
+theorem IsNorming.apply_add {ν : FinslerSeminorm E} {φ : E →L[ℝ] ℝ} {v w : E}
+    (hv : IsNorming ν φ v) (hw : IsNorming ν φ w) : ν (v + w) = ν v + ν w := by
+  rw [← (hv.add hw).2, map_add, hv.2, hw.2]
+
+omit [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] [LocallyConvexSpace ℝ E] [T2Space E] in
+/-- A functional norming `v` norms `c v` for `c ≥ 0`: the vectors normed by `φ` form a convex
+cone ([Lar19, Remark 4.20]). -/
+theorem IsNorming.smul {ν : FinslerSeminorm E} {φ : E →L[ℝ] ℝ} {v : E}
+    (hv : IsNorming ν φ v) {c : ℝ} (hc : 0 ≤ c) : IsNorming ν φ (c • v) :=
+  ⟨hv.1, by rw [map_smul, ν.smul_eq hc, hv.2, smul_eq_mul]⟩
+
+omit [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] [LocallyConvexSpace ℝ E] [T2Space E] in
+/-- **[Lar19, Remark 4.20]**: the seminorm is additive on a finite family with a common
+norming functional `φ ≤ ν`, which norms the sum. -/
+theorem IsNorming.sum {ν : FinslerSeminorm E} {φ : E →L[ℝ] ℝ} (hφ : ∀ z, φ z ≤ ν z)
+    {ι : Type*} (s : Finset ι) {v : ι → E} (hv : ∀ i ∈ s, IsNorming ν φ (v i)) :
+    IsNorming ν φ (∑ i ∈ s, v i) ∧ ν (∑ i ∈ s, v i) = ∑ i ∈ s, ν (v i) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => exact ⟨⟨hφ, by simp [ν.map_zero]⟩, by simp [ν.map_zero]⟩
+  | insert a s ha ih =>
+    have ha' := hv a (Finset.mem_insert_self a s)
+    obtain ⟨h1, h2⟩ := ih fun i hi ↦ hv i (Finset.mem_insert_of_mem hi)
+    rw [Finset.sum_insert ha, Finset.sum_insert ha]
+    exact ⟨ha'.add h1, by rw [ha'.apply_add h1, h2]⟩
+
+omit [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] [LocallyConvexSpace ℝ E] [T2Space E] in
+/-- **[Lar19, Remark 4.20], converse**: if the seminorm is additive on `v`, `w`, a norming
+functional of `v + w` norms `v` and `w`. -/
+theorem IsNorming.of_add {ν : FinslerSeminorm E} {φ : E →L[ℝ] ℝ} {v w : E}
+    (h : IsNorming ν φ (v + w)) (hadd : ν (v + w) = ν v + ν w) :
+    IsNorming ν φ v ∧ IsNorming ν φ w := by
+  have h2 := h.2
+  rw [map_add, hadd] at h2
+  have hv := h.1 v
+  have hw := h.1 w
+  exact ⟨⟨h.1, by linarith⟩, ⟨h.1, by linarith⟩⟩
+
+/-- **[Lar19, Remark 4.20]**: if an `Ad`-invariant seminorm is additive on `v`, `w`, a norming
+functional of `v + w` vanishes on `[v, w]`. -/
+theorem IsNorming.apply_lie_eq_zero_of_add {ν : FinslerSeminorm E} (hν : IsAdInvariant G ν)
+    {φ : E →L[ℝ] ℝ} {v w : E} (h : IsNorming ν φ (v + w)) (hadd : ν (v + w) = ν v + ν w) :
+    φ (lieE G v w) = 0 :=
+  (h.of_add hadd).2.apply_lie_eq_zero hν v
 
 /-! ### The Gauss lemma ([Lar19, Lemma 4.5]) -/
 

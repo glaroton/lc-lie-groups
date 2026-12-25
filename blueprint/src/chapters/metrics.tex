@@ -290,6 +290,37 @@ norming functional of $1$ is $2x$); $\varphi \leq |\cdot|$ is what the proofs us
   exponential function is needed.
 \end{proof}
 
+\begin{corollary}[Consequences for the bracket]
+  \label{cor:norming-consequences}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.le_sub_lie,
+    LocallyConvex.LieGroups.MBLieGroup.eq_zero_of_lie_eq_self,
+    LocallyConvex.LieGroups.MBLieGroup.IsNorming.add,
+    LocallyConvex.LieGroups.MBLieGroup.IsNorming.apply_add,
+    LocallyConvex.LieGroups.MBLieGroup.IsNorming.smul,
+    LocallyConvex.LieGroups.MBLieGroup.IsNorming.sum,
+    LocallyConvex.LieGroups.MBLieGroup.IsNorming.of_add,
+    LocallyConvex.LieGroups.MBLieGroup.IsNorming.apply_lie_eq_zero_of_add}
+  \leanok
+  \uses{prop:norming-bracket}
+  Let $|\cdot|$ be $\operatorname{Ad}$-invariant.
+  \begin{enumerate}
+    \item $|v| \leq |v - [w, v]|$ for all $v, w$; if $|\cdot|$ is a norm, $[w, v] = v$ only
+      for $v = 0$ \cite[Remark~4.4]{Lar19}.
+    \item The vectors normed by a fixed $\varphi \leq |\cdot|$ form a convex cone, and
+      $|\sum_i v_i| = \sum_i |v_i|$ on it. Conversely, if $|v + w| = |v| + |w|$, a norming
+      functional $\varphi$ of $v + w$ norms $v$ and $w$, and $\varphi([v, w]) = 0$
+      \cite[Remark~4.20]{Lar19}.
+  \end{enumerate}
+\end{corollary}
+
+\begin{proof}
+  \leanok
+  For a norming functional $\varphi$ of $v$,
+  $|v| = \varphi(v) = \varphi(v - [w, v]) \leq |v - [w, v]|$. For the second item,
+  $|v + w| \leq |v| + |w| = \varphi(v + w) \leq |v + w|$; conversely $\varphi(v) \leq |v|$,
+  $\varphi(w) \leq |w|$ and $\varphi(v) + \varphi(w) = |v| + |w|$ force both equalities.
+\end{proof}
+
 \begin{lemma}[Gauss lemma]
   \label{lem:gauss}
   \lean{LocallyConvex.LieGroups.MBLieGroup.IsExp.hasDirDerivAt_AdAction_exp,
