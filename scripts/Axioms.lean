@@ -409,6 +409,8 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms UnitaryGroup.smoothMBM_orbitMap
 #print axioms UnitGroup.coneMap_act
 #print axioms UnitaryGroup.orbitMap_act
+#print axioms UnitGroup.contMDiffMBOn_of_val
+#print axioms UnitGroup.exists_smoothMBMOn_leftInverse_coneMap
 #print axioms MBLieGroup.IsSlice.hasLocalSections
 #print axioms MBLieGroup.IsSlice.isHomogeneousProjection
 #print axioms MBLieGroup.IsSlice.tangentMap_proj_mul_left
@@ -580,6 +582,14 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms CStarAlgebra.polarUnitary_mul_eq_mul
 #print axioms CStarAlgebra.continuousOn_polarUnitary
 #print axioms CStarAlgebra.polarHomeomorph
+-- Smooth square roots, Mathlib only (`ForMathlib/SqrtSmooth.lean`)
+#print axioms Sylvester.exists_equiv
+#print axioms Sylvester.injOn_mul_self
+#print axioms Sylvester.sqrtOn_mul_self
+#print axioms Sylvester.isOpen_image
+#print axioms Sylvester.contDiffOn_sqrtOn
+#print axioms CStarAlgebra.norm_one_sub_smul_lt_one
+#print axioms CStarAlgebra.exists_contDiffAt_eq_sqrt
 -- The inverse of `δ(exp)` in unit groups of Banach algebras (`Metric/UnitGroupBound.lean`)
 #print axioms UnitGroup.sum_antidiagonal_bernoulli
 #print axioms UnitGroup.abs_bernoulli_div_factorial_le

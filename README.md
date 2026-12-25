@@ -697,7 +697,13 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   (`Metric/QuotientSmoothMaps.lean`): **the universal property of `G / K`**: `f : G / K → N` is
   `C^k` if and only if `f ∘ π` is `C^k`. Hence, in a C⋆-algebra, `g U(A) ↦ g g*` and
   `g Z(s) ↦ g s g*` are smooth equivariant maps `A^× / U(A) → A` and `U(A) / Z(s) → A`
-  (smoothness of the inverses on the images is not formalized).
+  (for the orbit map, smoothness of the inverse on the image is not formalized).
+* `UnitGroup.contMDiffMBOn_of_val`, `UnitGroup.exists_smoothMBMOn_leftInverse_coneMap`
+  (`Metric/PositiveConeSmooth.lean`): **the cone map `g U(A) ↦ g g*` has smooth local left
+  inverses**: near each positive invertible `p`, the inverse `p ↦ p^{1/2} U(A)` is the
+  restriction of a smooth map from an open set of `A` into `A^× / U(A)`. So `A^× / U(A)` is
+  diffeomorphic to the cone of positive invertible elements ([Lar19, §5.5]); the cone is not
+  given a manifold structure of its own (it is open in the self-adjoint part, not in `A`).
 * `MBLieGroup.IsSlice.isHomogeneousProjection`, `MBLieGroup.IsSlice.hasQuotientDifferential`,
   `MBLieGroup.IsSlice.isAdStable_lieKer`, `MBLieGroup.IsSlice.quotientMetric`,
   `MBLieGroup.IsSlice.dist_quotientMetric_eq_iInf`,
@@ -863,6 +869,13 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   unital C⋆-algebra**: `a = u |a|` with `|a| = (a* a)^{1/2}` and `u = a |a|⁻¹` unitary, unique,
   and continuous in `a`, so `A^× ≃ U(A) × {p ≥ 0 invertible}` is a homeomorphism. If
   `a s = r a` with `s`, `r` self-adjoint then `u s = r u`. The file depends on Mathlib only.
+* `Sylvester.exists_equiv`, `Sylvester.injOn_mul_self`, `Sylvester.contDiffOn_sqrtOn`,
+  `CStarAlgebra.exists_contDiffAt_eq_sqrt` (`ForMathlib/SqrtSmooth.lean`): **smooth square
+  roots**: in a real Banach algebra, on `B_κ = {a : ‖1 - κ a‖ < 1}` the Sylvester operator
+  `h ↦ a h + h a` is invertible and `a ↦ a²` is injective, with open image and smooth inverse
+  (inverse function theorem). In a unital C⋆-algebra the square root of the functional calculus
+  is, near each positive invertible element, the restriction of a smooth map of an open set of
+  `A`. The file depends on Mathlib only.
 * `UnitGroup.norm_Ad_le`, `UnitGroup.isRUniform_normFinsler`, `UnitGroup.dist_mul_right_le`
   (`Metric/UnitGroupUniform.lean`): in the unit group of a real Banach algebra with `‖1‖ = 1`,
   **the left invariant metric of the norm is R-uniform with `R(g) = ‖g‖ ‖g⁻¹‖`** [Lar19, §5.4],

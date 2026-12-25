@@ -39,9 +39,9 @@ onto the positive invertible elements and onto the unitary orbit of a symmetry `
 
 ## Subtleties
 
-* Smoothness of the inverse maps (that the cone and the orbit are submanifolds of `A`, and the
-  maps are diffeomorphisms onto them) is not formalized: it needs the smoothness of the square
-  root on the positive invertible elements.
+* The inverse of the cone map is locally the restriction of a smooth map of an open set of `A`
+  (`UnitGroup.exists_smoothMBMOn_leftInverse_coneMap`, in `Metric/PositiveConeSmooth.lean`).
+  The corresponding statement for the orbit map is not formalized.
 * The manifold structure of `G / K` is the one of a given slice; the statements hold for every
   slice.
 -/

@@ -1270,6 +1270,51 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   square root is continuous on the positive elements, and $a^*a$ commutes with $s$.
 \end{proof}
 
+\begin{lemma}[Smooth square roots]
+  \label{lem:sqrt-smooth}
+  \lean{Sylvester.exists_equiv,
+    Sylvester.injOn_mul_self,
+    Sylvester.sqrtOn,
+    Sylvester.sqrtOn_mul_self,
+    Sylvester.isOpen_image,
+    Sylvester.contDiffOn_sqrtOn,
+    CStarAlgebra.norm_one_sub_smul_lt_one,
+    CStarAlgebra.exists_contDiffAt_eq_sqrt}
+  \leanok
+  Let $A$ be a real Banach algebra, $\kappa > 0$ and $B_\kappa = \{a : \|1 - \kappa a\| < 1\}$.
+  For $a \in B_\kappa$ the operator $h \mapsto ah + ha$ is invertible, the map $a \mapsto a^2$
+  is injective on $B_\kappa$, its image is open and its inverse is smooth. If $A$ is a unital
+  $C^*$-algebra and $p \geq 0$ is invertible, there is a map $g$, smooth at $p$, with
+  $g(q) = q^{1/2}$ for all $q \geq 0$ near $p$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  With $x = 1 - \kappa a$, $\kappa(ah + ha)/2 = h - (xh + hx)/2$ and $\|x\| < 1$. If
+  $a, b \in B_\kappa$ then $a^2 - b^2 = mh + hm$ with $m = (a+b)/2 \in B_\kappa$ and
+  $h = a - b$. The rest is the inverse function theorem. In a $C^*$-algebra, $p^{1/2} \in
+  B_\kappa$ for $\kappa = 1/(\|p^{1/2}\| + 1)$, and the square root is continuous on the
+  positive elements.
+\end{proof}
+
+\begin{proposition}[The cone map has smooth local inverses]
+  \label{prop:cone-smooth-inverse}
+  \lean{LocallyConvex.LieGroups.UnitGroup.toUnit,
+    LocallyConvex.LieGroups.UnitGroup.contMDiffMBOn_of_val,
+    LocallyConvex.LieGroups.UnitGroup.exists_smoothMBMOn_leftInverse_coneMap}
+  \leanok
+  \uses{prop:quotient-universal, lem:sqrt-smooth}
+  Let $A$ be a unital $C^*$-algebra. For each $q_0 \in A^\times/U(A)$ there are an open set
+  $U \subseteq A$ containing $p_0 = g_0g_0^*$ and a smooth map $\sigma : U \to A^\times/U(A)$
+  such that $\sigma(gg^*) = gU(A)$ whenever $gg^* \in U$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  $\sigma(q) = \pi(r(q))$, with $r$ the smooth local square root of
+  Lemma~\ref{lem:sqrt-smooth}; a map into $A^\times$ is smooth if it is smooth into $A$.
+\end{proof}
+
 \begin{theorem}[Close symmetries are conjugate]
   \label{thm:symmetry-conjugate}
   \lean{LocallyConvex.LieGroups.exists_mem_unitary_mul_eq_mul,

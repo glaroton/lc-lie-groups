@@ -48,10 +48,11 @@ vectors.
   one, since `‖v*‖ = ‖v‖`). For a general symmetric norm of an ideal, [Lar19, Lemma 5.4] uses
   an inequality of Thompson; this is not formalized.
 * The identification of `A^× / U(A)` with the positive invertible elements is given as a
-  homeomorphism (`UnitGroup.isEmbedding_coneMap`); that it is a
-  diffeomorphism onto the open cone of the self-adjoint elements is not formalized. Neither are
-  the expression of the quotient metric at `p = g g*` in [Lar19, Theorem 5.5] and the minimality
-  of `t ↦ g e^{tv}` ([Lar19, Theorem 5.6]).
+  homeomorphism (`UnitGroup.isEmbedding_coneMap`); its inverse is locally the restriction of a
+  smooth map (`UnitGroup.exists_smoothMBMOn_leftInverse_coneMap`, in
+  `Metric/PositiveConeSmooth.lean`). Not formalized: the expression of the quotient metric at
+  `p = g g*` in [Lar19, Theorem 5.5] and the minimality of `t ↦ g e^{tv}`
+  ([Lar19, Theorem 5.6]).
 * The quotient distance separates points since the left invariant metric of a norm of a
   Banach–Lie group is bounded below (`MBLieGroup.distControlsNhds_of_norm_le`); the results of
   [Lar19, §4] do not apply, since the left-invariant distance of `A^×` is not bi-invariant.
