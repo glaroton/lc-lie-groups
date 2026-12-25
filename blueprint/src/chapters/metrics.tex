@@ -1094,6 +1094,8 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
     LocallyConvex.LieGroups.MBLieGroup.IsSlice.isAdStable_lieKer,
     LocallyConvex.LieGroups.MBLieGroup.IsSlice.quotientMetric,
     LocallyConvex.LieGroups.MBLieGroup.IsSlice.dist_quotientMetric,
+    LocallyConvex.LieGroups.MBLieGroup.IsSlice.quotientMetric_tangentMap_proj,
+    LocallyConvex.LieGroups.MBLieGroup.IsSlice.quotientMetric_velocity_proj,
     LocallyConvex.LieGroups.MBLieGroup.IsSlice.dist_quotientMetric_act,
     LocallyConvex.LieGroups.MBLieGroup.IsSlice.exp_mem_of_mem_lieKer,
     LocallyConvex.LieGroups.MBLieGroup.IsSlice.tangentMap_proj_mul_right,
@@ -1313,6 +1315,26 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   \leanok
   $\sigma(q) = \pi(r(q))$, with $r$ the smooth local square root of
   Lemma~\ref{lem:sqrt-smooth}; a map into $A^\times$ is smooth if it is smooth into $A$.
+\end{proof}
+
+\begin{proposition}[The quotient metric of the cone]
+  \label{prop:cone-metric}
+  \lean{CStarAlgebra.norm_inverse_sqrt_conj,
+    LocallyConvex.LieGroups.UnitGroup.hasDerivAt_val_mul_star,
+    LocallyConvex.LieGroups.UnitGroup.quotientMetric_velocity_proj,
+    LocallyConvex.LieGroups.UnitGroup.quotientMetric_velocity_proj_eq}
+  \leanok
+  \uses{thm:positive-cone, lem:polar-decomposition, prop:unit-group-flat}
+  Let $A$ be a unital $C^*$-algebra, $g_t$ a $C^1$ curve in $A^\times$ and $p_t = g_tg_t^*$.
+  For the quotient metric $\mu$ of the left-invariant metric of the operator norm, the speed of
+  $\pi \circ g$ is
+  \[ \mu = \|\mathrm{Re}(g^{-1}\dot g)\| = \tfrac12 \|p^{-1/2}\dot p\, p^{-1/2}\|. \]
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  The first equality is the lemma on minimal vectors for the uniform norm. For the second,
+  $\dot p = g(x + x^*)g^*$ with $x = g^{-1}\dot g$, and $p^{-1/2}g$ is unitary.
 \end{proof}
 
 \begin{proposition}[The orbit map has smooth local inverses]

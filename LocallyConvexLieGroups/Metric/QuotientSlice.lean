@@ -383,6 +383,23 @@ noncomputable def quotientMetric (hν : IsAdInvariantOn K ν) : FinslerLengthStr
     (isQuotientField_quotientField hS.isHomogeneousProjection hS.hasQuotientDifferential hν
       hS.isAdStable_lieKer)
 
+/-- **The quotient metric on projected vectors** ([Lar19, Definition 3.17]):
+`μ(π_* ġ) = inf {ν(g⁻¹ ġ - z) : z ∈ ker π_{*1}}`. -/
+theorem quotientMetric_tangentMap_proj (hν : IsAdInvariantOn K ν) (p : TangentBundle E G) :
+    (hS.quotientMetric hν).toFun (tangentMap E F hS.proj p) =
+      quotSeminorm ν hS.lieKer (leftTriv E p) :=
+  isQuotientField_quotientField hS.isHomogeneousProjection hS.hasQuotientDifferential hν
+    hS.isAdStable_lieKer p
+
+/-- **The speed of `π ∘ Γ` for the quotient metric** is
+`inf {ν(Γ⁻¹ Γ' - z) : z ∈ ker π_{*1}}`. -/
+theorem quotientMetric_velocity_proj (hν : IsAdInvariantOn K ν) {Γ : ℝ → G}
+    (hΓ : IsCkCurve E 1 Γ) (t : ℝ) :
+    (hS.quotientMetric hν).toFun (velocity F (hS.proj ∘ Γ) t) =
+      quotSeminorm ν hS.lieKer (leftTriv E (velocity E Γ t)) := by
+  rw [← tangentMap_velocity (hS.smoothMBM_proj 1) hΓ t]
+  exact hS.quotientMetric_tangentMap_proj hν _
+
 /-- **[Lar19, Theorem 3.26(1)] on `G / K`**: the distance of the quotient metric is the
 distance `d_M` defined by lifting. -/
 theorem dist_quotientMetric (hν : IsAdInvariantOn K ν) (g h : G) :

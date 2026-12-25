@@ -704,6 +704,12 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   restriction of a smooth map from an open set of `A` into `A^× / U(A)`. So `A^× / U(A)` is
   diffeomorphic to the cone of positive invertible elements ([Lar19, §5.5]); the cone is not
   given a manifold structure of its own (it is open in the self-adjoint part, not in `A`).
+* `MBLieGroup.IsSlice.quotientMetric_velocity_proj`, `UnitGroup.quotientMetric_velocity_proj`,
+  `UnitGroup.quotientMetric_velocity_proj_eq` (`Metric/PositiveConeMetric.lean`): **the
+  quotient metric of the cone** ([Lar19, Theorem 5.5, (5.5)], uniform norm): for a `C¹` curve
+  `g_t` in `A^×` and `p_t = g_t g_t*`, the speed of `π ∘ g` for the quotient metric is
+  `‖Re (g⁻¹ g')‖ = (1/2) ‖p^{-1/2} p' p^{-1/2}‖`. The geodesics of that theorem are not
+  formalized here.
 * `CStarAlgebra.exists_contDiffOn_eq_polarUnitary`,
   `UnitaryGroup.exists_smoothMBMOn_leftInverse_orbitMap` (`Metric/UnitaryOrbitSmooth.lean`):
   **the orbit map `g Z(s) ↦ g s g*` of a symmetry has smooth local left inverses**: near each

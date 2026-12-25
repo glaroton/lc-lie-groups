@@ -90,6 +90,7 @@ public import LocallyConvexLieGroups.Metric.UnitGroupUniform
 public import LocallyConvexLieGroups.Metric.UnitGroupNorm
 public import LocallyConvexLieGroups.Metric.UnitGroupFlat
 public import LocallyConvexLieGroups.Metric.PositiveCone
+public import LocallyConvexLieGroups.Metric.PositiveConeMetric
 public import LocallyConvexLieGroups.Metric.PositiveConeSmooth
 public import LocallyConvexLieGroups.Metric.SymmetricSpace
 public import LocallyConvexLieGroups.Metric.UnitaryBall
