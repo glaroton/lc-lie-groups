@@ -101,6 +101,14 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms IsSymmetricNormIdeal.isExpBall
 #print axioms IsSymmetricNormIdeal.dist_one_exp
 #print axioms IsSymmetricNormIdeal.dist_one_exp_skewOfIdeal
+-- Hilbert–Schmidt operators (`ForMathlib/HilbertSchmidt.lean`,
+-- `Metric/UnitaryHilbertSchmidt.lean`)
+#print axioms hsSq_star
+#print axioms hsSq_unitary_conj
+#print axioms HilbertSchmidt.opNorm_le
+#print axioms HilbertSchmidt.instCompleteSpace
+#print axioms isSymmetricNormIdeal_hilbertSchmidt
+#print axioms HilbertSchmidt.dist_one_exp
 #print axioms quasiLaw_bracket
 #print axioms UnitGroup.lie_eq
 -- Vector groups and products (`LieGroup/Vector.lean`, `LieGroup/Prod.lean`)

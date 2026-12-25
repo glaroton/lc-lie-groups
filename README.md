@@ -1157,8 +1157,16 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   invertible (`UnitaryGroup.IsPiBall`); it holds when `B` maps injectively and contractively
   into a C⋆-algebra and is inverse closed (`UnitaryGroup.isPiBall_of_starAlgHom`). The
   logarithm is obtained from the inverse function theorem, without functional calculus in
-  `B`. No Schatten ideal is constructed (Mathlib has no Schatten classes), and the radius `π`
-  is not optimal.
+  `B`. The radius `π` is not optimal.
+* `isSymmetricNormIdeal_hilbertSchmidt`, `HilbertSchmidt.dist_one_exp`
+  (`Metric/UnitaryHilbertSchmidt.lean`): **the Hilbert–Schmidt unitary group**. For an
+  infinite-dimensional complex Hilbert space, the Hilbert–Schmidt operators are a symmetrically
+  normed ideal of `B(H)`, so `d₂(1, e^x) = ‖x‖₂` for `x` Hilbert–Schmidt and skew-adjoint with
+  `‖x‖₂ < π`. The Hilbert–Schmidt operators are built in `ForMathlib/HilbertSchmidt.lean`
+  (Mathlib has no Schatten classes): `∑ ‖T bᵢ‖²` for a Hilbert basis `b`, its invariance under
+  the adjoint (`hsSq_star`) and under unitary conjugation (`hsSq_unitary_conj`), the ideal
+  property, `‖T‖ ≤ ‖T‖₂` (`HilbertSchmidt.opNorm_le`), and completeness. The independence of
+  the basis is not proved.
 
 In lc-manifolds (`Metric/FinslerTopology.lean`): for any Finsler metric on a manifold modeled
 on a locally convex space, `d(x₀, y) → 0` and `d(y, x₀) → 0` as `y → x₀`, so the distance is
@@ -1167,8 +1175,8 @@ continuous and its topology is coarser than that of the manifold [Lar19, Prop. 2
 
 ## Planned
 
-1. Invariant metrics: the Hilbert–Schmidt operators and the `p`-Schatten ideals as instances
-   of `IsSymmetricNormIdeal`.
+1. Invariant metrics: the `p`-Schatten ideals, `p ≠ 2`, as instances of
+   `IsSymmetricNormIdeal` (they need singular values of compact operators).
 
 The finite-order statements of [GN26, Proposition 13.1.10(a)–(d)] are in lc-manifolds
 (`MappingSpace/Diffeomorphism/FiniteOrder.lean`): `Diff_{C^{ℓ+k}}(K) → Diff_{C^ℓ}(K)` is `C^k`,

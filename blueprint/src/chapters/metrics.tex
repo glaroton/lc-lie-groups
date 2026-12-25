@@ -2429,3 +2429,31 @@ $\mu = |g^{-1}\,\cdot\,|$, and they are proved in this way.
   skew-adjoint elements of $B$ are in $I$, and the norm is invariant under conjugation by the
   unitaries of $B$, which are unitaries of $A$.
 \end{proof}
+
+\begin{theorem}[The Hilbert--Schmidt unitary group {\cite[\S 5.3]{Lar19}}]
+  \label{thm:unitary-hilbert-schmidt}
+  \lean{LocallyConvex.LieGroups.hsSq, LocallyConvex.LieGroups.hsSq_star,
+    LocallyConvex.LieGroups.hsSq_mul_le, LocallyConvex.LieGroups.hsSq_unitary_conj,
+    LocallyConvex.LieGroups.HilbertSchmidt, LocallyConvex.LieGroups.HilbertSchmidt.opNorm_le,
+    LocallyConvex.LieGroups.HilbertSchmidt.instCompleteSpace,
+    LocallyConvex.LieGroups.isSymmetricNormIdeal_hilbertSchmidt,
+    LocallyConvex.LieGroups.HilbertSchmidt.dist_one_exp}
+  \leanok
+  \uses{thm:unitary-ideal}
+  Let $H$ be an infinite-dimensional complex Hilbert space with a Hilbert basis $(b_i)$. The
+  operators with $\|T\|_2^2 = \sum_i \|Tb_i\|^2 < \infty$ are a symmetrically normed ideal
+  $B_2(H)$ of $B(H)$. Hence $d_2(1, e^x) = \|x\|_2$ for $x \in B_2(H)$ skew-adjoint with
+  $\|x\|_2 < \pi$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  By Parseval's identity, $\sum_i \|Tb_i\|^2 = \sum_{i,j} |\langle Tb_i, b_j\rangle|^2 =
+  \sum_j \|T^*b_j\|^2$. Clearly $\|ST\|_2 \leq \|S\|\|T\|_2$, and then
+  $\|TS\|_2 = \|S^*T^*\|_2 \leq \|S\|\|T\|_2$; hence $\|uTu^*\|_2 = \|T\|_2$ for $u$
+  unitary. Moreover $\|T^*y\|^2 = \sum_i |\langle Tb_i, y\rangle|^2 \leq \|T\|_2^2\|y\|^2$, so
+  $\|T\| \leq \|T\|_2$. The map $T \mapsto (Tb_i)_i$ is an isometry into $\ell^2(H)$; a
+  $\|\cdot\|_2$-Cauchy sequence converges in operator norm to some $T$ and in $\ell^2(H)$ to
+  $(Tb_i)_i$, which gives completeness. The identity is not in $B_2(H)$ since
+  $\sum_i \|b_i\|^2 = \infty$.
+\end{proof}
