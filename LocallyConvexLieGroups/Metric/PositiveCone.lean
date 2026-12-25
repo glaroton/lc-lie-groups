@@ -10,6 +10,7 @@ public import LocallyConvexLieGroups.Metric.SymmetricSpace
 public import LocallyConvexLieGroups.Metric.QuotientSplit
 public import LocallyConvexLieGroups.Metric.UnitaryBall
 public import LocallyConvexLieGroups.Metric.LeftInvariantComplete
+public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Isometric
 
 /-!
 # The quotient `GL(A) / U(A)` of a C⋆-algebra, with the left-invariant metric
@@ -38,6 +39,8 @@ vectors.
   ([Lar19, Theorem 3.26(4)]).
 * `UnitGroup.mk_eq_mk_iff`, `UnitGroup.exists_val_mul_star_eq`: `g U(A) ↦ g g*` is a bijection
   onto the positive invertible elements.
+* `UnitGroup.coneMap`, `UnitGroup.isEmbedding_coneMap`: this bijection is a homeomorphism, for
+  the quotient topology and the norm of `A`.
 
 ## Subtleties
 
@@ -45,7 +48,7 @@ vectors.
   one, since `‖v*‖ = ‖v‖`). For a general symmetric norm of an ideal, [Lar19, Lemma 5.4] uses
   an inequality of Thompson; this is not formalized.
 * The identification of `A^× / U(A)` with the positive invertible elements is given as a
-  bijection of sets (`UnitGroup.mk_eq_mk_iff`, `UnitGroup.exists_val_mul_star_eq`); that it is a
+  homeomorphism (`UnitGroup.isEmbedding_coneMap`); that it is a
   diffeomorphism onto the open cone of the self-adjoint elements is not formalized. Neither are
   the expression of the quotient metric at `p = g g*` in [Lar19, Theorem 5.5] and the minimality
   of `t ↦ g e^{tv}` ([Lar19, Theorem 5.6]).
@@ -64,6 +67,7 @@ vectors.
 @[expose] public section
 
 open Set
+open scoped Topology
 open LocallyConvex.Analysis LocallyConvex.Manifolds
 
 namespace LocallyConvex.LieGroups.UnitGroup
@@ -163,6 +167,26 @@ theorem mk_eq_mk_iff (g h : UnitGroup A) :
       QuotientGroup.mk h ↔ val g * star (val g) = val h * star (val h) :=
   QuotientGroup.eq.trans (inv_mul_mem_eqLocus_starInv_iff g h)
 
+/-- **The map `A^× / U(A) → A`, `g U(A) ↦ g g*`.** -/
+def coneMap (x : UnitGroup A ⧸ (starInv (A := A)).eqLocus (MonoidHom.id _)) : A :=
+  Quotient.liftOn' x (fun g ↦ val g * star (val g)) fun g h hgh ↦
+    (mk_eq_mk_iff g h).1 (Quotient.sound' hgh)
+
+@[simp] theorem coneMap_mk (g : UnitGroup A) :
+    coneMap (QuotientGroup.mk g) = val g * star (val g) := rfl
+
+/-- `g U(A) ↦ g g*` is injective. -/
+theorem injective_coneMap : Function.Injective (coneMap (A := A)) := by
+  intro x y
+  induction x using QuotientGroup.induction_on with | _ g => ?_
+  induction y using QuotientGroup.induction_on with | _ h => ?_
+  exact fun e ↦ (mk_eq_mk_iff g h).2 e
+
+/-- `g U(A) ↦ g g*` is continuous, for the quotient topology and the norm of `A`. -/
+theorem continuous_coneMap : Continuous (coneMap (A := A)) :=
+  Continuous.quotient_liftOn' ((isOpenEmbedding_val A).continuous.mul
+    (isOpenEmbedding_val A).continuous.star) _
+
 variable [PartialOrder A] [StarOrderedRing A]
 
 /-- `g g*` is positive and invertible. -/
@@ -179,5 +203,56 @@ theorem exists_val_mul_star_eq {p : A} (hp : 0 ≤ p) (hu : IsUnit p) :
   refine ⟨w, ?_⟩
   change (w : A) * star (w : A) = p
   rw [hw, (CFC.sqrt_nonneg p).isSelfAdjoint.star_eq, CFC.sqrt_mul_sqrt_self p hp]
+
+/-- Each positive invertible element has an invertible square root. -/
+theorem exists_val_eq_sqrt {p : A} (hp : 0 ≤ p) (hu : IsUnit p) :
+    ∃ g : UnitGroup A, val g = CFC.sqrt p := by
+  obtain ⟨w, hw⟩ := (CFC.isUnit_sqrt_iff p hp).2 hu
+  exact ⟨w, hw⟩
+
+omit [PartialOrder A] [StarOrderedRing A] in
+/-- **`A^× / U(A)` is homeomorphic to the cone of positive invertible elements**: the map
+`g U(A) ↦ g g*` is an embedding of the quotient space into `A` with the norm topology, whose
+image is the set of positive invertible elements (`UnitGroup.val_mul_star_nonneg`,
+`UnitGroup.exists_val_mul_star_eq`). The continuous section is `p ↦ p^{1/2}`. -/
+theorem isEmbedding_coneMap : Topology.IsEmbedding (coneMap (A := A)) := by
+  let _ : PartialOrder A := CStarAlgebra.spectralOrder A
+  have : StarOrderedRing A := CStarAlgebra.spectralOrderedRing A
+  refine ⟨Topology.isInducing_iff_nhds.2 fun x ↦ le_antisymm
+    (continuous_coneMap.tendsto x).le_comap fun O hO ↦ ?_, injective_coneMap⟩
+  induction x using QuotientGroup.induction_on with | _ g => ?_
+  obtain ⟨hp0, hpu⟩ := val_mul_star_nonneg g
+  obtain ⟨g₀, hg₀⟩ := exists_val_eq_sqrt hp0 hpu
+  have hmk0 : (QuotientGroup.mk g₀ : UnitGroup A ⧸ (starInv (A := A)).eqLocus
+      (MonoidHom.id _)) = QuotientGroup.mk g :=
+    (mk_eq_mk_iff g₀ g).2 (by
+      rw [hg₀, (CFC.sqrt_nonneg (val g * star (val g))).isSelfAdjoint.star_eq,
+        CFC.sqrt_mul_sqrt_self _ hp0])
+  have hπ : Continuous (QuotientGroup.mk : UnitGroup A → UnitGroup A ⧸
+      (starInv (A := A)).eqLocus (MonoidHom.id _)) := continuous_quot_mk
+  have hW : (QuotientGroup.mk : UnitGroup A → UnitGroup A ⧸
+      (starInv (A := A)).eqLocus (MonoidHom.id _)) ⁻¹' O ∈ 𝓝 g₀ :=
+    hπ.continuousAt (by rw [hmk0]; exact hO)
+  rw [(isOpenEmbedding_val A).isInducing.nhds_eq_comap, Filter.mem_comap] at hW
+  obtain ⟨V, hV, hVW⟩ := hW
+  rw [hg₀] at hV
+  have hsq : ContinuousWithinAt CFC.sqrt {a : A | 0 ≤ a} (val g * star (val g)) :=
+    CFC.continuousOn_sqrt _ hp0
+  obtain ⟨δ, hδ, hball⟩ := Metric.mem_nhdsWithin_iff.1 (hsq hV)
+  refine Filter.mem_comap.2 ⟨Metric.ball (coneMap (QuotientGroup.mk g)) δ,
+    Metric.ball_mem_nhds _ hδ, fun y hy ↦ ?_⟩
+  induction y using QuotientGroup.induction_on with | _ h => ?_
+  obtain ⟨hq0, hqu⟩ := val_mul_star_nonneg h
+  obtain ⟨w, hw⟩ := exists_val_eq_sqrt hq0 hqu
+  have hmk : (QuotientGroup.mk w : UnitGroup A ⧸ (starInv (A := A)).eqLocus
+      (MonoidHom.id _)) = QuotientGroup.mk h :=
+    (mk_eq_mk_iff w h).2 (by
+      rw [hw, (CFC.sqrt_nonneg (val h * star (val h))).isSelfAdjoint.star_eq,
+        CFC.sqrt_mul_sqrt_self _ hq0])
+  rw [← hmk]
+  refine hVW ?_
+  change val w ∈ V
+  rw [hw]
+  exact hball ⟨hy, hq0⟩
 
 end LocallyConvex.LieGroups.UnitGroup

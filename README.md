@@ -766,7 +766,8 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   minimal vectors, `inf {‖v - z‖ : z* = -z} = ‖(v + v*)/2‖` [Lar19, Lemma 5.4] (uniform norm),
   and the distance is `inf {d(g, h u) : u ∈ U(A)}`. The map `g U(A) ↦ g g*` is a bijection onto
   the positive invertible elements (`UnitGroup.mk_eq_mk_iff`,
-  `UnitGroup.exists_val_mul_star_eq`).
+  `UnitGroup.exists_val_mul_star_eq`), and a homeomorphism for the quotient topology and the
+  norm of `A` (`UnitGroup.isEmbedding_coneMap`; the continuous section is `p ↦ p^{1/2}`).
 * `UnitaryGroup.norm_val_sub_val_le`, `UnitaryGroup.completeSpace_dist`,
   `UnitaryGroup.completeSpace_orbit` (`Metric/UnitaryComplete.lean`): in a C⋆-algebra
   `‖u - v‖ ≤ d(u, v)` if `d(u, v) < π`, **`U(A)` is complete for the bi-invariant distance of the

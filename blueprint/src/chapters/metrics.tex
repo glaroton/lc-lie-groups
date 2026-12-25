@@ -1215,7 +1215,12 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
     LocallyConvex.LieGroups.UnitGroup.exists_isSlice_unitary,
     LocallyConvex.LieGroups.UnitGroup.inv_mul_mem_eqLocus_starInv_iff,
     LocallyConvex.LieGroups.UnitGroup.mk_eq_mk_iff,
-    LocallyConvex.LieGroups.UnitGroup.exists_val_mul_star_eq}
+    LocallyConvex.LieGroups.UnitGroup.exists_val_mul_star_eq,
+    LocallyConvex.LieGroups.UnitGroup.coneMap,
+    LocallyConvex.LieGroups.UnitGroup.injective_coneMap,
+    LocallyConvex.LieGroups.UnitGroup.continuous_coneMap,
+    LocallyConvex.LieGroups.UnitGroup.exists_val_eq_sqrt,
+    LocallyConvex.LieGroups.UnitGroup.isEmbedding_coneMap}
   \leanok
   \uses{thm:symmetric-subgroup, thm:symmetric-minimal, thm:quotient-split}
   Let $A$ be a real Banach $*$-algebra. Then $\sigma(g) = (g^*)^{-1}$ is an involutive
@@ -1224,15 +1229,17 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   self-adjoint ones. If $A$ is a $C^*$-algebra, the operator norm is invariant for the adjoint
   action of the unitaries, $\inf\{\|v - z\| : z^* = -z\} = \|(v + v^*)/2\|$
   \cite[Lemma 5.4]{Lar19}, and the distance of the quotient metric on $A^\times / U(A)$ is
-  $\inf\{d(g, hu) : u \in U(A)\}$, which separates points and is complete. The map $gU(A) \mapsto gg^*$ is a bijection onto the positive
-  invertible elements of $A$.
+  $\inf\{d(g, hu) : u \in U(A)\}$, which separates points and is complete. The map $gU(A) \mapsto gg^*$ is a homeomorphism onto the positive
+  invertible elements of $A$, with the norm topology.
 \end{theorem}
 
 \begin{proof}
   \leanok
   In the chart $g \mapsto g - 1$ the map $\sigma$ is $a \mapsto ((a + 1)^{-1})^* - 1$, with
   derivative $v \mapsto -v^*$ at $0$. The projection $v \mapsto (v + v^*)/2$ onto the
-  self-adjoint elements along the skew-adjoint ones has norm one.
+  self-adjoint elements along the skew-adjoint ones has norm one. The square root
+  $p \mapsto p^{1/2}$ is continuous on the positive elements, and gives a continuous section of
+  $g \mapsto gg^*$.
 \end{proof}
 
 \begin{theorem}[Completeness of the unitary group and of the orbit of a symmetry]
