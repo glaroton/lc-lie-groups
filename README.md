@@ -865,6 +865,13 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   exponential of `U(A)` (`UnitaryGroup.coe_dexp`, `UnitaryGroup.norm_le_dexp`). Hence
   `d(1, e^X) = ‖X‖` for `‖X‖ < π` and the metric ball of radius `π` is `{‖u - 1‖ < 2}`
   (`UnitaryGroup.dist_one_exp`, `UnitaryGroup.ballTwo_eq`).
+* `UnitaryGroup.val_apply_mem_unitary`, `UnitaryGroup.val_exp_apply`,
+  `UnitaryGroup.existsUnique_exp_eq_of_forall_norm_lt` (`Metric/ContinuousGauge.lean`):
+  **continuous gauge groups of unitaries**. For a compact space `X`, the unitary group of the
+  C⋆-algebra `C(X, A)` is `C(X, U(A))` with pointwise exponential; if `‖γ(z) - 1‖ < 2` for all
+  `z` there is a unique `v` with `‖v‖ < π`, `γ = exp v`, and `d(1, γ) = max ‖v(z)‖`. For
+  `X = S¹` this is [Lar19, Corollary 5.16] for continuous loops (the smooth loop group of
+  [Lar19] is a Fréchet–Lie group and is not treated).
 
 In lc-manifolds (`Metric/FinslerTopology.lean`): for any Finsler metric on a manifold modeled
 on a locally convex space, `d(x₀, y) → 0` and `d(y, x₀) → 0` as `y → x₀`, so the distance is

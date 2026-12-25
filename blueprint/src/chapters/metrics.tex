@@ -1674,3 +1674,23 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   Proposition~\ref{prop:exp-ball-banach} gives the exponential ball. The distance formulas
   follow from Corollary~\ref{cor:exp-ball-dist}.
 \end{proof}
+
+\begin{corollary}[Continuous gauge groups of unitaries]
+  \label{cor:continuous-gauge}
+  \lean{LocallyConvex.LieGroups.UnitaryGroup.val_apply_mem_unitary,
+    LocallyConvex.LieGroups.UnitaryGroup.val_exp_apply,
+    LocallyConvex.LieGroups.UnitaryGroup.norm_eq_iSup,
+    LocallyConvex.LieGroups.UnitaryGroup.existsUnique_exp_eq_of_forall_norm_lt}
+  \leanok
+  \uses{thm:unitary-exp-ball}
+  Let $X$ be a compact space. The unitary group of $C(X, A)$ is $C(X, U(A))$, with
+  $\exp(v)(z) = e^{v(z)}$. If $\|\gamma(z) - 1\| < 2$ for all $z$, there is a unique $v$ with
+  $\max_z\|v(z)\| < \pi$ and $\gamma = \exp(v)$, and $d(1, \gamma) = \max_z \|v(z)\|$
+  (cf. \cite[Corollary 5.16]{Lar19}, stated there for smooth loops).
+\end{corollary}
+
+\begin{proof}
+  \leanok
+  $C(X, A)$ is a $C^*$-algebra with the supremum norm, and evaluation at $z$ is a continuous
+  homomorphism.
+\end{proof}

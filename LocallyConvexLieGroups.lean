@@ -55,6 +55,7 @@ public import LocallyConvexLieGroups.LieGroup.Unitary
 public import LocallyConvexLieGroups.LieGroup.UnitaryExp
 public import LocallyConvexLieGroups.LieGroup.Vector
 public import LocallyConvexLieGroups.Metric.BiInvariant
+public import LocallyConvexLieGroups.Metric.ContinuousGauge
 public import LocallyConvexLieGroups.Metric.Exponential
 public import LocallyConvexLieGroups.Metric.GlobalUniqueness
 public import LocallyConvexLieGroups.Metric.LeftInvariant
