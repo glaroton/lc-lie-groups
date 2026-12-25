@@ -2449,6 +2449,90 @@ $\mu = |g^{-1}\,\cdot\,|$, and they are proved in this way.
   of $U(B)$ at $x$ is $e^x \in U_I$.
 \end{proposition}
 
+\begin{proposition}[Left invariant metrics on open subgroups]
+  \label{prop:open-subgroup-dist}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.isCkCurve_val_openSubgroup,
+    LocallyConvex.LieGroups.MBLieGroup.isCkCurve_openSubgroup_of_val,
+    LocallyConvex.LieGroups.MBLieGroup.mem_openSubgroup_of_continuous,
+    LocallyConvex.LieGroups.MBLieGroup.length_val_openSubgroup,
+    LocallyConvex.LieGroups.MBLieGroup.dist_val_openSubgroup}
+  \leanok
+  Let $U$ be an open subgroup of the Lie group $G$ and $\nu$ a Finsler seminorm on the Lie
+  algebra. For the left invariant metrics defined by $\nu$ on $U$ and on $G$, curves in $U$
+  have the same length, and $d_U(x, y) = d_G(x, y)$ for $x, y \in U$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  The inclusion is the identity in the charts at $1$, so a curve in $U$ has the same
+  logarithmic derivative in $U$ and in $G$. Open subgroups are closed, so a chain of arcs of
+  $G$ that starts in $U$ stays in $U$.
+\end{proof}
+
+\begin{theorem}[$U_I$ as a Banach--Lie group {\cite[\S 5.3.1]{Lar19}}]
+  \label{thm:ideal-unitary-lie}
+  \lean{LocallyConvex.LieGroups.unitaryOne,
+    LocallyConvex.LieGroups.expOne,
+    LocallyConvex.LieGroups.unitaryOneHom,
+    LocallyConvex.LieGroups.IsSymmetricNormIdeal.bijective_unitaryOneHom,
+    LocallyConvex.LieGroups.IsSymmetricNormIdeal.idealUnitaryEquiv,
+    LocallyConvex.LieGroups.IsSymmetricNormIdeal.coe_idealUnitaryEquiv_expOne,
+    LocallyConvex.LieGroups.IsSymmetricNormIdeal.dist_one_expOne}
+  \leanok
+  \uses{prop:ideal-unitary, prop:open-subgroup-dist, thm:unitary-ideal}
+  The unitaries of $B = \mathbb{R}1 + I$ with $\lambda = 1$ are an open subgroup of $U(B)$,
+  hence a Banach--Lie group modeled on the skew-adjoint elements of $I$, isomorphic to $U_I$
+  as a group. In it,
+  \[ d_I(1, e^x) = \|x\|_I \qquad (x^* = -x,\ \|x\|_I < \pi). \]
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The scalar part is continuous on $U(B)$ with values $\pm 1$. The distance of the open
+  subgroup is the restriction of the distance of $U(B)$.
+\end{proof}
+
+\begin{theorem}[The restricted algebra and the restricted groups {\cite[\S 2]{SW85}}]
+  \label{thm:restricted}
+  \lean{LocallyConvex.LieGroups.opComm,
+    LocallyConvex.LieGroups.opComm_mul,
+    LocallyConvex.LieGroups.schattenENorm_opComm_lt_top_iff,
+    LocallyConvex.LieGroups.restrictedSubalgebra,
+    LocallyConvex.LieGroups.Restricted,
+    LocallyConvex.LieGroups.Restricted.comm,
+    LocallyConvex.LieGroups.Restricted.norm_comm_mul_le,
+    LocallyConvex.LieGroups.Restricted.norm_star_eq,
+    LocallyConvex.LieGroups.Restricted.instCompleteSpace,
+    LocallyConvex.LieGroups.Restricted.incl,
+    LocallyConvex.LieGroups.Restricted.isUnit_iff,
+    LocallyConvex.LieGroups.Restricted.mem_unitary_iff,
+    LocallyConvex.LieGroups.RestrictedGL,
+    LocallyConvex.LieGroups.RestrictedUnitary,
+    LocallyConvex.LieGroups.Restricted.isPiBall,
+    LocallyConvex.LieGroups.Restricted.isExpBall}
+  \leanok
+  \uses{thm:unitary-schatten, thm:unitary-ideal}
+  Let $P$ be a self-adjoint operator on the Hilbert space $H$ and $1 \leq p < \infty$. Then
+  \[ B_{res} = \{a \in B(H) : [P, a] \in B_p(H)\}, \qquad
+    \|a\|_{res} = \|a\| + \|[P, a]\|_p, \]
+  is a unital Banach $*$-algebra with isometric involution, inverse closed in $B(H)$. If $P$ is
+  a projection, $a \in B_{res}$ if and only if the off-diagonal blocks $Pa(1-P)$ and $(1-P)aP$
+  are in $B_p(H)$. The group of units $GL_{res}$ and the unitary group $U_{res}$ of $B_{res}$
+  are Banach--Lie groups, and the exponential function of $U_{res}$ is a chart on
+  $\{\|X\|_{res} < \pi\}$ in the sense of Definition 4.8 of \cite{Lar19}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The map $a \mapsto [P, a]$ is a derivation with $[P, a^*] = -[P, a]^*$, and
+  $\|xa\|_p \leq \|x\|_p \|a\|$, which gives the Banach $*$-algebra structure; completeness
+  follows from the completeness of $B(H)$ and $B_p(H)$. If $c = a^{-1}$ in $B(H)$ then
+  $[P, c] = -c[P, a]c$. For a projection, $[P, a] = Pa(1-P) - (1-P)aP$,
+  $[P, a](1-P) = Pa(1-P)$ and $(1-P)[P, a] = -(1-P)aP$. The statements on the unitary group
+  follow from Theorem~\ref{thm:unitary-ideal} for Banach $*$-algebras contained in a
+  $C^*$-algebra.
+\end{proof}
+
 \begin{proof}
   \leanok
   The map $\lambda + x \mapsto \lambda + x$ from $B$ to $A$ is an injective $*$-homomorphism,

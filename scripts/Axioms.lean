@@ -109,6 +109,24 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms IsSymmetricNormIdeal.mem_idealUnitary_iff
 #print axioms IsSymmetricNormIdeal.unitizationHom_exp_skewOfIdeal
 #print axioms IsSymmetricNormIdeal.exists_exp_eq_one_add
+#print axioms unitaryOne
+#print axioms IsSymmetricNormIdeal.idealUnitaryEquiv
+#print axioms IsSymmetricNormIdeal.coe_idealUnitaryEquiv_expOne
+#print axioms IsSymmetricNormIdeal.dist_one_expOne
+-- Left invariant metrics on open subgroups (`Metric/OpenSubgroup.lean`)
+#print axioms MBLieGroup.isCkCurve_openSubgroup_of_val
+#print axioms MBLieGroup.length_val_openSubgroup
+#print axioms MBLieGroup.dist_val_openSubgroup
+-- The restricted algebra and the restricted groups (`ForMathlib/RestrictedAlgebra.lean`,
+-- `Metric/UnitaryRestricted.lean`)
+#print axioms schattenENorm_opComm_lt_top_iff
+#print axioms Restricted.norm_comm_mul_le
+#print axioms Restricted.norm_star_eq
+#print axioms Restricted.instCompleteSpace
+#print axioms Restricted.isUnit_iff
+#print axioms Restricted.mem_unitary_iff
+#print axioms Restricted.isPiBall
+#print axioms Restricted.isExpBall
 -- Hilbert–Schmidt operators (`ForMathlib/HilbertSchmidt.lean`,
 -- `Metric/UnitaryHilbertSchmidt.lean`)
 #print axioms hsSq_star

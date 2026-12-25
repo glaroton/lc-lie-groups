@@ -43,8 +43,9 @@ open subgroup of the `λ + x` with `λ = 1` (the other elements have `λ = -1`; 
   are declared here; Mathlib has the normed ring structure only.
 * Only one side of the ideal condition is asked (`ι x * a` is in the range of `ι`); the other
   follows by the involution.
-* No Schatten ideal is constructed: Mathlib has no singular values or Schatten classes of
-  operators. The statements are for an abstract symmetrically normed ideal.
+* The statements are for an abstract symmetrically normed ideal. The Hilbert–Schmidt operators
+  and the `p`-Schatten operators are instances (`Metric/UnitaryHilbertSchmidt.lean`,
+  `Metric/UnitarySchatten.lean`).
 * The radius `π` is not optimal ([Lar19, §5.3.1]).
 
 ## References

@@ -6,6 +6,7 @@ Authors: glaroton
 module
 
 public import LocallyConvexLieGroups.Metric.UnitaryIdeal
+public import LocallyConvexLieGroups.Metric.OpenSubgroup
 
 /-!
 # The group `U_I` of a symmetrically normed ideal
@@ -33,18 +34,23 @@ the two: through `λ + x ↦ λ 1 + ι x`, the unitaries of `B` are the `±u` wi
   `IsSymmetricNormIdeal.exists_exp_eq_one_add`: the exponential of `U(ℝ 1 + I)` at `x` is
   `e^{ι x}`, and `e^{ι x} ∈ U_I`.
 
-With this, `IsSymmetricNormIdeal.dist_one_exp_skewOfIdeal` reads `d_I(1, e^{ι x}) = ‖x‖_I` in
-`U_I`.
+* `unitaryOne I`: the unitaries of `ℝ 1 + I` with `λ = 1`, an open subgroup of `U(ℝ 1 + I)`,
+  hence a Banach–Lie group modeled on the skew-adjoint elements of `I`
+  (`OpenSubgroup.instMBLieGroup`).
+* `IsSymmetricNormIdeal.idealUnitaryEquiv`: **the isomorphism of groups between `unitaryOne I`
+  and `U_I`.**
+* `IsSymmetricNormIdeal.dist_one_expOne`: **`d_I(1, e^x) = ‖x‖_I` in the Banach–Lie group
+  `U_I`**, for `x ∈ I` skew-adjoint with `‖x‖_I < π` ([Lar19, §5.3.1]).
 
 ## Subtleties
 
-* `idealUnitary ι` is defined as a subgroup of `U(A)`, without topology. Its Lie group
-  structure and its metric are those of the unitaries of `ℝ 1 + I` with `λ = 1`; this set is
-  open and closed in `U(ℝ 1 + I)` (the scalar part is continuous with values `±1`), but the
-  transport of the manifold structure to `idealUnitary ι` is not formalized.
-* The topology of `U_I` is the one of the norm of `I`, strictly finer than the one induced by
-  `A` in general; `U_I` is not an embedded submanifold of `U(A)`.
-* Whether `-1 ∈ U(ℝ 1 + I)` is in the connected component of `1` is not addressed.
+* `idealUnitary ι` is a subgroup of `U(A)`, and it carries no topology of its own here: the
+  Banach–Lie group is `unitaryOne I`, and `idealUnitaryEquiv` is an isomorphism of abstract
+  groups. The topology of `U_I` is the one of the norm of `I`, strictly finer than the one
+  induced by `A` in general; `U_I` is not an embedded submanifold of `U(A)`.
+* The distance of `unitaryOne I` is the restriction of the distance of `U(ℝ 1 + I)`
+  (`MBLieGroup.dist_val_openSubgroup`): the two components `λ = ±1` are at infinite distance.
+* Whether `unitaryOne I` is connected is not addressed.
 
 ## References
 
@@ -198,5 +204,103 @@ theorem IsSymmetricNormIdeal.exists_exp_eq_one_add (x : I) (hx : star x = -x) :
     ∃ y, NormedSpace.exp (ι x) = 1 + ι y :=
   ⟨_, by rw [← h.unitizationHom_exp_skewOfIdeal x hx, unitizationHom_apply,
     fst_exp_skewOfIdeal x hx, map_one]⟩
+
+/-! ### `U_I` as a Banach–Lie group -/
+
+variable (I) in
+/-- **The unitaries of `ℝ 1 + I` with scalar part `1`**, an open subgroup of the unitary group
+of `ℝ 1 + I`. It is a Banach–Lie group modeled on the skew-adjoint elements of `I`. -/
+def unitaryOne : OpenSubgroup (UnitaryGroup (WithLp 1 (Unitization ℝ I))) where
+  carrier := {u | (ofLp (UnitaryGroup.val u)).fst = 1}
+  one_mem' := Unitization.fst_one
+  mul_mem' {u v} hu hv := by
+    change scalarPart (UnitaryGroup.val (u * v)) = 1
+    rw [UnitaryGroup.val_mul, map_mul]
+    change (ofLp (UnitaryGroup.val u)).fst * (ofLp (UnitaryGroup.val v)).fst = 1
+    rw [hu, hv, mul_one]
+  inv_mem' {u} hu := by
+    change (ofLp (UnitaryGroup.val u⁻¹)).fst = 1
+    rw [UnitaryGroup.val_inv, ofLp_star, Unitization.fst_star, star_trivial]
+    exact hu
+  isOpen' := by
+    have hc : Continuous fun u : UnitaryGroup (WithLp 1 (Unitization ℝ I)) ↦
+        scalarPart (UnitaryGroup.val u) := continuous_scalarPart.comp continuous_subtype_val
+    convert (isOpen_Ioi (a := (0 : ℝ))).preimage hc using 1
+    ext u
+    constructor
+    · intro hu
+      change 0 < (ofLp (UnitaryGroup.val u)).fst
+      rw [show (ofLp (UnitaryGroup.val u)).fst = 1 from hu]
+      exact one_pos
+    · intro hu
+      rcases fst_eq_one_or_neg_one_of_mem_unitary (UnitaryGroup.val_mem u) with h1 | h1
+      · exact h1
+      · have h0 : 0 < (ofLp (UnitaryGroup.val u)).fst := hu
+        rw [h1] at h0
+        linarith
+
+omit [NormedStarGroup I] [CompleteSpace I] in
+/-- Membership in the group of unitaries with scalar part `1`. -/
+theorem mem_unitaryOne {u : UnitaryGroup (WithLp 1 (Unitization ℝ I))} :
+    u ∈ unitaryOne I ↔ (ofLp (UnitaryGroup.val u)).fst = 1 := Iff.rfl
+
+/-- The exponential of a skew-adjoint element of `I`, in the group of unitaries of `ℝ 1 + I`
+with scalar part `1`. -/
+def expOne (x : I) (hx : star x = -x) : unitaryOne I :=
+  ⟨UnitaryGroup.exp (A := WithLp 1 (Unitization ℝ I)) (skewOfIdeal x hx),
+    fst_exp_skewOfIdeal x hx⟩
+
+/-- `λ + x ↦ λ 1 + ι x` on the unitaries with scalar part `1`, with values in `U_I`. -/
+def unitaryOneHom (ι : I →⋆ₙₐ[ℝ] A) : unitaryOne I →* idealUnitary ι where
+  toFun u := ⟨⟨unitizationHom ι (UnitaryGroup.val u.1),
+      unitizationHom_mem_unitary ι (UnitaryGroup.val_mem u.1)⟩,
+    ⟨(ofLp (UnitaryGroup.val u.1)).snd, by
+      change unitizationHom ι (UnitaryGroup.val u.1) = _
+      rw [unitizationHom_apply, mem_unitaryOne.1 u.2, map_one]⟩⟩
+  map_one' := Subtype.ext (Subtype.ext (map_one (unitizationHom ι)))
+  map_mul' u v := Subtype.ext (Subtype.ext
+    (map_mul (unitizationHom ι) (UnitaryGroup.val u.1) (UnitaryGroup.val v.1)))
+
+omit [NormedStarGroup I] [CompleteSpace I] in
+/-- The underlying element of `A`. -/
+@[simp] theorem coe_unitaryOneHom (ι : I →⋆ₙₐ[ℝ] A) (u : unitaryOne I) :
+    ((unitaryOneHom ι u : unitary A) : A) = unitizationHom ι (UnitaryGroup.val u.1) := rfl
+
+include h in
+omit [NormedStarGroup I] [CompleteSpace I] in
+/-- `λ + x ↦ λ 1 + ι x` is a bijection from the unitaries with scalar part `1` onto `U_I`. -/
+theorem IsSymmetricNormIdeal.bijective_unitaryOneHom :
+    Function.Bijective (unitaryOneHom (I := I) ι) := by
+  constructor
+  · intro u v huv
+    have h1 : unitizationHom ι (UnitaryGroup.val u.1) = unitizationHom ι (UnitaryGroup.val v.1) :=
+      congrArg (fun w : idealUnitary ι ↦ ((w : unitary A) : A)) huv
+    exact Subtype.ext (Subtype.ext (h.injective_unitizationHom h1))
+  · intro w
+    obtain ⟨b, hb, h1, hbw⟩ := (h.mem_idealUnitary_iff (w : unitary A)).1 w.2
+    exact ⟨⟨⟨b, hb⟩, h1⟩, Subtype.ext (Subtype.ext hbw)⟩
+
+/-- **`U_I` is the group of unitaries of `ℝ 1 + I` with scalar part `1`**, an open subgroup
+of the Banach–Lie group `U(ℝ 1 + I)`: the isomorphism of groups. -/
+def IsSymmetricNormIdeal.idealUnitaryEquiv : unitaryOne I ≃* idealUnitary ι :=
+  MulEquiv.ofBijective (unitaryOneHom ι) h.bijective_unitaryOneHom
+
+include h in
+/-- Under the identification with `U_I`, the exponential of the Lie group is `e^{ι x}`. -/
+theorem IsSymmetricNormIdeal.coe_idealUnitaryEquiv_expOne (x : I) (hx : star x = -x) :
+    ((h.idealUnitaryEquiv (expOne x hx) : unitary A) : A) = NormedSpace.exp (ι x) :=
+  h.unitizationHom_exp_skewOfIdeal x hx
+
+include h in
+/-- **One-parameter groups are short in `U_I`** ([Lar19, §5.3.1]): for `x ∈ I` skew-adjoint
+with `‖x‖_I < π`, the distance from `1` to `e^x` in the Banach–Lie group `U_I`, for the left
+invariant Finsler metric of the norm of `I`, is `‖x‖_I`. -/
+theorem IsSymmetricNormIdeal.dist_one_expOne {x : I} (hx : star x = -x)
+    (hπ : ‖x‖ < Real.pi) :
+    (MBLieGroup.leftFinsler (G := unitaryOne I) (MBLieGroup.normFinsler
+      (skewAdjoint.submodule ℝ (WithLp 1 (Unitization ℝ I))))).dist 1 (expOne x hx) =
+      ENNReal.ofReal ‖x‖ := by
+  rw [← MBLieGroup.dist_val_openSubgroup]
+  exact h.dist_one_exp_skewOfIdeal hx hπ
 
 end LocallyConvex.LieGroups

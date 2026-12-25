@@ -35,6 +35,7 @@ public import LocallyConvexLieGroups.ForMathlib.ExtremePointRay
 public import LocallyConvexLieGroups.ForMathlib.HilbertSchmidt
 public import LocallyConvexLieGroups.ForMathlib.MeanUnitaries
 public import LocallyConvexLieGroups.ForMathlib.PolarDecomposition
+public import LocallyConvexLieGroups.ForMathlib.RestrictedAlgebra
 public import LocallyConvexLieGroups.ForMathlib.Schatten
 public import LocallyConvexLieGroups.ForMathlib.SchattenTwo
 public import LocallyConvexLieGroups.ForMathlib.SqrtSmooth
@@ -114,6 +115,8 @@ public import LocallyConvexLieGroups.Metric.UnitaryHilbertSchmidt
 public import LocallyConvexLieGroups.Metric.UnitaryIdeal
 public import LocallyConvexLieGroups.Metric.UnitaryIdealGroup
 public import LocallyConvexLieGroups.Metric.UnitaryInvariantNorms
+public import LocallyConvexLieGroups.Metric.UnitaryRestricted
+public import LocallyConvexLieGroups.Metric.OpenSubgroup
 public import LocallyConvexLieGroups.Metric.UnitarySchatten
 public import LocallyConvexLieGroups.Metric.UnitaryOrbitDistance
 public import LocallyConvexLieGroups.Metric.UnitaryOrbitMetric

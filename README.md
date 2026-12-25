@@ -1163,8 +1163,26 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   `U_I = {u ∈ U(A) : u - 1 ∈ I}`** of [Lar19, §5.3.1]. The unitaries of `ℝ 1 + I` have scalar
   part `±1` and are the `±u` with `u ∈ U_I`; `U_I` is the image of those with scalar part `1`,
   and it contains `e^{ι x}` for `x ∈ I` skew-adjoint, which is the exponential of `U(ℝ 1 + I)`.
-  `U_I` is defined as a subgroup of `U(A)` without topology: the transport of the manifold
-  structure of `U(ℝ 1 + I)` to it is not formalized.
+  As a Banach–Lie group `U_I` is `unitaryOne I`, the open subgroup of `U(ℝ 1 + I)` of the
+  unitaries with scalar part `1` (`IsSymmetricNormIdeal.idealUnitaryEquiv`, an isomorphism of
+  groups), and `d_I(1, e^x) = ‖x‖_I` there for `‖x‖_I < π`
+  (`IsSymmetricNormIdeal.dist_one_expOne`).
+* `MBLieGroup.dist_val_openSubgroup` (`Metric/OpenSubgroup.lean`): **the left invariant distance
+  of an open subgroup is the restriction of the distance of the group**, for the left
+  invariant metrics of the same seminorm; curves have the same length
+  (`MBLieGroup.length_val_openSubgroup`). Open subgroups are closed, so chains of arcs between
+  points of the subgroup stay in it.
+* `Restricted p P`, `RestrictedGL p P`, `RestrictedUnitary p P`
+  (`ForMathlib/RestrictedAlgebra.lean`, `Metric/UnitaryRestricted.lean`): **the restricted
+  algebra and the restricted groups of a polarized Hilbert space** ([SW85, §2]). For `P`
+  self-adjoint (an orthogonal projection, for a polarization `H = H₊ ⊕ H₋`) and `1 ≤ p < ∞`,
+  `B_res = {a ∈ B(H) : [P, a] ∈ B_p(H)}` with the norm `‖a‖ + ‖[P, a]‖_p` is a unital Banach
+  `*`-algebra, inverse closed in `B(H)`; for a projection `P` its elements are the operators
+  with `p`-Schatten off-diagonal blocks (`schattenENorm_opComm_lt_top_iff`). Its group of
+  units `GL_res` and its unitary group `U_res` are Banach–Lie groups, and the exponential
+  function of `U_res` is a chart on the ball of radius `π` (`Restricted.isExpBall`). The norm
+  is not `Ad`-invariant, so the theorem on short one-parameter groups does not apply to it;
+  in [SW85, §2] the off-diagonal blocks are compact, a case not covered.
 * `isSymmetricNormIdeal_hilbertSchmidt`, `HilbertSchmidt.dist_one_exp`
   (`Metric/UnitaryHilbertSchmidt.lean`): **the Hilbert–Schmidt unitary group**. For an
   infinite-dimensional complex Hilbert space, the Hilbert–Schmidt operators are a symmetrically
@@ -1205,7 +1223,8 @@ continuous and its topology is coarser than that of the manifold [Lar19, Prop. 2
 
 1. Invariant metrics: the optimal radius for the symmetrically normed ideals (every element
    of the group is reached by a short one-parameter group [Lar19, §5.3.1]); singular values of
-   compact operators, to identify `schattenENorm` with the classical Schatten norm.
+   compact operators, to identify `schattenENorm` with the classical Schatten norm; the
+   restricted Grassmannian as a homogeneous space of `U_res`, and invariant metrics on it.
 
 The finite-order statements of [GN26, Proposition 13.1.10(a)–(d)] are in lc-manifolds
 (`MappingSpace/Diffeomorphism/FiniteOrder.lean`): `Diff_{C^{ℓ+k}}(K) → Diff_{C^ℓ}(K)` is `C^k`,
@@ -1238,6 +1257,9 @@ from source on the first `lake build`.
   Math. Scand. 57 (1985), 249–266.
 * [Sim15] B. Simon, *Operator Theory. A Comprehensive Course in Analysis, Part 4*, Amer. Math.
   Soc., 2015.
+* [SW85] G. Segal, G. Wilson, *Loop groups and equations of KdV type*, Publ. Math. Inst.
+  Hautes Études Sci. 61 (1985), 5–65,
+  [Numdam](http://www.numdam.org/item/PMIHES_1985__61__5_0/).
 * [Nee06] K.-H. Neeb, *Towards a Lie theory of locally convex groups*, Jpn. J. Math. 1 (2006),
   291–468.
 * [Bel06] D. Beltiță, *Smooth Homogeneous Structures in Operator Theory*, Chapman & Hall/CRC
