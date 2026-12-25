@@ -1156,6 +1156,24 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   separation, the ball of radius $r < \pi$ of $d$ around $1$ is $\exp(\{\|X\| < r\})$.
 \end{proof}
 
+\begin{theorem}[Close symmetries are conjugate]
+  \label{thm:symmetry-conjugate}
+  \lean{LocallyConvex.LieGroups.exists_mem_unitary_mul_eq_mul,
+    LocallyConvex.LieGroups.UnitaryGroup.mk_eq_mk_centralizer_iff,
+    LocallyConvex.LieGroups.UnitaryGroup.exists_conj_eq_of_norm_sub_lt}
+  \leanok
+  \uses{thm:unitary-orbit}
+  Let $s$, $r$ be symmetries of a unital $C^*$-algebra with $\|r - s\| < 2$. Then there is a
+  unitary $u$ with $usu^* = r$ \cite[(2)]{PR87}. The classes of $U(A)/Z(s)$ are the fibers of
+  $g \mapsto gsg^*$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Let $a = (1 + rs)/2$. Then $as = ra$, $\|1 - a\| = \|r - s\|/2 < 1$, so $a$ is invertible, and
+  $a^*a$ commutes with $s$. Take $u = a(a^*a)^{-1/2}$.
+\end{proof}
+
 \begin{theorem}[The quotient $A^\times / U(A)$]
   \label{thm:positive-cone}
   \lean{LocallyConvex.LieGroups.UnitGroup.starInv,

@@ -730,6 +730,12 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   `UnitGroup.isSplitLieSubgroup_centralizer`, `UnitaryGroup.isSplitLieSubgroup_centralizer`
   (`LieGroup/SymmetryOrbit.lean`): the centralizers of a symmetry in `A^×` and in `U(A)`, whose
   quotients are the conjugacy classes of `s` (Grassmannians, for `s = 2p - 1`).
+* `exists_mem_unitary_mul_eq_mul`, `UnitaryGroup.exists_conj_eq_of_norm_sub_lt`,
+  `UnitaryGroup.mk_eq_mk_centralizer_iff` (`LieGroup/SymmetryConjugate.lean`): **close symmetries
+  of a C⋆-algebra are unitarily conjugate** [PR87, (2)]: if `‖r - s‖ < 2`, the unitary part `u`
+  of the polar decomposition of `(1 + r s) / 2` satisfies `u s u* = r`. The classes of
+  `U(A) / Z(s)` are the fibers of `g ↦ g s g*`, whose image is open and closed in the set of
+  symmetries (a bijection of sets; the topologies are not compared).
 * `MBLieGroup.IsSplitLieSubgroup.exists_isSlice_dist` (`Metric/QuotientSplit.lean`),
   `UnitaryGroup.exists_isSlice_centralizer` (`Metric/UnitaryOrbit.lean`): **the unitary orbit of
   a symmetry `s` of a C⋆-algebra**, `U(A) / Z(s)`, is a manifold modeled on

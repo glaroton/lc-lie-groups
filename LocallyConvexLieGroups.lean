@@ -48,6 +48,7 @@ public import LocallyConvexLieGroups.LieGroup.Semidirect
 public import LocallyConvexLieGroups.LieGroup.SplitSubgroup
 public import LocallyConvexLieGroups.LieGroup.SymmetricSubgroup
 public import LocallyConvexLieGroups.LieGroup.StarInverse
+public import LocallyConvexLieGroups.LieGroup.SymmetryConjugate
 public import LocallyConvexLieGroups.LieGroup.SymmetryOrbit
 public import LocallyConvexLieGroups.LieGroup.Units
 public import LocallyConvexLieGroups.LieGroup.Unitary
