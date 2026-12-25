@@ -737,7 +737,9 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   projections with `‖q - p‖ < 1` are unitarily equivalent
   (`exists_mem_unitary_mul_eq_mul_of_isStarProjection`). The classes of
   `U(A) / Z(s)` are the fibers of `g ↦ g s g*`, whose image is open and closed in the set of
-  symmetries (a bijection of sets; the topologies are not compared).
+  symmetries, and **the orbit map is a homeomorphism of `U(A) / Z(s)` onto the unitary orbit of
+  `s` with the norm topology** (`UnitaryGroup.isEmbedding_orbitMap`; the unitary `u` depends
+  continuously on `r`).
 * `MBLieGroup.IsSplitLieSubgroup.exists_isSlice_dist` (`Metric/QuotientSplit.lean`),
   `UnitaryGroup.exists_isSlice_centralizer` (`Metric/UnitaryOrbit.lean`): **the unitary orbit of
   a symmetry `s` of a C⋆-algebra**, `U(A) / Z(s)`, is a manifold modeled on

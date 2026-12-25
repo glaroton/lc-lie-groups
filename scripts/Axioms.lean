@@ -441,6 +441,13 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms UnitGroup.mem_fixedSpace_conj
 #print axioms UnitGroup.mem_antiFixedSpace_conj
 #print axioms UnitaryGroup.isSplitLieSubgroup_centralizer
+#print axioms symmetryIntertwiner_self
+#print axioms continuousAt_symmetryIntertwiner
+#print axioms symmetryIntertwiner_spec
+#print axioms UnitaryGroup.exists_conj_eq_of_mem_nhds
+#print axioms UnitaryGroup.injective_orbitMap
+#print axioms UnitaryGroup.continuous_orbitMap
+#print axioms UnitaryGroup.isEmbedding_orbitMap
 #print axioms exists_mem_unitary_mul_eq_mul
 #print axioms exists_mem_unitary_mul_eq_mul_of_isStarProjection
 #print axioms UnitaryGroup.mk_eq_mk_centralizer_iff
