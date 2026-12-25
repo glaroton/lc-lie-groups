@@ -2533,6 +2533,37 @@ $\mu = |g^{-1}\,\cdot\,|$, and they are proved in this way.
   $C^*$-algebra.
 \end{proof}
 
+\begin{theorem}[The restricted Grassmannian {\cite[\S 2]{SW85}}]
+  \label{thm:restricted-grassmannian}
+  \lean{LocallyConvex.LieGroups.Restricted.symmetry,
+    LocallyConvex.LieGroups.Restricted.symmetry_mul_self,
+    LocallyConvex.LieGroups.Restricted.mem_centralizer_symmetry_iff,
+    LocallyConvex.LieGroups.Restricted.inv_mul_mem_centralizer_symmetry_iff,
+    LocallyConvex.LieGroups.Restricted.mem_fixedSpace_symmetry_iff,
+    LocallyConvex.LieGroups.Restricted.mem_antiFixedSpace_symmetry_iff,
+    LocallyConvex.LieGroups.Restricted.norm_conj_of_commute,
+    LocallyConvex.LieGroups.Restricted.isAdInvariantOn_centralizer,
+    LocallyConvex.LieGroups.Restricted.exists_isSlice_centralizer}
+  \leanok
+  \uses{thm:restricted}
+  Let $P$ be an orthogonal projection and $s = 2P - 1 \in U_{res}$. The centralizer $Z(s)$,
+  the group of the unitaries of $U_{res}$ that commute with $P$, is a split Lie subgroup of
+  $U_{res}$, and $gZ(s) = hZ(s)$ if and only if $gPg^* = hPh^*$. Hence the restricted
+  Grassmannian $\{uPu^* : u \in U_{res}\} \simeq U_{res}/Z(s)$ is a manifold modeled on
+  $\{X \in B_{res} : X^* = -X,\ PX + XP = X\}$, with $\ker \pi_{*1} = \{X : PX = XP\}$. The
+  norm $\|X\| + \|[P, X]\|_p$ is $\mathrm{Ad}_{Z(s)}$-invariant, the distance of its quotient
+  metric is
+  \[ d(gZ(s), hZ(s)) = \inf \{d(g, hk) : k \in Z(s)\}, \]
+  and it separates points.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  If $u$ commutes with $P$ then $[P, uXu^*] = u[P, X]u^*$, and the operator norm and the
+  $p$-Schatten norm are unitarily invariant. The rest is Theorem 3.26 of \cite{Lar19} for the
+  centralizer of a symmetry in the unitary group of a Banach $*$-algebra.
+\end{proof}
+
 \begin{proof}
   \leanok
   The map $\lambda + x \mapsto \lambda + x$ from $B$ to $A$ is an injective $*$-homomorphism,

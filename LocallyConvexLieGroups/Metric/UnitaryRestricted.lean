@@ -40,7 +40,8 @@ the underlying sets are the ones displayed.
 * The norm `‖X‖ + ‖[P, X]‖_p` is not `Ad`-invariant under `U_res`. The left invariant Finsler
   metric that it defines is not bi-invariant, and [Lar19, Theorem 4.11] (one-parameter groups
   are short) does not apply to it.
-* The restricted Grassmannian, the orbit of `P` under `U_res`, is not constructed.
+* The restricted Grassmannian, the orbit of `P` under `U_res`, is in
+  `Metric/GrassmannianRestricted.lean`.
 
 ## References
 

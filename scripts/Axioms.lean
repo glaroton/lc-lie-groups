@@ -127,6 +127,15 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms Restricted.mem_unitary_iff
 #print axioms Restricted.isPiBall
 #print axioms Restricted.isExpBall
+-- The restricted Grassmannian (`Metric/GrassmannianRestricted.lean`)
+#print axioms Restricted.norm_conj_of_commute
+#print axioms Restricted.symmetry_mul_self
+#print axioms Restricted.mem_centralizer_symmetry_iff
+#print axioms Restricted.inv_mul_mem_centralizer_symmetry_iff
+#print axioms Restricted.mem_fixedSpace_symmetry_iff
+#print axioms Restricted.mem_antiFixedSpace_symmetry_iff
+#print axioms Restricted.isAdInvariantOn_centralizer
+#print axioms Restricted.exists_isSlice_centralizer
 -- Hilbert–Schmidt operators (`ForMathlib/HilbertSchmidt.lean`,
 -- `Metric/UnitaryHilbertSchmidt.lean`)
 #print axioms hsSq_star

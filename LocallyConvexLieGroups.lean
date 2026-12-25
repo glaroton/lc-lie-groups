@@ -116,6 +116,7 @@ public import LocallyConvexLieGroups.Metric.UnitaryIdeal
 public import LocallyConvexLieGroups.Metric.UnitaryIdealGroup
 public import LocallyConvexLieGroups.Metric.UnitaryInvariantNorms
 public import LocallyConvexLieGroups.Metric.UnitaryRestricted
+public import LocallyConvexLieGroups.Metric.GrassmannianRestricted
 public import LocallyConvexLieGroups.Metric.OpenSubgroup
 public import LocallyConvexLieGroups.Metric.UnitarySchatten
 public import LocallyConvexLieGroups.Metric.UnitaryOrbitDistance

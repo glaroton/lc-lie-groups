@@ -1183,6 +1183,15 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   function of `U_res` is a chart on the ball of radius `π` (`Restricted.isExpBall`). The norm
   is not `Ad`-invariant, so the theorem on short one-parameter groups does not apply to it;
   in [SW85, §2] the off-diagonal blocks are compact, a case not covered.
+* `Restricted.exists_isSlice_centralizer` (`Metric/GrassmannianRestricted.lean`): **the
+  restricted Grassmannian** `Gr_res = {u P u* : u ∈ U_res} ≃ U_res / Z(2P - 1)` of a projection
+  `P`. The isotropy is the group of the unitaries of `U_res` that commute with `P`
+  (`Restricted.mem_centralizer_symmetry_iff`), a split Lie subgroup, and `g Z = h Z` if and
+  only if `g P g* = h P h*`. The quotient is a manifold modeled on the skew-adjoint `X` of
+  `B_res` with `P X + X P = X` (`Restricted.mem_antiFixedSpace_symmetry_iff`). The norm
+  `‖X‖ + ‖[P, X]‖_p` is invariant under the isotropy, the distance of its quotient metric is
+  `inf {d(g, h k) : k ∈ Z(2P - 1)}` ([Lar19, Theorem 3.26(2)]) and it separates points. The
+  quotient metric of the `p`-norm of the tangent vector alone is not treated.
 * `isSymmetricNormIdeal_hilbertSchmidt`, `HilbertSchmidt.dist_one_exp`
   (`Metric/UnitaryHilbertSchmidt.lean`): **the Hilbert–Schmidt unitary group**. For an
   infinite-dimensional complex Hilbert space, the Hilbert–Schmidt operators are a symmetrically
@@ -1224,7 +1233,8 @@ continuous and its topology is coarser than that of the manifold [Lar19, Prop. 2
 1. Invariant metrics: the optimal radius for the symmetrically normed ideals (every element
    of the group is reached by a short one-parameter group [Lar19, §5.3.1]); singular values of
    compact operators, to identify `schattenENorm` with the classical Schatten norm; the
-   restricted Grassmannian as a homogeneous space of `U_res`, and invariant metrics on it.
+   metric of the `p`-norm on the restricted Grassmannian (Hilbert–Schmidt Riemannian metric for
+   `p = 2`) and its short curves.
 
 The finite-order statements of [GN26, Proposition 13.1.10(a)–(d)] are in lc-manifolds
 (`MappingSpace/Diffeomorphism/FiniteOrder.lean`): `Diff_{C^{ℓ+k}}(K) → Diff_{C^ℓ}(K)` is `C^k`,

@@ -424,6 +424,8 @@ def self : Restricted p P :=
     rw [opComm_self, schattenENorm_zero (zero_lt_one.trans_le (Fact.out : 1 ≤ p))]
     exact ENNReal.zero_lt_top)
 
+@[simp] theorem toCLM_self : (self : Restricted p P).toCLM = P := rfl
+
 /-- The `p`-Schatten operators are in the restricted algebra. -/
 def ofSchatten (x : Schatten H p) : Restricted p P :=
   mk x.toCLM (schattenENorm_opComm_lt_top _ _ (Fact.out : 1 ≤ p) x.schattenENorm_lt_top)
