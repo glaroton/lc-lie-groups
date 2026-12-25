@@ -1185,8 +1185,9 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   `‖T‖₂² = ∑ ‖T bᵢ‖²` for every Hilbert basis `b`; in particular the Hilbert–Schmidt norm does
   not depend on the basis. One inequality is Parseval and Bessel; the other diagonalizes the
   Gram matrix `(⟨T bᵢ, T bⱼ⟩)` of a finite set of indices
-  (`exists_orthonormal_orthogonal_image`). The types `Schatten H 2` and `HilbertSchmidt b` are
-  not identified by a bundled isomorphism.
+  (`exists_orthonormal_orthogonal_image`). The isometric `*`-isomorphism
+  `schattenTwoEquiv b : Schatten H 2 ≃⋆ₐ[ℝ] HilbertSchmidt b` identifies the two types
+  (`norm_schattenTwoEquiv`).
 
 In lc-manifolds (`Metric/FinslerTopology.lean`): for any Finsler metric on a manifold modeled
 on a locally convex space, `d(x₀, y) → 0` and `d(y, x₀) → 0` as `y → x₀`, so the distance is

@@ -130,6 +130,7 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms hsSq_eq_hsSq
 #print axioms isHilbertSchmidt_iff_schattenENorm
 #print axioms HilbertSchmidt.schattenENorm_two
+#print axioms norm_schattenTwoEquiv
 #print axioms quasiLaw_bracket
 #print axioms UnitGroup.lie_eq
 -- Vector groups and products (`LieGroup/Vector.lean`, `LieGroup/Prod.lean`)

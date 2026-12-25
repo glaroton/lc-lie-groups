@@ -34,10 +34,8 @@ finite `2`-Schatten norm (`isHilbertSchmidt_iff_schattenENorm`), with the same n
   and `∑ₖ ‖T eₖ‖² = ∑_{i ∈ s} ‖T bᵢ‖²` (`exists_orthonormal_orthogonal_image`). Take
   `fₖ = T eₖ / ‖T eₖ‖` where `T eₖ ≠ 0` (`rpow_sum_nnnorm_le_schattenENorm`).
 
-## Subtleties
-
-* The two types `Schatten H 2` and `HilbertSchmidt b` are not identified by a bundled
-  isometric `*`-isomorphism; the statements are about the underlying operators.
+The types `Schatten H 2` and `HilbertSchmidt b` are identified by the isometric
+`*`-isomorphism `schattenTwoEquiv b` (`norm_schattenTwoEquiv`).
 -/
 
 @[expose] public section
@@ -230,6 +228,34 @@ theorem HilbertSchmidt.schattenENorm_two (T : HilbertSchmidt b) :
   have h := HilbertSchmidt.ofReal_norm_sq T
   rw [← schattenENorm_two_rpow b, ENNReal.ofReal_pow (norm_nonneg _), ← ENNReal.rpow_two] at h
   exact (ENNReal.rpow_left_injective (by norm_num : (2 : ℝ) ≠ 0) h).symm
+
+/-- `1 ≤ 2`, so that `Schatten H 2` makes sense. -/
+instance fact_one_le_two_real : Fact ((1 : ℝ) ≤ 2) := ⟨one_le_two⟩
+
+/-- **The `2`-Schatten operators are the Hilbert–Schmidt operators**, as real `*`-algebras. -/
+def schattenTwoEquiv : Schatten H 2 ≃⋆ₐ[ℝ] HilbertSchmidt b where
+  toFun T := (⟨T.toCLM, (isHilbertSchmidt_iff_schattenENorm b).2 T.schattenENorm_lt_top⟩ :
+    ↥(hsSubalgebra b))
+  invFun T := Schatten.mk T.toCLM ((isHilbertSchmidt_iff_schattenENorm b).1 T.isHilbertSchmidt)
+  left_inv _ := rfl
+  right_inv _ := rfl
+  map_mul' _ _ := rfl
+  map_add' _ _ := rfl
+  map_star' _ := rfl
+  map_smul' _ _ := rfl
+
+@[simp] theorem toCLM_schattenTwoEquiv (T : Schatten H 2) :
+    (schattenTwoEquiv b T).toCLM = T.toCLM := rfl
+
+/-- The identification of `Schatten H 2` with the Hilbert–Schmidt operators is isometric. -/
+theorem norm_schattenTwoEquiv (T : Schatten H 2) : ‖schattenTwoEquiv b T‖ = ‖T‖ := by
+  have h := HilbertSchmidt.schattenENorm_two b (schattenTwoEquiv b T)
+  rw [toCLM_schattenTwoEquiv, ← Schatten.ofReal_norm] at h
+  exact ((ENNReal.ofReal_eq_ofReal_iff (norm_nonneg _) (norm_nonneg _)).1 h).symm
+
+/-- The identification of `Schatten H 2` with the Hilbert–Schmidt operators is an isometry. -/
+theorem isometry_schattenTwoEquiv : Isometry (schattenTwoEquiv b) :=
+  AddMonoidHomClass.isometry_of_norm (schattenTwoEquiv b) (norm_schattenTwoEquiv b)
 
 end HilbertSchmidt
 

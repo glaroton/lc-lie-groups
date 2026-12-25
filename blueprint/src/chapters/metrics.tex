@@ -2524,12 +2524,15 @@ $\mu = |g^{-1}\,\cdot\,|$, and they are proved in this way.
     LocallyConvex.LieGroups.rpow_sum_nnnorm_le_schattenENorm,
     LocallyConvex.LieGroups.schattenENorm_two_rpow, LocallyConvex.LieGroups.hsSq_eq_hsSq,
     LocallyConvex.LieGroups.isHilbertSchmidt_iff_schattenENorm,
-    LocallyConvex.LieGroups.HilbertSchmidt.schattenENorm_two}
+    LocallyConvex.LieGroups.HilbertSchmidt.schattenENorm_two,
+    LocallyConvex.LieGroups.schattenTwoEquiv, LocallyConvex.LieGroups.norm_schattenTwoEquiv}
   \leanok
   \uses{thm:unitary-schatten, thm:unitary-hilbert-schmidt}
   For $T \in B(H)$ and a Hilbert basis $(b_i)$ of $H$, $\|T\|_2^2 = \sum_i \|Tb_i\|^2$, where
   the left-hand side is the $2$-Schatten norm of Theorem~\ref{thm:unitary-schatten}. In
-  particular $\sum_i \|Tb_i\|^2$ does not depend on the Hilbert basis.
+  particular $\sum_i \|Tb_i\|^2$ does not depend on the Hilbert basis, and the identity is an
+  isometric $*$-isomorphism between the $2$-Schatten operators and the Hilbert--Schmidt
+  operators.
 \end{theorem}
 
 \begin{proof}
