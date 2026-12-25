@@ -28,6 +28,7 @@ public import LocallyConvexLieGroups.Diffeomorphism.DerivedAction
 public import LocallyConvexLieGroups.Diffeomorphism.VectorFields
 public import LocallyConvexLieGroups.Exponential.Basic
 public import LocallyConvexLieGroups.Exponential.Derivative
+public import LocallyConvexLieGroups.Exponential.InverseAlgebra
 public import LocallyConvexLieGroups.Exponential.Unique
 public import LocallyConvexLieGroups.ForMathlib.ExpDerivative
 public import LocallyConvexLieGroups.ForMathlib.ExtremePointRay
