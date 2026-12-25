@@ -855,6 +855,15 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   **the left invariant metric of the norm is R-uniform with `R(g) = ‖g‖ ‖g⁻¹‖`** [Lar19, §5.4],
   so `d(x g, y g) ≤ ‖g‖ ‖g⁻¹‖ d(x, y)` and the group operations are continuous for `d`
   [Lar19, Proposition 2.10].
+* `UnitGroup.norm_val_le_of_reach` (`Metric/UnitGroupNorm.lean`): in the invertible group of a
+  real Banach algebra, `‖h‖ ≤ ‖g‖ e^{d(g, h)}` and `‖h⁻¹‖ ≤ ‖g⁻¹‖ e^{d(g, h)}` for the left
+  invariant distance of the norm (Gronwall).
+* `UnitGroup.flatFinsler`, `UnitGroup.ofReal_norm_val_sub_le_dist`,
+  `UnitGroup.dist_eq_of_segment`, `UnitGroup.isLUniform_flatFinsler`,
+  `UnitGroup.isRUniform_flatFinsler` (`Metric/UnitGroupFlat.lean`): **the flat metric
+  `|v|_g = ‖v‖` of `A^×`** [Lar19, §5.4]: the length of a curve is its length in `A`,
+  `‖h - g‖ ≤ d(g, h)`, with equality when the segment is in `A^×` (flat segments are short,
+  [Lar19, Remark 5.3]), and the metric is L-uniform and R-uniform with `L(g) = R(g) = ‖g‖`.
 * `UnitGroup.dexp_eq`, `UnitGroup.bernoulliOp_dexp`, `UnitGroup.norm_le_dexp`
   (`Metric/UnitGroupBound.lean`): in the unit group of a real Banach algebra,
   `e^{-x} exp_{*x} = (e^T - 1)/T` with `T = -ad x`, its inverse is the Bernoulli series

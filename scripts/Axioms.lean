@@ -573,4 +573,16 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms UnitGroup.continuous_norm_mul_norm_inv
 #print axioms UnitGroup.isRUniform_normFinsler
 #print axioms UnitGroup.dist_mul_right_le
+#print axioms norm_le_mul_exp_integral
+#print axioms UnitGroup.hasDerivAt_val
+#print axioms UnitGroup.hasDerivAt_val_inv
+#print axioms UnitGroup.norm_val_le_of_isCkCurve
+#print axioms UnitGroup.norm_val_le_of_reach
+#print axioms UnitGroup.isCkCurve_of_contDiff
+#print axioms UnitGroup.flatFinsler_velocity
+#print axioms UnitGroup.norm_val_sub_le_length
+#print axioms UnitGroup.ofReal_norm_val_sub_le_dist
+#print axioms UnitGroup.dist_eq_of_segment
+#print axioms UnitGroup.isLUniform_flatFinsler
+#print axioms UnitGroup.isRUniform_flatFinsler
 #print axioms UnitGroup.exists_norm_le_dexp

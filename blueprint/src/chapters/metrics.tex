@@ -128,6 +128,53 @@ the identity, so a Finsler seminorm on $\mathfrak g$ is a Finsler seminorm on th
   $\operatorname{Ad}(g)v = gvg^{-1}$.
 \end{proof}
 
+\begin{lemma}[The norm along a curve of invertible elements]
+  \label{lem:unit-group-norm}
+  \lean{LocallyConvex.LieGroups.norm_le_mul_exp_integral,
+    LocallyConvex.LieGroups.UnitGroup.hasDerivAt_val,
+    LocallyConvex.LieGroups.UnitGroup.hasDerivAt_val_inv,
+    LocallyConvex.LieGroups.UnitGroup.norm_val_le_of_isCkCurve,
+    LocallyConvex.LieGroups.UnitGroup.norm_val_le_of_reach}
+  \leanok
+  Let $A$ be a real Banach algebra and $\gamma$ a piecewise $C^1$ path in $A^\times$ from $g$
+  to $h$, of length $L$ for the left invariant metric of the norm. Then
+  $\|h\| \leq \|g\| e^{L}$ and $\|h^{-1}\| \leq \|g^{-1}\| e^{L}$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  With $X = \gamma^{-1}\dot\gamma$ we have $\dot\gamma = \gamma X$ and
+  $(\gamma^{-1})^{\cdot} = -X\gamma^{-1}$; apply Gronwall's inequality.
+\end{proof}
+
+\begin{proposition}[The flat metric in the invertible group]
+  \label{prop:unit-group-flat}
+  \lean{LocallyConvex.LieGroups.UnitGroup.isCkCurve_of_contDiff,
+    LocallyConvex.LieGroups.UnitGroup.flatFinsler,
+    LocallyConvex.LieGroups.UnitGroup.flatFinsler_velocity,
+    LocallyConvex.LieGroups.UnitGroup.norm_val_sub_le_length,
+    LocallyConvex.LieGroups.UnitGroup.ofReal_norm_val_sub_le_dist,
+    LocallyConvex.LieGroups.UnitGroup.dist_eq_of_segment,
+    LocallyConvex.LieGroups.UnitGroup.isLUniform_flatFinsler,
+    LocallyConvex.LieGroups.UnitGroup.isRUniform_flatFinsler}
+  \leanok
+  \uses{lem:unit-group-norm}
+  Let $A$ be a real Banach algebra. The flat metric $|v|_g = \|v\|$ of $A^\times$ has
+  $L(\gamma) = \int \|\dot\gamma\|$, the length in $A$. Hence $\|h - g\| \leq d(g, h)$, with
+  equality if the segment from $g$ to $h$ is contained in $A^\times$: flat segments are short
+  \cite[Remark 5.3]{Lar19}. If $\|1\| = 1$, the flat metric is L-uniform and R-uniform with
+  $L(g) = R(g) = \|g\|$ \cite[\S 5.4]{Lar19}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  In the left trivialization $x = g^{-1}v$ the flat metric is $\|gx\|$, and
+  $\dot\gamma = \gamma X$. Since curves are defined on $\mathbb{R}$, the segment is
+  reparametrized by $t \mapsto 1/2 + c\arctan t$, whose range is an open interval slightly
+  larger than $[0, 1]$ where the points of the line are invertible. The tangent maps of the
+  translations are $v \mapsto gv$ and $v \mapsto vg$.
+\end{proof}
+
 \begin{corollary}[Bi-invariant metrics]
   \label{cor:bi-invariant}
   \lean{LocallyConvex.LieGroups.MBLieGroup.IsAdInvariant,
