@@ -81,9 +81,6 @@ theorem AdAction_sub (g : G) (a b : E) :
     AdAction (g, a - b) = AdAction (g, a) - AdAction (g, b) := by
   simp only [AdAction, map_sub]
 
-theorem AdAction_AdAction_inv (g : G) (y : E) : AdAction (g, AdAction ((g⁻¹ : G), y)) = y := by
-  simpa using AdAction_inv_AdAction g⁻¹ y
-
 variable (K : Subgroup G) (𝔨 : Submodule ℝ E)
 
 /-- `Ad(k) 𝔨 ⊆ 𝔨` for `k ∈ K` ([Lar19, Remark 3.15]). -/

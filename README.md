@@ -606,7 +606,32 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   invariant for the subgroup `K` [Lar19, Definition 3.9]; `ḋ(gK, hK) = inf_k d(g, h k) ≤ d(g, h)`
   [Lar19, (3.1)], triangle inequality, invariance under `G` when `d` is left invariant
   [Lar19, Remark 3.11], and completeness of `G ⧸ K` when `(G, d)` is complete, for symmetric
-  `d` [Lar19, Theorem 3.12]. No smooth structure is used.
+  `d` [Lar19, Theorem 3.12]. No smooth structure is used. Without symmetry
+  (`IsForwardCauchy`, `IsForwardComplete`, `IsRightInvariantDist.isForwardComplete_quotDist`):
+  if `(G, d)` is **forward complete** (forward Cauchy sequences, `d(uₙ, uₘ) < ε` for large
+  `n ≤ m`, converge in the sense `d(uₙ, x) → 0`), so is `G ⧸ K`.
+* `MBLieGroup.IsRightInvariantOn`, `MBLieGroup.trivSeminorm`, `MBLieGroup.quotField`,
+  `MBLieGroup.quotLengthStructure`, `MBLieGroup.IsLUniform.continuous_quotField_velocity`,
+  `MBLieGroup.quotDist_quotLengthStructure_le` (`Metric/QuotientSeminorm.lean`),
+  `MBLieGroup.IsRightInvariantOn.exists_mem_dist_le_of_reach`,
+  `MBLieGroup.IsRightInvariantOn.quotDist_quotLengthStructure_eq`,
+  `MBLieGroup.IsRightInvariantOn.isForwardComplete_quotDist_quotLengthStructure`,
+  `MBLieGroup.IsLUniform.quotDist_quotLengthStructure_smul_le`,
+  `MBLieGroup.IsRightInvariantOn.length_eq_iInf_dist_iff` (`Metric/QuotientLift.lean`):
+  **[Lar19, §3] for an L-uniform Finsler metric `μ` on `G` that is right invariant for `K`**
+  [Lar19, Definition 3.6], not only for left invariant metrics. In the left trivialization `μ`
+  is the family of Finsler seminorms `x ↦ |g x|_g` on `L(G)`, and the quotient Finsler metric
+  `μ̄(v)_g = inf {|v - g z|_g : z ∈ 𝔨}` [Lar19, Definition 3.17] is a field of Finsler seminorms
+  on `G`, right invariant for `K` when `Ad(K) 𝔨 ⊆ 𝔨` [Lar19, Proposition 3.18(1)], with
+  `μ̄(h v) ≤ L(h) μ̄(v)` and continuous along `C¹` curves [Lar19, Lemma 3.19(1), (3)], so that it
+  is a Finsler length structure. For a group with an exponential map and `exp(𝔨) ⊆ K`: almost
+  isometric lifts [Lar19, Theorem 3.25], `d_M = ḋ` and `d_M(gK, hK) = inf_k d_μ(g, h k)`
+  [Lar19, Theorem 3.26(1), (2)], separation and forward completeness
+  [Lar19, Theorem 3.26(3), (4)], `d_M(h x, h y) ≤ L(h) d_M(x, y)` [Lar19, Remark 3.21], and the
+  characterization of the lifts that realize the distance to a coset
+  [Lar19, Theorem 3.29, Remark 3.30]. The left invariant statements below are the case
+  `μ = leftFinsler ν`, and they are proved from these. Continuity of `μ̄` on `TG`
+  [Lar19, Lemma 3.19(2)] is not treated for a general `μ`.
 * `MBLieGroup.quotSeminorm`, `MBLieGroup.IsAdInvariantOn`, `MBLieGroup.coDist`,
   `MBLieGroup.pathDist`, `MBLieGroup.pathDist_le_coDist` (`Metric/QuotientSeminorm.lean`): the
   homogeneous space `M = G ⧸ K` for a left invariant metric whose seminorm is `Ad(K)`-invariant
@@ -625,7 +650,8 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
 * `MBLieGroup.eq_of_pathDist_eq_zero`, `MBLieGroup.completeSpace_pathDist`
   (`Metric/QuotientLift.lean`): `d_M` separates points if the cosets of `K` are closed for the
   distance of `G`, and `(M, d_M)` is complete if `G` is, for a reversible seminorm
-  [Lar19, Theorem 3.26(3), (4)].
+  [Lar19, Theorem 3.26(3), (4)]; without reversibility, `(M, d_M)` is forward complete if `G` is
+  (`MBLieGroup.isForwardComplete_pathDist`).
 * `MBLieGroup.IsMinimalVector`, `MBLieGroup.length_eq_iInf_dist_iff`,
   `MBLieGroup.isMinimalVector_of_length_eq`, `MBLieGroup.length_eq_of_subinterval`
   (`Metric/QuotientLift.lean`): **geodesics of `G/K`** [Lar19, §3.5]. A `C¹` arc `Γ` of `G`
@@ -633,7 +659,8 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   in `M` and `Γ` is an isometric lift [Lar19, Theorem 3.29]; then its velocities are minimal
   vectors, and `Γ` is an isometric lift on every subinterval [Lar19, Remark 3.30]. The same
   equivalence holds for piecewise `C¹` paths, as chains of `C¹` arcs
-  (`MBLieGroup.ChainLengths`, `MBLieGroup.ChainLengths.eq_iInf_dist_iff`).
+  (`MBLieGroup.ChainLengths`, `MBLieGroup.ChainLengths.eq_iInf_dist_iff`, stated for an
+  L-uniform metric that is right invariant for `K`).
 * `MBLieGroup.SameTangent`, `MBLieGroup.sameTangent_equivalence`,
   `MBLieGroup.SameTangent.quotSeminorm_eq`, `MBLieGroup.sameTangent_of_mk_eq`,
   `MBLieGroup.length_quotSeminorm_eq_of_mk_eq`, `MBLieGroup.pathDist_smul`

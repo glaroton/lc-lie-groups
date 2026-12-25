@@ -38,12 +38,18 @@ of the distance of a Finsler metric on a Lie group which is right invariant for 
   (cf. [Lar19, Remark 3.10]).
 * `IsRightInvariantDist.completeSpace_quotient`: **[Lar19, Theorem 3.12]** for symmetric `d`: if
   `(G, d)` is complete, then `(G ⧸ K, ḋ)` is complete.
+* `IsForwardCauchy`, `IsForwardComplete`, `IsRightInvariantDist.isForwardComplete_quotDist`:
+  **[Lar19, Theorem 3.12]** without symmetry: if `(G, d)` is forward complete, then
+  `(G ⧸ K, ḋ)` is forward complete.
 
 ## Implementation notes
 
-* [Lar19, Theorem 3.12] is stated for a metric space `(G, dist_μ)`. Here `d` is a symmetric
-  extended pseudo-distance, and completeness is that of the uniform structure it defines. The
-  asymmetric case, where forward and backward Cauchy sequences differ, is not treated.
+* [Lar19, Theorem 3.12] is stated for a metric space `(G, dist_μ)`. For a symmetric `d`,
+  completeness is that of the uniform structure of the extended pseudo-distance `d`.
+* For an asymmetric `d` the notion used is **forward completeness**: a sequence is forward
+  Cauchy if `d(uₙ, uₘ) < ε` for all large `n ≤ m`, and it converges to `x` if `d(uₙ, x) → 0`.
+  Other notions (backward Cauchy sequences, convergence `d(x, uₙ) → 0`) are not treated; the
+  backward statements follow by applying the forward ones to `(g, h) ↦ d(h, g)`.
 
 ## References
 
@@ -225,6 +231,111 @@ theorem completeSpace_quotient (hsymm : ∀ g h, d g h = d h g)
     fun n ↦ ?_
   change quotDist d K (u n) (g : G ⧸ K) ≤ d (s n).1 g
   exact (congrArg (quotDist d K · (g : G ⧸ K)) (s n).2).symm.trans_le (H.quotDist_mk_le _ _)
+
+end IsRightInvariantDist
+
+/-! ### Forward completeness, without symmetry -/
+
+/-- A sequence is **forward Cauchy** for a (possibly asymmetric) distance `d` if
+`d(uₙ, uₘ) < ε` for all large `n ≤ m`. For a symmetric `d` these are the Cauchy sequences. -/
+def IsForwardCauchy {X : Type*} (d : X → X → ℝ≥0∞) (u : ℕ → X) : Prop :=
+  ∀ ε : ℝ≥0∞, 0 < ε → ∃ N : ℕ, ∀ n, N ≤ n → ∀ m, n ≤ m → d (u n) (u m) < ε
+
+/-- `(X, d)` is **forward complete** if each forward Cauchy sequence `u` has a limit `x`, in the
+sense that `d(uₙ, x) → 0`. -/
+def IsForwardComplete {X : Type*} (d : X → X → ℝ≥0∞) : Prop :=
+  ∀ u : ℕ → X, IsForwardCauchy d u → ∃ x, Tendsto (fun n ↦ d (u n) x) atTop (𝓝 0)
+
+namespace IsRightInvariantDist
+
+variable {d : G → G → ℝ≥0∞} {K : Subgroup G} (H : IsRightInvariantDist d K)
+
+include H
+
+/-- **[Lar19, Theorem 3.12], without symmetry**: if `(G, d)` is forward complete, then `G ⧸ K`
+is forward complete for the quotient distance. A forward Cauchy sequence of `G ⧸ K` has a
+subsequence with `ḋ(xᵢ, xᵢ₊₁) < 2⁻ⁱ`, which lifts to a sequence of `G` with
+`d(gᵢ, gᵢ₊₁) < 2⁻ⁱ`; this one is forward Cauchy. -/
+theorem isForwardComplete_quotDist (hG : IsForwardComplete d) :
+    IsForwardComplete (quotDist d K) := by
+  intro u hu
+  set r : ℕ → ℝ≥0∞ := fun i ↦ (2⁻¹ : ℝ≥0∞) ^ i with hr
+  have hrpos : ∀ i, 0 < r i := fun i ↦ ENNReal.pow_pos (by simp) i
+  have hrr : ∀ i, r (i + 1) + r (i + 1) = r i := fun i ↦ by
+    simp only [hr, pow_succ]
+    rw [← mul_add, ENNReal.inv_two_add_inv_two, mul_one]
+  have hr0 : Tendsto r atTop (𝓝 0) :=
+    ENNReal.tendsto_pow_atTop_nhds_zero_of_lt_one (by simp)
+  choose N hN using fun i ↦ hu (r i) (hrpos i)
+  -- a subsequence `φ` with `φ i ≥ N i`, `φ i ≥ i`, monotone
+  let φ : ℕ → ℕ := fun i ↦ Nat.rec (N 0) (fun i a ↦ max (a + 1) (N (i + 1))) i
+  have hφs : ∀ i, φ (i + 1) = max (φ i + 1) (N (i + 1)) := fun _ ↦ rfl
+  have hφN : ∀ i, N i ≤ φ i := fun i ↦ by
+    cases i with
+    | zero => exact le_rfl
+    | succ i => rw [hφs]; exact le_max_right _ _
+  have hφm : ∀ i, φ i ≤ φ (i + 1) := fun i ↦ by
+    rw [hφs]; exact (Nat.le_succ _).trans (le_max_left _ _)
+  have hφi : ∀ i, i ≤ φ i := fun i ↦ by
+    induction i with
+    | zero => exact Nat.zero_le _
+    | succ i ih => rw [hφs]; exact (Nat.succ_le_succ ih).trans (le_max_left _ _)
+  -- lift the subsequence step by step
+  have step : ∀ (i : ℕ) (g : {g : G // (g : G ⧸ K) = u (φ i)}),
+      ∃ g' : {g : G // (g : G ⧸ K) = u (φ (i + 1))}, d g.1 g'.1 < r i := by
+    rintro i ⟨g, hg⟩
+    obtain ⟨h, hh⟩ := QuotientGroup.mk_surjective (u (φ (i + 1)))
+    have hlt : quotDist d K (g : G ⧸ K) (h : G ⧸ K) < r i := by
+      rw [hg, hh]; exact hN i _ (hφN i) _ (hφm i)
+    rw [H.quotDist_mk_eq_iInf_right, iInf_lt_iff] at hlt
+    obtain ⟨k, hk⟩ := hlt
+    exact ⟨⟨h * k, by rw [← hh]; exact (QuotientGroup.mk_mul_of_mem h k.2)⟩, hk⟩
+  choose next hnext using step
+  obtain ⟨g₀, hg₀⟩ := QuotientGroup.mk_surjective (u (φ 0))
+  let s : (i : ℕ) → {g : G // (g : G ⧸ K) = u (φ i)} :=
+    fun i ↦ Nat.rec ⟨g₀, hg₀⟩ (fun i g ↦ next i g) i
+  have hs : ∀ i, d (s i).1 (s (i + 1)).1 ≤ r i := fun i ↦ (hnext i (s i)).le
+  have hsum : ∀ n j, d (s n).1 (s (n + j)).1 + (r (n + j) + r (n + j)) ≤ r n + r n := by
+    intro n j
+    induction j with
+    | zero => simp [H.self]
+    | succ j ih =>
+      refine le_trans ?_ ih
+      calc d (s n).1 (s (n + (j + 1))).1 + (r (n + (j + 1)) + r (n + (j + 1)))
+          ≤ d (s n).1 (s (n + j)).1 + d (s (n + j)).1 (s (n + j + 1)).1 + r (n + j) := by
+            rw [← add_assoc n j 1, hrr]
+            exact add_le_add_left (H.triangle _ _ _) _
+        _ ≤ d (s n).1 (s (n + j)).1 + r (n + j) + r (n + j) := by
+            gcongr; exact hs _
+        _ = d (s n).1 (s (n + j)).1 + (r (n + j) + r (n + j)) := add_assoc _ _ _
+  have hc : IsForwardCauchy d fun i ↦ (s i).1 := by
+    intro ε hε
+    obtain ⟨M, hM⟩ := (ENNReal.tendsto_atTop_zero.1 hr0) (ε / 2 / 2)
+      (ENNReal.half_pos (ENNReal.half_pos hε.ne').ne')
+    refine ⟨M, fun n hn m hnm ↦ ?_⟩
+    obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le hnm
+    refine lt_of_le_of_lt (le_trans le_self_add (hsum n j)) ?_
+    by_cases htop : ε = ⊤
+    · rw [htop]
+      have h1 : r n ≤ 1 := pow_le_one₀ (by simp) (by simp)
+      exact (add_le_add h1 h1).trans_lt (by simp)
+    · exact (add_le_add (hM n hn) (hM n hn)).trans_lt
+        ((ENNReal.add_halves (ε / 2)).symm ▸ ENNReal.half_lt_self hε.ne' htop)
+  obtain ⟨g, hg⟩ := hG _ hc
+  refine ⟨(g : G ⧸ K), ENNReal.tendsto_atTop_zero.2 fun ε hε ↦ ?_⟩
+  obtain ⟨N₁, hN₁⟩ := hu (ε / 2) (ENNReal.half_pos hε.ne')
+  obtain ⟨I, hI⟩ := (ENNReal.tendsto_atTop_zero.1 hg) (ε / 2) (ENNReal.half_pos hε.ne')
+  refine ⟨N₁, fun n hn ↦ ?_⟩
+  have hni : n ≤ φ (max I n) := (le_max_right I n).trans (hφi _)
+  calc quotDist d K (u n) (g : G ⧸ K)
+      ≤ quotDist d K (u n) (u (φ (max I n))) + quotDist d K (u (φ (max I n))) (g : G ⧸ K) :=
+        H.quotDist_triangle _ _ _
+    _ ≤ ε / 2 + d (s (max I n)).1 g := by
+        refine add_le_add (hN₁ n hn _ hni).le ?_
+        exact (congrArg (quotDist d K · (g : G ⧸ K)) (s (max I n)).2).symm.trans_le
+          (H.quotDist_mk_le _ _)
+    _ ≤ ε / 2 + ε / 2 := by gcongr; exact hI _ (le_max_left I n)
+    _ = ε := ENNReal.add_halves ε
 
 end IsRightInvariantDist
 

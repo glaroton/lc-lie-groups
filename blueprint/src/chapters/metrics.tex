@@ -725,6 +725,28 @@ $\int_a^b |\dot\Gamma| = |\Gamma_b - \Gamma_a|$.
   $d(g_n, g_{n+1}) < 2^{-n}$, which converges; the projection does not increase distances.
 \end{proof}
 
+\begin{theorem}[Forward completeness of the quotient]
+  \label{thm:quotient-forward-complete}
+  \lean{LocallyConvex.LieGroups.IsForwardCauchy,
+    LocallyConvex.LieGroups.IsForwardComplete,
+    LocallyConvex.LieGroups.IsRightInvariantDist.isForwardComplete_quotDist}
+  \leanok
+  \uses{prop:quotient-distance}
+  Let $d$ be not necessarily symmetric. A sequence is \emph{forward Cauchy} if
+  $d(u_n, u_m) < \varepsilon$ for all large $n \le m$, and $(G, d)$ is \emph{forward complete} if
+  each forward Cauchy sequence has a point $x$ with $d(u_n, x) \to 0$. If $(G, d)$ is forward
+  complete, then $(G/K, \dot d)$ is forward complete \cite[Theorem~3.12]{Lar19}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  A forward Cauchy sequence of $G/K$ has a subsequence with
+  $\dot d(x_{n_i}, x_{n_{i+1}}) < 2^{-i}$, which lifts step by step to a sequence of $G$ with
+  $d(g_i, g_{i+1}) < 2^{-i}$; this one is forward Cauchy, by the triangle inequality in the
+  forward direction only. If $d(g_i, g) \to 0$, then
+  $\dot d(x_n, gK) \le \dot d(x_n, x_{n_i}) + d(g_i, g)$ for $n_i \ge n$.
+\end{proof}
+
 \section{The quotient seminorm on a homogeneous space}
 
 Let $K$ be a subgroup of the Lie group $G$, $\mathfrak{k} \subseteq L(G)$ a subspace and $\nu$ a
@@ -784,7 +806,6 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   \label{thm:almost-isometric-lifts}
   \lean{LocallyConvex.LieGroups.MBLieGroup.hasLogDerivAt_leftTriv_velocity,
     LocallyConvex.LieGroups.MBLieGroup.exists_mem_dist_le_integral_sub,
-    LocallyConvex.LieGroups.MBLieGroup.exists_mem_dist_le_integral_quotSeminorm,
     LocallyConvex.LieGroups.MBLieGroup.exists_mem_dist_le_of_reach}
   \leanok
   \uses{prop:ad-k-invariant, prop:pathdist-le}
@@ -825,19 +846,21 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   \lean{LocallyConvex.LieGroups.MBLieGroup.eq_of_pathDist_eq_zero,
     LocallyConvex.LieGroups.MBLieGroup.dist_comm_of_isReversible,
     LocallyConvex.LieGroups.MBLieGroup.pathPseudoEMetricSpace,
-    LocallyConvex.LieGroups.MBLieGroup.completeSpace_pathDist}
+    LocallyConvex.LieGroups.MBLieGroup.completeSpace_pathDist,
+    LocallyConvex.LieGroups.MBLieGroup.isForwardComplete_pathDist}
   \leanok
-  \uses{thm:quotient-distances-equal, thm:quotient-complete}
+  \uses{thm:quotient-distances-equal, thm:quotient-complete, thm:quotient-forward-complete}
   Under the hypotheses of Theorem~\ref{thm:almost-isometric-lifts}: if
   $\inf_{k \in K} d_\nu(g, hk) = 0$ only for $g \in hK$, then $d_M$ separates points; if $\nu$ is
-  reversible and $(G, d_\nu)$ is complete, then $(M, d_M)$ is complete
+  reversible and $(G, d_\nu)$ is complete, then $(M, d_M)$ is complete; for any $\nu$, if
+  $(G, d_\nu)$ is forward complete, then $(M, d_M)$ is forward complete
   \cite[Theorem~3.26(3), (4)]{Lar19}.
 \end{proposition}
 
 \begin{proof}
   \leanok
-  Theorem~\ref{thm:quotient-distances-equal}, Proposition~\ref{prop:quotient-distance} and
-  Theorem~\ref{thm:quotient-complete}.
+  Theorem~\ref{thm:quotient-distances-equal}, Proposition~\ref{prop:quotient-distance},
+  Theorem~\ref{thm:quotient-complete} and Theorem~\ref{thm:quotient-forward-complete}.
 \end{proof}
 
 \begin{definition}[Minimal vectors]
@@ -853,8 +876,6 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   \label{thm:quotient-geodesics}
   \lean{LocallyConvex.LieGroups.MBLieGroup.length_quotSeminorm_le,
     LocallyConvex.LieGroups.MBLieGroup.length_eq_iInf_dist_iff,
-    LocallyConvex.LieGroups.MBLieGroup.ChainLengths,
-    LocallyConvex.LieGroups.MBLieGroup.ChainLengths.eq_iInf_dist_iff,
     LocallyConvex.LieGroups.MBLieGroup.isMinimalVector_of_length_eq,
     LocallyConvex.LieGroups.MBLieGroup.length_eq_of_subinterval,
     LocallyConvex.LieGroups.MBLieGroup.isMinimalVector_of_length_eq_iInf_dist,
@@ -863,8 +884,7 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   \uses{thm:quotient-distances-equal, def:minimal-vector}
   Let $\Gamma : [a, b] \to G$ be a $C^1$ arc. Then
   $L_\nu(\Gamma) = \inf_{k \in K} d_\nu(\Gamma(a), \Gamma(b)k)$ if and only if the projection of
-  $\Gamma$ is short in $M$ and $L_q(\Gamma) = L_\nu(\Gamma)$ \cite[Theorem~3.29]{Lar19}; the
-  same holds for a piecewise $C^1$ path, as a chain of $C^1$ arcs. In that
+  $\Gamma$ is short in $M$ and $L_q(\Gamma) = L_\nu(\Gamma)$ \cite[Theorem~3.29]{Lar19}. In that
   case $\Gamma^{-1}\dot\Gamma$ is a minimal vector at every $t \in [a, b]$, and
   $L_q(\Gamma|_I) = L_\nu(\Gamma|_I)$ for every subinterval $I$ \cite[Remark~3.30]{Lar19}.
 \end{theorem}
@@ -875,6 +895,152 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   Theorem~\ref{thm:quotient-distances-equal} the infimum is $d_M$. If the integrals of the
   continuous functions $q(\Gamma^{-1}\dot\Gamma) \le \nu(\Gamma^{-1}\dot\Gamma)$ agree, the
   functions agree.
+\end{proof}
+
+\section{Quotient metrics of L-uniform metrics}
+
+The statements of the previous section hold for any Finsler metric $\mu$ on $G$ that is right
+invariant for $K$ and L-uniform, as in \cite[\S 3]{Lar19}; the left invariant ones are the case
+$\mu = |g^{-1}\,\cdot\,|$, and they are proved in this way.
+
+\begin{definition}[The quotient Finsler metric]
+  \label{def:quotient-field}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.leftVec,
+    LocallyConvex.LieGroups.MBLieGroup.continuous_leftVec_fiber,
+    LocallyConvex.LieGroups.MBLieGroup.trivSeminorm,
+    LocallyConvex.LieGroups.MBLieGroup.trivSeminorm_leftTriv,
+    LocallyConvex.LieGroups.MBLieGroup.IsRightInvariantOn,
+    LocallyConvex.LieGroups.MBLieGroup.isRightInvariantOn_leftFinsler_iff,
+    LocallyConvex.LieGroups.MBLieGroup.IsRightInvariantOn.dist_mul_right,
+    LocallyConvex.LieGroups.MBLieGroup.IsRightInvariantOn.isRightInvariantDist,
+    LocallyConvex.LieGroups.MBLieGroup.quotField,
+    LocallyConvex.LieGroups.MBLieGroup.quotField_le,
+    LocallyConvex.LieGroups.MBLieGroup.quotField_leftFinsler}
+  \leanok
+  \uses{def:quotient-seminorm, def:uniform, def:quotient-distance}
+  Let $\mu$ be a Finsler metric on $G$. It is \emph{right invariant for $K$} if
+  $|vk|_{gk} = |v|_g$ for $k \in K$ \cite[Definition~3.6]{Lar19}; the distance of $\mu$ is then
+  invariant for right translations by $K$. For the left invariant metric of $\nu$ this holds iff
+  $\nu$ is $\operatorname{Ad}(K)$-invariant \cite[Remark~3.7]{Lar19}. In the left trivialization,
+  $\mu$ is the family of Finsler seminorms $x \mapsto |gx|_g$ on $L(G)$, and the \emph{quotient
+  Finsler metric} \cite[Definition~3.17]{Lar19} is
+  \[
+    \bar\mu(v)_g = \inf\{|v - gz|_g : z \in \mathfrak{k}\} \le |v|_g ,
+  \]
+  a field of Finsler seminorms on $G$ that vanishes on the vectors $gz$, $z \in \mathfrak{k}$.
+  For the left invariant metric of $\nu$ it is the left invariant metric of $q$
+  \cite[Proposition~3.18(2)]{Lar19}.
+\end{definition}
+
+\begin{proposition}[Properties of the quotient Finsler metric]
+  \label{prop:quotient-field}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.IsRightInvariantOn.quotField_tangentMap_mul_right,
+    LocallyConvex.LieGroups.MBLieGroup.IsLUniform.quotField_le,
+    LocallyConvex.LieGroups.MBLieGroup.IsLUniform.continuous_quotField_velocity,
+    LocallyConvex.LieGroups.MBLieGroup.quotLengthStructure,
+    LocallyConvex.LieGroups.MBLieGroup.quotLengthStructure_leftFinsler,
+    LocallyConvex.LieGroups.MBLieGroup.dist_quotLengthStructure_le,
+    LocallyConvex.LieGroups.MBLieGroup.IsRightInvariantOn.isRightInvariantDist_quot,
+    LocallyConvex.LieGroups.MBLieGroup.quotDist_quotLengthStructure_le,
+    LocallyConvex.LieGroups.MBLieGroup.pathDist_eq_quotDist_quotLengthStructure}
+  \leanok
+  \uses{def:quotient-field}
+  \begin{enumerate}
+    \item If $\mu$ is right invariant for $K$ and
+      $\operatorname{Ad}(k)\mathfrak{k} \subseteq \mathfrak{k}$ for $k \in K$, then $\bar\mu$ is
+      right invariant for $K$ \cite[Proposition~3.18(1)]{Lar19}.
+    \item If $\mu$ is L-uniform, then $\bar\mu(hv) \le L(h)\bar\mu(v)$
+      \cite[Lemma~3.19(3)]{Lar19}, and $t \mapsto \bar\mu(\dot\gamma_t)$ is continuous for each
+      $C^1$ curve $\gamma$ of $G$ \cite[Lemma~3.19(1)]{Lar19}: $\bar\mu$ is a Finsler length
+      structure on $G$.
+    \item Let $d_M$ be the quotient distance of the distance of $\bar\mu$
+      \cite[Definition~3.20]{Lar19} and $\dot d$ that of the distance of $\mu$. Then
+      $d_M \le \dot d$ \cite[Lemma~3.22]{Lar19}.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  Write $\xi = \gamma^{-1}\dot\gamma$ and $\bar\mu_g$ for the quotient of $x \mapsto |gx|_g$ by
+  $\mathfrak{k}$. The function $L$ may be replaced by $\max(L, 1)$. Since
+  $\bar\mu_{hg} \le L(h)\bar\mu_g$ and $\bar\mu_g(x) \le \bar\mu_g(y) + |g(x - y)|_g$,
+  \[
+    \bar\mu_{\gamma_s}(\xi_s) \le L(\gamma_s\gamma_r^{-1})
+      \bigl(\bar\mu_{\gamma_r}(\xi_r) + |\gamma_r(\xi_s - \xi_r)|_{\gamma_r}\bigr)
+  \]
+  for all $r, s$. Fix $t$; with $(r, s) = (t, r)$ and $(r, s) = (r, t)$, the continuity of
+  $x \mapsto |\gamma_t x|_{\gamma_t}$ on $L(G)$ and $\limsup_{g \to 1} L(g) \le 1$ give the
+  continuity at $t$. The map $x \mapsto gx$ is continuous from $L(G)$ to $T_gG$ as a partial
+  derivative of the multiplication (there is no open mapping theorem in a locally convex space).
+\end{proof}
+
+\begin{theorem}[The quotient distance of an L-uniform metric]
+  \label{thm:quotient-luniform}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.IsRightInvariantOn.apply_velocity_mul_exp,
+    LocallyConvex.LieGroups.MBLieGroup.IsRightInvariantOn.continuous_trivSeminorm_velocity_sub,
+    LocallyConvex.LieGroups.MBLieGroup.IsRightInvariantOn.exists_mem_dist_le_integral_sub,
+    LocallyConvex.LieGroups.MBLieGroup.IsRightInvariantOn.exists_mem_dist_le_integral_quotField,
+    LocallyConvex.LieGroups.MBLieGroup.IsRightInvariantOn.exists_mem_dist_le_of_reach,
+    LocallyConvex.LieGroups.MBLieGroup.IsRightInvariantOn.quotDist_quotLengthStructure_eq,
+    LocallyConvex.LieGroups.MBLieGroup.IsRightInvariantOn.quotDist_quotLengthStructure_mk,
+    LocallyConvex.LieGroups.MBLieGroup.IsRightInvariantOn.eq_of_quotDist_quotLengthStructure_eq_zero,
+    LocallyConvex.LieGroups.MBLieGroup.IsRightInvariantOn.isForwardComplete_quotDist_quotLengthStructure,
+    LocallyConvex.LieGroups.MBLieGroup.IsLUniform.quotDist_quotLengthStructure_smul_le}
+  \leanok
+  \uses{prop:quotient-field, thm:quotient-forward-complete}
+  Let $G$ have an exponential map with $\exp(\mathfrak{k}) \subseteq K$, and let $\mu$ be an
+  L-uniform Finsler metric on $G$ that is right invariant for $K$.
+  \begin{enumerate}
+    \item If $y$ is reached from $x$ by a piecewise $C^1$ path of $\bar\mu$-length $\ell$, then
+      for every $\varepsilon > 0$ there is $k \in K$ with $d_\mu(x, yk) \le \ell + \varepsilon$
+      \cite[Theorem~3.25]{Lar19}.
+    \item $d_M = \dot d$, that is, $d_M(gK, hK) = \inf_{k \in K} d_\mu(g, hk)$
+      \cite[Theorem~3.26(1), (2)]{Lar19}.
+    \item If $\inf_{k \in K} d_\mu(g, hk) = 0$ only for $g \in hK$, then $d_M$ separates points;
+      if $(G, d_\mu)$ is forward complete, then $(M, d_M)$ is forward complete
+      \cite[Theorem~3.26(3), (4)]{Lar19}.
+    \item $d_M(hx, hy) \le L(h)\,d_M(x, y)$ if $L(h) > 0$ \cite[Remark~3.21]{Lar19}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  For $z \in \mathfrak{k}$ the curve $c(t) = \gamma(t)e^{-tz}$ has
+  $c^{-1}\dot c = \operatorname{Ad}(e^{tz})(\gamma^{-1}\dot\gamma - z)$, hence speed
+  $|\dot\gamma - \gamma z|_\gamma$ by the right invariance for $K$. In particular
+  $t \mapsto |\dot\gamma_t - \gamma_t z|_{\gamma_t}$ is continuous, being the speed of a $C^1$
+  curve. Near each $t_0$ choose $z$ with $|\dot\gamma - \gamma z|_\gamma < \bar\mu(\dot\gamma) +
+  \varepsilon$, which is possible by Proposition~\ref{prop:quotient-field}(2), and glue the arcs
+  by real induction as in Theorem~\ref{thm:almost-isometric-lifts}.
+\end{proof}
+
+\begin{theorem}[Geodesics of the quotient, for an L-uniform metric]
+  \label{thm:quotient-geodesics-luniform}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.IsMinimalTangent,
+    LocallyConvex.LieGroups.MBLieGroup.isMinimalTangent_leftFinsler_iff,
+    LocallyConvex.LieGroups.MBLieGroup.IsLUniform.length_quotLengthStructure_le,
+    LocallyConvex.LieGroups.MBLieGroup.IsRightInvariantOn.length_eq_iInf_dist_iff,
+    LocallyConvex.LieGroups.MBLieGroup.ChainLengths,
+    LocallyConvex.LieGroups.MBLieGroup.ChainLengths.eq_iInf_dist_iff,
+    LocallyConvex.LieGroups.MBLieGroup.IsLUniform.isMinimalTangent_of_length_eq,
+    LocallyConvex.LieGroups.MBLieGroup.IsLUniform.length_eq_of_subinterval,
+    LocallyConvex.LieGroups.MBLieGroup.IsRightInvariantOn.isMinimalTangent_of_length_eq_iInf_dist,
+    LocallyConvex.LieGroups.MBLieGroup.IsRightInvariantOn.length_eq_iInf_dist_of_subinterval}
+  \leanok
+  \uses{thm:quotient-luniform}
+  Under the hypotheses of Theorem~\ref{thm:quotient-luniform}, let $\Gamma : [a, b] \to G$ be a
+  $C^1$ arc. Then $L_\mu(\Gamma) = \inf_{k \in K} d_\mu(\Gamma(a), \Gamma(b)k)$ if and only if the
+  projection of $\Gamma$ is short in $M$ and $L_{\bar\mu}(\Gamma) = L_\mu(\Gamma)$
+  \cite[Theorem~3.29]{Lar19}; the same holds for a piecewise $C^1$ path, as a chain of $C^1$
+  arcs. In that case $\dot\Gamma_t$ is minimal, $|\dot\Gamma_t| = \bar\mu(\dot\Gamma_t)$
+  \cite[Definition~3.27]{Lar19}, at every $t \in [a, b]$, and the same equalities hold on every
+  subinterval \cite[Remark~3.30]{Lar19}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  As in Theorem~\ref{thm:quotient-geodesics}, with $\bar\mu \le \mu$ and
+  Theorem~\ref{thm:quotient-luniform}(2).
 \end{proof}
 
 \begin{definition}[Tangent vectors of the quotient by lifting]
