@@ -877,6 +877,12 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   `z` there is a unique `v` with `‖v‖ < π`, `γ = exp v`, and `d(1, γ) = max ‖v(z)‖`. For
   `X = S¹` this is [Lar19, Corollary 5.16] for continuous loops (the smooth loop group of
   [Lar19] is a Fréchet–Lie group and is not treated).
+* `MBLieGroup.IsExpBall.of_le`, `UnitaryGroup.dist_one_exp_of_le`
+  (`Metric/UnitaryInvariantNorms.lean`): **invariant norms on `U(A)`**. If `exp` is a chart on
+  `{ν₀ < R₀}` with continuous logarithm and `c ν₀ ≤ ν`, it is a chart on `{ν < c R₀}`. Hence for
+  an `Ad`-invariant Finsler norm on `𝔲(A)` with `c ‖X‖ ≤ ν(X)`, `d_ν(1, e^X) = ν(X)` for
+  `ν(X) < c π`: one-parameter groups are short. In matrix algebras this covers the weakly
+  unitarily invariant norms of [Lar19, §5.1.2].
 
 In lc-manifolds (`Metric/FinslerTopology.lean`): for any Finsler metric on a manifold modeled
 on a locally convex space, `d(x₀, y) → 0` and `d(y, x₀) → 0` as `y → x₀`, so the distance is

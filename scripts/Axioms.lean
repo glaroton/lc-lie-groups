@@ -88,6 +88,9 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms UnitaryGroup.val_exp_apply
 #print axioms UnitaryGroup.norm_eq_iSup
 #print axioms UnitaryGroup.existsUnique_exp_eq_of_forall_norm_lt
+#print axioms MBLieGroup.IsExpBall.of_le
+#print axioms UnitaryGroup.isExpBall_of_le
+#print axioms UnitaryGroup.dist_one_exp_of_le
 #print axioms quasiLaw_bracket
 #print axioms UnitGroup.lie_eq
 -- Vector groups and products (`LieGroup/Vector.lean`, `LieGroup/Prod.lean`)

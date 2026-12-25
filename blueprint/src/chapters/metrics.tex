@@ -1713,3 +1713,25 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   $C(X, A)$ is a $C^*$-algebra with the supremum norm, and evaluation at $z$ is a continuous
   homomorphism.
 \end{proof}
+
+\begin{corollary}[Invariant norms on the unitary group]
+  \label{cor:unitary-invariant-norms}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.IsExpBall.of_le,
+    LocallyConvex.LieGroups.UnitaryGroup.isExpBall_of_le,
+    LocallyConvex.LieGroups.UnitaryGroup.dist_one_exp_of_le}
+  \leanok
+  \uses{thm:unitary-exp-ball, cor:exp-ball-dist}
+  If $\exp$ is a chart on $\{\nu_0 < R_0\}$ with continuous logarithm and $c\,\nu_0 \leq \nu$
+  with $c > 0$, then $\exp$ is a chart on $\{\nu < R\}$ for $0 < R \leq cR_0$. Hence, if $\nu$ is
+  an $\operatorname{Ad}$-invariant Finsler norm on $\mathfrak{u}(A)$ with
+  $c\|X\| \leq \nu(X)$, then $d_\nu(1, e^X) = \nu(X)$ for $\nu(X) < c\pi$
+  \cite[Theorem 4.11 and \S 5.1.2]{Lar19}.
+\end{corollary}
+
+\begin{proof}
+  \leanok
+  $\exp(\{\nu < R\})$ is the set of $u \in \exp(\{\nu_0 < R_0\})$ with $\nu(\log u) < R$, which is
+  open. If a curve stays in $\exp(\{\nu \leq r\})$ on $[a, t)$ with $r < R$, then
+  $\nu_0(\log\gamma) \leq r/c < R_0$ there, so $\gamma(t) \in \exp(\{\nu_0 < R_0\})$, and
+  $\nu(\log\gamma(t)) \leq r$ by continuity.
+\end{proof}

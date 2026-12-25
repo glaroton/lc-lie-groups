@@ -87,6 +87,7 @@ public import LocallyConvexLieGroups.Metric.UnitGroupUniform
 public import LocallyConvexLieGroups.Metric.PositiveCone
 public import LocallyConvexLieGroups.Metric.SymmetricSpace
 public import LocallyConvexLieGroups.Metric.UnitaryBall
+public import LocallyConvexLieGroups.Metric.UnitaryInvariantNorms
 public import LocallyConvexLieGroups.Metric.UnitaryComplete
 public import LocallyConvexLieGroups.Metric.UnitaryOrbit
 public import LocallyConvexLieGroups.Metric.ShortPaths
