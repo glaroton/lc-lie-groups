@@ -632,6 +632,20 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   [Lar19, Theorem 3.29, Remark 3.30]. The left invariant statements below are the case
   `μ = leftFinsler ν`, and they are proved from these. Continuity of `μ̄` on `TG`
   [Lar19, Lemma 3.19(2)] is not treated for a general `μ`.
+* `MBLieGroup.quotField_eq_of_sameTangent` (`Metric/QuotientTangent.lean`),
+  `MBLieGroup.IsQuotientFieldOf`, `MBLieGroup.quotientLengthStructureOf`,
+  `MBLieGroup.dist_eq_quotDist`, `MBLieGroup.IsRightInvariantOn.dist_eq_iInf_dist`
+  (`Metric/QuotientManifold.lean`), `MBLieGroup.quotientFieldOf` (`Metric/QuotientField.lean`),
+  `MBLieGroup.continuous_dist_of_isOpenMap_of_isLUniform` (`Metric/QuotientContinuity.lean`),
+  `MBLieGroup.IsSlice.quotientMetricOf`, `MBLieGroup.IsSlice.dist_quotientMetricOf_eq_iInf`,
+  `MBLieGroup.IsSlice.continuous_dist_quotientMetricOf` (`Metric/QuotientSlice.lean`): the same
+  **on the manifold `M = G/K`, for an L-uniform metric `μ` that is right invariant for `K`**.
+  The quotient Finsler metric is well defined on the tangent vectors of `G ⧸ K`
+  [Lar19, Proposition 3.18(1)]; if `π_*` is a quotient by `g 𝔨` with open differentials, it is
+  a field of Finsler seminorms on `TM`, a Finsler length structure
+  [Lar19, Lemma 3.19(1)], its distance is `d(π g, π h) = inf_k d_μ(g, h k)`
+  [Lar19, Theorem 3.26(1), (2)], and this distance is continuous on `M × M` when `π` is open
+  [Lar19, Theorem 3.26(5)]. All hypotheses on `π` hold for a quotient with a slice.
 * `MBLieGroup.quotSeminorm`, `MBLieGroup.IsAdInvariantOn`, `MBLieGroup.coDist`,
   `MBLieGroup.pathDist`, `MBLieGroup.pathDist_le_coDist` (`Metric/QuotientSeminorm.lean`): the
   homogeneous space `M = G ⧸ K` for a left invariant metric whose seminorm is `Ad(K)`-invariant

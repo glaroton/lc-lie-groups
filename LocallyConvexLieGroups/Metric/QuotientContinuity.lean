@@ -37,6 +37,13 @@ distance `d_M` are continuous for the topology of the manifold `M`.
 * As in [Lar19, Proposition 2.10], continuity says that the topology of the distance is
   **coarser** than that of `M`. The distance may be degenerate.
 
+## L-uniform metrics
+
+`MBLieGroup.continuous_quotDist_quotLengthStructure_mk` and
+`MBLieGroup.continuous_dist_of_isOpenMap_of_isLUniform` are [Lar19, Theorem 3.26(5)] for an
+L-uniform Finsler metric of `G` that is right invariant for `K`: `d_M(gK, hK) ≤ d_μ(g, h)`, and
+the distance of a Finsler metric is continuous.
+
 ## References
 
 * [G. Larotonda, *Metric geometry of infinite-dimensional Lie groups and their homogeneous
@@ -127,6 +134,38 @@ theorem continuous_dist_of_isOpenMap {μ : FinslerLengthStructure F M}
     ⟨hpr.surjective, continuousOn_univ.mp hpr.contMDiff.1, hopen⟩
   rw [← (hq.prodMap hq).continuous_comp_iff]
   exact (continuous_pathDist_mk hν hst).congr fun p ↦ (dist_eq_pathDist hpr hμ hν hst p.1 p.2).symm
+
+/-- **The distance `d_M` of an L-uniform metric is continuous on `G × G`**: the map
+`(g, h) ↦ d_M(gK, hK)` is continuous, with values in `[0, ∞]`, since `d_M(gK, hK) ≤ d_{μ₀}(g, h)`
+and the distance of a Finsler metric is continuous. -/
+theorem continuous_quotDist_quotLengthStructure_mk {μ₀ : FinslerMetric E G} {L : G → ℝ}
+    (hμ₀ : IsRightInvariantOn K μ₀) (hst : IsAdStable K 𝔨) (hL : IsLUniform μ₀ L) :
+    Continuous fun p : G × G ↦
+      quotDist (quotLengthStructure 𝔨 hL).dist K (p.1 : G ⧸ K) (p.2 : G ⧸ K) := by
+  have Hq := hμ₀.isRightInvariantDist_quot hst hL
+  refine continuous_of_triangle_of_tendsto
+    (D := fun g h : G ↦ quotDist (quotLengthStructure 𝔨 hL).dist K (g : G ⧸ K) (h : G ⧸ K))
+    (fun x y z ↦ Hq.quotDist_triangle _ _ _) (fun x₀ ↦ ?_) (fun x₀ ↦ ?_)
+  · exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
+      (μ₀.tendsto_dist_left x₀) (fun _ ↦ zero_le)
+      (fun y ↦ (Hq.quotDist_mk_le x₀ y).trans (dist_quotLengthStructure_le hL x₀ y))
+  · exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
+      (μ₀.tendsto_dist_right x₀) (fun _ ↦ zero_le)
+      (fun y ↦ (Hq.quotDist_mk_le y x₀).trans (dist_quotLengthStructure_le hL y x₀))
+
+/-- **[Lar19, Theorem 3.26(5)], for an open projection and an L-uniform metric**: if
+`π : G → M` is an open map, the distance of the quotient metric is continuous on `M × M`, with
+values in `[0, ∞]`. The quotient metric need not be continuous on `TM`. -/
+theorem continuous_dist_of_isOpenMap_of_isLUniform {μ : FinslerLengthStructure F M}
+    {μ₀ : FinslerMetric E G} {L : G → ℝ} (hpr : IsHomogeneousProjection E F K pr)
+    (hL : IsLUniform μ₀ L) (hμ : IsQuotientFieldOf μ₀ 𝔨 pr μ.toFinslerSeminormField)
+    (hμ₀ : IsRightInvariantOn K μ₀) (hst : IsAdStable K 𝔨) (hopen : IsOpenMap pr) :
+    Continuous fun p : M × M ↦ μ.dist p.1 p.2 := by
+  have hq : IsOpenQuotientMap pr :=
+    ⟨hpr.surjective, continuousOn_univ.mp hpr.contMDiff.1, hopen⟩
+  rw [← (hq.prodMap hq).continuous_comp_iff]
+  exact (continuous_quotDist_quotLengthStructure_mk hμ₀ hst hL).congr fun p ↦
+    (dist_eq_quotDist hpr hL hμ hμ₀ hst p.1 p.2).symm
 
 /-- **[Lar19, Theorem 3.26(5)]**: if `π_* : TG → TM` is a quotient map, the quotient metric is a
 Finsler metric of `M`, and its distance is continuous on `M × M`. -/

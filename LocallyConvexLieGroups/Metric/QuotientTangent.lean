@@ -54,6 +54,12 @@ and only if `u = g⁻¹ h ∈ K` and `v - Ad(u) w ∈ 𝔨`. In this file that c
   they reduce to `SameTangent` being an equivalence relation, invariant under left translations.
 * Only left invariant metrics are treated, so the constant `L(h)` of [Lar19, Lemma 3.19(3)] is 1.
 
+## L-uniform metrics
+
+`MBLieGroup.SameTangent.quotSeminorm_trivSeminorm_eq`, `MBLieGroup.quotField_eq_of_sameTangent`
+and `MBLieGroup.length_quotLengthStructure_eq_of_mk_eq` are [Lar19, Proposition 3.18(1)] for a
+Finsler metric of `G` that is right invariant for `K` ([Lar19, Definition 3.6]).
+
 ## References
 
 * [G. Larotonda, *Metric geometry of infinite-dimensional Lie groups and their homogeneous
@@ -161,6 +167,28 @@ theorem SameTangent.quotSeminorm_eq {ν : FinslerSeminorm E} (hν : IsAdInvarian
   rw [e, quotSeminorm_add_mem _ h.2]
   exact (hν.quotSeminorm hst) _ h.1 _
 
+/-- **[Lar19, Proposition 3.18(1)]**, for a Finsler metric `μ` that is right invariant for `K`:
+the quotient Finsler metric is well defined on the tangent vectors of `G ⧸ K`. -/
+theorem SameTangent.quotSeminorm_trivSeminorm_eq {μ : FinslerMetric E G}
+    (hμ : IsRightInvariantOn K μ) (hst : IsAdStable K 𝔨) {p q : G × E}
+    (h : SameTangent K 𝔨 p q) :
+    quotSeminorm (trivSeminorm μ p.1) 𝔨 p.2 = quotSeminorm (trivSeminorm μ q.1) 𝔨 q.2 := by
+  have e : p.2 = AdAction (p.1⁻¹ * q.1, q.2) + (p.2 - AdAction (p.1⁻¹ * q.1, q.2)) := by abel
+  rw [e, quotSeminorm_add_mem _ h.2]
+  have h1 := hμ.quotSeminorm_trivSeminorm_mul hst (K.inv_mem h.1) q.1 q.2
+  rw [inv_inv] at h1
+  have e2 : q.1 * (p.1⁻¹ * q.1)⁻¹ = p.1 := by group
+  rw [e2] at h1
+  exact h1
+
+/-- **[Lar19, Proposition 3.18(1)]**, on `TG`: if `g⁻¹ v` and `h⁻¹ w` define the same tangent
+vector of `G ⧸ K`, then `μ̄(v) = μ̄(w)`. -/
+theorem quotField_eq_of_sameTangent {μ : FinslerMetric E G} (hμ : IsRightInvariantOn K μ)
+    (hst : IsAdStable K 𝔨) {p q : TangentBundle E G}
+    (h : SameTangent K 𝔨 (p.proj, leftTriv E p) (q.proj, leftTriv E q)) :
+    (quotField μ 𝔨).toFun p = (quotField μ 𝔨).toFun q :=
+  h.quotSeminorm_trivSeminorm_eq hμ hst
+
 /-- **[Lar19, Lemma 3.16], sufficiency**: if `u` is a curve of `K` tangent to `𝔨`, the curves
 `Γ` and `Γ u` have velocities in the same class. -/
 theorem sameTangent_mul_curve (hst : IsAdStable K 𝔨) {Γ u : ℝ → G} {ξ w : E} {t : ℝ}
@@ -213,6 +241,25 @@ theorem length_quotSeminorm_eq_of_mk_eq (hν : IsAdInvariantOn K ν) (hst : IsAd
     length_eq_integral _ hΛ (fun r ↦ hasLogDerivAt_leftTriv_velocity hΛ r)]
   exact intervalIntegral.integral_congr fun r _ ↦
     quotSeminorm_velocity_eq_of_mk_eq hν hst htan hΓ hΛ h r
+
+/-- **[Lar19, Proposition 3.18(1)] for curves**, for a Finsler metric that is right invariant
+for `K`: the speed in `M` of a curve of `G ⧸ K` does not depend on the lift. -/
+theorem quotField_velocity_eq_of_mk_eq {μ : FinslerMetric E G} (hμ : IsRightInvariantOn K μ)
+    (hst : IsAdStable K 𝔨) (htan : HasTangentIn K 𝔨) {Γ Λ : ℝ → G} (hΓ : IsCkCurve E 1 Γ)
+    (hΛ : IsCkCurve E 1 Λ) (h : ∀ t, (Γ t : G ⧸ K) = Λ t) (t : ℝ) :
+    (quotField μ 𝔨).toFun (velocity E Γ t) = (quotField μ 𝔨).toFun (velocity E Λ t) :=
+  quotField_eq_of_sameTangent hμ hst (sameTangent_of_mk_eq hst htan hΓ hΛ h t)
+
+/-- **The length in `M` of a curve of `G ⧸ K` does not depend on the lift**
+([Lar19, Proposition 3.18(1) and Definition 3.20]), for an L-uniform Finsler metric that is
+right invariant for `K`. -/
+theorem length_quotLengthStructure_eq_of_mk_eq {μ : FinslerMetric E G} {L : G → ℝ}
+    (hμ : IsRightInvariantOn K μ) (hL : IsLUniform μ L) (hst : IsAdStable K 𝔨)
+    (htan : HasTangentIn K 𝔨) {Γ Λ : ℝ → G} (hΓ : IsCkCurve E 1 Γ) (hΛ : IsCkCurve E 1 Λ)
+    (h : ∀ t, (Γ t : G ⧸ K) = Λ t) (a b : ℝ) :
+    (quotLengthStructure 𝔨 hL).length Γ a b = (quotLengthStructure 𝔨 hL).length Λ a b :=
+  intervalIntegral.integral_congr fun r _ ↦
+    quotField_velocity_eq_of_mk_eq hμ hst htan hΓ hΛ h r
 
 /-- **[Lar19, Lemma 3.19(1)]**: the quotient metric is continuous along `C¹` paths. -/
 theorem continuous_quotSeminorm_velocity {Γ : ℝ → G} (hΓ : IsCkCurve E 1 Γ) :

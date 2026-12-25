@@ -437,12 +437,13 @@ theorem IsLUniform.quotField_le {L : G → ℝ} (hL : IsLUniform μ L) (h : G)
   rw [quotField_apply, quotField_apply, leftTriv_tangentMap_mul_left]
   exact hL.quotSeminorm_trivSeminorm_le h p.proj _
 
-/-- **[Lar19, Proposition 3.18(1)]**, on `G`: if `μ` is right invariant for `K` and
-`Ad(K) 𝔨 ⊆ 𝔨`, the quotient Finsler metric is right invariant for `K`. -/
-theorem IsRightInvariantOn.quotField_tangentMap_mul_right {K : Subgroup G}
-    (hμ : IsRightInvariantOn K μ) (h𝔨 : ∀ k ∈ K, ∀ z ∈ 𝔨, AdAction (k, z) ∈ 𝔨) {k : G} (hk : k ∈ K)
-    (p : TangentBundle E G) :
-    (quotField μ 𝔨).toFun (tangentMap E E (fun h ↦ h * k) p) = (quotField μ 𝔨).toFun p := by
+/-- Right invariance of the quotient seminorms, in the left trivialization: if `μ` is right
+invariant for `K` and `Ad(K) 𝔨 ⊆ 𝔨`, then `μ̄_{g k}(Ad(k⁻¹) x) = μ̄_g(x)` for `k ∈ K`. -/
+theorem IsRightInvariantOn.quotSeminorm_trivSeminorm_mul {K : Subgroup G}
+    (hμ : IsRightInvariantOn K μ) (h𝔨 : ∀ k ∈ K, ∀ z ∈ 𝔨, AdAction (k, z) ∈ 𝔨) {k : G}
+    (hk : k ∈ K) (g : G) (x : E) :
+    quotSeminorm (trivSeminorm μ (g * k)) 𝔨 (AdAction ((k⁻¹ : G), x)) =
+      quotSeminorm (trivSeminorm μ g) 𝔨 x := by
   have hle : ∀ k ∈ K, ∀ (g : G) (x : E),
       quotSeminorm (trivSeminorm μ (g * k)) 𝔨 (AdAction ((k⁻¹ : G), x)) ≤
         quotSeminorm (trivSeminorm μ g) 𝔨 x :=
@@ -453,15 +454,23 @@ theorem IsRightInvariantOn.quotField_tangentMap_mul_right {K : Subgroup G}
           AdAction ((k⁻¹ : G), x - (z : E)) := by
         simp only [AdAction, map_sub]
       exact h1.trans_eq ((congrArg _ e).trans (hμ.trivSeminorm_mul hk g _))
+  refine le_antisymm (hle k hk g x) ?_
+  have h2 := hle k⁻¹ (K.inv_mem hk) (g * k) (AdAction ((k⁻¹ : G), x))
+  rw [inv_inv, mul_inv_cancel_right, AdAction_AdAction_inv] at h2
+  exact h2
+
+/-- **[Lar19, Proposition 3.18(1)]**, on `G`: if `μ` is right invariant for `K` and
+`Ad(K) 𝔨 ⊆ 𝔨`, the quotient Finsler metric is right invariant for `K`. -/
+theorem IsRightInvariantOn.quotField_tangentMap_mul_right {K : Subgroup G}
+    (hμ : IsRightInvariantOn K μ) (h𝔨 : ∀ k ∈ K, ∀ z ∈ 𝔨, AdAction (k, z) ∈ 𝔨) {k : G}
+    (hk : k ∈ K) (p : TangentBundle E G) :
+    (quotField μ 𝔨).toFun (tangentMap E E (fun h ↦ h * k) p) = (quotField μ 𝔨).toFun p := by
   have hp : (quotField μ 𝔨).toFun (tangentMap E E (fun h ↦ h * k) p) =
       quotSeminorm (trivSeminorm μ (p.proj * k)) 𝔨 (AdAction ((k⁻¹ : G), leftTriv E p)) :=
     congrArg (quotSeminorm (trivSeminorm μ (p.proj * k)) 𝔨)
       (leftTriv_tangentMap_mul_right k p)
   rw [hp, quotField_apply]
-  refine le_antisymm (hle k hk p.proj _) ?_
-  have h2 := hle k⁻¹ (K.inv_mem hk) (p.proj * k) (AdAction ((k⁻¹ : G), leftTriv E p))
-  rw [inv_inv, mul_inv_cancel_right, AdAction_AdAction_inv] at h2
-  exact h2
+  exact hμ.quotSeminorm_trivSeminorm_mul h𝔨 hk p.proj _
 
 /-- **[Lar19, Lemma 3.19(1)]**: for an L-uniform metric, the quotient Finsler metric is
 continuous along `C¹` curves. -/

@@ -38,6 +38,12 @@ fibers are the cosets of `K`, and `C¹` curves of `M` lift locally to `G`
 * `MBLieGroup.dist_eq_iInf_dist`: **[Lar19, Theorem 3.26(2)]** on the manifold `M`:
   `d_μ(π g, π h) = inf_k d_ν(g, h k)`.
 
+* `MBLieGroup.IsQuotientFieldOf μ₀ 𝔨 pr μ`, `MBLieGroup.quotientLengthStructureOf`,
+  `MBLieGroup.dist_eq_quotDist`, `MBLieGroup.IsRightInvariantOn.dist_eq_iInf_dist`: the same
+  for an L-uniform Finsler metric `μ₀` of `G` that is right invariant for `K`
+  ([Lar19, Definition 3.6]): `d_μ(π g, π h) = inf_k d_{μ₀}(g, h k)`. The left invariant
+  statements are derived from these.
+
 ## Infinite-dimensional subtleties
 
 * The existence of a field `μ` with `IsQuotientField` is a hypothesis here. It is constructed in
@@ -129,6 +135,149 @@ noncomputable def quotientFinslerMetric
 
 variable {μ : FinslerLengthStructure F M}
 
+/-! ### Quotients of L-uniform metrics
+
+The statements are proved for an L-uniform Finsler metric `μ₀` on `G` that is right invariant for
+`K` ([Lar19, Definition 3.6]); the left invariant ones follow. -/
+
+section LUniform
+
+variable {μ₀ : FinslerMetric E G} {L : G → ℝ}
+
+/-- **The quotient Finsler metric** ([Lar19, Definition 3.17]) of a Finsler metric `μ₀` of `G`:
+`μ(π_* v) = inf {|v - g z|_g : z ∈ 𝔨}` for `v ∈ T_g G`. -/
+def IsQuotientFieldOf (μ₀ : FinslerMetric E G) (𝔨 : Submodule ℝ E) (pr : G → M)
+    (μ : FinslerSeminormField F M) : Prop :=
+  ∀ p : TangentBundle E G, μ.toFun (tangentMap E F pr p) = (quotField μ₀ 𝔨).toFun p
+
+/-- For the left invariant metric of `ν`, the two notions of quotient metric agree. -/
+theorem isQuotientFieldOf_leftFinsler_iff {μ : FinslerSeminormField F M} :
+    IsQuotientFieldOf (leftFinsler (G := G) ν) 𝔨 pr μ ↔ IsQuotientField ν 𝔨 pr μ :=
+  forall_congr' fun p ↦ by rw [quotField_leftFinsler, leftFinsler_apply]
+
+/-- **[Lar19, Lemma 3.19(1)]**: the quotient metric of an L-uniform metric is continuous along
+`C¹` curves of `M`, hence a Finsler length structure. -/
+noncomputable def quotientLengthStructureOf (hpr : IsHomogeneousProjection E F K pr)
+    (hL : IsLUniform μ₀ L) {μ : FinslerSeminormField F M}
+    (hμ : IsQuotientFieldOf μ₀ 𝔨 pr μ) : FinslerLengthStructure F M :=
+  μ.toFinslerLengthStructureOfLifts hpr.contMDiff hpr.exists_lift fun _ hΓ ↦
+    (hL.continuous_quotField_velocity 𝔨 hΓ).congr fun _ ↦ (hμ _).symm
+
+/-- The length in `M` of the projection of a curve of `G` is its length for the quotient
+Finsler metric on `G` ([Lar19, Definition 3.20]). -/
+theorem length_comp_eq_length_quotLengthStructure (hpr : IsHomogeneousProjection E F K pr)
+    (hL : IsLUniform μ₀ L) (hμ : IsQuotientFieldOf μ₀ 𝔨 pr μ.toFinslerSeminormField)
+    {Γ : ℝ → G} (hΓ : IsCkCurve E 1 Γ) (a b : ℝ) :
+    μ.length (pr ∘ Γ) a b = (quotLengthStructure 𝔨 hL).length Γ a b :=
+  FinslerLengthStructure.length_comp_eq (quotLengthStructure 𝔨 hL) μ hpr.contMDiff
+    (fun p ↦ hμ p) hΓ a b
+
+/-- The distance of the quotient metric of `M` is at most `d_M`. -/
+theorem dist_le_quotDist (hpr : IsHomogeneousProjection E F K pr) (hL : IsLUniform μ₀ L)
+    (hμ : IsQuotientFieldOf μ₀ 𝔨 pr μ.toFinslerSeminormField) (g h : G) :
+    μ.dist (pr g) (pr h) ≤
+      quotDist (quotLengthStructure 𝔨 hL).dist K (g : G ⧸ K) (h : G ⧸ K) := by
+  rw [quotDist_mk]
+  refine le_iInf₂ fun k₁ k₂ ↦ ?_
+  have := FinslerLengthStructure.dist_map_le_of_le (quotLengthStructure 𝔨 hL) μ hpr.contMDiff
+    (fun p ↦ (hμ p).le) (g * k₁) (h * k₂)
+  rwa [hpr.apply_mul_mem g k₁.2, hpr.apply_mul_mem h k₂.2] at this
+
+/-- `d_M` is at most the length of an arc of `M`: local lifts are glued in `G ⧸ K`. -/
+theorem quotDist_le_length (hpr : IsHomogeneousProjection E F K pr) (hL : IsLUniform μ₀ L)
+    (hμ : IsQuotientFieldOf μ₀ 𝔨 pr μ.toFinslerSeminormField) (hμ₀ : IsRightInvariantOn K μ₀)
+    (hst : IsAdStable K 𝔨) {γ : ℝ → M} (hγ : IsCkCurve F 1 γ) {a b : ℝ} (hab : a ≤ b)
+    {g h : G} (hg : pr g = γ a) (hh : pr h = γ b) :
+    quotDist (quotLengthStructure 𝔨 hL).dist K (g : G ⧸ K) (h : G ⧸ K) ≤
+      ENNReal.ofReal (μ.length γ a b) := by
+  have Hq := hμ₀.isRightInvariantDist_quot hst hL
+  set D := quotDist (quotLengthStructure 𝔨 hL).dist K with hD
+  let P : ℝ → Prop := fun u ↦ ∀ g h : G, pr g = γ a → pr h = γ u →
+    D (g : G ⧸ K) (h : G ⧸ K) ≤ ENNReal.ofReal (μ.length γ a u)
+  have ha : P a := fun g h hg hh ↦ by
+    rw [hpr.mk_eq (hg.trans hh.symm)]
+    exact (Hq.quotDist_self _).trans_le bot_le
+  refine forall_mem_Icc_of_local (P := P) ha (fun t _ ↦ ?_) b ⟨hab, le_rfl⟩ g h hg hh
+  obtain ⟨Γ, hΓ, hev⟩ := hpr.exists_lift γ hγ t
+  obtain ⟨δ, hδ, hball⟩ := Metric.eventually_nhds_iff.1 hev
+  have hlift : ∀ r, t - δ < r → r < t + δ → pr (Γ r) = γ r := fun r h₁ h₂ ↦
+    hball (by rw [Real.dist_eq, abs_lt]; constructor <;> linarith)
+  refine ⟨δ, hδ, fun s hs u _ hts hsu hut hPs g h hg hh ↦ ?_⟩
+  have h1 := hPs g (Γ s) hg (hlift s hts (by linarith))
+  have hlen : (quotLengthStructure 𝔨 hL).length Γ s u = μ.length γ s u := by
+    change (∫ r in s..u, (quotField μ₀ 𝔨).toFun (velocity E Γ r)) =
+      ∫ r in s..u, μ.toFun (velocity F γ r)
+    refine intervalIntegral.integral_congr fun r hr ↦ ?_
+    rw [uIcc_of_le hsu] at hr
+    have hgerm : γ =ᶠ[𝓝 r] pr ∘ Γ :=
+      Filter.eventuallyEq_of_mem
+        (Ioo_mem_nhds (show t - δ < r by linarith [hr.1]) (show r < t + δ by linarith [hr.2]))
+        fun y hy ↦ (hlift y hy.1 hy.2).symm
+    change _ = μ.toFun (velocity F γ r)
+    rw [velocity_congr hgerm, ← tangentMap_velocity hpr.contMDiff hΓ r]
+    exact (hμ _).symm
+  have h2 : D (Γ s : G ⧸ K) (Γ u : G ⧸ K) ≤ ENNReal.ofReal (μ.length γ s u) := by
+    rw [← hlen]
+    exact (Hq.quotDist_mk_le _ _).trans (FinslerLengthStructure.dist_le _ hΓ hsu)
+  rw [← hpr.mk_eq ((hlift u (by linarith) hut).trans hh.symm)]
+  calc D (g : G ⧸ K) (Γ u : G ⧸ K)
+      ≤ D (g : G ⧸ K) (Γ s : G ⧸ K) + D (Γ s : G ⧸ K) (Γ u : G ⧸ K) :=
+        Hq.quotDist_triangle _ _ _
+    _ ≤ ENNReal.ofReal (μ.length γ a s) + ENNReal.ofReal (μ.length γ s u) := add_le_add h1 h2
+    _ = ENNReal.ofReal (μ.length γ a u) := by
+        rw [← ENNReal.ofReal_add (μ.length_nonneg γ hs.1) (μ.length_nonneg γ hsu),
+          μ.length_add hγ]
+
+/-- `d_M` is at most the length of a piecewise `C¹` path of `M`. -/
+theorem quotDist_le_of_reach (hpr : IsHomogeneousProjection E F K pr) (hL : IsLUniform μ₀ L)
+    (hμ : IsQuotientFieldOf μ₀ 𝔨 pr μ.toFinslerSeminormField) (hμ₀ : IsRightInvariantOn K μ₀)
+    (hst : IsAdStable K 𝔨) {x y : M} {ℓ : ℝ} (hℓ : μ.Reach x y ℓ) :
+    ∀ g h : G, pr g = x → pr h = y →
+      quotDist (quotLengthStructure 𝔨 hL).dist K (g : G ⧸ K) (h : G ⧸ K) ≤
+        ENNReal.ofReal ℓ := by
+  have Hq := hμ₀.isRightInvariantDist_quot hst hL
+  induction hℓ with
+  | refl x =>
+    intro g h hg hh
+    rw [hpr.mk_eq (hg.trans hh.symm)]
+    exact (Hq.quotDist_self _).trans_le bot_le
+  | @cons γ a b y ℓ hγ hab hreach ih =>
+    intro g h hg hh
+    obtain ⟨g', hg'⟩ := hpr.surjective (γ b)
+    calc quotDist (quotLengthStructure 𝔨 hL).dist K (g : G ⧸ K) (h : G ⧸ K)
+        ≤ quotDist (quotLengthStructure 𝔨 hL).dist K (g : G ⧸ K) (g' : G ⧸ K) +
+            quotDist (quotLengthStructure 𝔨 hL).dist K (g' : G ⧸ K) (h : G ⧸ K) :=
+          Hq.quotDist_triangle _ _ _
+      _ ≤ ENNReal.ofReal (μ.length γ a b) + ENNReal.ofReal ℓ :=
+          add_le_add (quotDist_le_length hpr hL hμ hμ₀ hst hγ hab hg hg') (ih g' h hg' hh)
+      _ = ENNReal.ofReal (μ.length γ a b + ℓ) :=
+          (ENNReal.ofReal_add (μ.length_nonneg γ hab) hreach.nonneg).symm
+
+/-- **The Finsler distance of the quotient metric of the manifold `M` is `d_M`**, the distance
+of `G ⧸ K` defined by lifting ([Lar19, Definition 3.20]), for an L-uniform Finsler metric that
+is right invariant for `K`. -/
+theorem dist_eq_quotDist (hpr : IsHomogeneousProjection E F K pr) (hL : IsLUniform μ₀ L)
+    (hμ : IsQuotientFieldOf μ₀ 𝔨 pr μ.toFinslerSeminormField) (hμ₀ : IsRightInvariantOn K μ₀)
+    (hst : IsAdStable K 𝔨) (g h : G) :
+    μ.dist (pr g) (pr h) =
+      quotDist (quotLengthStructure 𝔨 hL).dist K (g : G ⧸ K) (h : G ⧸ K) :=
+  le_antisymm (dist_le_quotDist hpr hL hμ g h)
+    (le_iInf fun ℓ ↦ quotDist_le_of_reach hpr hL hμ hμ₀ hst ℓ.2 g h rfl rfl)
+
+/-- **[Lar19, Theorem 3.26(2)] on the manifold `M`**, for an L-uniform Finsler metric `μ₀` that
+is right invariant for `K`: the distance of the quotient metric is
+`d(π g, π h) = inf_k d_{μ₀}(g, h k)`. -/
+theorem IsRightInvariantOn.dist_eq_iInf_dist {exp : E → G} (hμ₀ : IsRightInvariantOn K μ₀)
+    (hexp : IsExp E exp) (hpr : IsHomogeneousProjection E F K pr) (hL : IsLUniform μ₀ L)
+    (hμ : IsQuotientFieldOf μ₀ 𝔨 pr μ.toFinslerSeminormField) (hst : IsAdStable K 𝔨)
+    (hK : ∀ z ∈ 𝔨, exp z ∈ K) (g h : G) :
+    μ.dist (pr g) (pr h) = ⨅ k : K, μ₀.dist g (h * k) := by
+  rw [dist_eq_quotDist hpr hL hμ hμ₀ hst, hμ₀.quotDist_quotLengthStructure_mk hexp hL hK]
+
+end LUniform
+
+/-! ### Left invariant metrics -/
+
 /-- The length in `M` of the projection of a curve of `G` is its length for the quotient
 seminorm ([Lar19, Definition 3.20]). -/
 theorem length_comp_eq_length_quotSeminorm (hpr : IsHomogeneousProjection E F K pr)
@@ -143,12 +292,9 @@ theorem length_comp_eq_length_quotSeminorm (hpr : IsHomogeneousProjection E F K 
 theorem dist_le_pathDist (hpr : IsHomogeneousProjection E F K pr)
     (hμ : IsQuotientField ν 𝔨 pr μ.toFinslerSeminormField) (g h : G) :
     μ.dist (pr g) (pr h) ≤ pathDist ν 𝔨 K (g : G ⧸ K) (h : G ⧸ K) := by
-  rw [pathDist, quotDist_mk]
-  refine le_iInf₂ fun k₁ k₂ ↦ ?_
-  have := FinslerLengthStructure.dist_map_le_of_le
-    (leftFinsler (G := G) (quotSeminorm ν 𝔨)).toFinslerLengthStructure μ hpr.contMDiff
-    (fun p ↦ (hμ p).le) (g * k₁) (h * k₂)
-  rwa [hpr.apply_mul_mem g k₁.2, hpr.apply_mul_mem h k₂.2] at this
+  rw [pathDist_eq_quotDist_quotLengthStructure]
+  exact dist_le_quotDist hpr (isLUniform_leftFinsler ν) (isQuotientFieldOf_leftFinsler_iff.2 hμ)
+    g h
 
 /-- `d_M` is at most the length of an arc of `M`: local lifts are glued in `G ⧸ K`. -/
 theorem pathDist_le_length (hpr : IsHomogeneousProjection E F K pr)
@@ -156,42 +302,9 @@ theorem pathDist_le_length (hpr : IsHomogeneousProjection E F K pr)
     (hst : IsAdStable K 𝔨) {γ : ℝ → M} (hγ : IsCkCurve F 1 γ) {a b : ℝ} (hab : a ≤ b)
     {g h : G} (hg : pr g = γ a) (hh : pr h = γ b) :
     pathDist ν 𝔨 K (g : G ⧸ K) (h : G ⧸ K) ≤ ENNReal.ofReal (μ.length γ a b) := by
-  have Hq := (hν.quotSeminorm hst).isRightInvariantDist
-  let P : ℝ → Prop := fun u ↦ ∀ g h : G, pr g = γ a → pr h = γ u →
-    pathDist ν 𝔨 K (g : G ⧸ K) (h : G ⧸ K) ≤ ENNReal.ofReal (μ.length γ a u)
-  have ha : P a := fun g h hg hh ↦ by
-    rw [hpr.mk_eq (hg.trans hh.symm)]
-    exact (Hq.quotDist_self _).trans_le bot_le
-  refine forall_mem_Icc_of_local (P := P) ha (fun t _ ↦ ?_) b ⟨hab, le_rfl⟩ g h hg hh
-  obtain ⟨Γ, hΓ, hev⟩ := hpr.exists_lift γ hγ t
-  obtain ⟨δ, hδ, hball⟩ := Metric.eventually_nhds_iff.1 hev
-  have hlift : ∀ r, t - δ < r → r < t + δ → pr (Γ r) = γ r := fun r h₁ h₂ ↦
-    hball (by rw [Real.dist_eq, abs_lt]; constructor <;> linarith)
-  refine ⟨δ, hδ, fun s hs u _ hts hsu hut hPs g h hg hh ↦ ?_⟩
-  have h1 := hPs g (Γ s) hg (hlift s hts (by linarith))
-  have hlen : (leftFinsler (quotSeminorm ν 𝔨)).length Γ s u = μ.length γ s u := by
-    rw [length_eq_integral _ hΓ (fun r ↦ hasLogDerivAt_leftTriv_velocity hΓ r)]
-    change _ = ∫ r in s..u, μ.toFun (velocity F γ r)
-    refine intervalIntegral.integral_congr fun r hr ↦ ?_
-    rw [uIcc_of_le hsu] at hr
-    have hgerm : γ =ᶠ[𝓝 r] pr ∘ Γ :=
-      Filter.eventuallyEq_of_mem
-        (Ioo_mem_nhds (show t - δ < r by linarith [hr.1]) (show r < t + δ by linarith [hr.2]))
-        fun y hy ↦ (hlift y hy.1 hy.2).symm
-    change _ = μ.toFun (velocity F γ r)
-    rw [velocity_congr hgerm, ← tangentMap_velocity hpr.contMDiff hΓ r]
-    exact (hμ _).symm
-  have h2 : pathDist ν 𝔨 K (Γ s : G ⧸ K) (Γ u : G ⧸ K) ≤ ENNReal.ofReal (μ.length γ s u) := by
-    rw [← hlen]
-    exact (Hq.quotDist_mk_le _ _).trans (FinslerLengthStructure.dist_le _ hΓ hsu)
-  rw [← hpr.mk_eq ((hlift u (by linarith) hut).trans hh.symm)]
-  calc pathDist ν 𝔨 K (g : G ⧸ K) (Γ u : G ⧸ K)
-      ≤ pathDist ν 𝔨 K (g : G ⧸ K) (Γ s : G ⧸ K) +
-          pathDist ν 𝔨 K (Γ s : G ⧸ K) (Γ u : G ⧸ K) := Hq.quotDist_triangle _ _ _
-    _ ≤ ENNReal.ofReal (μ.length γ a s) + ENNReal.ofReal (μ.length γ s u) := add_le_add h1 h2
-    _ = ENNReal.ofReal (μ.length γ a u) := by
-        rw [← ENNReal.ofReal_add (μ.length_nonneg γ hs.1) (μ.length_nonneg γ hsu),
-          μ.length_add hγ]
+  rw [pathDist_eq_quotDist_quotLengthStructure]
+  exact quotDist_le_length hpr (isLUniform_leftFinsler ν)
+    (isQuotientFieldOf_leftFinsler_iff.2 hμ) hν.isRightInvariantOn hst hγ hab hg hh
 
 /-- `d_M` is at most the length of a piecewise `C¹` path of `M`. -/
 theorem pathDist_le_of_reach (hpr : IsHomogeneousProjection E F K pr)
@@ -199,22 +312,9 @@ theorem pathDist_le_of_reach (hpr : IsHomogeneousProjection E F K pr)
     (hst : IsAdStable K 𝔨) {x y : M} {L : ℝ} (hL : μ.Reach x y L) :
     ∀ g h : G, pr g = x → pr h = y →
       pathDist ν 𝔨 K (g : G ⧸ K) (h : G ⧸ K) ≤ ENNReal.ofReal L := by
-  have Hq := (hν.quotSeminorm hst).isRightInvariantDist
-  induction hL with
-  | refl x =>
-    intro g h hg hh
-    rw [hpr.mk_eq (hg.trans hh.symm)]
-    exact (Hq.quotDist_self _).trans_le bot_le
-  | @cons γ a b y L hγ hab hreach ih =>
-    intro g h hg hh
-    obtain ⟨g', hg'⟩ := hpr.surjective (γ b)
-    calc pathDist ν 𝔨 K (g : G ⧸ K) (h : G ⧸ K)
-        ≤ pathDist ν 𝔨 K (g : G ⧸ K) (g' : G ⧸ K) +
-            pathDist ν 𝔨 K (g' : G ⧸ K) (h : G ⧸ K) := Hq.quotDist_triangle _ _ _
-      _ ≤ ENNReal.ofReal (μ.length γ a b) + ENNReal.ofReal L :=
-          add_le_add (pathDist_le_length hpr hμ hν hst hγ hab hg hg') (ih g' h hg' hh)
-      _ = ENNReal.ofReal (μ.length γ a b + L) :=
-          (ENNReal.ofReal_add (μ.length_nonneg γ hab) hreach.nonneg).symm
+  rw [pathDist_eq_quotDist_quotLengthStructure]
+  exact quotDist_le_of_reach hpr (isLUniform_leftFinsler ν)
+    (isQuotientFieldOf_leftFinsler_iff.2 hμ) hν.isRightInvariantOn hst hL
 
 /-- **The Finsler distance of the quotient metric of the manifold `M` is `d_M`**, the distance
 of `G ⧸ K` defined by lifting ([Lar19, Definition 3.20]). -/

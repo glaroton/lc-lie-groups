@@ -43,6 +43,12 @@ differential of `π` (`HasQuotientDifferential`):
 * The other implication of [Lar19, Lemma 3.16], that `π_*` vanishes on `g 𝔨`, is not needed for
   the construction and is not assumed.
 
+## L-uniform metrics
+
+`MBLieGroup.quotientFieldOf`, `MBLieGroup.isQuotientFieldOf_quotientFieldOf` and
+`MBLieGroup.dist_quotientFieldOf` are the same construction for a Finsler metric `μ₀` of `G`
+that is right invariant for `K` ([Lar19, Definition 3.6, Definition 3.17]).
+
 ## References
 
 * [G. Larotonda, *Metric geometry of infinite-dimensional Lie groups and their homogeneous
@@ -244,5 +250,92 @@ theorem dist_quotientField (hpr : IsHomogeneousProjection E F K pr)
     (quotientLengthStructure hpr (isQuotientField_quotientField hpr hd hν hst)).dist
         (pr g) (pr h) = pathDist ν 𝔨 K (g : G ⧸ K) (h : G ⧸ K) :=
   dist_eq_pathDist hpr (isQuotientField_quotientField hpr hd hν hst) hν hst g h
+
+/-! ### The quotient metric of a Finsler metric that is right invariant for `K` -/
+
+section General
+
+variable {μ₀ : FinslerMetric E G} {L : G → ℝ}
+
+/-- Vectors with the same image by `π_*` have the same quotient Finsler metric
+([Lar19, Proposition 3.18(1)]). -/
+theorem quotField_eq_of_tangentMap_eq (hpr : IsHomogeneousProjection E F K pr)
+    (hd : HasQuotientDifferential E F 𝔨 pr) (hμ₀ : IsRightInvariantOn K μ₀)
+    (hst : IsAdStable K 𝔨) {p q : TangentBundle E G}
+    (h : tangentMap E F pr p = tangentMap E F pr q) :
+    (quotField μ₀ 𝔨).toFun p = (quotField μ₀ 𝔨).toFun q :=
+  quotField_eq_of_sameTangent hμ₀ hst (sameTangent_of_tangentMap_eq hpr hd h)
+
+/-- The function of the quotient metric of `μ₀`: the quotient Finsler metric of any lift. -/
+noncomputable def quotientFieldOfFun (μ₀ : FinslerMetric E G)
+    (hd : HasQuotientDifferential E F 𝔨 pr) (v : TangentBundle F M) : ℝ :=
+  (quotField μ₀ 𝔨).toFun (Function.surjInv hd.surjective v)
+
+theorem quotientFieldOfFun_tangentMap (hpr : IsHomogeneousProjection E F K pr)
+    (hd : HasQuotientDifferential E F 𝔨 pr) (hμ₀ : IsRightInvariantOn K μ₀)
+    (hst : IsAdStable K 𝔨) (p : TangentBundle E G) :
+    quotientFieldOfFun μ₀ hd (tangentMap E F pr p) = (quotField μ₀ 𝔨).toFun p :=
+  quotField_eq_of_tangentMap_eq hpr hd hμ₀ hst (Function.surjInv_eq hd.surjective _)
+
+theorem quotientFieldOfFun_mk (hpr : IsHomogeneousProjection E F K pr)
+    (hd : HasQuotientDifferential E F 𝔨 pr) (hμ₀ : IsRightInvariantOn K μ₀)
+    (hst : IsAdStable K 𝔨) (g : G) (a : E) :
+    quotientFieldOfFun μ₀ hd (⟨pr g, fiberMap E F pr g a⟩ : TangentBundle F M) =
+      (quotField μ₀ 𝔨).toFun (⟨g, a⟩ : TangentBundle E G) :=
+  quotientFieldOfFun_tangentMap hpr hd hμ₀ hst ⟨g, a⟩
+
+/-- **The quotient metric** on `TM` ([Lar19, Definition 3.17]) of a Finsler metric `μ₀` of `G`
+that is right invariant for `K`: `μ(π_* v) = inf {|v - g z|_g : z ∈ 𝔨}` for `v ∈ T_g G`. -/
+noncomputable def quotientFieldOf (hpr : IsHomogeneousProjection E F K pr)
+    (hd : HasQuotientDifferential E F 𝔨 pr) (hμ₀ : IsRightInvariantOn K μ₀)
+    (hst : IsAdStable K 𝔨) : FinslerSeminormField F M where
+  toFun := quotientFieldOfFun μ₀ hd
+  nonneg' _ := (quotField μ₀ 𝔨).nonneg' _
+  add_le' x v w := by
+    obtain ⟨g, rfl⟩ := hpr.surjective x
+    obtain ⟨a, rfl⟩ := exists_fiberMap_eq hpr hd g v
+    obtain ⟨b, rfl⟩ := exists_fiberMap_eq hpr hd g w
+    rw [← fiberMap_add hpr.contMDiff, quotientFieldOfFun_mk hpr hd hμ₀ hst,
+      quotientFieldOfFun_mk hpr hd hμ₀ hst, quotientFieldOfFun_mk hpr hd hμ₀ hst]
+    exact (quotField μ₀ 𝔨).add_le' g a b
+  smul_eq' x c hc v := by
+    obtain ⟨g, rfl⟩ := hpr.surjective x
+    obtain ⟨a, rfl⟩ := exists_fiberMap_eq hpr hd g v
+    rw [← fiberMap_smul hpr.contMDiff, quotientFieldOfFun_mk hpr hd hμ₀ hst,
+      quotientFieldOfFun_mk hpr hd hμ₀ hst]
+    exact (quotField μ₀ 𝔨).smul_eq' g c hc a
+  continuous_fiber' x := by
+    obtain ⟨g, rfl⟩ := hpr.surjective x
+    have hq : IsOpenQuotientMap (fiberMap E F pr g) :=
+      ⟨exists_fiberMap_eq hpr hd g, continuous_fiberMap hpr.contMDiff g, hd.isOpenMap_fiberMap g⟩
+    rw [← hq.continuous_comp_iff]
+    exact ((quotField μ₀ 𝔨).continuous_fiber' g).congr fun a ↦
+      (quotientFieldOfFun_mk hpr hd hμ₀ hst g a).symm
+
+/-- **`quotientFieldOf` is the quotient metric** of `μ₀` ([Lar19, Definition 3.17]). -/
+theorem isQuotientFieldOf_quotientFieldOf (hpr : IsHomogeneousProjection E F K pr)
+    (hd : HasQuotientDifferential E F 𝔨 pr) (hμ₀ : IsRightInvariantOn K μ₀)
+    (hst : IsAdStable K 𝔨) : IsQuotientFieldOf μ₀ 𝔨 pr (quotientFieldOf hpr hd hμ₀ hst) :=
+  quotientFieldOfFun_tangentMap hpr hd hμ₀ hst
+
+/-- **The quotient metric is unique**, if `π_*` is surjective. -/
+theorem IsQuotientFieldOf.eq_of_surjective {μ μ' : FinslerSeminormField F M}
+    (hμ : IsQuotientFieldOf μ₀ 𝔨 pr μ) (hμ' : IsQuotientFieldOf μ₀ 𝔨 pr μ')
+    (hsurj : Function.Surjective (tangentMap E F pr)) : μ.toFun = μ'.toFun := by
+  funext v
+  obtain ⟨p, rfl⟩ := hsurj v
+  rw [hμ p, hμ' p]
+
+/-- **The distance of the quotient metric** of an L-uniform Finsler metric that is right
+invariant for `K` ([Lar19, Theorem 3.26(2)]): `d(π g, π h) = d_M(gK, hK)`. -/
+theorem dist_quotientFieldOf (hpr : IsHomogeneousProjection E F K pr)
+    (hd : HasQuotientDifferential E F 𝔨 pr) (hμ₀ : IsRightInvariantOn K μ₀)
+    (hst : IsAdStable K 𝔨) (hL : IsLUniform μ₀ L) (g h : G) :
+    (quotientLengthStructureOf hpr hL (isQuotientFieldOf_quotientFieldOf hpr hd hμ₀ hst)).dist
+        (pr g) (pr h) =
+      quotDist (quotLengthStructure 𝔨 hL).dist K (g : G ⧸ K) (h : G ⧸ K) :=
+  dist_eq_quotDist hpr hL (isQuotientFieldOf_quotientFieldOf hpr hd hμ₀ hst) hμ₀ hst g h
+
+end General
 
 end LocallyConvex.LieGroups.MBLieGroup

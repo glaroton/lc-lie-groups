@@ -58,6 +58,13 @@ Therefore, for a seminorm `ν` on the model of `G` invariant under `Ad(K)`, the 
 * The quotient metric is a Finsler length structure: it is continuous along `C¹` curves. Its
   continuity on `TM` is not claimed.
 
+## L-uniform metrics
+
+`MBLieGroup.IsSlice.quotientMetricOf`, `dist_quotientMetricOf`,
+`dist_quotientMetricOf_eq_iInf` and `continuous_dist_quotientMetricOf` are the same statements
+for an L-uniform Finsler metric of `G` that is right invariant for `K`
+([Lar19, Definition 3.6]).
+
 ## References
 
 * [G. Larotonda, *Metric geometry of infinite-dimensional Lie groups and their homogeneous
@@ -482,5 +489,55 @@ theorem continuous_dist_quotientMetric (hν : IsAdInvariantOn K ν) :
   continuous_dist_of_isOpenMap hS.isHomogeneousProjection
     (isQuotientField_quotientField hS.isHomogeneousProjection hS.hasQuotientDifferential hν
       hS.isAdStable_lieKer) hν hS.isAdStable_lieKer hS.isOpenMap_proj
+
+/-! ### The quotient metric of an L-uniform metric -/
+
+section LUniform
+
+variable {μ₀ : FinslerMetric E G} {L : G → ℝ}
+
+/-- **The quotient metric of `G / K`** ([Lar19, Definition 3.17]) of an L-uniform Finsler metric
+`μ₀` of `G` that is right invariant for `K`: the Finsler length structure with
+`μ(π_* v) = inf {|v - g z|_g : z ∈ ker π_{*1}}` for `v ∈ T_g G`. -/
+noncomputable def quotientMetricOf (hμ₀ : IsRightInvariantOn K μ₀) (hL : IsLUniform μ₀ L) :
+    FinslerLengthStructure F hS.Space :=
+  quotientLengthStructureOf hS.isHomogeneousProjection hL
+    (isQuotientFieldOf_quotientFieldOf hS.isHomogeneousProjection hS.hasQuotientDifferential hμ₀
+      hS.isAdStable_lieKer)
+
+/-- **The quotient metric on projected vectors** ([Lar19, Definition 3.17]). -/
+theorem quotientMetricOf_tangentMap_proj (hμ₀ : IsRightInvariantOn K μ₀) (hL : IsLUniform μ₀ L)
+    (p : TangentBundle E G) :
+    (hS.quotientMetricOf hμ₀ hL).toFun (tangentMap E F hS.proj p) =
+      (quotField μ₀ hS.lieKer).toFun p :=
+  isQuotientFieldOf_quotientFieldOf hS.isHomogeneousProjection hS.hasQuotientDifferential hμ₀
+    hS.isAdStable_lieKer p
+
+/-- **[Lar19, Theorem 3.26(1)] on `G / K`**, for an L-uniform metric: the distance of the
+quotient metric is the distance `d_M` defined by lifting. -/
+theorem dist_quotientMetricOf (hμ₀ : IsRightInvariantOn K μ₀) (hL : IsLUniform μ₀ L) (g h : G) :
+    (hS.quotientMetricOf hμ₀ hL).dist (hS.proj g) (hS.proj h) =
+      quotDist (quotLengthStructure hS.lieKer hL).dist K (g : G ⧸ K) (h : G ⧸ K) :=
+  dist_quotientFieldOf hS.isHomogeneousProjection hS.hasQuotientDifferential hμ₀
+    hS.isAdStable_lieKer hL g h
+
+/-- **[Lar19, Theorem 3.26(2)] on `G / K`**, for an L-uniform Finsler metric `μ₀` that is right
+invariant for `K`: `d_μ(g K, h K) = inf {d_{μ₀}(g, h k) : k ∈ K}`, for a group with an
+exponential map. -/
+theorem dist_quotientMetricOf_eq_iInf {exp : E → G} (hexp : IsExp E exp)
+    (hμ₀ : IsRightInvariantOn K μ₀) (hL : IsLUniform μ₀ L) (g h : G) :
+    (hS.quotientMetricOf hμ₀ hL).dist (hS.proj g) (hS.proj h) = ⨅ k : K, μ₀.dist g (h * k) := by
+  rw [hS.dist_quotientMetricOf hμ₀ hL,
+    hμ₀.quotDist_quotLengthStructure_mk hexp hL fun z hz ↦ hS.exp_mem_of_mem_lieKer hexp hz]
+
+/-- **[Lar19, Theorem 3.26(5)] on `G / K`**, for an L-uniform metric: the distance of the
+quotient metric is continuous on `M × M`. -/
+theorem continuous_dist_quotientMetricOf (hμ₀ : IsRightInvariantOn K μ₀) (hL : IsLUniform μ₀ L) :
+    Continuous fun p : hS.Space × hS.Space ↦ (hS.quotientMetricOf hμ₀ hL).dist p.1 p.2 :=
+  continuous_dist_of_isOpenMap_of_isLUniform hS.isHomogeneousProjection hL
+    (isQuotientFieldOf_quotientFieldOf hS.isHomogeneousProjection hS.hasQuotientDifferential hμ₀
+      hS.isAdStable_lieKer) hμ₀ hS.isAdStable_lieKer hS.isOpenMap_proj
+
+end LUniform
 
 end LocallyConvex.LieGroups.MBLieGroup.IsSlice

@@ -1334,6 +1334,52 @@ $\mu = |g^{-1}\,\cdot\,|$, and they are proved in this way.
   $\operatorname{Ad}(K)$-stability.
 \end{proof}
 
+\begin{theorem}[The quotient metric of an L-uniform metric on $G/K$]
+  \label{thm:quotient-manifold-luniform}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.IsRightInvariantOn.quotSeminorm_trivSeminorm_mul,
+    LocallyConvex.LieGroups.MBLieGroup.SameTangent.quotSeminorm_trivSeminorm_eq,
+    LocallyConvex.LieGroups.MBLieGroup.quotField_eq_of_sameTangent,
+    LocallyConvex.LieGroups.MBLieGroup.length_quotLengthStructure_eq_of_mk_eq,
+    LocallyConvex.LieGroups.MBLieGroup.IsQuotientFieldOf,
+    LocallyConvex.LieGroups.MBLieGroup.isQuotientFieldOf_leftFinsler_iff,
+    LocallyConvex.LieGroups.MBLieGroup.quotientLengthStructureOf,
+    LocallyConvex.LieGroups.MBLieGroup.dist_eq_quotDist,
+    LocallyConvex.LieGroups.MBLieGroup.IsRightInvariantOn.dist_eq_iInf_dist,
+    LocallyConvex.LieGroups.MBLieGroup.quotientFieldOf,
+    LocallyConvex.LieGroups.MBLieGroup.isQuotientFieldOf_quotientFieldOf,
+    LocallyConvex.LieGroups.MBLieGroup.dist_quotientFieldOf,
+    LocallyConvex.LieGroups.MBLieGroup.continuous_quotDist_quotLengthStructure_mk,
+    LocallyConvex.LieGroups.MBLieGroup.continuous_dist_of_isOpenMap_of_isLUniform,
+    LocallyConvex.LieGroups.MBLieGroup.IsSlice.quotientMetricOf,
+    LocallyConvex.LieGroups.MBLieGroup.IsSlice.dist_quotientMetricOf,
+    LocallyConvex.LieGroups.MBLieGroup.IsSlice.dist_quotientMetricOf_eq_iInf,
+    LocallyConvex.LieGroups.MBLieGroup.IsSlice.continuous_dist_quotientMetricOf}
+  \leanok
+  \uses{thm:quotient-luniform, thm:quotient-slice}
+  Let $\mu$ be an L-uniform Finsler metric on $G$ that is right invariant for $K$, with
+  $\operatorname{Ad}(K)\mathfrak{k} \subseteq \mathfrak{k}$. If $g^{-1}v$ and $h^{-1}w$ define the
+  same tangent vector of $G/K$, then $\bar\mu(v) = \bar\mu(w)$
+  \cite[Proposition~3.18(1)]{Lar19}. Let $\pi : G \to M$ be a homogeneous projection whose
+  differential is a quotient by $g\mathfrak{k}$, with open differentials. Then
+  $\pi_*v \mapsto \bar\mu(v)$ is a field of Finsler seminorms on $M$ and a Finsler length
+  structure \cite[Definition~3.17, Lemma~3.19(1)]{Lar19}; its distance is $d_M$, and if $G$ has
+  an exponential map with $\exp(\mathfrak{k}) \subseteq K$,
+  \[
+    d(\pi g, \pi h) = \inf_{k \in K} d_\mu(g, hk)
+  \]
+  \cite[Theorem~3.26(1), (2)]{Lar19}. If $\pi$ is open, this distance is continuous on
+  $M \times M$ \cite[Theorem~3.26(5)]{Lar19}. All the hypotheses on $\pi$ hold for a quotient
+  with a slice.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  For $k \in K$, right invariance gives $\bar\mu_{gk}(\operatorname{Ad}(k^{-1})x) = \bar\mu_g(x)$
+  for the quotient seminorms in the left trivialization. The rest is as in the left invariant
+  case; the continuity follows from $d_M(gK, hK) \le d_\mu(g, h)$ and the continuity of the
+  distance of the Finsler metric $\mu$ on $G$.
+\end{proof}
+
 \begin{proposition}[The universal property of $G/K$]
   \label{prop:quotient-universal}
   \lean{LocallyConvex.LieGroups.MBLieGroup.IsSlice.contMDiffMB_iff_comp_proj,
