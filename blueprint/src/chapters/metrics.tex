@@ -1176,12 +1176,14 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
 \begin{theorem}[Close symmetries are conjugate]
   \label{thm:symmetry-conjugate}
   \lean{LocallyConvex.LieGroups.exists_mem_unitary_mul_eq_mul,
+    LocallyConvex.LieGroups.exists_mem_unitary_mul_eq_mul_of_isStarProjection,
     LocallyConvex.LieGroups.UnitaryGroup.mk_eq_mk_centralizer_iff,
     LocallyConvex.LieGroups.UnitaryGroup.exists_conj_eq_of_norm_sub_lt}
   \leanok
   \uses{thm:unitary-orbit}
   Let $s$, $r$ be symmetries of a unital $C^*$-algebra with $\|r - s\| < 2$. Then there is a
-  unitary $u$ with $usu^* = r$ \cite[(2)]{PR87}. The classes of $U(A)/Z(s)$ are the fibers of
+  unitary $u$ with $usu^* = r$ \cite[(2)]{PR87}; in particular projections $p$, $q$ with
+  $\|q - p\| < 1$ are unitarily equivalent. The classes of $U(A)/Z(s)$ are the fibers of
   $g \mapsto gsg^*$.
 \end{theorem}
 

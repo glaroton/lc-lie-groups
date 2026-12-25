@@ -733,7 +733,9 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
 * `exists_mem_unitary_mul_eq_mul`, `UnitaryGroup.exists_conj_eq_of_norm_sub_lt`,
   `UnitaryGroup.mk_eq_mk_centralizer_iff` (`LieGroup/SymmetryConjugate.lean`): **close symmetries
   of a C⋆-algebra are unitarily conjugate** [PR87, (2)]: if `‖r - s‖ < 2`, the unitary part `u`
-  of the polar decomposition of `(1 + r s) / 2` satisfies `u s u* = r`. The classes of
+  of the polar decomposition of `(1 + r s) / 2` satisfies `u s u* = r`; in particular
+  projections with `‖q - p‖ < 1` are unitarily equivalent
+  (`exists_mem_unitary_mul_eq_mul_of_isStarProjection`). The classes of
   `U(A) / Z(s)` are the fibers of `g ↦ g s g*`, whose image is open and closed in the set of
   symmetries (a bijection of sets; the topologies are not compared).
 * `MBLieGroup.IsSplitLieSubgroup.exists_isSlice_dist` (`Metric/QuotientSplit.lean`),

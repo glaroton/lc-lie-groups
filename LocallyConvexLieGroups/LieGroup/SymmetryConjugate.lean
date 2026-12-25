@@ -26,6 +26,8 @@ the orbit is open and closed in the set of symmetries.
 ## Main results
 
 * `exists_mem_unitary_mul_eq_mul`: the unitary `u` with `u s = r u`.
+* `exists_mem_unitary_mul_eq_mul_of_isStarProjection`: projections at distance `< 1` are
+  unitarily equivalent.
 * `UnitaryGroup.mk_eq_mk_centralizer_iff`: `g Z(s) = h Z(s)` if and only if
   `g s g⁻¹ = h s h⁻¹`.
 * `UnitaryGroup.exists_conj_eq_of_norm_sub_lt`: symmetries of `U(A)` at distance `< 2` are
@@ -113,6 +115,28 @@ theorem exists_mem_unitary_mul_eq_mul {s r : A} (hs : IsSelfAdjoint s) (hs2 : s 
       exact hl
     rw [e, ← hv, ← Units.val_mul, Units.mul_inv]
   · rw [mul_assoc, hws.eq, ← mul_assoc, h1, mul_assoc]
+
+/-- **Close projections are unitarily equivalent**: if `p`, `q` are self-adjoint idempotents
+with `‖q - p‖ < 1`, there is a unitary `u` with `u p = q u`, that is `u p u* = q`. The
+symmetries `2p - 1`, `2q - 1` are at distance `2 ‖q - p‖ < 2`. -/
+theorem exists_mem_unitary_mul_eq_mul_of_isStarProjection {p q : A} (hp : IsStarProjection p)
+    (hq : IsStarProjection q) (hd : ‖q - p‖ < 1) : ∃ u ∈ unitary A, u * p = q * u := by
+  have sym : ∀ {e : A}, IsStarProjection e → IsSelfAdjoint ((2 : ℝ) • e - 1) ∧
+      ((2 : ℝ) • e - 1) * ((2 : ℝ) • e - 1) = 1 := fun {e} he ↦ by
+    refine ⟨((IsSelfAdjoint.all (2 : ℝ)).smul he.isSelfAdjoint).sub (.one A), ?_⟩
+    have h : ((2 : ℝ) • e - 1) * ((2 : ℝ) • e - 1) = (4 : ℝ) • (e * e) - (4 : ℝ) • e + 1 := by
+      simp only [sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, one_mul, mul_one]
+      module
+    rw [h, he.isIdempotentElem.eq, sub_self, zero_add]
+  have hd' : ‖(2 : ℝ) • q - 1 - ((2 : ℝ) • p - 1)‖ < 2 := by
+    have h : (2 : ℝ) • q - 1 - ((2 : ℝ) • p - 1) = (2 : ℝ) • (q - p) := by module
+    rw [h, norm_smul, Real.norm_ofNat]
+    linarith
+  obtain ⟨u, hu, e⟩ := exists_mem_unitary_mul_eq_mul (sym hp).1 (sym hp).2 (sym hq).1
+    (sym hq).2 hd'
+  refine ⟨u, hu, ?_⟩
+  rw [mul_sub, sub_mul, mul_smul_comm, smul_mul_assoc, mul_one, one_mul] at e
+  exact smul_right_injective A (two_ne_zero (α := ℝ)) (sub_left_injective e)
 
 namespace UnitaryGroup
 

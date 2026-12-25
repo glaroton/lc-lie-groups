@@ -442,6 +442,7 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms UnitGroup.mem_antiFixedSpace_conj
 #print axioms UnitaryGroup.isSplitLieSubgroup_centralizer
 #print axioms exists_mem_unitary_mul_eq_mul
+#print axioms exists_mem_unitary_mul_eq_mul_of_isStarProjection
 #print axioms UnitaryGroup.mk_eq_mk_centralizer_iff
 #print axioms UnitaryGroup.exists_conj_eq_of_norm_sub_lt
 #print axioms MBLieGroup.IsSplitLieSubgroup.exists_isSlice_dist
