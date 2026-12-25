@@ -822,3 +822,8 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms MBLieGroup.derivedRep
 #print axioms MBLieGroup.derivedRep_lie
 #print axioms MBLieGroup.derivedRepHom
+-- The adjoint representation (`LieAlgebra/AdjointRepresentation.lean`)
+#print axioms MBLieGroup.smul_eq_Ad
+#print axioms MBLieGroup.derivedRep_Ad
+#print axioms MBLieGroup.derivedRepHom_Ad
+#print axioms MBLieGroup.vec_derivedVectorField_Ad

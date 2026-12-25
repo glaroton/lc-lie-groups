@@ -269,8 +269,17 @@ brackets (`localBracket_transition`, `localBracket_jacobi`) do the rest.
 * `MBLieGroup.derivedRep_lie`, `MBLieGroup.derivedRepHom`: **the derived representation is a
   homomorphism of Lie algebras** `L(π) : L(G) →ₗ⁅ℝ⁆ (V →L[ℝ] V)`
   [GN26, Proposition 5.2.1(iii)], for the commutator bracket (`LieRing.ofAssociativeRing`,
-  enabled as a local instance). No topology on `V →L[ℝ] V` is involved, and the adjoint
-  representation is not stated as an instance.
+  enabled as a local instance). No topology on `V →L[ℝ] V` is involved.
+
+### `LieAlgebra/AdjointRepresentation.lean`
+
+* The instances `DistribMulAction G (LieAlg E G)`, `SMulCommClass G ℝ (LieAlg E G)` and
+  `SmoothMulAction E (LieAlg E G) G (LieAlg E G)`: **the adjoint representation**
+  `g • y = Ad(g) y` **is a smooth representation** of `G` on `L(G)`.
+* `MBLieGroup.derivedRep_Ad`, `MBLieGroup.derivedRepHom_Ad`: **`L(Ad) = ad`**,
+  `L(Ad)(x) y = [x, y]` ([Bel06, Definition 2.10, Theorem 2.12]; see also
+  [GN26, Proposition 5.2.5]). `MBLieGroup.vec_derivedVectorField_Ad`: the vector field of the
+  derived action of `Ad` is `y ↦ -[x, y]`.
 
 ### `LieAlgebra/Taylor.lean`
 
@@ -1128,8 +1137,7 @@ continuous and its topology is coarser than that of the manifold [Lar19, Prop. 2
 1. Examples: for `Diff(K)`, the finite-order statements of
    [GN26, Proposition 13.1.10(a), (b)] (`Diff_{C^{ℓ+k}}(K) → Diff_{C^ℓ}(K)` is `C^k`), and the
    compatibility of the translated atlas with the restricted atlas of `C^∞(K, K)`.
-2. Lie algebras: continuity of the derived action `L(G) → V(M)`; the adjoint representation as
-   a smooth representation, with `L(Ad) = ad`.
+2. Lie algebras: continuity of the derived action `L(G) → V(M)`.
 3. Exponential functions: the exponential function of unit groups of Mackey complete continuous
    inverse algebras [GN26, Example 5.6.9].
 4. Invariant metrics: other unitarily invariant norms on `U(H)` and its Schatten-class

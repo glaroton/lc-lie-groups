@@ -269,6 +269,26 @@ needs the multiplication of $G$ near the identity, read in the chart.
   = -X_{[\mathbf{L}(\pi)x, \mathbf{L}(\pi)y]}$.
 \end{proof}
 
+\begin{theorem}[$\mathbf{L}(\mathrm{Ad}) = \mathrm{ad}$]
+  \label{thm:derived-adjoint}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.smul_eq_Ad,
+    LocallyConvex.LieGroups.MBLieGroup.derivedRep_Ad,
+    LocallyConvex.LieGroups.MBLieGroup.derivedRepHom_Ad,
+    LocallyConvex.LieGroups.MBLieGroup.vec_derivedVectorField_Ad}
+  \leanok
+  \uses{thm:derived-representation}
+  The adjoint representation $\mathrm{Ad}$ is a smooth representation of $G$ on
+  $\mathbf{L}(G)$, and its derived representation is
+  $\mathbf{L}(\mathrm{Ad})(x)y = [x, y]$
+  (\cite[Definition~2.10, Theorem~2.12]{Bel06}; see also \cite[Proposition~5.2.5]{GN26}).
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The adjoint action $G \times \mathbf{L}(G) \to \mathbf{L}(G)$ is smooth and linear, and the
+  derivative of $g \mapsto \mathrm{Ad}(g)y$ at the identity in the direction $x$ is $[x, y]$.
+\end{proof}
+
 \begin{proposition}[Abelian Lie groups]
   \label{prop:lie-abelian}
   \lean{LocallyConvex.LieGroups.MBLieGroup.LieAlg.lie_eq_zero_of_comm}

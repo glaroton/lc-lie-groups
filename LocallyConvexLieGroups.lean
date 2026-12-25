@@ -35,6 +35,7 @@ public import LocallyConvexLieGroups.ForMathlib.PolarDecomposition
 public import LocallyConvexLieGroups.ForMathlib.SqrtSmooth
 public import LocallyConvexLieGroups.LieAlgebra.Adjoint
 public import LocallyConvexLieGroups.LieAlgebra.AdjointAction
+public import LocallyConvexLieGroups.LieAlgebra.AdjointRepresentation
 public import LocallyConvexLieGroups.LieAlgebra.Affine
 public import LocallyConvexLieGroups.LieAlgebra.Basic
 public import LocallyConvexLieGroups.LieAlgebra.DerivedAction
