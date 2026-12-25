@@ -417,6 +417,30 @@ subset $\mathrm{Diff}(K)$ of the manifold $C^\infty(K, K)$ \cite[Proposition 13.
   $\mathrm{Diff}(K)$. Apply Theorem~\ref{thm:of-varying-atlas}.
 \end{proof}
 
+\begin{proposition}[The Lie group structure is the open submanifold structure]
+  \label{prop:diff-open-submanifold}
+  \lean{LocallyConvex.LieGroups.IsVaryingLieGroup.smooth_id_ofChartedSpace,
+    LocallyConvex.LieGroups.IsVaryingLieGroup.smooth_ofChartedSpace_iff,
+    LocallyConvex.LieGroups.IsVaryingLieGroup.smooth_iff_ofChartedSpace,
+    LocallyConvex.LieGroups.Diffeo.smooth_id_diffeoAtlas,
+    LocallyConvex.LieGroups.Diffeo.smooth_diffeoAtlas_id,
+    LocallyConvex.LieGroups.Diffeo.smooth_val}
+  \leanok
+  \uses{thm:diff-lie, thm:of-varying-atlas}
+  Let $G$ be a group with an atlas $\mathcal{A}$ with varying models for which the group
+  operations are smooth. The translated charts $x \mapsto \varphi(g^{-1}x)$ and the charts of
+  $\mathcal{A}$ define the same manifold structure on $G$: the identity is smooth in both
+  directions. In particular, the Lie group structure of $\mathrm{Diff}(K)$ is its structure as
+  an open submanifold of $C^\infty(K, K)$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  The local representatives of the identity, between a translated chart at $g$ and a chart of
+  $\mathcal{A}$, are local representatives of the left translations by $g$ and $g^{-1}$, which
+  are smooth for $\mathcal{A}$.
+\end{proof}
+
 \begin{corollary}[$\mathrm{Diff}(S^1)$ and $\mathrm{Diff}^+(S^1)$]
   \label{cor:diff-circle}
   \lean{LocallyConvex.LieGroups.UnitCircle,

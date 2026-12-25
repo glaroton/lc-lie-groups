@@ -176,6 +176,27 @@ with a local addition, modeled on the space of vector fields on `K`. -/
 instance instMBLieGroup : MBLieGroup (DiffeoModel A) (Diffeo A) :=
   (isVaryingLieGroup_diffeos A).mbLieGroup
 
+/-- **The Lie group structure of `Diff(K)` is the open submanifold structure**: the identity is
+smooth from the translated charts of the Lie group `Diff(K)` to the atlas of `Diff(K)` as an
+open subset of `C^∞(K, K)`. -/
+theorem smooth_id_diffeoAtlas :
+    (VaryingAtlas.ofChartedSpace (DiffeoModel A) (Diffeo A)).Smooth (diffeoAtlas A) id :=
+  (isVaryingLieGroup_diffeos A).smooth_ofChartedSpace_id
+
+/-- **The Lie group structure of `Diff(K)` is the open submanifold structure**: the identity is
+smooth from the atlas of `Diff(K)` as an open subset of `C^∞(K, K)` to the translated charts of
+the Lie group `Diff(K)`. -/
+theorem smooth_diffeoAtlas_id :
+    (diffeoAtlas A).Smooth (VaryingAtlas.ofChartedSpace (DiffeoModel A) (Diffeo A)) id :=
+  (isVaryingLieGroup_diffeos A).smooth_id_ofChartedSpace
+
+/-- The inclusion `Diff(K) → C^∞(K, K)` is smooth for the Lie group structure of `Diff(K)`. -/
+theorem smooth_val :
+    (VaryingAtlas.ofChartedSpace (DiffeoModel A) (Diffeo A)).Smooth
+      (A.mappingAtlasSm (H := H) (M := K)) (fun g : Diffeo A ↦ (g : diffeos H K).1) :=
+  (VaryingAtlas.smooth_val (A.mappingAtlasSm (H := H) (M := K))
+    SmoothMap.isOpen_setOf_isDiffeo).comp (smooth_id_diffeoAtlas A)
+
 end Diffeo
 
 end LocallyConvex.LieGroups

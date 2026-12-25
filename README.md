@@ -52,6 +52,11 @@ maps, regularity, integration of Lie algebra homomorphisms) state it as a hypoth
 * `IsVaryingLieGroup.chartedSpace`, `IsVaryingLieGroup.hasGroupoid`, `IsVaryingLieGroup.mbLieGroup`:
   the translates `x ↦ φ(g⁻¹ x)` of the chart `φ` at the identity form an atlas modeled on a single
   space, and `G` is then a Lie group (the charts of the proof of [GN26, Theorem 5.3.1]).
+* `IsVaryingLieGroup.smooth_ofChartedSpace_id`, `IsVaryingLieGroup.smooth_id_ofChartedSpace`:
+  **the translated charts and the charts of `A` define the same manifold structure**: the
+  identity is smooth in both directions. `IsVaryingLieGroup.smooth_ofChartedSpace_iff`,
+  `IsVaryingLieGroup.smooth_iff_ofChartedSpace`: smooth maps on `G` and into `G` are the same
+  for both.
 
 ### `LieGroup/OpenSubgroup.lean`
 
@@ -515,6 +520,9 @@ brackets (`localBracket_transition`, `localBracket_jacobi`) do the rest.
 * `Diffeo A`, `Diffeo.instMBLieGroup`: **`Diff(K)` is a Lie group**
   [GN26, Proposition 13.1.10(e)], modeled on `DiffeoModel A`, the smooth sections of `TK` along
   the identity (vector fields on `K`, in fiber coordinates).
+  `Diffeo.smooth_id_diffeoAtlas`, `Diffeo.smooth_diffeoAtlas_id`: this Lie group structure is
+  the structure of `Diff(K)` as an open submanifold of `C^∞(K, K)`; `Diffeo.smooth_val`: the
+  inclusion `Diff(K) → C^∞(K, K)` is smooth.
 * `Diffeo.toField_lie`: **`L(Diff(K))` is `V(K)` with the opposite bracket**
   [GN26, Example 5.4.3]: for a normalized local addition, `[x, y] = [Y, X]` for the vector fields
   `X`, `Y` with fiber coordinates `x`, `y` (lc-manifolds' `lieBracket`). Evaluation at a point
@@ -1139,8 +1147,7 @@ continuous and its topology is coarser than that of the manifold [Lar19, Prop. 2
 ## Planned
 
 1. Examples: for `Diff(K)`, the finite-order statements of
-   [GN26, Proposition 13.1.10(a), (b)] (`Diff_{C^{ℓ+k}}(K) → Diff_{C^ℓ}(K)` is `C^k`), and the
-   compatibility of the translated atlas with the restricted atlas of `C^∞(K, K)`.
+   [GN26, Proposition 13.1.10(a), (b)] (`Diff_{C^{ℓ+k}}(K) → Diff_{C^ℓ}(K)` is `C^k`).
 2. Exponential functions: the exponential function of unit groups of Mackey complete continuous
    inverse algebras [GN26, Example 5.6.9].
 3. Invariant metrics: other unitarily invariant norms on `U(H)` and its Schatten-class

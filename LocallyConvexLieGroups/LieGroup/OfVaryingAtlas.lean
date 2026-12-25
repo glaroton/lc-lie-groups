@@ -262,6 +262,49 @@ theorem smoothMBM_of_smooth {F : Type u} [AddCommGroup F] [Module ℝ F] [Topolo
   rw [hD]
   exact h
 
+/-- **`A` is smooth for the translated charts**: the identity is smooth from `A` to the atlas of
+translated charts; its local representatives are local representatives of left translations.
+Together with `smooth_ofChartedSpace_id`, the translated charts and the charts of `A` define the
+same manifold structure on `G`. -/
+theorem smooth_id_ofChartedSpace :
+    letI := hA.chartedSpace
+    letI := hA.hasGroupoid
+    A.Smooth (VaryingAtlas.ofChartedSpace (A.model (A.chartAt 1)) G) id := by
+  let := hA.chartedSpace
+  have := hA.hasGroupoid
+  intro k
+  refine ⟨continuousOn_id, fun i j ↦ ?_⟩
+  obtain ⟨_, g, rfl⟩ := j
+  change ContDiffMBOn k (hA.transChart g ∘ id ∘ (A.chart i).symm)
+    (chartDomain id univ (A.chart i) (hA.transChart g))
+  have hrep := (hA.smooth_mul_left g⁻¹ k).2 i (A.chartAt 1)
+  have hsub : chartDomain id univ (A.chart i) (hA.transChart g) ⊆
+      chartDomain (fun x ↦ g⁻¹ * x) univ (A.chart i) (chartOne (A := A)) := by
+    rintro a ⟨ha, -, hs⟩
+    exact ⟨ha, mem_univ _, hA.mem_transChart_source.1 hs⟩
+  exact (hrep.mono hsub).congr_of_isOpen
+    (isOpen_chartDomain isOpen_univ continuousOn_id _ _) fun a _ ↦ rfl
+
+/-- **Smooth maps on `G`** are the same for the translated charts and for `A`. -/
+theorem smooth_ofChartedSpace_iff {Y : Type*} [TopologicalSpace Y]
+    {B : VaryingAtlas.{u, _, _} Y} {f : G → Y} :
+    letI := hA.chartedSpace
+    letI := hA.hasGroupoid
+    (VaryingAtlas.ofChartedSpace (A.model (A.chartAt 1)) G).Smooth B f ↔ A.Smooth B f := by
+  let := hA.chartedSpace
+  have := hA.hasGroupoid
+  exact ⟨fun h ↦ h.comp hA.smooth_id_ofChartedSpace, fun h ↦ h.comp hA.smooth_ofChartedSpace_id⟩
+
+/-- **Smooth maps into `G`** are the same for the translated charts and for `A`. -/
+theorem smooth_iff_ofChartedSpace {X : Type*} [TopologicalSpace X]
+    {C : VaryingAtlas.{u, _, _} X} {f : X → G} :
+    letI := hA.chartedSpace
+    letI := hA.hasGroupoid
+    C.Smooth (VaryingAtlas.ofChartedSpace (A.model (A.chartAt 1)) G) f ↔ C.Smooth A f := by
+  let := hA.chartedSpace
+  have := hA.hasGroupoid
+  exact ⟨fun h ↦ hA.smooth_ofChartedSpace_id.comp h, fun h ↦ hA.smooth_id_ofChartedSpace.comp h⟩
+
 end IsVaryingLieGroup
 
 end LocallyConvex.LieGroups

@@ -833,3 +833,11 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms MBLieGroup.continuous_derivedVectorField
 #print axioms MBLieGroup.continuous_derivedLieHom
 #print axioms MBLieGroup.derivedCLM
+-- Translated charts and the original atlas (`LieGroup/OfVaryingAtlas.lean`,
+-- `Diffeomorphism/Basic.lean`)
+#print axioms IsVaryingLieGroup.smooth_id_ofChartedSpace
+#print axioms IsVaryingLieGroup.smooth_ofChartedSpace_iff
+#print axioms IsVaryingLieGroup.smooth_iff_ofChartedSpace
+#print axioms Diffeo.smooth_id_diffeoAtlas
+#print axioms Diffeo.smooth_diffeoAtlas_id
+#print axioms Diffeo.smooth_val
