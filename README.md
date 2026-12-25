@@ -1146,12 +1146,15 @@ continuous and its topology is coarser than that of the manifold [Lar19, Prop. 2
 
 ## Planned
 
-1. Examples: for `Diff(K)`, the finite-order statements of
-   [GN26, Proposition 13.1.10(a), (b)] (`Diff_{C^{ℓ+k}}(K) → Diff_{C^ℓ}(K)` is `C^k`).
-2. Exponential functions: the exponential function of unit groups of Mackey complete continuous
+1. Exponential functions: the exponential function of unit groups of Mackey complete continuous
    inverse algebras [GN26, Example 5.6.9].
-3. Invariant metrics: other unitarily invariant norms on `U(H)` and its Schatten-class
+2. Invariant metrics: other unitarily invariant norms on `U(H)` and its Schatten-class
    subgroups.
+
+The finite-order statements of [GN26, Proposition 13.1.10(a), (b)]
+(`Diff_{C^{ℓ+k}}(K) → Diff_{C^ℓ}(K)` is `C^k`) are in lc-manifolds
+(`MappingSpace/Diffeomorphism/FiniteOrder.lean`): `Diff_{C^ℓ}(K)` is not a Lie group for finite
+`ℓ`.
 
 ## Building
 
