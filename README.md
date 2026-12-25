@@ -257,6 +257,21 @@ brackets (`localBracket_transition`, `localBracket_jacobi`) do the rest.
   `SmoothVectorField F M` of lc-manifolds. Its continuity for the compact-open `C^∞` topology
   of `V(M)` is not stated.
 
+
+### `LieAlgebra/DerivedRepresentation.lean`
+
+* A smooth representation of `G` on a locally convex space `V` is a linear action
+  (`DistribMulAction G V`, `SMulCommClass G ℝ V`) with `SmoothMulAction E V G V`, for `V` as a
+  manifold modeled on itself.
+* `MBLieGroup.derivedRep`: the continuous linear map `L(π)(x) v = T_1(g ↦ g • v) x`.
+  `MBLieGroup.vec_derivedVectorField_eq_neg`: the vector field `σ̇(x)` of the derived action is
+  the linear field `v ↦ -L(π)(x) v`.
+* `MBLieGroup.derivedRep_lie`, `MBLieGroup.derivedRepHom`: **the derived representation is a
+  homomorphism of Lie algebras** `L(π) : L(G) →ₗ⁅ℝ⁆ (V →L[ℝ] V)`
+  [GN26, Proposition 5.2.1(iii)], for the commutator bracket (`LieRing.ofAssociativeRing`,
+  enabled as a local instance). No topology on `V →L[ℝ] V` is involved, and the adjoint
+  representation is not stated as an instance.
+
 ### `LieAlgebra/Taylor.lean`
 
 * `LocalGroupLaw.b2`: the second order term `b₂(x, y) = dỹ_l(1) x` of the multiplication;
@@ -1113,8 +1128,8 @@ continuous and its topology is coarser than that of the manifold [Lar19, Prop. 2
 1. Examples: for `Diff(K)`, the finite-order statements of
    [GN26, Proposition 13.1.10(a), (b)] (`Diff_{C^{ℓ+k}}(K) → Diff_{C^ℓ}(K)` is `C^k`), and the
    compatibility of the translated atlas with the restricted atlas of `C^∞(K, K)`.
-2. Lie algebras: the derived representation of a smooth representation
-   [GN26, Proposition 5.2.1(iii)]; continuity of the derived action `L(G) → V(M)`.
+2. Lie algebras: continuity of the derived action `L(G) → V(M)`; the adjoint representation as
+   a smooth representation, with `L(Ad) = ad`.
 3. Exponential functions: the exponential function of unit groups of Mackey complete continuous
    inverse algebras [GN26, Example 5.6.9].
 4. Invariant metrics: other unitarily invariant norms on `U(H)` and its Schatten-class

@@ -814,3 +814,11 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms MBLieGroup.derivedLieHom
 #print axioms Diffeo.contMDiffMB₂_smul
 #print axioms Diffeo.derivedLieHom_eq_lieEquiv
+-- The derived representation (`LieAlgebra/DerivedRepresentation.lean`)
+#print axioms MBLieGroup.localRep_self
+#print axioms MBLieGroup.continuous_vec_self
+#print axioms MBLieGroup.hasDirDerivAt_orbit
+#print axioms MBLieGroup.vec_derivedVectorField_eq_neg
+#print axioms MBLieGroup.derivedRep
+#print axioms MBLieGroup.derivedRep_lie
+#print axioms MBLieGroup.derivedRepHom

@@ -38,6 +38,7 @@ public import LocallyConvexLieGroups.LieAlgebra.AdjointAction
 public import LocallyConvexLieGroups.LieAlgebra.Affine
 public import LocallyConvexLieGroups.LieAlgebra.Basic
 public import LocallyConvexLieGroups.LieAlgebra.DerivedAction
+public import LocallyConvexLieGroups.LieAlgebra.DerivedRepresentation
 public import LocallyConvexLieGroups.LieAlgebra.LeftInvariant
 public import LocallyConvexLieGroups.LieAlgebra.Local
 public import LocallyConvexLieGroups.LieAlgebra.Morphisms

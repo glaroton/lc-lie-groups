@@ -243,6 +243,32 @@ needs the multiplication of $G$ near the identity, read in the chart.
   orbit maps are smooth, and Theorem~\ref{thm:derived-action} applies.
 \end{proof}
 
+\begin{theorem}[The derived representation]
+  \label{thm:derived-representation}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.derivedRep,
+    LocallyConvex.LieGroups.MBLieGroup.vec_derivedVectorField_eq_neg,
+    LocallyConvex.LieGroups.MBLieGroup.derivedRep_lie,
+    LocallyConvex.LieGroups.MBLieGroup.derivedRepHom}
+  \leanok
+  \uses{thm:derived-action-hom}
+  Let $\pi$ be a smooth representation of $G$ on a locally convex space $V$: a linear action
+  such that $G \times V \to V$ is smooth. Then
+  $\mathbf{L}(\pi)(x)v = T_{1}(g \mapsto \pi(g)v)\,x$ defines continuous linear maps
+  $\mathbf{L}(\pi)(x) : V \to V$, and
+  $\mathbf{L}(\pi) : \mathbf{L}(G) \to \mathfrak{gl}(V)$ is a homomorphism of Lie algebras
+  \cite[Proposition~5.2.1(iii)]{GN26}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The vector field $\dot\sigma(x)$ of the derived action is the linear field
+  $v \mapsto -\mathbf{L}(\pi)(x)v$; it is smooth, so $\mathbf{L}(\pi)(x)$ is continuous. For
+  linear fields $X_A(v) = Av$ the bracket is $[X_A, X_B] = -X_{[A, B]}$, and
+  Theorem~\ref{thm:derived-action-hom} gives
+  $-X_{\mathbf{L}(\pi)[x, y]} = [X_{\mathbf{L}(\pi)x}, X_{\mathbf{L}(\pi)y}]
+  = -X_{[\mathbf{L}(\pi)x, \mathbf{L}(\pi)y]}$.
+\end{proof}
+
 \begin{proposition}[Abelian Lie groups]
   \label{prop:lie-abelian}
   \lean{LocallyConvex.LieGroups.MBLieGroup.LieAlg.lie_eq_zero_of_comm}
