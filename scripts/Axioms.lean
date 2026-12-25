@@ -459,6 +459,8 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms UnitaryGroup.injective_orbitMap
 #print axioms UnitaryGroup.continuous_orbitMap
 #print axioms UnitaryGroup.isEmbedding_orbitMap
+#print axioms UnitaryGroup.isClosed_range_orbitMap
+#print axioms UnitaryGroup.isClosedEmbedding_orbitMap
 #print axioms exists_mem_unitary_mul_eq_mul
 #print axioms exists_mem_unitary_mul_eq_mul_of_isStarProjection
 #print axioms UnitaryGroup.mk_eq_mk_centralizer_iff

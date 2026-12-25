@@ -1280,14 +1280,16 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
     LocallyConvex.LieGroups.UnitaryGroup.orbitMap,
     LocallyConvex.LieGroups.UnitaryGroup.injective_orbitMap,
     LocallyConvex.LieGroups.UnitaryGroup.continuous_orbitMap,
-    LocallyConvex.LieGroups.UnitaryGroup.isEmbedding_orbitMap}
+    LocallyConvex.LieGroups.UnitaryGroup.isEmbedding_orbitMap,
+    LocallyConvex.LieGroups.UnitaryGroup.isClosed_range_orbitMap,
+    LocallyConvex.LieGroups.UnitaryGroup.isClosedEmbedding_orbitMap}
   \leanok
   \uses{thm:unitary-orbit, lem:polar-decomposition}
   Let $s$, $r$ be symmetries of a unital $C^*$-algebra with $\|r - s\| < 2$. Then there is a
   unitary $u$ with $usu^* = r$ \cite[(2)]{PR87}; in particular projections $p$, $q$ with
   $\|q - p\| < 1$ are unitarily equivalent. The classes of $U(A)/Z(s)$ are the fibers of
   $g \mapsto gsg^*$, and this map is a homeomorphism of $U(A)/Z(s)$ onto the unitary orbit of
-  $s$ with the norm topology.
+  $s$ with the norm topology, which is closed in $A$.
 \end{theorem}
 
 \begin{proof}

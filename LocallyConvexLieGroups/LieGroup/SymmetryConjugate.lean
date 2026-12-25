@@ -41,8 +41,8 @@ is a homeomorphism onto the orbit with the norm topology.
   conjugate.
 * `symmetryIntertwiner`, `symmetryIntertwiner_spec`, `continuousAt_symmetryIntertwiner`: the
   explicit unitary and its continuity.
-* `UnitaryGroup.isEmbedding_orbitMap`: the orbit map is an embedding of `U(A) / Z(s)`, with the
-  quotient topology, into `A`.
+* `UnitaryGroup.isEmbedding_orbitMap`, `UnitaryGroup.isClosedEmbedding_orbitMap`: the orbit map
+  is a closed embedding of `U(A) / Z(s)`, with the quotient topology, into `A`.
 
 ## Subtleties
 
@@ -306,6 +306,42 @@ theorem isEmbedding_orbitMap {s : UnitaryGroup A} (hs : s * s = 1) :
     group
   rw [← hmk]
   exact hu
+
+/-- **The unitary orbit of a symmetry is closed in `A`**: it is closed in the set of
+symmetries, which is closed. -/
+theorem isClosed_range_orbitMap {s : UnitaryGroup A} (hs : s * s = 1) :
+    IsClosed (Set.range (orbitMap s)) := by
+  have hS : IsClosed {x : A | star x = x ∧ x * x = 1} :=
+    (isClosed_eq continuous_star continuous_id).inter
+      (isClosed_eq (continuous_id.mul continuous_id) continuous_const)
+  have hc : ∀ g : UnitaryGroup A, (g * s * g⁻¹) * (g * s * g⁻¹) = 1 := fun g ↦ by
+    have : (g * s * g⁻¹) * (g * s * g⁻¹) = g * (s * s) * g⁻¹ := by group
+    rw [this, hs]
+    group
+  have hsub : Set.range (orbitMap s) ⊆ {x : A | star x = x ∧ x * x = 1} := by
+    rintro _ ⟨q, rfl⟩
+    induction q using QuotientGroup.induction_on with | _ g => ?_
+    exact ⟨(isSelfAdjoint_val_of_mul_self (hc g)).1, (isSelfAdjoint_val_of_mul_self (hc g)).2⟩
+  refine isClosed_of_closure_subset fun x hx ↦ ?_
+  have hxS := closure_minimal hsub hS hx
+  obtain ⟨y, hy, hd⟩ := Metric.mem_closure_iff.1 hx 2 two_pos
+  obtain ⟨q, rfl⟩ := hy
+  induction q using QuotientGroup.induction_on with | _ g => ?_
+  let X : UnitaryGroup A :=
+    (⟨x, by rw [hxS.1]; exact hxS.2, by rw [hxS.1]; exact hxS.2⟩ : unitary A)
+  have hXX : X * X = 1 := Subtype.ext hxS.2
+  obtain ⟨u, hu⟩ := exists_conj_eq_of_norm_sub_lt (hc g) hXX (by
+    rw [← dist_eq_norm]
+    exact hd)
+  refine ⟨QuotientGroup.mk (u * g), ?_⟩
+  have e : u * g * s * (u * g)⁻¹ = u * (g * s * g⁻¹) * u⁻¹ := by group
+  rw [orbitMap_mk, e, hu]
+  rfl
+
+/-- **The orbit map is a closed embedding** of `U(A) / Z(s)` into `A`. -/
+theorem isClosedEmbedding_orbitMap {s : UnitaryGroup A} (hs : s * s = 1) :
+    Topology.IsClosedEmbedding (orbitMap s) :=
+  ⟨isEmbedding_orbitMap hs, isClosed_range_orbitMap hs⟩
 
 end UnitaryGroup
 
