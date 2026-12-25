@@ -1315,6 +1315,28 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   Lemma~\ref{lem:sqrt-smooth}; a map into $A^\times$ is smooth if it is smooth into $A$.
 \end{proof}
 
+\begin{proposition}[The orbit map has smooth local inverses]
+  \label{prop:orbit-smooth-inverse}
+  \lean{CStarAlgebra.exists_contDiffOn_eq_polarUnitary,
+    LocallyConvex.LieGroups.UnitaryGroup.ofVal,
+    LocallyConvex.LieGroups.UnitaryGroup.exists_smoothMBMOn_leftInverse_orbitMap_one,
+    LocallyConvex.LieGroups.UnitaryGroup.exists_smoothMBMOn_leftInverse_orbitMap}
+  \leanok
+  \uses{prop:quotient-universal, lem:sqrt-smooth, lem:polar-decomposition,
+    thm:symmetry-conjugate}
+  Let $s$ be a symmetry of a unital $C^*$-algebra $A$. The unitary part of the polar
+  decomposition is smooth near $1$. For each $q_0 \in U(A)/Z(s)$ there are an open set
+  $U \subseteq A$ containing $g_0sg_0^*$ and a smooth map $\sigma : U \to U(A)/Z(s)$ such that
+  $\sigma(gsg^*) = gZ(s)$ whenever $gsg^* \in U$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  Near $s$, $\sigma(r) = \pi(u(r))$ with $u(r)$ the unitary part of $(1 + rs)/2$, which is
+  unitary for every $r$ close to $s$ and satisfies $u(r)s = ru(r)$ if $r$ is a symmetry. At
+  the other points of the orbit, translate with the action of $U(A)$.
+\end{proof}
+
 \begin{theorem}[Close symmetries are conjugate]
   \label{thm:symmetry-conjugate}
   \lean{LocallyConvex.LieGroups.exists_mem_unitary_mul_eq_mul,

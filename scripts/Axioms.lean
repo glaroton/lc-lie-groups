@@ -411,6 +411,9 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms UnitaryGroup.orbitMap_act
 #print axioms UnitGroup.contMDiffMBOn_of_val
 #print axioms UnitGroup.exists_smoothMBMOn_leftInverse_coneMap
+#print axioms CStarAlgebra.exists_contDiffOn_eq_polarUnitary
+#print axioms UnitaryGroup.exists_smoothMBMOn_leftInverse_orbitMap_one
+#print axioms UnitaryGroup.exists_smoothMBMOn_leftInverse_orbitMap
 #print axioms MBLieGroup.IsSlice.hasLocalSections
 #print axioms MBLieGroup.IsSlice.isHomogeneousProjection
 #print axioms MBLieGroup.IsSlice.tangentMap_proj_mul_left

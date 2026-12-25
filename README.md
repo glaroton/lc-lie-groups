@@ -697,13 +697,20 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   (`Metric/QuotientSmoothMaps.lean`): **the universal property of `G / K`**: `f : G / K → N` is
   `C^k` if and only if `f ∘ π` is `C^k`. Hence, in a C⋆-algebra, `g U(A) ↦ g g*` and
   `g Z(s) ↦ g s g*` are smooth equivariant maps `A^× / U(A) → A` and `U(A) / Z(s) → A`
-  (for the orbit map, smoothness of the inverse on the image is not formalized).
+  (for the inverses see the next two items).
 * `UnitGroup.contMDiffMBOn_of_val`, `UnitGroup.exists_smoothMBMOn_leftInverse_coneMap`
   (`Metric/PositiveConeSmooth.lean`): **the cone map `g U(A) ↦ g g*` has smooth local left
   inverses**: near each positive invertible `p`, the inverse `p ↦ p^{1/2} U(A)` is the
   restriction of a smooth map from an open set of `A` into `A^× / U(A)`. So `A^× / U(A)` is
   diffeomorphic to the cone of positive invertible elements ([Lar19, §5.5]); the cone is not
   given a manifold structure of its own (it is open in the self-adjoint part, not in `A`).
+* `CStarAlgebra.exists_contDiffOn_eq_polarUnitary`,
+  `UnitaryGroup.exists_smoothMBMOn_leftInverse_orbitMap` (`Metric/UnitaryOrbitSmooth.lean`):
+  **the orbit map `g Z(s) ↦ g s g*` of a symmetry has smooth local left inverses**: near each
+  point of the orbit its inverse is the restriction of a smooth map from an open set of `A` into
+  `U(A) / Z(s)`, given near `s` by the unitary part of the polar decomposition of
+  `(1 + r s) / 2` ([PR87]), which is smooth near `1`. So `U(A) / Z(s)` is diffeomorphic to the
+  unitary orbit of `s`; the orbit is not given a manifold structure of its own.
 * `MBLieGroup.IsSlice.isHomogeneousProjection`, `MBLieGroup.IsSlice.hasQuotientDifferential`,
   `MBLieGroup.IsSlice.isAdStable_lieKer`, `MBLieGroup.IsSlice.quotientMetric`,
   `MBLieGroup.IsSlice.dist_quotientMetric_eq_iInf`,

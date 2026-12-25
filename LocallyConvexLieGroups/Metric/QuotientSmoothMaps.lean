@@ -41,7 +41,9 @@ onto the positive invertible elements and onto the unitary orbit of a symmetry `
 
 * The inverse of the cone map is locally the restriction of a smooth map of an open set of `A`
   (`UnitGroup.exists_smoothMBMOn_leftInverse_coneMap`, in `Metric/PositiveConeSmooth.lean`).
-  The corresponding statement for the orbit map is not formalized.
+  The same holds for the orbit map (`UnitaryGroup.exists_smoothMBMOn_leftInverse_orbitMap`, in
+  `Metric/UnitaryOrbitSmooth.lean`). The cone and the orbit are not given manifold structures
+  of their own.
 * The manifold structure of `G / K` is the one of a given slice; the statements hold for every
   slice.
 -/
