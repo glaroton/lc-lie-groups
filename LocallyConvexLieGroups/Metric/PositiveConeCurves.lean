@@ -34,6 +34,7 @@ the left-invariant metric of the operator norm is
 * `UnitGroup.quotientMetric_velocity_proj_mul_expUnit`, `UnitGroup.dist_proj_mul_expUnit_le`:
   for `w* = w` the curve `t ↦ π(g e^{tw})` has constant speed `‖w‖`, and
   `d(π(g), π(g e^w)) ≤ ‖w‖`.
+* `UnitGroup.coneMap_proj_mul_expUnit`: in the cone this curve is `t ↦ g e^{2tw} g*`.
 * `UnitGroup.dist_proj_le_norm_log`: `d(π(g), π(h)) ≤ (1/2) ‖log (k k*)‖`, `k = g⁻¹ h`.
 
 ## Subtleties
@@ -209,6 +210,20 @@ theorem dist_proj_mul_expUnit_le {V : Set F} {s : F → UnitGroup A} {τ : UnitG
       quotientMetric_velocity_proj_mul_expUnit hS g hw t).trans ?_
     simp
   rwa [e0, mul_one, one_smul] at h'
+
+omit [PartialOrder A] [StarOrderedRing A] [IsTopologicalAddGroup F] [ContinuousSMul ℝ F]
+  [LocallyConvexSpace ℝ F] [T2Space F] in
+/-- **The curves `t ↦ π(g e^{tw})` in the cone**: for `w* = w`, the image of `π(g e^w)` by the
+cone map is `g e^{2w} g*`. -/
+theorem coneMap_proj_mul_expUnit {V : Set F} {s : F → UnitGroup A} {τ : UnitGroup A → F}
+    (hS : MBLieGroup.IsSlice A F ((starInv (A := A)).eqLocus (MonoidHom.id _)) V s τ)
+    (g : UnitGroup A) {w : A} (hw : star w = w) :
+    coneMap (A := A) (hS.proj (g * expUnit w)) =
+      val g * NormedSpace.exp ((2 : ℝ) • w) * star (val g) := by
+  change val (g * expUnit w) * star (val (g * expUnit w)) = _
+  rw [val_mul, val_expUnit, star_mul, NormedSpace.star_exp, hw, two_smul,
+    exp_add' (Commute.refl w)]
+  simp only [mul_assoc]
 
 /-- **`d(π(g), π(h)) ≤ (1/2) ‖log (k k*)‖`** with `k = g⁻¹ h`, for the quotient distance of
 `A^× / U(A)`. In the cone, with `p = g g*` and `q = h h*`, the right hand side is

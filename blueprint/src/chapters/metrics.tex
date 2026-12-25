@@ -1354,7 +1354,8 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
     LocallyConvex.LieGroups.UnitGroup.leftTriv_velocity_mul_expUnit,
     LocallyConvex.LieGroups.UnitGroup.quotientMetric_velocity_proj_mul_expUnit,
     LocallyConvex.LieGroups.UnitGroup.dist_proj_mul_expUnit_le,
-    LocallyConvex.LieGroups.UnitGroup.dist_proj_le_norm_log}
+    LocallyConvex.LieGroups.UnitGroup.dist_proj_le_norm_log,
+    LocallyConvex.LieGroups.UnitGroup.coneMap_proj_mul_expUnit}
   \leanok
   \uses{prop:cone-metric, lem:sqrt-smooth}
   Let $p_t$ be a $C^1$ curve of positive invertible elements of a unital $C^*$-algebra. Then
@@ -1363,8 +1364,8 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   is $\tfrac12\|p^{-1/2}\dot p\,p^{-1/2}\|$, and for $a \leq b$ the quotient distance between
   the points corresponding to $p_a$ and $p_b$ is at most
   $\int_a^b \tfrac12\|p^{-1/2}\dot p\,p^{-1/2}\|\,dt$. For $g \in A^\times$ and $w^* = w$ the
-  curve $t \mapsto \pi(ge^{tw})$ has constant speed $\|w\|$, and
-  $d(\pi(g), \pi(ge^w)) \leq \|w\|$. Hence, for $p = gg^*$ and $q = hh^*$,
+  curve $t \mapsto \pi(ge^{tw})$, which is $t \mapsto ge^{2tw}g^*$ in the cone, has constant
+  speed $\|w\|$, and $d(\pi(g), \pi(ge^w)) \leq \|w\|$. Hence, for $p = gg^*$ and $q = hh^*$,
   $d(\pi(g), \pi(h)) \leq \tfrac12\|\log(kk^*)\|$ with $k = g^{-1}h$, which is
   $\tfrac12\|\log(p^{-1/2}qp^{-1/2})\|$.
 \end{corollary}
@@ -1409,7 +1410,8 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
     LocallyConvex.LieGroups.UnitaryGroup.isCkCurve_mul_exp,
     LocallyConvex.LieGroups.UnitaryGroup.leftTriv_velocity_mul_exp,
     LocallyConvex.LieGroups.UnitaryGroup.quotientMetric_velocity_proj_mul_exp,
-    LocallyConvex.LieGroups.UnitaryGroup.dist_proj_mul_exp_le}
+    LocallyConvex.LieGroups.UnitaryGroup.dist_proj_mul_exp_le,
+    LocallyConvex.LieGroups.UnitaryGroup.orbitMap_proj_mul_exp}
   \leanok
   \uses{thm:unitary-orbit, prop:quotient-universal}
   Let $s$ be a symmetry of a unital $C^*$-algebra $A$, $u_t$ a $C^1$ curve in $U(A)$,
@@ -1417,7 +1419,8 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   metric $\mu$ of the operator norm on $U(A)/Z(s)$ the speed of $\pi \circ u$ is
   \[ \mu = \|\tfrac12(X - sXs)\| = \tfrac12\|\dot p\|. \]
   In particular, for $u \in U(A)$ and $X^* = -X$ with $sX = -Xs$, the curve
-  $t \mapsto \pi(ue^{tX})$ has constant speed $\|X\|$, and $d(\pi(u), \pi(ue^X)) \leq \|X\|$.
+  $t \mapsto \pi(ue^{tX})$ has constant speed $\|X\|$, and $d(\pi(u), \pi(ue^X)) \leq \|X\|$;
+  in the orbit this curve is $t \mapsto ue^{2tX}su^*$.
 \end{proposition}
 
 \begin{proof}

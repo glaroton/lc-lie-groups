@@ -33,6 +33,7 @@ the orbit for the quotient metric is half of its length as a curve of `A`.
 * `UnitaryGroup.quotientMetric_velocity_proj_mul_exp`, `UnitaryGroup.dist_proj_mul_exp_le`: for
   `X` anticommuting with `s` the curve `t ↦ π(u e^{tX})` has constant speed `‖X‖`, and
   `d(π(u), π(u e^X)) ≤ ‖X‖`.
+* `UnitaryGroup.orbitMap_proj_mul_exp`: in the orbit this curve is `t ↦ u e^{2tX} s u*`.
 
 ## Subtleties
 
@@ -296,5 +297,34 @@ theorem dist_proj_mul_exp_le {s₀ : UnitaryGroup A} (hs : s₀ * s₀ = 1)
       quotientMetric_velocity_proj_mul_exp hs hS g hX t).trans ?_
     simp
   rwa [e0, mul_one, one_smul] at h'
+
+omit [IsTopologicalAddGroup F] [ContinuousSMul ℝ F] [LocallyConvexSpace ℝ F] [T2Space F] in
+/-- **The curves `t ↦ π(u e^{tX})` in the orbit**: for `X` anticommuting with `s`, the image of
+`π(u e^X)` by the orbit map is `u e^{2X} s u*`. -/
+theorem orbitMap_proj_mul_exp {s₀ : UnitaryGroup A} {V : Set F} {s : F → UnitaryGroup A}
+    {τ : UnitaryGroup A → F}
+    (hS : MBLieGroup.IsSlice (skewAdjoint.submodule ℝ A) F (Subgroup.centralizer {s₀}) V s τ)
+    (g : UnitaryGroup A) {X : skewAdjoint.submodule ℝ A}
+    (hX : val s₀ * X * star (val s₀) = -(X : A)) :
+    orbitMap s₀ (hS.proj (g * exp X)) =
+      val g * NormedSpace.exp ((2 : ℝ) • (X : A)) * val s₀ * star (val g) := by
+  let y : Aˣ := ⟨val s₀, star (val s₀), Unitary.mul_star_self_of_mem (val_mem s₀),
+    Unitary.star_mul_self_of_mem (val_mem s₀)⟩
+  have h1 : NormedSpace.exp (val s₀ * -(X : A) * star (val s₀)) =
+      val s₀ * NormedSpace.exp (-(X : A)) * star (val s₀) :=
+    (NormedSpace.map_exp_of_mem_ball (𝕂 := ℝ)
+      (MulSemiringAction.toRingHom (ConjAct Aˣ) A (ConjAct.toConjAct y))
+      (continuous_const_smul (ConjAct.toConjAct y)) (-(X : A)) (UnitGroup.mem_eball _)).symm
+  rw [mul_neg, neg_mul, hX, neg_neg] at h1
+  have h2 : val s₀ * NormedSpace.exp (-(X : A)) = NormedSpace.exp (X : A) * val s₀ := by
+    rw [h1, mul_assoc, Unitary.star_mul_self_of_mem (val_mem s₀), mul_one]
+  change val (g * exp X) * val s₀ * star (val (g * exp X)) = _
+  rw [val_mul, val_exp, star_mul, NormedSpace.star_exp, skewAdjoint.mem_iff.mp X.2]
+  calc val g * NormedSpace.exp (X : A) * val s₀ * (NormedSpace.exp (-(X : A)) * star (val g))
+      = val g * NormedSpace.exp (X : A) * (val s₀ * NormedSpace.exp (-(X : A))) *
+          star (val g) := by simp only [mul_assoc]
+    _ = val g * (NormedSpace.exp (X : A) * NormedSpace.exp (X : A)) * val s₀ *
+          star (val g) := by rw [h2]; simp only [mul_assoc]
+    _ = _ := by rw [← UnitGroup.exp_add' (Commute.refl _), ← two_smul ℝ (X : A)]
 
 end LocallyConvex.LieGroups.UnitaryGroup
