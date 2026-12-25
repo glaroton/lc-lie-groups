@@ -550,4 +550,8 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms UnitGroup.bernoulliOp_dexp
 #print axioms UnitGroup.dexp_bernoulliOp
 #print axioms UnitGroup.norm_le_dexp
+#print axioms UnitGroup.norm_Ad_le
+#print axioms UnitGroup.continuous_norm_mul_norm_inv
+#print axioms UnitGroup.isRUniform_normFinsler
+#print axioms UnitGroup.dist_mul_right_le
 #print axioms UnitGroup.exists_norm_le_dexp

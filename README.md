@@ -845,6 +845,11 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   point of the closed unit ball, then `x` and `y` are nonnegative multiples of `x + y`. This is
   the pointwise form of Mathlib's `sameRay_iff_norm_add` for strictly convex spaces. The file
   depends on Mathlib only.
+* `UnitGroup.norm_Ad_le`, `UnitGroup.isRUniform_normFinsler`, `UnitGroup.dist_mul_right_le`
+  (`Metric/UnitGroupUniform.lean`): in the unit group of a real Banach algebra with `‖1‖ = 1`,
+  **the left invariant metric of the norm is R-uniform with `R(g) = ‖g‖ ‖g⁻¹‖`** [Lar19, §5.4],
+  so `d(x g, y g) ≤ ‖g‖ ‖g⁻¹‖ d(x, y)` and the group operations are continuous for `d`
+  [Lar19, Proposition 2.10].
 * `UnitGroup.dexp_eq`, `UnitGroup.bernoulliOp_dexp`, `UnitGroup.norm_le_dexp`
   (`Metric/UnitGroupBound.lean`): in the unit group of a real Banach algebra,
   `e^{-x} exp_{*x} = (e^T - 1)/T` with `T = -ad x`, its inverse is the Bernoulli series

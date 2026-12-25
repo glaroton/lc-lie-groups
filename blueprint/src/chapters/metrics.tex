@@ -111,6 +111,23 @@ the identity, so a Finsler seminorm on $\mathfrak g$ is a Finsler seminorm on th
   $\lambda_{(xg)^{-1}} \circ \rho_g = c_{g^{-1}} \circ \lambda_{x^{-1}}$ and the chain rule.
 \end{proof}
 
+\begin{corollary}[The invertible group of a Banach algebra]
+  \label{cor:unit-group-uniform}
+  \lean{LocallyConvex.LieGroups.UnitGroup.norm_Ad_le,
+    LocallyConvex.LieGroups.UnitGroup.continuous_norm_mul_norm_inv,
+    LocallyConvex.LieGroups.UnitGroup.isRUniform_normFinsler,
+    LocallyConvex.LieGroups.UnitGroup.dist_mul_right_le}
+  \leanok
+  \uses{thm:right-ad}
+  In the group $A^\times$ of a real Banach algebra with $\|1\| = 1$, the left invariant metric
+  of the norm is R-uniform with $R(g) = \|g\|\,\|g^{-1}\|$ \cite[\S 5.4]{Lar19}.
+\end{corollary}
+
+\begin{proof}
+  \leanok
+  $\operatorname{Ad}(g)v = gvg^{-1}$.
+\end{proof}
+
 \begin{corollary}[Bi-invariant metrics]
   \label{cor:bi-invariant}
   \lean{LocallyConvex.LieGroups.MBLieGroup.IsAdInvariant,
