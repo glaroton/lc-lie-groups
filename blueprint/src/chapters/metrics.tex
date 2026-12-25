@@ -1347,7 +1347,8 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
     LocallyConvex.LieGroups.UnitGroup.isCkCurve_mul_expUnit,
     LocallyConvex.LieGroups.UnitGroup.leftTriv_velocity_mul_expUnit,
     LocallyConvex.LieGroups.UnitGroup.quotientMetric_velocity_proj_mul_expUnit,
-    LocallyConvex.LieGroups.UnitGroup.dist_proj_mul_expUnit_le}
+    LocallyConvex.LieGroups.UnitGroup.dist_proj_mul_expUnit_le,
+    LocallyConvex.LieGroups.UnitGroup.dist_proj_le_norm_log}
   \leanok
   \uses{prop:cone-metric, lem:sqrt-smooth}
   Let $p_t$ be a $C^1$ curve of positive invertible elements of a unital $C^*$-algebra. Then
@@ -1357,7 +1358,9 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   the points corresponding to $p_a$ and $p_b$ is at most
   $\int_a^b \tfrac12\|p^{-1/2}\dot p\,p^{-1/2}\|\,dt$. For $g \in A^\times$ and $w^* = w$ the
   curve $t \mapsto \pi(ge^{tw})$ has constant speed $\|w\|$, and
-  $d(\pi(g), \pi(ge^w)) \leq \|w\|$.
+  $d(\pi(g), \pi(ge^w)) \leq \|w\|$. Hence, for $p = gg^*$ and $q = hh^*$,
+  $d(\pi(g), \pi(h)) \leq \tfrac12\|\log(kk^*)\|$ with $k = g^{-1}h$, which is
+  $\tfrac12\|\log(p^{-1/2}qp^{-1/2})\|$.
 \end{corollary}
 
 \begin{proof}

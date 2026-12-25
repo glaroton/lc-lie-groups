@@ -7,6 +7,7 @@ module
 
 public import LocallyConvexLieGroups.Metric.PositiveConeMetric
 public import LocallyConvexLieGroups.Metric.PositiveConeSmooth
+public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.ExpLog.Basic
 
 /-!
 # Curves in the cone of positive invertible elements and the quotient metric
@@ -33,6 +34,7 @@ the left-invariant metric of the operator norm is
 * `UnitGroup.quotientMetric_velocity_proj_mul_expUnit`, `UnitGroup.dist_proj_mul_expUnit_le`:
   for `w* = w` the curve `t ↦ π(g e^{tw})` has constant speed `‖w‖`, and
   `d(π(g), π(g e^w)) ≤ ‖w‖`.
+* `UnitGroup.dist_proj_le_norm_log`: `d(π(g), π(h)) ≤ (1/2) ‖log (k k*)‖`, `k = g⁻¹ h`.
 
 ## Subtleties
 
@@ -41,8 +43,9 @@ the left-invariant metric of the operator norm is
 * The bound of the distance is by the length of one `C¹` curve; the equality of the quotient
   distance with the infimum of these lengths over piecewise `C¹` curves of the cone is not
   stated.
-* Only the upper bound `d(π(g), π(g e^w)) ≤ ‖w‖` is proved here; the equality (the curves
-  `t ↦ g e^{tw}` are short, [Lar19, Theorem 5.6]) is not.
+* Only the upper bounds `d(π(g), π(g e^w)) ≤ ‖w‖` and
+  `d(π(g), π(h)) ≤ (1/2) ‖log (k k*)‖` are proved here; the equalities (the curves
+  `t ↦ g e^{tw}` are short, [Lar19, Theorems 5.5 and 5.6]) are not.
 
 ## References
 
@@ -210,5 +213,31 @@ theorem dist_proj_mul_expUnit_le {V : Set F} {s : F → UnitGroup A} {τ : UnitG
       quotientMetric_velocity_proj_mul_expUnit hS hker g hw t).trans ?_
     simp
   rwa [e0, mul_one, one_smul] at h'
+
+/-- **`d(π(g), π(h)) ≤ (1/2) ‖log (k k*)‖`** with `k = g⁻¹ h`, for the quotient distance of
+`A^× / U(A)`. In the cone, with `p = g g*` and `q = h h*`, the right hand side is
+`(1/2) ‖log (p^{-1/2} q p^{-1/2})‖`, the length of the curve
+`t ↦ p^{1/2} (p^{-1/2} q p^{-1/2})^t p^{1/2}` of [Lar19, Theorem 5.5]. -/
+theorem dist_proj_le_norm_log {V : Set F} {s : F → UnitGroup A} {τ : UnitGroup A → F}
+    (hS : MBLieGroup.IsSlice A F ((starInv (A := A)).eqLocus (MonoidHom.id _)) V s τ)
+    (hker : hS.lieKer = (isHom_starInv (A := A)).fixedSpace) (g h : UnitGroup A) :
+    (hS.quotientMetric isAdInvariantOn_unitary).dist (hS.proj g) (hS.proj h) ≤
+      ENNReal.ofReal ((1 / 2 : ℝ) * ‖CFC.log (val (g⁻¹ * h) * star (val (g⁻¹ * h)))‖) := by
+  set k : UnitGroup A := g⁻¹ * h with hk
+  set L : A := CFC.log (val k * star (val k)) with hLdef
+  have hL : star L = L := (IsSelfAdjoint.log (a := val k * star (val k))).star_eq
+  have hw : star ((1 / 2 : ℝ) • L) = (1 / 2 : ℝ) • L := by rw [star_smul, hL, star_trivial]
+  obtain ⟨h0, hu⟩ := val_mul_star_nonneg k
+  have hexp : NormedSpace.exp L = val k * star (val k) := CFC.exp_log _ ⟨h0, hu⟩
+  have hproj : hS.proj (expUnit ((1 / 2 : ℝ) • L)) = hS.proj k :=
+    (mk_eq_mk_iff (expUnit ((1 / 2 : ℝ) • L)) k).2 (by
+      change NormedSpace.exp ((1 / 2 : ℝ) • L) * star (NormedSpace.exp ((1 / 2 : ℝ) • L)) =
+        val k * star (val k)
+      rw [NormedSpace.star_exp, hw, ← exp_add' (Commute.refl _), ← add_smul, ← hexp]
+      norm_num)
+  have h1 := dist_proj_mul_expUnit_le hS hker g hw
+  have e : hS.proj (g * expUnit ((1 / 2 : ℝ) • L)) = hS.proj h := by
+    rw [hS.proj_mul, hproj, ← hS.proj_mul, hk, mul_inv_cancel_left]
+  rwa [e, norm_smul, Real.norm_of_nonneg (by norm_num)] at h1
 
 end LocallyConvex.LieGroups.UnitGroup

@@ -424,6 +424,7 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms UnitGroup.leftTriv_velocity_mul_expUnit
 #print axioms UnitGroup.quotientMetric_velocity_proj_mul_expUnit
 #print axioms UnitGroup.dist_proj_mul_expUnit_le
+#print axioms UnitGroup.dist_proj_le_norm_log
 #print axioms CStarAlgebra.exists_contDiffOn_eq_polarUnitary
 #print axioms UnitaryGroup.exists_smoothMBMOn_leftInverse_orbitMap_one
 #print axioms UnitaryGroup.exists_smoothMBMOn_leftInverse_orbitMap

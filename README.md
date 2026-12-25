@@ -718,7 +718,10 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   `p_b` is at most `∫_a^b (1/2) ‖p^{-1/2} p' p^{-1/2}‖`. For `w* = w` the curve
   `t ↦ π(g e^{tw})` has constant speed `‖w‖` and `d(π(g), π(g e^w)) ≤ ‖w‖`
   (`UnitGroup.quotientMetric_velocity_proj_mul_expUnit`, `UnitGroup.dist_proj_mul_expUnit_le`);
-  that these curves are short ([Lar19, Theorem 5.6]) is not in `main`.
+  hence `d(π(g), π(h)) ≤ (1/2) ‖log (k k*)‖` with `k = g⁻¹ h`
+  (`UnitGroup.dist_proj_le_norm_log`), which is `(1/2) ‖log (p^{-1/2} q p^{-1/2})‖` for
+  `p = g g*`, `q = h h*`. That these curves are short, that is the equality
+  ([Lar19, Theorems 5.5 and 5.6]), is not in `main`.
 * `CStarAlgebra.exists_contDiffOn_eq_polarUnitary`,
   `UnitaryGroup.exists_smoothMBMOn_leftInverse_orbitMap` (`Metric/UnitaryOrbitSmooth.lean`):
   **the orbit map `g Z(s) ↦ g s g*` of a symmetry has smooth local left inverses**: near each
