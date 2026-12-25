@@ -1165,8 +1165,8 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   `‖x‖₂ < π`. The Hilbert–Schmidt operators are built in `ForMathlib/HilbertSchmidt.lean`
   (Mathlib has no Schatten classes): `∑ ‖T bᵢ‖²` for a Hilbert basis `b`, its invariance under
   the adjoint (`hsSq_star`) and under unitary conjugation (`hsSq_unitary_conj`), the ideal
-  property, `‖T‖ ≤ ‖T‖₂` (`HilbertSchmidt.opNorm_le`), and completeness. The independence of
-  the basis is not proved.
+  property, `‖T‖ ≤ ‖T‖₂` (`HilbertSchmidt.opNorm_le`), and completeness. The norm does not
+  depend on the basis (`hsSq_eq_hsSq`, see below).
 * `isSymmetricNormIdeal_schatten`, `Schatten.dist_one_exp` (`Metric/UnitarySchatten.lean`):
   **the `p`-Schatten unitary groups**, `1 ≤ p < ∞`. For an infinite-dimensional complex Hilbert
   space, the `p`-Schatten operators `B_p(H)` are a symmetrically normed ideal of `B(H)`, so
@@ -1178,9 +1178,15 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   `‖S T‖_p ≤ ‖S‖ ‖T‖_p` (`schattenENorm_mul_le`), lower semicontinuity and completeness. The
   ideal property uses that a strict contraction of a unital C⋆-algebra is a mean of unitaries
   (`CStarAlgebra.exists_sum_unitary_eq_nsmul` in `ForMathlib/MeanUnitaries.lean`, the
-  Russo–Dye theorem in the form of [KP85]). The identification of this norm with the `ℓᵖ` norm
-  of the singular values, and of `Schatten H 2` with the Hilbert–Schmidt operators above, is
-  not formalized.
+  Russo–Dye theorem in the form of [KP85, Theorem 1]). The identification of this norm with
+  the `ℓᵖ` norm of the singular values is not formalized.
+* `schattenENorm_two_rpow`, `hsSq_eq_hsSq`, `isHilbertSchmidt_iff_schattenENorm`
+  (`ForMathlib/SchattenTwo.lean`): **the `2`-Schatten norm is the Hilbert–Schmidt norm**,
+  `‖T‖₂² = ∑ ‖T bᵢ‖²` for every Hilbert basis `b`; in particular the Hilbert–Schmidt norm does
+  not depend on the basis. One inequality is Parseval and Bessel; the other diagonalizes the
+  Gram matrix `(⟨T bᵢ, T bⱼ⟩)` of a finite set of indices
+  (`exists_orthonormal_orthogonal_image`). The types `Schatten H 2` and `HilbertSchmidt b` are
+  not identified by a bundled isomorphism.
 
 In lc-manifolds (`Metric/FinslerTopology.lean`): for any Finsler metric on a manifold modeled
 on a locally convex space, `d(x₀, y) → 0` and `d(y, x₀) → 0` as `y → x₀`, so the distance is

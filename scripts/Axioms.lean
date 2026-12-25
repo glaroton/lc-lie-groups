@@ -124,6 +124,12 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms Schatten.instCompleteSpace
 #print axioms isSymmetricNormIdeal_schatten
 #print axioms Schatten.dist_one_exp
+#print axioms exists_orthonormal_orthogonal_image
+#print axioms sum_nnnorm_sq_le_hsSq
+#print axioms schattenENorm_two_rpow
+#print axioms hsSq_eq_hsSq
+#print axioms isHilbertSchmidt_iff_schattenENorm
+#print axioms HilbertSchmidt.schattenENorm_two
 #print axioms quasiLaw_bracket
 #print axioms UnitGroup.lie_eq
 -- Vector groups and products (`LieGroup/Vector.lean`, `LieGroup/Prod.lean`)

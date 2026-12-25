@@ -2458,7 +2458,7 @@ $\mu = |g^{-1}\,\cdot\,|$, and they are proved in this way.
   $\sum_i \|b_i\|^2 = \infty$.
 \end{proof}
 
-\begin{theorem}[Means of unitaries {\cite{KP85}}]
+\begin{theorem}[Means of unitaries {\cite[Theorem 1]{KP85}}]
   \label{thm:mean-unitaries}
   \lean{CStarAlgebra.exists_unitary_add_eq_two_smul, CStarAlgebra.exists_unitary_add_eq_of_isUnit,
     CStarAlgebra.exists_unitary_add_eq_unitary_add,
@@ -2515,4 +2515,35 @@ $\mu = |g^{-1}\,\cdot\,|$, and they are proved in this way.
   $\|\cdot\|_p$-Cauchy sequence $(T_n)$ converges in operator norm to some $T$, and
   $\|T - T_n\|_p \leq \liminf_m \|T_m - T_n\|_p$, which gives completeness. With
   $e = f$ of length $n$, $\|1\|_p \geq n^{1/p}$, so the identity is not in $B_p(H)$.
+\end{proof}
+
+\begin{theorem}[The $2$-Schatten norm is the Hilbert--Schmidt norm]
+  \label{thm:schatten-two}
+  \lean{LocallyConvex.LieGroups.sum_nnnorm_sq_le_hsSq,
+    LocallyConvex.LieGroups.exists_orthonormal_orthogonal_image,
+    LocallyConvex.LieGroups.rpow_sum_nnnorm_le_schattenENorm,
+    LocallyConvex.LieGroups.schattenENorm_two_rpow, LocallyConvex.LieGroups.hsSq_eq_hsSq,
+    LocallyConvex.LieGroups.isHilbertSchmidt_iff_schattenENorm,
+    LocallyConvex.LieGroups.HilbertSchmidt.schattenENorm_two}
+  \leanok
+  \uses{thm:unitary-schatten, thm:unitary-hilbert-schmidt}
+  For $T \in B(H)$ and a Hilbert basis $(b_i)$ of $H$, $\|T\|_2^2 = \sum_i \|Tb_i\|^2$, where
+  the left-hand side is the $2$-Schatten norm of Theorem~\ref{thm:unitary-schatten}. In
+  particular $\sum_i \|Tb_i\|^2$ does not depend on the Hilbert basis.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Let $(e_k)$, $(f_k)$ be finite orthonormal families. By the Cauchy--Schwarz inequality,
+  Parseval's identity and Bessel's inequality,
+  \[ \sum_k |\langle Te_k, f_k\rangle|^2 \leq \sum_k \|Te_k\|^2
+    = \sum_i \sum_k |\langle e_k, T^*b_i\rangle|^2 \leq \sum_i \|T^*b_i\|^2
+    = \sum_i \|Tb_i\|^2. \]
+  Conversely, let $s$ be a finite set of indices. The Gram matrix
+  $G = (\langle Tb_i, Tb_j\rangle)_{i,j \in s}$ is Hermitian; let $(v_k)$ be an orthonormal
+  basis of eigenvectors of $G$ and $e_k = \sum_{i \in s} v_k(i) b_i$. Then $(e_k)$ is
+  orthonormal, $\langle Te_k, Te_l\rangle = \lambda_l \langle v_k, v_l\rangle$, and
+  $\sum_k \|Te_k\|^2 = \operatorname{tr} G = \sum_{i \in s} \|Tb_i\|^2$. With
+  $f_k = Te_k/\|Te_k\|$ for the indices with $Te_k \neq 0$, one obtains
+  $\sum_{i \in s} \|Tb_i\|^2 = \sum_k |\langle Te_k, f_k\rangle|^2 \leq \|T\|_2^2$.
 \end{proof}

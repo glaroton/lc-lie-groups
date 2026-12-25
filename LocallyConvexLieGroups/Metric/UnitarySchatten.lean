@@ -29,8 +29,9 @@ operators `B_p(H)`, with the `p`-Schatten norm, are a symmetrically normed ideal
   covered by `UnitaryGroup.dist_one_exp_of_le`.
 * The radius `π` is not optimal ([Lar19, §5.3.1] and the references there). This is not
   formalized.
-* The case `p = 2` gives the Hilbert–Schmidt norm, but the identification of `Schatten H 2`
-  with `HilbertSchmidt b` is not formalized.
+* The case `p = 2` gives the Hilbert–Schmidt norm (`schattenENorm_two_rpow` in
+  `ForMathlib/SchattenTwo.lean`); the types `Schatten H 2` and `HilbertSchmidt b` are not
+  identified by a bundled isomorphism.
 
 ## References
 

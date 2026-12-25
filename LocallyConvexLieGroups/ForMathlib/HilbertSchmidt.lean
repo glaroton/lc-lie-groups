@@ -38,8 +38,8 @@ needed for `Metric/UnitaryHilbertSchmidt.lean`.
 ## Implementation notes
 
 * The norm is induced by `T ↦ (T bᵢ)ᵢ`, with values in Mathlib's `ℓ²(ι, H)`.
-* The definitions depend on the basis `b`. That `hsSq b T` does not depend on `b` is not
-  proved (it is not needed for the metric results).
+* The definitions depend on the basis `b`. That `hsSq b T` does not depend on `b` is
+  `hsSq_eq_hsSq` in `ForMathlib/SchattenTwo.lean`.
 * Only the real scalar multiplication is declared on `HilbertSchmidt b`, which is what the
   unitary group needs; the inner product `⟨S, T⟩ = tr(T* S)` is not defined.
 -/

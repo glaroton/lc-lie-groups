@@ -36,6 +36,7 @@ public import LocallyConvexLieGroups.ForMathlib.HilbertSchmidt
 public import LocallyConvexLieGroups.ForMathlib.MeanUnitaries
 public import LocallyConvexLieGroups.ForMathlib.PolarDecomposition
 public import LocallyConvexLieGroups.ForMathlib.Schatten
+public import LocallyConvexLieGroups.ForMathlib.SchattenTwo
 public import LocallyConvexLieGroups.ForMathlib.SqrtSmooth
 public import LocallyConvexLieGroups.LieAlgebra.Adjoint
 public import LocallyConvexLieGroups.LieAlgebra.AdjointAction

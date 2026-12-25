@@ -13,8 +13,8 @@ public import Mathlib.Analysis.CStarAlgebra.Unitary.Span
 
 In a unital C⋆-algebra, an element `x` with `‖x‖ < 1 - 2/n` is the mean of `n` unitaries
 (`CStarAlgebra.exists_sum_unitary_eq_nsmul`). This is the quantitative form, due to Kadison
-and Pedersen [KP85], of the Russo–Dye theorem: the open unit ball is contained in the convex
-hull of the unitaries.
+and Pedersen [KP85, Theorem 1], of the Russo–Dye theorem: the open unit ball is contained in
+the convex hull of the unitaries.
 
 The proof is elementary. A self-adjoint contraction `a` is the mean of the unitaries
 `a ± i √(1 - a²)`; by the polar decomposition, an invertible element of norm at most `2` is
@@ -107,7 +107,7 @@ theorem exists_sum_unitary_eq_unitary_add_nsmul {y : A} (hy : ‖y‖ < 1) (k : 
       abel
 
 /-- **A strict contraction is a mean of unitaries** (Russo–Dye theorem, in the form of
-Kadison–Pedersen [KP85]): if `‖x‖ < 1 - 2/n`, then `x` is the mean of `n` unitaries. -/
+Kadison–Pedersen [KP85, Theorem 1]): if `‖x‖ < 1 - 2/n`, then `x` is the mean of `n` unitaries. -/
 theorem exists_sum_unitary_eq_nsmul {x : A} {k : ℕ} (hk : 0 < k)
     (hx : ‖x‖ < 1 - 2 / ((k : ℝ) + 1)) :
     ∃ u : Fin (k + 1) → A, (∀ i, u i ∈ unitary A) ∧ ∑ i, u i = ((k : ℝ) + 1) • x := by
