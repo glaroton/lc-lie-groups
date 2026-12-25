@@ -1151,10 +1151,10 @@ continuous and its topology is coarser than that of the manifold [Lar19, Prop. 2
 2. Invariant metrics: other unitarily invariant norms on `U(H)` and its Schatten-class
    subgroups.
 
-The finite-order statements of [GN26, Proposition 13.1.10(a), (b)]
-(`Diff_{C^{ℓ+k}}(K) → Diff_{C^ℓ}(K)` is `C^k`) are in lc-manifolds
-(`MappingSpace/Diffeomorphism/FiniteOrder.lean`): `Diff_{C^ℓ}(K)` is not a Lie group for finite
-`ℓ`.
+The finite-order statements of [GN26, Proposition 13.1.10(a)–(d)] are in lc-manifolds
+(`MappingSpace/Diffeomorphism/FiniteOrder.lean`): `Diff_{C^{ℓ+k}}(K) → Diff_{C^ℓ}(K)` is `C^k`,
+and `Diff_{C^ℓ}(K)` is a topological group with smooth right translations, not a Lie group
+for finite `ℓ`.
 
 ## Building
 
