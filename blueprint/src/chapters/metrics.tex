@@ -1415,6 +1415,34 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   $Xs - sX = (X - sXs)s$.
 \end{proof}
 
+\begin{corollary}[Curves of the quotients, measured in $A$]
+  \label{cor:quotient-curves-ambient}
+  \lean{LocallyConvex.LieGroups.contDiff_of_isCkCurve,
+    LocallyConvex.LieGroups.UnitaryGroup.contDiff_orbitMap_comp,
+    LocallyConvex.LieGroups.UnitaryGroup.quotientMetric_velocity_eq,
+    LocallyConvex.LieGroups.UnitaryGroup.length_quotientMetric_eq,
+    LocallyConvex.LieGroups.UnitaryGroup.norm_orbitMap_sub_le_length,
+    LocallyConvex.LieGroups.UnitaryGroup.norm_orbitMap_sub_le_of_reach,
+    LocallyConvex.LieGroups.UnitaryGroup.ofReal_norm_orbitMap_sub_le_dist,
+    LocallyConvex.LieGroups.UnitGroup.contDiff_coneMap_comp,
+    LocallyConvex.LieGroups.UnitGroup.quotientMetric_velocity_eq}
+  \leanok
+  \uses{prop:orbit-metric, prop:cone-metric, prop:quotient-universal}
+  Let $A$ be a unital $C^*$-algebra and $s$ a symmetry. For every $C^1$ curve $q$ of
+  $U(A)/Z(s)$ with image $p$ in $A$ by $uZ(s) \mapsto usu^*$, the speed of $q$ for the quotient
+  metric of the operator norm is $\tfrac12\|\dot p\|$, its length is
+  $\tfrac12\int\|\dot p\|$, and
+  \[ \tfrac12\|usu^* - vsv^*\| \leq d(uZ(s), vZ(s)). \]
+  For every $C^1$ curve $q$ of $A^\times/U(A)$ with image $p$ by $gU(A) \mapsto gg^*$, the speed
+  of $q$ is $\tfrac12\|p^{-1/2}\dot p\,p^{-1/2}\|$.
+\end{corollary}
+
+\begin{proof}
+  \leanok
+  $C^1$ curves of the quotient lift locally to the group; apply the formulas for the speed of
+  $\pi \circ g$. The bound follows by integration along a chain of $C^1$ curves.
+\end{proof}
+
 \begin{theorem}[The cone map and the orbit map are smooth embeddings]
   \label{thm:quotient-embeddings}
   \lean{LocallyConvex.LieGroups.contMDiffMB_iff_comp_of_leftInverse,

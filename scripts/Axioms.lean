@@ -452,6 +452,15 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms UnitaryGroup.quotientMetric_velocity_proj_centralizer
 #print axioms UnitaryGroup.quotientMetric_velocity_proj_centralizer_eq
 #print axioms UnitaryGroup.quotientMetric_velocity_proj_orbitMap
+#print axioms contDiff_of_isCkCurve
+#print axioms UnitaryGroup.contDiff_orbitMap_comp
+#print axioms UnitaryGroup.quotientMetric_velocity_eq
+#print axioms UnitaryGroup.length_quotientMetric_eq
+#print axioms UnitaryGroup.norm_orbitMap_sub_le_length
+#print axioms UnitaryGroup.norm_orbitMap_sub_le_of_reach
+#print axioms UnitaryGroup.ofReal_norm_orbitMap_sub_le_dist
+#print axioms UnitGroup.contDiff_coneMap_comp
+#print axioms UnitGroup.quotientMetric_velocity_eq
 #print axioms MBLieGroup.IsSlice.dist_quotientMetric_act
 #print axioms MBLieGroup.IsSlice.tangentMap_proj_mul_right
 #print axioms MBLieGroup.IsSlice.tangentMap_proj_mul_right_of_mem

@@ -743,6 +743,13 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   `C¹` curve `u_t` of `U(A)` is differentiable in `A` with `u' = u X`, the quotient norm of
   `𝔲(A) / 𝔨` is `‖(X - s X s) / 2‖`, and the speed of `π ∘ u` in `U(A) / Z(s)` for the quotient
   metric of the operator norm is `(1/2) ‖(u s u*)'‖`. Operator norm only.
+* `UnitaryGroup.quotientMetric_velocity_eq`, `UnitaryGroup.length_quotientMetric_eq`,
+  `UnitaryGroup.ofReal_norm_orbitMap_sub_le_dist`, `UnitGroup.quotientMetric_velocity_eq`
+  (`Metric/UnitaryOrbitDistance.lean`): **curves of the quotients, measured in `A`**: every
+  `C¹` curve `q` of `U(A) / Z(s)` with image `p` in `A` has speed `(1/2) ‖p'‖` and length
+  `(1/2) ∫ ‖p'‖` for the quotient metric, hence `(1/2) ‖u s u* - v s v*‖ ≤ d(u Z(s), v Z(s))`;
+  every `C¹` curve of `A^× / U(A)` with image `p` has speed `(1/2) ‖p^{-1/2} p' p^{-1/2}‖`
+  ([Lar19, Theorem 5.5, (5.5)]). Operator norm only; no lower bound is given for the cone.
 * `MBLieGroup.IsSlice.isHomogeneousProjection`, `MBLieGroup.IsSlice.hasQuotientDifferential`,
   `MBLieGroup.IsSlice.isAdStable_lieKer`, `MBLieGroup.IsSlice.quotientMetric`,
   `MBLieGroup.IsSlice.dist_quotientMetric_eq_iInf`,
