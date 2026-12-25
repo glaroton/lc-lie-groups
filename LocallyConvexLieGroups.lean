@@ -78,6 +78,7 @@ public import LocallyConvexLieGroups.Metric.LeftInvariantBounded
 public import LocallyConvexLieGroups.Metric.LeftInvariantComplete
 public import LocallyConvexLieGroups.Metric.QuotientSeparation
 public import LocallyConvexLieGroups.Metric.QuotientSlice
+public import LocallyConvexLieGroups.Metric.QuotientSmoothMaps
 public import LocallyConvexLieGroups.Metric.QuotientSplit
 public import LocallyConvexLieGroups.Metric.QuotientSeminorm
 public import LocallyConvexLieGroups.Metric.QuotientTangent

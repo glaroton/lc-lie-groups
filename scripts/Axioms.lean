@@ -401,6 +401,12 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms MBLieGroup.IsSlice.smoothMBM_proj
 #print axioms MBLieGroup.IsSlice.smoothMBMOn_section
 #print axioms MBLieGroup.IsSlice.smoothMBM_act
+#print axioms MBLieGroup.IsSlice.contMDiffMB_iff_comp_proj
+#print axioms MBLieGroup.IsSlice.smoothMBM_iff_comp_proj
+#print axioms smoothMBM_of_contDiff
+#print axioms UnitGroup.smoothMBM_val
+#print axioms UnitGroup.smoothMBM_coneMap
+#print axioms UnitaryGroup.smoothMBM_orbitMap
 #print axioms MBLieGroup.IsSlice.hasLocalSections
 #print axioms MBLieGroup.IsSlice.isHomogeneousProjection
 #print axioms MBLieGroup.IsSlice.tangentMap_proj_mul_left

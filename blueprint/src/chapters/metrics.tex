@@ -1128,6 +1128,27 @@ a $C^1$ curve of $M$ is the projection of a $C^1$ curve of $G$ \cite[Remark~3.2]
   $\operatorname{Ad}(K)$-stability.
 \end{proof}
 
+\begin{proposition}[The universal property of $G/K$]
+  \label{prop:quotient-universal}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.IsSlice.contMDiffMB_iff_comp_proj,
+    LocallyConvex.LieGroups.MBLieGroup.IsSlice.smoothMBM_iff_comp_proj,
+    LocallyConvex.LieGroups.smoothMBM_of_contDiff,
+    LocallyConvex.LieGroups.UnitGroup.smoothMBM_val,
+    LocallyConvex.LieGroups.UnitGroup.smoothMBM_coneMap,
+    LocallyConvex.LieGroups.UnitaryGroup.smoothMBM_orbitMap}
+  \leanok
+  \uses{thm:quotient-slice}
+  Let $K$ be a subgroup of $G$ with a slice. A map $f : G/K \to N$ into a manifold is $C^k$ if
+  and only if $f \circ \pi$ is $C^k$. In a $C^*$-algebra, the maps $gU(A) \mapsto gg^*$ and
+  $gZ(s) \mapsto gsg^*$ are smooth maps from $A^\times/U(A)$ and $U(A)/Z(s)$ into $A$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  $\pi$ is smooth and has smooth local sections $\sigma$, so $f = (f \circ \pi) \circ \sigma$
+  locally.
+\end{proof}
+
 \begin{theorem}[Split Lie subgroups of Banach--Lie groups]
   \label{thm:quotient-split}
   \lean{LocallyConvex.LieGroups.MBLieGroup.IsLocalSlice,
