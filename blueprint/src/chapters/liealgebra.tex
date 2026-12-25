@@ -425,6 +425,33 @@ $\delta^2 f(v) = d^2 f(v, v)$. We state the expansions through first and second 
   Theorem~\ref{thm:lie-diff} to the normalized local addition of $S^1$.
 \end{proof}
 
+\begin{theorem}[$\mathbf{L}(\mathrm{Diff}(K)) \cong \mathcal{V}(K)^{\mathrm{op}}$ as Lie algebras]
+  \label{thm:lie-diff-iso}
+  \lean{LocallyConvex.LieGroups.Diffeo.fieldEquiv,
+    LocallyConvex.LieGroups.Diffeo.coe_fieldEquiv,
+    LocallyConvex.LieGroups.Diffeo.fieldEquiv_lie,
+    LocallyConvex.LieGroups.Diffeo.lieEquiv,
+    LocallyConvex.LieGroups.DiffPlusCircle.fieldEquiv,
+    LocallyConvex.LieGroups.DiffPlusCircle.fieldEquiv_lie,
+    LocallyConvex.LieGroups.DiffPlusCircle.lieEquiv}
+  \leanok
+  \uses{thm:lie-diff, cor:lie-diff-circle}
+  Let $\mathcal{V}(K)$ be the Lie algebra of smooth vector fields on $K$
+  \cite[Theorem~3.4.13]{GN26}. For a normalized local addition, the map $x \mapsto X$, where $X$
+  is the vector field with fiber coordinates $x \in \Gamma_{\mathrm{id}}$, is a linear
+  isomorphism $\mathbf{L}(\mathrm{Diff}(K)) \to \mathcal{V}(K)$ with $[x, y] \mapsto [Y, X]$, and
+  $x \mapsto -X$ is an isomorphism of Lie algebras
+  $\mathbf{L}(\mathrm{Diff}(K)) \to \mathcal{V}(K)$ \cite[Example~5.4.3]{GN26}. The same holds for
+  $\mathrm{Diff}^+(S^1)$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The smooth sections of $TK$ along the identity and the smooth vector fields have the same
+  fiber coordinates, and the bracket is that of Theorem~\ref{thm:lie-diff}. The map
+  $X \mapsto -X$ is an isomorphism of a Lie algebra onto its opposite.
+\end{proof}
+
 \begin{proposition}[The universal cover of $\mathrm{Diff}^+(S^1)$]
   \label{prop:circle-cover}
   \lean{LocallyConvex.Manifolds.CInfPer.smoothMBOn_mul,

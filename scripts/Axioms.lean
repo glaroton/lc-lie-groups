@@ -776,3 +776,10 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms MBLieGroup.IsSlice.dist_quotientMetricOf
 #print axioms MBLieGroup.IsSlice.dist_quotientMetricOf_eq_iInf
 #print axioms MBLieGroup.IsSlice.continuous_dist_quotientMetricOf
+-- `L(Diff(K)) ≅ V(K)^op` as Lie algebras (`Diffeomorphism/VectorFields.lean`)
+#print axioms Diffeo.fieldEquiv
+#print axioms Diffeo.coe_fieldEquiv
+#print axioms Diffeo.fieldEquiv_lie
+#print axioms Diffeo.lieEquiv
+#print axioms DiffPlusCircle.fieldEquiv_lie
+#print axioms DiffPlusCircle.lieEquiv

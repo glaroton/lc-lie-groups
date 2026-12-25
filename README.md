@@ -473,6 +473,15 @@ brackets (`localBracket_transition`, `localBracket_jacobi`) do the rest.
   its identity component `Diff⁺(S¹)` are Lie groups** [GN26, §13.3], with `S¹ ⊆ ℝ²` and the
   normalized local addition of the sphere (lc-manifolds, `sphereLocalAddition`);
   `DiffPlusCircle.toField_lie`: **`L(Diff⁺(S¹)) ≅ V(S¹)^op`**.
+* `Diffeo.fieldEquiv`, `Diffeo.fieldEquiv_lie`, `Diffeo.lieEquiv`,
+  `DiffPlusCircle.fieldEquiv_lie`, `DiffPlusCircle.lieEquiv`
+  (`Diffeomorphism/VectorFields.lean`): **`L(Diff(K)) ≅ V(K)^op` as Lie algebras**
+  [GN26, Example 5.4.3], with `V(K)` the Lie algebra `SmoothVectorField H K` of lc-manifolds
+  [GN26, Theorem 3.4.13]. The linear equivalence `x ↦ X` (the smooth sections along the identity
+  are the smooth vector fields) reverses the bracket, `⁅x, y⁆ ↦ ⁅Y, X⁆`; since Mathlib has no
+  opposite Lie algebra, the isomorphism is stated as `x ↦ -X`, a `LieEquiv` onto `V(K)`, which
+  is the map `σ̇ = -id` of [GN26, Example 5.4.3]. The same for `Diff⁺(S¹)`. `V(K)` carries no
+  topology, so the isomorphism is algebraic.
 
 ### Regularity of `Diff(K)` (`Diffeomorphism/ParamODE.lean` … `Diffeomorphism/Regular.lean`)
 
@@ -1067,8 +1076,8 @@ continuous and its topology is coarser than that of the manifold [Lar19, Prop. 2
 1. Examples: for `Diff(K)`, the finite-order statements of
    [GN26, Proposition 13.1.10(a), (b)] (`Diff_{C^{ℓ+k}}(K) → Diff_{C^ℓ}(K)` is `C^k`), and the
    compatibility of the translated atlas with the restricted atlas of `C^∞(K, K)`.
-2. Lie algebras: `L(Diff(K))` as a Lie algebra isomorphism with `V(K)^op`, once `V(K)` is a Lie
-   algebra type in lc-manifolds.
+2. Lie algebras: a locally convex topology on `V(K)`, so that `L(Diff(K)) ≅ V(K)^op` is an
+   isomorphism of topological Lie algebras; the derived action of `Diff(K)` on `K`.
 3. Exponential functions: the exponential function of unit groups of Mackey complete continuous
    inverse algebras [GN26, Example 5.6.9].
 4. Invariant metrics: other unitarily invariant norms on `U(H)` and its Schatten-class
