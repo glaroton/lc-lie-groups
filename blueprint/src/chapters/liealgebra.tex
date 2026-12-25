@@ -219,6 +219,30 @@ needs the multiplication of $G$ near the identity, read in the chart.
   from $T_1(\eta_G) = -\mathrm{id}$.
 \end{proof}
 
+\begin{theorem}[Smooth actions and the derived action]
+  \label{thm:derived-action-hom}
+  \lean{LocallyConvex.LieGroups.SmoothMulAction,
+    LocallyConvex.LieGroups.MBLieGroup.smoothMBM_inv_smul,
+    LocallyConvex.LieGroups.MBLieGroup.smoothMBM_smul_const,
+    LocallyConvex.LieGroups.MBLieGroup.localRep_derivedField,
+    LocallyConvex.LieGroups.MBLieGroup.contMDiffMB_derivedField,
+    LocallyConvex.LieGroups.MBLieGroup.derivedVectorField,
+    LocallyConvex.LieGroups.MBLieGroup.derivedLieHom}
+  \leanok
+  \uses{thm:derived-action}
+  Let $\sigma : G \times M \to M$ be a smooth left action. Then each $\dot\sigma(x)$ is a
+  smooth vector field, and $\dot\sigma : \mathbf{L}(G) \to \mathcal{V}(M)$ is a homomorphism of
+  Lie algebras \cite[Proposition~5.2.1(ii)]{GN26}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  In a chart $\psi$ of $M$ and the chart $\varphi$ of $G$ at the identity, $\dot\sigma(x)$
+  reads $y \mapsto d_1 S(\varphi(1), y)\,x$ for the smooth map
+  $S(b, y) = \psi(\varphi^{-1}(b)^{-1}.\psi^{-1}(y))$, so it is smooth and linear in $x$. The
+  orbit maps are smooth, and Theorem~\ref{thm:derived-action} applies.
+\end{proof}
+
 \begin{proposition}[Abelian Lie groups]
   \label{prop:lie-abelian}
   \lean{LocallyConvex.LieGroups.MBLieGroup.LieAlg.lie_eq_zero_of_comm}
@@ -524,6 +548,24 @@ $\delta^2 f(v) = d^2 f(v, v)$. We state the expansions through first and second 
   In the chart at the identity, $g = \Sigma \circ c$ for $c \in \Gamma_{\mathrm{id}}$ near $0$,
   so the orbit map reads $c \mapsto \varphi_p(\Sigma(p, c(p)))$ in the chart $\varphi_p$ of $K$
   at $p$. Its derivative at $0$ is $x \mapsto x(p)$, since the local addition is normalized.
+\end{proof}
+
+\begin{theorem}[$\mathrm{Diff}(K)$ acts smoothly on $K$]
+  \label{thm:lie-diff-smooth-action}
+  \lean{LocallyConvex.LieGroups.Diffeo.contMDiffMB₂_smul,
+    LocallyConvex.LieGroups.Diffeo.derivedLieHom_eq_lieEquiv}
+  \leanok
+  \uses{thm:derived-action-hom, thm:lie-diff-derived}
+  The action $\mathrm{Diff}(K) \times K \to K$ is smooth \cite[Theorem~4.2.2(c)]{GN26}, and its
+  derived action $\mathbf{L}(\mathrm{Diff}(K)) \to \mathcal{V}(K)$ is the isomorphism
+  $x \mapsto -X$ of Theorem~\ref{thm:lie-diff-iso}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The evaluation $C^\infty(K, K) \times K \to K$ is $C^{k,\ell}$ for all $k$, $\ell$. In the
+  translated chart of $\mathrm{Diff}(K)$ at $x$ the action is the local representative, in the
+  chart at the identity, of $(h, p) \mapsto x(h(p))$, and $C^{k,k}$ maps on a product are $C^k$.
 \end{proof}
 
 \begin{proposition}[The universal cover of $\mathrm{Diff}^+(S^1)$]

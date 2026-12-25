@@ -802,3 +802,15 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms Diffeo.tangentMap_smul_one
 #print axioms Diffeo.derivedField_eq_lieEquiv
 #print axioms Diffeo.lieBracket_derivedField
+-- Smooth actions (`LieAlgebra/SmoothAction.lean`)
+#print axioms MBLieGroup.smoothMBM_inv_smul
+#print axioms MBLieGroup.smoothMBM_smul_const
+#print axioms MBLieGroup.derivedField_eq_mk
+#print axioms MBLieGroup.smoothMBOn_actRep
+#print axioms MBLieGroup.localRep_derivedField
+#print axioms MBLieGroup.contMDiffMB_derivedField
+#print axioms MBLieGroup.derivedVectorField
+#print axioms MBLieGroup.vec_derivedVectorField
+#print axioms MBLieGroup.derivedLieHom
+#print axioms Diffeo.contMDiffMB₂_smul
+#print axioms Diffeo.derivedLieHom_eq_lieEquiv

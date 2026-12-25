@@ -6,7 +6,8 @@ Authors: glaroton
 module
 
 public import LocallyConvexLieGroups.Diffeomorphism.VectorFields
-public import LocallyConvexLieGroups.LieAlgebra.DerivedAction
+public import LocallyConvexLieGroups.LieAlgebra.SmoothAction
+public import LocallyConvexManifolds.Manifold.CklProd
 
 /-!
 # The derived action of `Diff(K)` on `K`
@@ -25,6 +26,10 @@ fiber coordinates `x ∈ L(Diff(K)) = Γ_id`. Hence the derived action
 * `Diffeo.derivedField_eq_lieEquiv`: the derived action of `Diff(K)` on `K` is `x ↦ -X`.
 * `Diffeo.lieBracket_derivedField`: `[σ̇(x), σ̇(y)] = σ̇([x, y])`, from the general statement on
   derived actions.
+* `Diffeo.contMDiffMB₂_smul` and the instance `SmoothMulAction (DiffeoModel A) H (Diffeo A) K`:
+  the action `Diff(K) × K → K` is smooth ([GN26, Theorem 4.2.2(c)]).
+* `Diffeo.derivedLieHom_eq_lieEquiv`: the derived action `L(Diff(K)) → V(K)` of this smooth
+  action is the isomorphism `Diffeo.lieEquiv`.
 
 ## References
 
@@ -145,6 +150,75 @@ theorem lieBracket_derivedField (hA : A.IsNormalized)
   MBLieGroup.lieBracket_derivedField x y (fun q ↦ smoothMBM_inv_smul_const A q 2)
     (by rw [derivedField_eq_lieEquiv A hA]; exact (lieEquiv A hA x).smooth 1)
     (by rw [derivedField_eq_lieEquiv A hA]; exact (lieEquiv A hA y).smooth 1) p
+
+/-! ### The action is smooth -/
+
+/-- **The action `Diff(K) × K → K` is `C^{k,ℓ}`** for all `k`, `ℓ`
+([GN26, Theorem 4.2.2(c)]), for the charts of the Lie group `Diff(K)`: in the translated chart
+at `x`, the action is the local representative of `(h, p) ↦ x(h(p))` in the chart at the
+identity. -/
+theorem contMDiffMB₂_smul (k ℓ : ℕ) :
+    ContMDiffMB₂ H H (VaryingAtlas.ofChartedSpace (DiffeoModel A) (Diffeo A)) k ℓ
+      (fun q : Diffeo A × K ↦ q.1 • q.2) := by
+  intro x y
+  have : Nonempty K := ⟨y⟩
+  have := locallyCompactSpace_of_compactSpace (H := H) K
+  have hV := isVaryingLieGroup_diffeos A
+  have hev : ContMDiffMB₂ H H (diffeoAtlas A) k ℓ (fun q : diffeos H K × K ↦ q.1.1 q.2) :=
+    (A.contMDiffMB₂_evalSm (H := H) (M := K) k ℓ).restrict SmoothMap.isOpen_setOf_isDiffeo
+  set g : diffeos H K × K → K := (x : diffeos H K).1 ∘ fun q : diffeos H K × K ↦ q.1.1 q.2
+    with hgdef
+  have hg : ContMDiffMB₂ H H (diffeoAtlas A) k ℓ g :=
+    hev.comp_left ((x : diffeos H K).1.2 (k + ℓ))
+  have hgc : Continuous g := hg.continuous
+  set φ := chartOne A
+  set e' := chartAt H y
+  set c := chartAt H (x • y)
+  have h1 : (1 : diffeos H K) ∈ φ.source := (diffeoAtlas A).mem_chartAt_source 1
+  have hy : y ∈ e'.source := mem_chart_source H y
+  let D : Set (DiffeoModel A × H) := (φ.target ×ˢ e'.target) ∩
+    (fun q : DiffeoModel A × H ↦ g (φ.symm q.1, e'.symm q.2)) ⁻¹' c.source
+  have hD : IsOpen D :=
+    (hgc.comp_continuousOn
+      ((φ.continuousOn_symm.comp continuousOn_fst
+        fun _ (hq : _ ∈ φ.target ×ˢ e'.target) ↦ hq.1).prodMk
+        (e'.continuousOn_symm.comp continuousOn_snd
+          fun _ (hq : _ ∈ φ.target ×ˢ e'.target) ↦ hq.2))).isOpen_inter_preimage
+      (φ.open_target.prod e'.open_target) c.open_source
+  have hmem : (φ 1, e' y) ∈ D := by
+    refine ⟨⟨φ.map_source h1, e'.map_source hy⟩, ?_⟩
+    change g (φ.symm (φ 1), e'.symm (e' y)) ∈ c.source
+    rw [φ.left_inv h1, e'.left_inv hy]
+    exact mem_chart_source H (x • y)
+  obtain ⟨U, V, hU, hVo, haU, hbV, hUV⟩ := isOpen_prod_iff.1 hD _ _ hmem
+  have hbox : IsChartBox g φ e' c U V :=
+    ⟨hU, hVo, fun a ha ↦ (hUV (show (a, e' y) ∈ U ×ˢ V from ⟨ha, hbV⟩)).1.1,
+      fun b hb ↦ (hUV (show (φ 1, b) ∈ U ×ˢ V from ⟨haU, hb⟩)).1.2,
+      fun a ha b hb ↦ (hUV (show (a, b) ∈ U ×ˢ V from ⟨ha, hb⟩)).2⟩
+  have hrep := hg.contDiffMBOn₂ ((diffeoAtlas A).chartAt 1) (chart_mem_atlas H y)
+    (chart_mem_atlas H (x • y)) hbox
+  refine ⟨(VaryingAtlas.ofChartedSpace (DiffeoModel A) (Diffeo A)).chartAt x, e',
+    chart_mem_atlas H y, c, chart_mem_atlas H _, U, V, mem_chart_source (DiffeoModel A) x, hy,
+    ?_, hbV,
+    ⟨hU, hVo, fun a ha ↦ ⟨hbox.subset_left ha, mem_univ _⟩, hbox.subset_right,
+      fun a ha b hb ↦ hbox.mapsTo a ha b hb⟩, ?_⟩
+  · change φ (x⁻¹ * x) ∈ U
+    rw [inv_mul_cancel]
+    exact haU
+  · exact hrep.congr hU hVo fun q _ ↦ rfl
+
+/-- **`Diff(K)` acts smoothly on `K`** ([GN26, Theorem 4.2.2(c)]). -/
+instance : SmoothMulAction (DiffeoModel A) H (Diffeo A) K :=
+  ⟨fun k ↦ (contMDiffMB₂_smul A k k).contMDiffMB⟩
+
+/-- **The derived action of the smooth action of `Diff(K)` on `K`**, as a homomorphism of Lie
+algebras `L(Diff(K)) → V(K)`, is the isomorphism `x ↦ -X` ([GN26, Example 5.4.3]). -/
+theorem derivedLieHom_eq_lieEquiv (hA : A.IsNormalized)
+    (x : MBLieGroup.LieAlg (DiffeoModel A) (Diffeo A)) :
+    MBLieGroup.derivedLieHom (DiffeoModel A) (Diffeo A) H K x = lieEquiv A hA x :=
+  SmoothVectorField.ext_of_vec fun p ↦
+    congrArg (fun v : TangentBundle H K ↦ (v.2 : H))
+      (congrFun (derivedField_eq_lieEquiv A hA x) p)
 
 end Diffeo
 
