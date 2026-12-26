@@ -61,9 +61,9 @@ have the same dimension (`exists_selfAdjoint_exchange`).
 ## Subtleties
 
 * `U_res` is not connected, and the distance between points of different components of the
-  restricted Grassmannian is infinite, so a hypothesis on `u` is needed. That the equality of
-  the dimensions of `R(P) ∩ N(Q)` and `N(P) ∩ R(Q)` holds for `Q` in the component of `P` (the
-  index of the pair vanishes, [AL08]) is not proved here.
+  restricted Grassmannian is infinite, so a hypothesis on `u` is needed. The equality of the
+  dimensions of `R(P) ∩ N(Q)` and `N(P) ∩ R(Q)` holds if the distance between `π(g)` and
+  `π(g u)` is finite: see `Metric/GrassmannianRestrictedComponent.lean`.
 * The identifications `ker (v + 1) ∩ ker (s ∓ 1) = R(P) ∩ N(Q)`, `N(P) ∩ R(Q)` are not stated
   in Lean; the hypothesis is on the eigenspaces of `s` in `ker (v + 1)`.
 * The geodesic is not unique when `-1` is an eigenvalue of `v`: it depends on `J`.

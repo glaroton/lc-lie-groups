@@ -154,6 +154,13 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms Restricted.exists_minimizing_geodesic
 #print axioms Restricted.exists_minimizing_geodesic_of_generic
 #print axioms Restricted.exists_minimizing_geodesic_of_finrank_eq
+-- Points at finite distance (`Metric/GrassmannianRestrictedComponent.lean`)
+#print axioms finrank_opKer_one_add_star
+#print axioms finrank_symmetry_eigenspaces_eq
+#print axioms Restricted.compactIsotropySubgroup_mem_nhds
+#print axioms Restricted.inv_mul_mem_compactIsotropySubgroup_of_dist_lt_top
+#print axioms Restricted.exists_minimizing_geodesic_of_dist_lt_top
+#print axioms Restricted.exists_minimizing_geodesic_of_mem_connectedComponent
 -- The topology of the distance (`Metric/GrassmannianRestrictedTopology.lean`)
 #print axioms Restricted.codiagonal_of_cartan_eq_exp
 #print axioms Restricted.exists_mul_mem_of_dist_lt

@@ -2632,6 +2632,39 @@ $\mu = |g^{-1}\,\cdot\,|$, and they are proved in this way.
   given by Theorem~\ref{thm:hilbert-schmidt-radius}.
 \end{proof}
 
+\begin{theorem}[Points at finite distance {\cite{AL08}}]
+  \label{thm:restricted-grassmannian-finite-distance}
+  \lean{LocallyConvex.LieGroups.finrank_opKer_one_add_star,
+    LocallyConvex.LieGroups.finrank_symmetry_eigenspaces_eq,
+    LocallyConvex.LieGroups.Restricted.compactIsotropySubgroup,
+    LocallyConvex.LieGroups.Restricted.compactIsotropySubgroup_mem_nhds,
+    LocallyConvex.LieGroups.Restricted.inv_mul_mem_compactIsotropySubgroup_of_dist_lt_top,
+    LocallyConvex.LieGroups.Restricted.exists_minimizing_geodesic_of_dist_lt_top,
+    LocallyConvex.LieGroups.Restricted.exists_minimizing_geodesic_of_mem_connectedComponent}
+  \leanok
+  \uses{thm:restricted-grassmannian-hopf-rinow}
+  Two points of the restricted Grassmannian $U_{res}/Z(s)$ at finite distance, for the
+  Hilbert--Schmidt metric, are joined by a minimizing geodesic $t \mapsto g e^{tX} Z(s)$ with
+  $X$ codiagonal and $\|X\| \le \pi/2$. The same holds for $gZ(s)$ and $guZ(s)$ with $u$ in the
+  connected component of $1$ in $U_{res}$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  If $K$ and $K^*$ are compact then $\dim\ker(1 + K) = \dim\ker(1 + K^*)$: otherwise, say
+  $\dim\ker(1 + K) < \dim\ker(1 + K^*)$, let $F$ be a finite rank operator mapping
+  $\ker(1 + K)$ isometrically into $\ker(1 + K^*)$, not onto; then $1 + K + F$ is injective
+  and its range is orthogonal to a nonzero vector, against the Fredholm alternative. For $a$
+  unitary with $a - 1$ compact, $Q = aPa^*$ and $v = a s a^* s$, the eigenspaces of $s$ in
+  $\ker(v + 1)$ are $R(P) \cap N(Q) = \ker(1 + P(a^* - 1)P)$ and
+  $N(P) \cap R(Q) = a\ker(1 + P(a - 1)P)$, of the same dimension. Let $N$ be the normal
+  subgroup of $U_{res}$ of the compact perturbations of the identity. The subgroup $N Z(s)$
+  contains the domain of a slice, since $e^X \in N$ for $X$ codiagonal; hence it is open and
+  closed, and a chain of $C^1$ curves stays in a coset of it. For $u = wk \in N Z(s)$,
+  $u s u^{-1} s = w s w^{-1} s$, and Theorem~\ref{thm:restricted-grassmannian-hopf-rinow}
+  applies.
+\end{proof}
+
 \begin{theorem}[The topology of the distance of the $p$-norm]
   \label{thm:restricted-grassmannian-topology}
   \lean{LocallyConvex.LieGroups.Restricted.codiagonal_of_cartan_eq_exp,

@@ -1207,6 +1207,19 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   (`Restricted.cartan_exp_mul`), where `d_p(1, e^{2X}) = 2 ‖X‖_p` [Lar19, §5.3.1]. The seminorm
   is degenerate on `U_res`, and the separation of points also follows from the embedding. The
   radius `π/2` in the `p`-norm is not optimal ([AL08], [ALV14]); no uniqueness is claimed.
+* `Restricted.exists_minimizing_geodesic_of_dist_lt_top`
+  (`Metric/GrassmannianRestrictedComponent.lean`): **two points of the restricted Grassmannian
+  at finite distance are joined by a minimizing geodesic** `t ↦ π(g e^{tX})`, with `X`
+  codiagonal and `‖X‖ ≤ π/2`, for the Hilbert–Schmidt metric [AL08]; the same for `π(g)` and
+  `π(g u)` with `u` in the connected component of `1` in `U_res`
+  (`Restricted.exists_minimizing_geodesic_of_mem_connectedComponent`). The hypothesis of the
+  next item is proved from two facts. First, the index of a compact perturbation of the
+  identity vanishes, `dim ker (1 + K) = dim ker (1 + K*)` (`finrank_opKer_one_add_star`, from
+  the Fredholm alternative, without Fredholm operators), which gives the hypothesis for `u`
+  unitary with `u - 1` compact (`finrank_symmetry_eigenspaces_eq`). Second, the subgroup
+  `N Z(2P - 1)` of `U_res`, with `N` the compact perturbations of the identity
+  (`Restricted.compactIsotropySubgroup`), contains the domain of a slice, so it is open and
+  closed and every chain of `C¹` curves stays in a coset of it.
 * `Restricted.exists_minimizing_geodesic_of_finrank_eq`
   (`Metric/GrassmannianRestrictedHopfRinow.lean`): **Hopf–Rinow in the restricted Grassmannian,
   for the Hilbert–Schmidt metric** [AL08]. For `u ∈ U_res`, `Q = u P u*` and
@@ -1286,9 +1299,8 @@ continuous and its topology is coarser than that of the manifold [Lar19, Prop. 2
    of the group is reached by a short one-parameter group [Lar19, §5.3.1]); singular values of
    compact operators, to identify `schattenENorm` with the classical Schatten norm; the
    optimal radius for the `p`-norms with `p ≠ 2`, in the `p`-Schatten unitary groups and in the
-   restricted Grassmannian (done for `p = 2`); that the hypothesis
-   of Hopf–Rinow for `p = 2` holds in the component of `P` (the index of the pair `(P, Q)`
-   vanishes, [AL08]), and completeness of the distance.
+   restricted Grassmannian (done for `p = 2`); completeness of the distance
+   for `p = 2` [AL08].
 
 The finite-order statements of [GN26, Proposition 13.1.10(a)–(d)] are in lc-manifolds
 (`MappingSpace/Diffeomorphism/FiniteOrder.lean`): `Diff_{C^{ℓ+k}}(K) → Diff_{C^ℓ}(K)` is `C^k`,
