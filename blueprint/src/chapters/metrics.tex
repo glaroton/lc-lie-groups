@@ -2601,6 +2601,37 @@ $\mu = |g^{-1}\,\cdot\,|$, and they are proved in this way.
   group $t \mapsto e^{tX}$ has length $\nu(X)$.
 \end{proof}
 
+\begin{theorem}[Hopf--Rinow in the restricted Grassmannian {\cite{AL08}}]
+  \label{thm:restricted-grassmannian-hopf-rinow}
+  \lean{LocallyConvex.LieGroups.exists_skew_log_of_isCompactOperator,
+    LocallyConvex.LieGroups.exists_selfAdjoint_exchange,
+    LocallyConvex.LieGroups.Restricted.exists_exp_mul_mem_centralizer,
+    LocallyConvex.LieGroups.Restricted.exists_minimizing_geodesic,
+    LocallyConvex.LieGroups.Restricted.exists_minimizing_geodesic_of_generic,
+    LocallyConvex.LieGroups.Restricted.exists_minimizing_geodesic_of_finrank_eq}
+  \leanok
+  \uses{thm:hilbert-schmidt-radius}
+  Let $u \in U_{res}$ (with $p = 2$), $Q = uPu^*$, $s = 2P - 1$ and
+  $v = u s u^{-1} s = (2Q - 1)(2P - 1)$. If the eigenspaces of $s$ in $\ker(v + 1)$, which are
+  $R(P) \cap N(Q)$ and $N(P) \cap R(Q)$, have the same dimension, then there is $X$ codiagonal
+  with $\|X\| \le \pi/2$ such that $gu Z(s) = g e^X Z(s)$, and
+  $d(gZ(s), guZ(s)) = \|X\|_2$: the geodesic $t \mapsto g e^{tX} Z(s)$ is minimizing.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The unitary $v$ is a Hilbert--Schmidt perturbation of the identity with $svs = v^*$. Let $E$
+  be the orthogonal projection onto $\ker(v + 1)$, of finite rank. The unitary $W = v(1 - 2E)$
+  does not have the eigenvalue $-1$, so $-1 \notin \sigma(W)$ by the Fredholm alternative, and
+  $y_0 = \log W$ (principal branch, continuous functional calculus) is skew-adjoint with
+  $\|y_0\| \le \pi$, $e^{y_0} = W$ and $s y_0 s = \log W^* = -y_0$; since
+  $\log z = (z - 1) g(z)$ with $g$ continuous, $y_0$ is Hilbert--Schmidt. By the hypothesis
+  there is $J$ self-adjoint with $J^2 = E$ and $sJs = -J$, and $e^{i\pi J} = 1 - 2E$. Then
+  $y = y_0 + i \pi J$ satisfies $e^y = v$, $\|y\| \le \pi$ and $sys = -y$, so $X = y/2$ is
+  codiagonal and $e^X s e^{-X} s = e^{2X} = v$, that is, $u^{-1} e^X \in Z(s)$. The distance is
+  given by Theorem~\ref{thm:hilbert-schmidt-radius}.
+\end{proof}
+
 \begin{theorem}[The topology of the distance of the $p$-norm]
   \label{thm:restricted-grassmannian-topology}
   \lean{LocallyConvex.LieGroups.Restricted.codiagonal_of_cartan_eq_exp,

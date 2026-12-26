@@ -147,6 +147,13 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms Restricted.cartan_exp_mul
 #print axioms Restricted.iInf_dist_exp_mul_centralizer
 #print axioms Restricted.exists_isSlice_centralizer_comm
+-- Hopf–Rinow (`Metric/GrassmannianRestrictedHopfRinow.lean`)
+#print axioms exists_skew_log_of_isCompactOperator
+#print axioms exists_selfAdjoint_exchange
+#print axioms Restricted.exists_exp_mul_mem_centralizer
+#print axioms Restricted.exists_minimizing_geodesic
+#print axioms Restricted.exists_minimizing_geodesic_of_generic
+#print axioms Restricted.exists_minimizing_geodesic_of_finrank_eq
 -- The topology of the distance (`Metric/GrassmannianRestrictedTopology.lean`)
 #print axioms Restricted.codiagonal_of_cartan_eq_exp
 #print axioms Restricted.exists_mul_mem_of_dist_lt

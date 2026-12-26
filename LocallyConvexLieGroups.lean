@@ -120,6 +120,7 @@ public import LocallyConvexLieGroups.Metric.UnitaryInvariantNorms
 public import LocallyConvexLieGroups.Metric.UnitaryRestricted
 public import LocallyConvexLieGroups.Metric.GrassmannianRestricted
 public import LocallyConvexLieGroups.Metric.GrassmannianRestrictedMetric
+public import LocallyConvexLieGroups.Metric.GrassmannianRestrictedHopfRinow
 public import LocallyConvexLieGroups.Metric.GrassmannianRestrictedTopology
 public import LocallyConvexLieGroups.Metric.UnitarySchattenTwo
 public import LocallyConvexLieGroups.Metric.OpenSubgroup
