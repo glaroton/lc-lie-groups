@@ -2987,6 +2987,8 @@ $\mu = |g^{-1}\,\cdot\,|$, and they are proved in this way.
     LocallyConvex.LieGroups.opTrace_smul,
     LocallyConvex.LieGroups.opTrace_mul_diagOp,
     LocallyConvex.LieGroups.opTrace_mul_comm,
+    LocallyConvex.LieGroups.tendsto_schattenENorm_sub_mul_basisProj,
+    LocallyConvex.LieGroups.opTrace_mul_comm_of_holderConjugate,
     LocallyConvex.LieGroups.enorm_opTrace_mul_le,
     LocallyConvex.LieGroups.schattenENorm_le_of_enorm_opTrace_mul_le,
     LocallyConvex.LieGroups.isLeast_schattenENorm}
@@ -2998,7 +3000,8 @@ $\mu = |g^{-1}\,\cdot\,|$, and they are proved in this way.
   depend on the basis. Moreover $\operatorname{tr}(ST) = \operatorname{tr}(TS)$ for all
   $S \in B(H)$. If $1 < p, q < \infty$ and $1/p + 1/q = 1$, then for all $S \in B(H)$
   \[ \|S\|_p = \sup\{ |\operatorname{tr}(ST)| : \|T\|_q \leq 1 \}, \]
-  and the supremum can be taken over the operators $T$ of finite rank.
+  and the supremum can be taken over the operators $T$ of finite rank. Moreover
+  $\operatorname{tr}(ST) = \operatorname{tr}(TS)$ if $\|S\|_p < \infty$ and $\|T\|_q < \infty$.
 \end{theorem}
 
 \begin{proof}
@@ -3021,6 +3024,46 @@ $\mu = |g^{-1}\,\cdot\,|$, and they are proved in this way.
   $D = \sum_i \beta_i \langle f_i, \cdot\rangle e_i$ with $\beta_i x_i = |x_i|^p$ and
   $|\beta_i| \leq |x_i|^{p-1}$. Then $\operatorname{tr}(SD) = N$ and
   $\|D\|_q \leq N^{1/q}$, so $N \leq c N^{1/q}$ and $N^{1/p} \leq c$.
+
+  Finally let $\|S\|_p < \infty$, $\|T\|_q < \infty$, let $(a_k)$ be a Schmidt basis of $T$ and
+  for a finite set $F$ of indices let $P_F$ be the orthogonal projection onto the span of
+  the $a_k$, $k \in F$. Then $\|T - TP_F\|_q^q = \sum_{k \notin F} \|Ta_k\|^q \to 0$. Since
+  $TP_F$ has finite rank, $\operatorname{tr}(STP_F) = \operatorname{tr}(TP_FS)$, and
+  $|\operatorname{tr}(ST) - \operatorname{tr}(TS)| \leq 2 \|S\|_p \|T - TP_F\|_q$.
+\end{proof}
+
+\begin{theorem}[The dual of the $p$-Schatten operators {\cite{Sim15}}]
+  \label{thm:schatten-dual}
+  \lean{LocallyConvex.LieGroups.schattenENorm_smulRight_le,
+    LocallyConvex.LieGroups.Schatten.instNormedSpaceComplex,
+    LocallyConvex.LieGroups.Schatten.traceDual,
+    LocallyConvex.LieGroups.Schatten.enorm_traceDual,
+    LocallyConvex.LieGroups.Schatten.eq_of_opTrace_mul_eq,
+    LocallyConvex.LieGroups.Schatten.dualOp,
+    LocallyConvex.LieGroups.Schatten.schattenENorm_dualOp_le,
+    LocallyConvex.LieGroups.Schatten.apply_eq_opTrace,
+    LocallyConvex.LieGroups.Schatten.exists_traceDual_eq}
+  \leanok
+  \uses{thm:schatten-trace}
+  Let $1 < p, q < \infty$ with $1/p + 1/q = 1$. For every $B \in B(H)$ with
+  $\|B\|_q < \infty$ the functional $T \mapsto \operatorname{tr}(BT)$ of $B_p(H)$ is bounded,
+  with norm $\|B\|_q$. Conversely, every bounded linear functional $\varphi$ of $B_p(H)$ is of
+  this form, for a unique $B$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  See Theorem 3.7.5 of \cite{Sim15}. The norm of $\operatorname{tr}(B\,\cdot)$ is $\|B\|_q$ by
+  Theorem~\ref{thm:schatten-trace}, and $B$ is determined by
+  $\operatorname{tr}(B \langle y, \cdot\rangle x) = \langle y, Bx\rangle$. Given $\varphi$,
+  the operator $\langle y, \cdot\rangle x$ of rank one has $p$-norm at most $\|x\| \|y\|$, so
+  the sesquilinear form $(x, y) \mapsto \varphi(\langle y, \cdot\rangle x)$ is bounded and there
+  is $B \in B(H)$ with $\langle y, Bx\rangle = \varphi(\langle y, \cdot\rangle x)$. By linearity
+  $\varphi(D) = \operatorname{tr}(BD)$ for all $D = \sum_i \beta_i \langle f_i, \cdot\rangle e_i$,
+  hence $|\operatorname{tr}(BD)| \leq \|\varphi\| \|D\|_p$ and $\|B\|_q \leq \|\varphi\|$ by
+  Theorem~\ref{thm:schatten-trace}. For $T \in B_p(H)$ the operators $TP_F$ of the previous
+  proof are of this form and converge to $T$ in the $p$-norm, and both $\varphi$ and
+  $\operatorname{tr}(B\,\cdot)$ are continuous for this norm.
 \end{proof}
 
 \begin{theorem}[The $2$-Schatten norm is the Hilbert--Schmidt norm]

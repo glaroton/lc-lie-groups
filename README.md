@@ -1326,9 +1326,19 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   and homogeneous, and `tr(S T) = tr(T S)` for `S` bounded and `‖T‖₁ < ∞`. For conjugate
   exponents `1 < p, q < ∞`, `|tr(S T)| ≤ ‖S‖_p ‖T‖_q`, and `‖S‖_p` is the least `c` with
   `|tr(S T)| ≤ c ‖T‖_q` for all `T`, that is, `‖S‖_p = sup {|tr(S T)| : ‖T‖_q ≤ 1}`
-  [Sim15, Theorem 3.7.4]; operators `T` of finite rank suffice. Not formalized:
-  `tr(S T) = tr(T S)` for `S ∈ B_p(H)`, `T ∈ B_q(H)`; that every bounded functional of
-  `B_p(H)` is of the form `tr(S ·)` [Sim15, Theorem 3.7.5]; the dualities at `p = 1, ∞`.
+  [Sim15, Theorem 3.7.4]; operators `T` of finite rank suffice. Also
+  `tr(S T) = tr(T S)` for `‖S‖_p < ∞`, `‖T‖_q < ∞` (`opTrace_mul_comm_of_holderConjugate`),
+  by approximation in the `q`-norm with the operators `T P_F` of finite rank, `P_F` the
+  projection onto finitely many vectors of a Schmidt basis of `T`
+  (`tendsto_schattenENorm_sub_mul_basisProj`).
+* `Schatten.traceDual`, `Schatten.enorm_traceDual`, `Schatten.dualOp`,
+  `Schatten.apply_eq_opTrace`, `Schatten.exists_traceDual_eq`,
+  `Schatten.eq_of_opTrace_mul_eq` (`ForMathlib/SchattenDual.lean`): **the dual of `B_p(H)`
+  is `B_q(H)`** for conjugate exponents `1 < p, q < ∞` [Sim15, Theorem 3.7.5]. `B_p(H)` is a
+  complex normed space; for `‖B‖_q < ∞` the functional `T ↦ tr(B T)` of `B_p(H)` has norm
+  `‖B‖_q`, and every bounded functional `φ` of `B_p(H)` is of this form for a unique `B`,
+  the operator with `⟨y, B x⟩ = φ(⟨y, ·⟩ x)`. The map `B ↦ tr(B ·)` is not packaged as an
+  isometric isomorphism. Not formalized: the dualities at `p = 1, ∞`; reflexivity.
 * `schattenENorm_two_rpow`, `hsSq_eq_hsSq`, `isHilbertSchmidt_iff_schattenENorm`
   (`ForMathlib/SchattenTwo.lean`): **the `2`-Schatten norm is the Hilbert–Schmidt norm**,
   `‖T‖₂² = ∑ ‖T bᵢ‖²` for every Hilbert basis `b`; in particular the Hilbert–Schmidt norm does

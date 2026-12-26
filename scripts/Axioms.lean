@@ -1017,3 +1017,21 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms enorm_opTrace_mul_le
 #print axioms schattenENorm_le_of_enorm_opTrace_mul_le
 #print axioms isLeast_schattenENorm
+#print axioms schattenENorm_sub_mul_basisProj_rpow
+#print axioms tendsto_schattenENorm_sub_mul_basisProj
+#print axioms opTrace_mul_comm_of_holderConjugate
+#print axioms schattenENorm_le_of_enorm_opTrace_mul_diagOp_le
+-- The dual of the `p`-Schatten operators (`ForMathlib/SchattenDual.lean`)
+#print axioms schattenENorm_smulRight_le
+#print axioms Schatten.instModuleComplex
+#print axioms Schatten.instNormedSpaceComplex
+#print axioms Schatten.norm_rankOne_le
+#print axioms Schatten.traceDual
+#print axioms Schatten.enorm_traceDual
+#print axioms Schatten.opTrace_mul_rankOne
+#print axioms Schatten.eq_of_opTrace_mul_eq
+#print axioms Schatten.dualOp
+#print axioms Schatten.inner_dualOp
+#print axioms Schatten.schattenENorm_dualOp_le
+#print axioms Schatten.apply_eq_opTrace
+#print axioms Schatten.exists_traceDual_eq

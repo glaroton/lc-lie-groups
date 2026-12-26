@@ -27,6 +27,11 @@ stated as: `‖S‖_p` is the least constant `c` with `|tr(S T)| ≤ c ‖T‖_q
   `hasSum_opTrace`: it is computed in any Hilbert basis.
 * `enorm_opTrace_le`: `|tr T| ≤ ‖T‖₁`; `opTrace_add`, `opTrace_smul`.
 * `opTrace_mul_comm`: `tr(S T) = tr(T S)` for `S` bounded and `‖T‖₁ < ∞`.
+* `opTrace_mul_comm_of_holderConjugate`: `tr(S T) = tr(T S)` for `‖S‖_p < ∞`, `‖T‖_q < ∞`
+  and conjugate exponents ([Sim15, Theorem 3.7.4]).
+* `schattenENorm_sub_mul_basisProj_rpow`, `tendsto_schattenENorm_sub_mul_basisProj`: for a
+  Schmidt basis `(aₖ)` of `T` and `‖T‖_q < ∞`, the operators `T P_F` of finite rank converge
+  to `T` in the `q`-norm.
 * `opTrace_mul_diagOp`: `tr(S D) = ∑ᵢ βᵢ ⟨fᵢ, S eᵢ⟩` for `D = ∑ᵢ βᵢ ⟨fᵢ, ·⟩ eᵢ`.
 * `enorm_opTrace_mul_le`: `|tr(S T)| ≤ ‖S‖_p ‖T‖_q` for conjugate exponents.
 * `schattenENorm_le_of_enorm_opTrace_mul_le`, `isLeast_schattenENorm`: the duality.
@@ -53,8 +58,11 @@ For the duality, `|tr(S T)| ≤ ‖S T‖₁ ≤ ‖S‖_p ‖T‖_q` by Hölder
   value is then `0`) or converge to a number which depends on the basis.
 * For a Hilbert basis `(bₖ)` which is not a Schmidt basis of `T`, `∑ₖ ‖T bₖ‖` may be infinite
   even if `‖T‖₁ < ∞`; the absolute summability used in the proofs needs the Schmidt basis.
-* `tr(S T) = tr(T S)` is proved for `S` bounded and `‖T‖₁ < ∞`. The case `S ∈ B_p(H)`,
-  `T ∈ B_q(H)` with conjugate exponents ([Sim15, Theorem 3.7.4]) is not formalized.
+* `tr(S T) = tr(T S)` is proved for `S` bounded and `‖T‖₁ < ∞`, and for `‖S‖_p < ∞`,
+  `‖T‖_q < ∞` with conjugate exponents. In the second case the double series of the first
+  proof need not be absolutely summable; the proof is by approximation of `T` in the
+  `q`-norm by the operators `T P_F` of finite rank, where `P_F` is the orthogonal projection
+  onto the span of finitely many vectors of a Schmidt basis of `T`.
 * In the duality only operators `T` of finite rank are used, so the supremum can be taken
   over them. The exponents satisfy `1 < p, q < ∞`; the dualities of `B_1(H)` with `B(H)` and
   of the compact operators with `B_1(H)` are not formalized.
@@ -307,6 +315,145 @@ theorem opTrace_mul_comm (S : H →L[ℂ] H) {T : H →L[ℂ] H} (hT : schattenE
     _ = ∑' l, ∑' k, f k l := tsum_comm_of_tsum_enorm_ne_top f habs
     _ = ∑' l, ⟪a l, (T * S) (a l)⟫_ℂ := tsum_congr h2
 
+/-! ### Approximation by operators of finite rank -/
+
+section Truncation
+
+variable {κ : Type*} (a : HilbertBasis κ ℂ H)
+
+/-- The orthogonal projection onto the span of the vectors `aₖ`, `k ∈ F`, of a Hilbert
+basis. -/
+def basisProj (F : Finset κ) : H →L[ℂ] H :=
+  diagOp (fun _ : F ↦ (1 : ℂ)) (fun k ↦ a k) (fun k ↦ a k)
+
+omit [CompleteSpace H] in
+theorem basisProj_apply_of_mem {F : Finset κ} {j : κ} (hj : j ∈ F) :
+    basisProj a F (a j) = a j := by
+  have hb' : Orthonormal ℂ fun k : F ↦ a k := a.orthonormal.comp _ Subtype.val_injective
+  have h := diagOp_apply_self (fun _ : F ↦ (1 : ℂ)) (fun k : F ↦ a k) hb' ⟨j, hj⟩
+  simpa [basisProj] using h
+
+omit [CompleteSpace H] in
+theorem basisProj_apply_of_notMem {F : Finset κ} {j : κ} (hj : j ∉ F) :
+    basisProj a F (a j) = 0 := by
+  unfold basisProj
+  rw [diagOp_apply]
+  refine Finset.sum_eq_zero fun i _ ↦ ?_
+  have hij : (i : κ) ≠ j := fun h ↦ hj (h ▸ i.2)
+  rw [a.orthonormal.2 hij, mul_zero, zero_smul]
+
+omit [CompleteSpace H] in
+/-- `‖P_F‖_ρ < ∞` for the projection `P_F` of finite rank. -/
+theorem schattenENorm_basisProj_ne_top {ρ : ℝ} (hρ : 1 ≤ ρ) (F : Finset κ) :
+    schattenENorm ρ (basisProj a F) ≠ ⊤ := by
+  have hb' : Orthonormal ℂ fun k : F ↦ a k := a.orthonormal.comp _ Subtype.val_injective
+  have h := schattenENorm_diagOp_rpow_le hρ (fun _ : F ↦ (1 : ℂ)) hb' hb'
+  intro htop
+  unfold basisProj at htop
+  rw [htop, ENNReal.top_rpow_of_pos (by linarith), top_le_iff] at h
+  exact ENNReal.sum_ne_top.2
+    (fun i _ ↦ ENNReal.rpow_ne_top_of_nonneg (by linarith) ENNReal.coe_ne_top) h
+
+omit [CompleteSpace H] in
+/-- For a Schmidt basis `(aₖ)` of `T`, `‖T - T P_F‖_q^q = ∑_{k ∉ F} ‖T aₖ‖^q`. -/
+theorem schattenENorm_sub_mul_basisProj_rpow {T : H →L[ℂ] H}
+    (ha : ∀ j k, j ≠ k → ⟪T (a j), T (a k)⟫_ℂ = 0) {q : ℝ} (hq : 1 ≤ q) (F : Finset κ) :
+    schattenENorm q (T - T * basisProj a F) ^ q =
+      ∑' k : {k // k ∉ F}, (‖T (a k)‖₊ : ℝ≥0∞) ^ q := by
+  set R := T - T * basisProj a F with hR
+  have hR1 : ∀ j, j ∈ F → R (a j) = 0 := fun j hj ↦ by
+    simp [hR, basisProj_apply_of_mem a hj]
+  have hR0 : ∀ j, j ∉ F → R (a j) = T (a j) := fun j hj ↦ by
+    simp [hR, basisProj_apply_of_notMem a hj]
+  have horth : ∀ j k, j ≠ k → ⟪R (a j), R (a k)⟫_ℂ = 0 := fun j k hjk ↦ by
+    by_cases hj : j ∈ F
+    · rw [hR1 j hj, inner_zero_left]
+    by_cases hk : k ∈ F
+    · rw [hR1 k hk, inner_zero_right]
+    rw [hR0 j hj, hR0 k hk]
+    exact ha j k hjk
+  rw [schattenENorm_rpow_eq_tsum_basis a horth hq]
+  have hsupp : Function.support (fun k ↦ (‖R (a k)‖₊ : ℝ≥0∞) ^ q) ⊆ {k | k ∉ F} :=
+    fun k hk hkF ↦ hk (by
+      simp [hR1 k hkF, ENNReal.zero_rpow_of_pos (zero_lt_one.trans_le hq)])
+  rw [← tsum_subtype_eq_of_support_subset hsupp]
+  refine tsum_congr fun k ↦ ?_
+  rw [hR0 k k.2]
+
+omit [CompleteSpace H] in
+/-- **Operators of finite rank are dense in the `q`-norm**: for a Schmidt basis `(aₖ)` of `T`
+and `‖T‖_q < ∞`, `‖T - T P_F‖_q → 0` along the finite sets `F` of indices. -/
+theorem tendsto_schattenENorm_sub_mul_basisProj {T : H →L[ℂ] H}
+    (ha : ∀ j k, j ≠ k → ⟪T (a j), T (a k)⟫_ℂ = 0) {q : ℝ} (hq : 1 ≤ q)
+    (hT : schattenENorm q T ≠ ⊤) :
+    Tendsto (fun F : Finset κ ↦ schattenENorm q (T - T * basisProj a F)) atTop (𝓝 0) := by
+  have hq0 : 0 < q := zero_lt_one.trans_le hq
+  have hsum : ∑' k, (‖T (a k)‖₊ : ℝ≥0∞) ^ q ≠ ⊤ := by
+    rw [← schattenENorm_rpow_eq_tsum_basis a ha hq]
+    exact ENNReal.rpow_ne_top_of_nonneg hq0.le hT
+  have h := ((ENNReal.continuous_rpow_const (y := q⁻¹)).tendsto 0).comp
+    (ENNReal.tendsto_tsum_compl_atTop_zero hsum)
+  rw [ENNReal.zero_rpow_of_pos (inv_pos.2 hq0)] at h
+  refine h.congr fun F ↦ ?_
+  change (∑' k : {k // k ∉ F}, (‖T (a k)‖₊ : ℝ≥0∞) ^ q) ^ q⁻¹ = _
+  rw [← schattenENorm_sub_mul_basisProj_rpow a ha hq F, ENNReal.rpow_rpow_inv hq0.ne']
+
+end Truncation
+
+/-- **The trace is cyclic for conjugate exponents**: `tr(S T) = tr(T S)` for `‖S‖_p < ∞`,
+`‖T‖_q < ∞` and `1/p + 1/q = 1` ([Sim15, Theorem 3.7.4]). -/
+theorem opTrace_mul_comm_of_holderConjugate {p q : ℝ} (hpq : p.HolderConjugate q)
+    {S T : H →L[ℂ] H} (hS : schattenENorm p S ≠ ⊤) (hT : schattenENorm q T ≠ ⊤) :
+    opTrace (S * T) = opTrace (T * S) := by
+  have hq1 : 1 ≤ q := hpq.symm.lt.le
+  have hq0 : 0 < q := hpq.symm.pos
+  obtain ⟨κ, a, ha⟩ := exists_hilbertBasis_orthogonal_image
+    (isCompactOperator_of_schattenENorm_ne_top hq0 hT)
+  have key : ∀ F : Finset κ, ‖opTrace (S * T) - opTrace (T * S)‖ₑ ≤
+      schattenENorm p S * schattenENorm q (T - T * basisProj a F) +
+        schattenENorm q (T - T * basisProj a F) * schattenENorm p S := fun F ↦ by
+    have hP1 : schattenENorm 1 (basisProj a F) ≠ ⊤ := schattenENorm_basisProj_ne_top a le_rfl F
+    have hPq : schattenENorm q (basisProj a F) ≠ ⊤ := schattenENorm_basisProj_ne_top a hq1 F
+    have hTP1 : schattenENorm 1 (T * basisProj a F) ≠ ⊤ :=
+      ne_top_of_le_ne_top (ENNReal.mul_ne_top ENNReal.coe_ne_top hP1)
+        (schattenENorm_mul_le le_rfl T _)
+    have hTPq : schattenENorm q (T * basisProj a F) ≠ ⊤ :=
+      ne_top_of_le_ne_top (ENNReal.mul_ne_top ENNReal.coe_ne_top hPq)
+        (schattenENorm_mul_le hq1 T _)
+    have hRtop : schattenENorm q (T - T * basisProj a F) ≠ ⊤ := by
+      rw [sub_eq_add_neg]
+      refine ne_top_of_le_ne_top (ENNReal.add_ne_top.2 ⟨hT, ?_⟩) (schattenENorm_add_le hq1 _ _)
+      rwa [schattenENorm_neg hq0]
+    set R := T - T * basisProj a F with hR
+    have hSR : schattenENorm 1 (S * R) ≠ ⊤ :=
+      ne_top_of_le_ne_top (ENNReal.mul_ne_top hS hRtop) (schattenENorm_one_mul_le_mul hpq S R)
+    have hRS : schattenENorm 1 (R * S) ≠ ⊤ :=
+      ne_top_of_le_ne_top (ENNReal.mul_ne_top hRtop hS)
+        (schattenENorm_one_mul_le_mul hpq.symm R S)
+    have hSTP : schattenENorm 1 (S * (T * basisProj a F)) ≠ ⊤ :=
+      ne_top_of_le_ne_top (ENNReal.mul_ne_top ENNReal.coe_ne_top hTP1)
+        (schattenENorm_mul_le le_rfl S _)
+    have hTPS : schattenENorm 1 (T * basisProj a F * S) ≠ ⊤ :=
+      ne_top_of_le_ne_top (ENNReal.mul_ne_top ENNReal.coe_ne_top hTP1)
+        (schattenENorm_mul_le' le_rfl _ S)
+    have e1 : S * T = S * R + S * (T * basisProj a F) := by
+      rw [← mul_add, hR, sub_add_cancel]
+    have e2 : T * S = R * S + T * basisProj a F * S := by
+      rw [← add_mul, hR, sub_add_cancel]
+    have hdiff : opTrace (S * T) - opTrace (T * S) = opTrace (S * R) - opTrace (R * S) := by
+      rw [e1, opTrace_add hSR hSTP, e2, opTrace_add hRS hTPS, opTrace_mul_comm S hTP1]
+      ring
+    rw [hdiff]
+    exact enorm_sub_le.trans
+      (add_le_add ((enorm_opTrace_le _).trans (schattenENorm_one_mul_le_mul hpq S R))
+        ((enorm_opTrace_le _).trans (schattenENorm_one_mul_le_mul hpq.symm R S)))
+  have hr := tendsto_schattenENorm_sub_mul_basisProj a ha hq1 hT
+  have hlim := (ENNReal.Tendsto.const_mul hr (Or.inr hS)).add
+    (ENNReal.Tendsto.mul_const hr (Or.inr hS))
+  rw [mul_zero, zero_mul, add_zero] at hlim
+  have h0 := le_of_tendsto_of_tendsto' tendsto_const_nhds hlim key
+  exact sub_eq_zero.1 (enorm_eq_zero.1 (le_antisymm h0 bot_le))
+
 /-! ### Duality -/
 
 /-- `|tr(S T)| ≤ ‖S‖_p ‖T‖_q` for conjugate exponents `p`, `q`
@@ -315,11 +462,12 @@ theorem enorm_opTrace_mul_le {p q : ℝ} (hpq : p.HolderConjugate q) (S T : H �
     ‖opTrace (S * T)‖ₑ ≤ schattenENorm p S * schattenENorm q T :=
   (enorm_opTrace_le _).trans (schattenENorm_one_mul_le_mul hpq S T)
 
-/-- If `|tr(S T)| ≤ c ‖T‖_q` for all `T` (of finite rank), then `‖S‖_p ≤ c`, for conjugate
-exponents `p`, `q`. -/
-theorem schattenENorm_le_of_enorm_opTrace_mul_le {p q : ℝ} (hpq : p.HolderConjugate q)
-    {S : H →L[ℂ] H} {c : ℝ≥0∞}
-    (h : ∀ T : H →L[ℂ] H, ‖opTrace (S * T)‖ₑ ≤ c * schattenENorm q T) :
+/-- If `|tr(S D)| ≤ c ‖D‖_q` for all the operators `D = ∑ᵢ βᵢ ⟨fᵢ, ·⟩ eᵢ` with `(eᵢ)`, `(fᵢ)`
+finite orthonormal families, then `‖S‖_p ≤ c`, for conjugate exponents `p`, `q`. -/
+theorem schattenENorm_le_of_enorm_opTrace_mul_diagOp_le {p q : ℝ}
+    (hpq : p.HolderConjugate q) {S : H →L[ℂ] H} {c : ℝ≥0∞}
+    (h : ∀ (n : ℕ) (β : Fin n → ℂ) (e f : Fin n → H), Orthonormal ℂ e → Orthonormal ℂ f →
+      ‖opTrace (S * diagOp β e f)‖ₑ ≤ c * schattenENorm q (diagOp β e f)) :
     schattenENorm p S ≤ c := by
   have hp0 : 0 < p := hpq.pos
   have hq0 : 0 < q := hpq.symm.pos
@@ -387,7 +535,7 @@ theorem schattenENorm_le_of_enorm_opTrace_mul_le {p q : ℝ} (hpq : p.HolderConj
       ofReal_norm_eq_coe_nnnorm']
     exact h2.symm
   have h4 : N ≤ c * N ^ (1 / q) := by
-    have h' := (h D).trans (mul_le_mul' le_rfl hDq)
+    have h' := (h n β e f he hf).trans (mul_le_mul' le_rfl hDq)
     rwa [htr] at h'
   have h5 : N ^ (1 / p) = N * (N ^ (1 / q))⁻¹ := by
     have e1 : 1 / p = 1 + -(1 / q) := by
@@ -396,6 +544,14 @@ theorem schattenENorm_le_of_enorm_opTrace_mul_le {p q : ℝ} (hpq : p.HolderConj
     rw [e1, ENNReal.rpow_add _ _ hN0 hNtop, ENNReal.rpow_one, ENNReal.rpow_neg]
   rw [h5, ← div_eq_mul_inv]
   exact ENNReal.div_le_of_le_mul h4
+
+/-- If `|tr(S T)| ≤ c ‖T‖_q` for all `T`, then `‖S‖_p ≤ c`, for conjugate exponents `p`,
+`q`. -/
+theorem schattenENorm_le_of_enorm_opTrace_mul_le {p q : ℝ} (hpq : p.HolderConjugate q)
+    {S : H →L[ℂ] H} {c : ℝ≥0∞}
+    (h : ∀ T : H →L[ℂ] H, ‖opTrace (S * T)‖ₑ ≤ c * schattenENorm q T) :
+    schattenENorm p S ≤ c :=
+  schattenENorm_le_of_enorm_opTrace_mul_diagOp_le hpq fun _ _ _ _ _ _ ↦ h _
 
 /-- **Duality of the Schatten norms**: for conjugate exponents `p`, `q`, `‖S‖_p` is the least
 `c ∈ [0, ∞]` such that `|tr(S T)| ≤ c ‖T‖_q` for all bounded `T`
