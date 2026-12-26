@@ -38,6 +38,8 @@ public import LocallyConvexLieGroups.ForMathlib.PolarDecomposition
 public import LocallyConvexLieGroups.ForMathlib.RestrictedAlgebra
 public import LocallyConvexLieGroups.ForMathlib.Schatten
 public import LocallyConvexLieGroups.ForMathlib.SchattenTwo
+public import LocallyConvexLieGroups.ForMathlib.SchattenTwoCompact
+public import LocallyConvexLieGroups.ForMathlib.SphereAngle
 public import LocallyConvexLieGroups.ForMathlib.SqrtSmooth
 public import LocallyConvexLieGroups.LieAlgebra.Adjoint
 public import LocallyConvexLieGroups.LieAlgebra.AdjointAction
@@ -118,6 +120,7 @@ public import LocallyConvexLieGroups.Metric.UnitaryInvariantNorms
 public import LocallyConvexLieGroups.Metric.UnitaryRestricted
 public import LocallyConvexLieGroups.Metric.GrassmannianRestricted
 public import LocallyConvexLieGroups.Metric.GrassmannianRestrictedMetric
+public import LocallyConvexLieGroups.Metric.UnitarySchattenTwo
 public import LocallyConvexLieGroups.Metric.OpenSubgroup
 public import LocallyConvexLieGroups.Metric.UnitarySchatten
 public import LocallyConvexLieGroups.Metric.UnitaryOrbitDistance

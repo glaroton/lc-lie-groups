@@ -2601,6 +2601,42 @@ $\mu = |g^{-1}\,\cdot\,|$, and they are proved in this way.
   group $t \mapsto e^{tX}$ has length $\nu(X)$.
 \end{proof}
 
+\begin{theorem}[The optimal radius for the Hilbert--Schmidt metric {\cite{AL08}}]
+  \label{thm:hilbert-schmidt-radius}
+  \lean{InnerProductGeometry.angle_le_integral_norm_deriv,
+    LocallyConvex.LieGroups.isCompactOperator_of_hsSq_ne_top,
+    LocallyConvex.LieGroups.Schatten.isCompactOperator_toCLM,
+    LocallyConvex.LieGroups.exists_hilbertBasis_eigen_of_isCompactOperator,
+    LocallyConvex.LieGroups.SchattenTwo.norm_angleVec_le_length,
+    LocallyConvex.LieGroups.SchattenTwo.norm_angleVec_le_dist,
+    LocallyConvex.LieGroups.SchattenTwo.dist_one_exp_of_eigen,
+    LocallyConvex.LieGroups.SchattenTwo.dist_one_exp_of_opNorm_le,
+    LocallyConvex.LieGroups.Restricted.iInf_dist_exp_mul_centralizer_two,
+    LocallyConvex.LieGroups.Restricted.exists_isSlice_centralizer_comm_two}
+  \leanok
+  \uses{thm:restricted-grassmannian-metric, thm:schatten-two}
+  Let $H$ be infinite-dimensional and $d_2$ the distance of the Hilbert--Schmidt norm in the
+  unitary group of $\mathbb{R} 1 + B_2(H)$. If $x \in B_2(H)$ is skew-adjoint and
+  $\|x\| \le \pi$ (the operator norm), then $d_2(1, e^x) = \|x\|_2$. In the restricted
+  Grassmannian with the quotient metric of $\|[P, X]\|_2$, if $X$ is codiagonal and
+  $\|X\| \le \pi/2$, then $d(gZ(s), g e^X Z(s)) = \|X\|_2$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  A $C^1$ curve $c$ in the unit sphere of a real inner product space satisfies
+  $\angle(c(a), c(b)) \le \int_a^b \|c'\|$. The operator $x$ is compact, so there is a Hilbert
+  basis $(b_j)$ with $x b_j = i \theta_j b_j$, $|\theta_j| \le \|x\| \le \pi$. For a $C^1$
+  curve $u$ of unitaries with $\xi = u^{-1} u'$, the curves $u b_j$ have speed $\|\xi b_j\|$,
+  and by Minkowski's inequality, for every finite set $F$,
+  \[ \Big(\sum_{j \in F} \angle(u(a) b_j, u(b) b_j)^2\Big)^{1/2} \le
+     \int_a^b \Big(\sum_{j \in F} \|\xi b_j\|^2\Big)^{1/2} \le \int_a^b \|\xi\|_2. \]
+  The left hand side satisfies the triangle inequality, so it is bounded by $d_2(u(a), u(b))$
+  for chains of arcs. For $u(a) = 1$, $u(b) = e^x$ the angles are $|\theta_j|$, and
+  $\sum_j \theta_j^2 = \|x\|_2^2$. The statement on the Grassmannian follows from the Cartan
+  embedding of Theorem~\ref{thm:restricted-grassmannian-metric}.
+\end{proof}
+
 \begin{proof}
   \leanok
   The map $\lambda + x \mapsto \lambda + x$ from $B$ to $A$ is an injective $*$-homomorphism,

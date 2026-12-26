@@ -1207,6 +1207,21 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   (`Restricted.cartan_exp_mul`), where `d_p(1, e^{2X}) = 2 ‖X‖_p` [Lar19, §5.3.1]. The seminorm
   is degenerate on `U_res`, and the separation of points also follows from the embedding. The
   radius `π/2` in the `p`-norm is not optimal ([AL08], [ALV14]); no uniqueness is claimed.
+* `SchattenTwo.dist_one_exp_of_opNorm_le`, `Restricted.exists_isSlice_centralizer_comm_two`
+  (`Metric/UnitarySchattenTwo.lean`): **the optimal radius for the Hilbert–Schmidt metric**
+  ([AL08]). In the unitary group of `ℝ 1 + B₂(H)`, `d₂(1, e^x) = ‖x‖₂` for `x` Hilbert–Schmidt
+  and skew-adjoint with `‖x‖ ≤ π` in the operator norm, so there are minimizing one-parameter
+  groups of arbitrary length; in the restricted Grassmannian, the curves
+  `t ↦ g e^{tX} P e^{-tX} g*` are minimizing for `X` codiagonal with `‖X‖ ≤ π/2`. The proof
+  bounds the angles between `g bⱼ` and `h bⱼ`, for a Hilbert basis `(bⱼ)`, by the distance:
+  `(∑ⱼ ∠(g bⱼ, h bⱼ)²)^{1/2} ≤ d₂(g, h)` (`SchattenTwo.norm_angleVec_le_dist`), from the
+  minimality of the arcs of great circles in the unit sphere of `H`
+  (`InnerProductGeometry.angle_le_integral_norm_deriv`, `ForMathlib/SphereAngle.lean`), and
+  takes `(bⱼ)` a basis of eigenvectors of `x`: Hilbert–Schmidt operators are compact and
+  compact skew-adjoint operators are diagonalizable (`Schatten.isCompactOperator_toCLM`,
+  `exists_hilbertBasis_eigen_of_isCompactOperator`, `ForMathlib/SchattenTwoCompact.lean`).
+  Only `p = 2`: the proofs for `p > 2` [AL08] and for all symmetric norms [ALV14] use trace
+  inequalities of Hansen–Pedersen and Thompson's formula.
 * `isSymmetricNormIdeal_hilbertSchmidt`, `HilbertSchmidt.dist_one_exp`
   (`Metric/UnitaryHilbertSchmidt.lean`): **the Hilbert–Schmidt unitary group**. For an
   infinite-dimensional complex Hilbert space, the Hilbert–Schmidt operators are a symmetrically
@@ -1248,9 +1263,9 @@ continuous and its topology is coarser than that of the manifold [Lar19, Prop. 2
 1. Invariant metrics: the optimal radius for the symmetrically normed ideals (every element
    of the group is reached by a short one-parameter group [Lar19, §5.3.1]); singular values of
    compact operators, to identify `schattenENorm` with the classical Schatten norm; the
-   optimal radius for the geodesics of the restricted Grassmannian (the operator norm of `X`
-   instead of its `p`-norm), and the comparison of the topology of the distance of the `p`-norm
-   with the topology of the manifold.
+   optimal radius for the `p`-norms with `p ≠ 2`, in the `p`-Schatten unitary groups and in the
+   restricted Grassmannian (done for `p = 2`), and the comparison of the topology of the
+   distance of the `p`-norm with the topology of the manifold.
 
 The finite-order statements of [GN26, Proposition 13.1.10(a)–(d)] are in lc-manifolds
 (`MappingSpace/Diffeomorphism/FiniteOrder.lean`): `Diff_{C^{ℓ+k}}(K) → Diff_{C^ℓ}(K)` is `C^k`,

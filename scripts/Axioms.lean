@@ -147,6 +147,17 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms Restricted.cartan_exp_mul
 #print axioms Restricted.iInf_dist_exp_mul_centralizer
 #print axioms Restricted.exists_isSlice_centralizer_comm
+-- The optimal radius for the Hilbert–Schmidt metric (`Metric/UnitarySchattenTwo.lean`)
+#print axioms InnerProductGeometry.angle_le_integral_norm_deriv
+#print axioms isCompactOperator_of_hsSq_ne_top
+#print axioms Schatten.isCompactOperator_toCLM
+#print axioms exists_hilbertBasis_eigen_of_isCompactOperator
+#print axioms SchattenTwo.norm_angleVec_le_length
+#print axioms SchattenTwo.norm_angleVec_le_dist
+#print axioms SchattenTwo.dist_one_exp_of_eigen
+#print axioms SchattenTwo.dist_one_exp_of_opNorm_le
+#print axioms Restricted.iInf_dist_exp_mul_centralizer_two
+#print axioms Restricted.exists_isSlice_centralizer_comm_two
 -- Hilbert–Schmidt operators (`ForMathlib/HilbertSchmidt.lean`,
 -- `Metric/UnitaryHilbertSchmidt.lean`)
 #print axioms hsSq_star
