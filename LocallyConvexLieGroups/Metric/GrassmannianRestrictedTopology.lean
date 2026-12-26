@@ -51,8 +51,9 @@ with norm at most `‖y‖_p`, and `Φ(e^X) = e^{2X} = Φ(u)`, so `u⁻¹ e^X` i
   the quotient distance does.
 * The statements are for any slice `hS` of the isotropy, which gives the manifold
   `U_res / Z(2P - 1)`; one exists by `Restricted.exists_isSlice_centralizer_comm`.
-* That the Cartan embedding is a homeomorphism onto its image in `U_p`, and the completeness
-  of the distance, are not stated.
+* That the Cartan embedding is a homeomorphism onto its image in `U_p` is not stated. The
+  completeness of the distance is proved for `p = 2` only, in
+  `Metric/GrassmannianRestrictedComplete.lean`.
 * `H` is infinite-dimensional, as in `Metric/UnitarySchatten.lean`.
 
 ## References

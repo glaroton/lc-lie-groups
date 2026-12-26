@@ -67,7 +67,7 @@ have the same dimension (`exists_selfAdjoint_exchange`).
 * The identifications `ker (v + 1) ∩ ker (s ∓ 1) = R(P) ∩ N(Q)`, `N(P) ∩ R(Q)` are not stated
   in Lean; the hypothesis is on the eigenspaces of `s` in `ker (v + 1)`.
 * The geodesic is not unique when `-1` is an eigenvalue of `v`: it depends on `J`.
-* The completeness of the distance is not proved here.
+* The completeness of the distance is in `Metric/GrassmannianRestrictedComplete.lean`.
 * The logarithm lemma is for compact perturbations of the identity in any complex Hilbert
   space; `H` infinite-dimensional is needed only for the Schatten ideal
   (`Metric/UnitarySchatten.lean`).

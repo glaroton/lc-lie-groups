@@ -2632,6 +2632,33 @@ $\mu = |g^{-1}\,\cdot\,|$, and they are proved in this way.
   given by Theorem~\ref{thm:hilbert-schmidt-radius}.
 \end{proof}
 
+\begin{theorem}[Completeness {\cite{AL08}}]
+  \label{thm:restricted-grassmannian-complete}
+  \lean{LocallyConvex.LieGroups.isForwardComplete_of_controlled,
+    LocallyConvex.LieGroups.norm_exp_sub_one_le_mul_exp,
+    LocallyConvex.LieGroups.cauchySeq_of_mul_exp,
+    LocallyConvex.LieGroups.Restricted.isForwardComplete_quotientMetric,
+    LocallyConvex.LieGroups.Restricted.dist_quotientMetric_comm,
+    LocallyConvex.LieGroups.Restricted.exists_tendsto_of_isForwardCauchy}
+  \leanok
+  \uses{thm:restricted-grassmannian-finite-distance, thm:restricted-grassmannian-topology}
+  The restricted Grassmannian $U_{res}/Z(s)$ is complete for the distance $d$ of the
+  Hilbert--Schmidt metric: each Cauchy sequence $x_n$ has a limit $x$, with $d(x_n, x) \to 0$
+  and $x_n \to x$ in the topology of the quotient.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  It suffices to consider a sequence with $d(x_i, x_{i+1}) < 2^{-i-1}$. By
+  Theorem~\ref{thm:restricted-grassmannian-finite-distance} it lifts to $g_{i+1} = g_i e^{X_i}$
+  in $U_{res}$, with $X_i$ codiagonal and $\|X_i\|_2 = d(x_i, x_{i+1})$. The norm of $X_i$ in
+  the restricted algebra is at most $2\|X_i\|_2 \le 2^{-i}$, hence $(g_i)$ is bounded and
+  $\|g_{i+1} - g_i\| \le C 2^{-i}$: it is a Cauchy sequence of the restricted algebra, and its
+  limit $g$ is unitary. Since the projection and the distance are continuous,
+  $d(x_i, gZ(s)) \to 0$. The distance is symmetric, and it induces the topology
+  (Theorem~\ref{thm:restricted-grassmannian-topology}).
+\end{proof}
+
 \begin{theorem}[Points at finite distance {\cite{AL08}}]
   \label{thm:restricted-grassmannian-finite-distance}
   \lean{LocallyConvex.LieGroups.finrank_opKer_one_add_star,

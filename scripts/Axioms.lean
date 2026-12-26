@@ -154,6 +154,12 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms Restricted.exists_minimizing_geodesic
 #print axioms Restricted.exists_minimizing_geodesic_of_generic
 #print axioms Restricted.exists_minimizing_geodesic_of_finrank_eq
+-- Completeness (`Metric/GrassmannianRestrictedComplete.lean`)
+#print axioms isForwardComplete_of_controlled
+#print axioms cauchySeq_of_mul_exp
+#print axioms Restricted.isForwardComplete_quotientMetric
+#print axioms Restricted.dist_quotientMetric_comm
+#print axioms Restricted.exists_tendsto_of_isForwardCauchy
 -- Points at finite distance (`Metric/GrassmannianRestrictedComponent.lean`)
 #print axioms finrank_opKer_one_add_star
 #print axioms finrank_symmetry_eigenspaces_eq

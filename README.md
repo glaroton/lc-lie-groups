@@ -1207,6 +1207,14 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   (`Restricted.cartan_exp_mul`), where `d_p(1, e^{2X}) = 2 ‖X‖_p` [Lar19, §5.3.1]. The seminorm
   is degenerate on `U_res`, and the separation of points also follows from the embedding. The
   radius `π/2` in the `p`-norm is not optimal ([AL08], [ALV14]); no uniqueness is claimed.
+* `Restricted.isForwardComplete_quotientMetric`
+  (`Metric/GrassmannianRestrictedComplete.lean`): **the restricted Grassmannian is complete
+  for the Hilbert–Schmidt metric** [AL08]: each Cauchy sequence `xₙ` has a limit `x`, with
+  `d(xₙ, x) → 0` and `xₙ → x` in the topology of the quotient
+  (`Restricted.exists_tendsto_of_isForwardCauchy`; the distance is symmetric,
+  `Restricted.dist_quotientMetric_comm`). A sequence with `d(xᵢ, xᵢ₊₁) < 2⁻ⁱ⁻¹` is lifted
+  along minimizing geodesics to `gᵢ₊₁ = gᵢ e^{Xᵢ}` with `Xᵢ` small in the restricted algebra,
+  which is a Cauchy sequence there (`cauchySeq_of_mul_exp`, in any Banach algebra).
 * `Restricted.exists_minimizing_geodesic_of_dist_lt_top`
   (`Metric/GrassmannianRestrictedComponent.lean`): **two points of the restricted Grassmannian
   at finite distance are joined by a minimizing geodesic** `t ↦ π(g e^{tX})`, with `X`
@@ -1299,8 +1307,7 @@ continuous and its topology is coarser than that of the manifold [Lar19, Prop. 2
    of the group is reached by a short one-parameter group [Lar19, §5.3.1]); singular values of
    compact operators, to identify `schattenENorm` with the classical Schatten norm; the
    optimal radius for the `p`-norms with `p ≠ 2`, in the `p`-Schatten unitary groups and in the
-   restricted Grassmannian (done for `p = 2`); completeness of the distance
-   for `p = 2` [AL08].
+   restricted Grassmannian (done for `p = 2`).
 
 The finite-order statements of [GN26, Proposition 13.1.10(a)–(d)] are in lc-manifolds
 (`MappingSpace/Diffeomorphism/FiniteOrder.lean`): `Diff_{C^{ℓ+k}}(K) → Diff_{C^ℓ}(K)` is `C^k`,
