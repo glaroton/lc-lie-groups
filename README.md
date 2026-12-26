@@ -1317,6 +1317,18 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   two by duality, since at most one of `p`, `q`, `r/(r-1)` is smaller than `2`. The cases
   `p = ∞` or `q = ∞` are the ideal property (`schattenENorm_mul_le`). Horn's inequality is
   not formalized.
+* `opTrace`, `tsum_inner_basis_eq`, `hasSum_opTrace`, `enorm_opTrace_le`, `opTrace_mul_comm`,
+  `enorm_opTrace_mul_le`, `isLeast_schattenENorm` (`ForMathlib/SchattenTrace.lean`): **the
+  trace and the duality of the Schatten norms**. For `‖T‖₁ < ∞` and a Hilbert basis `(bₖ)`,
+  the series `∑ₖ ⟨bₖ, T bₖ⟩` converges absolutely and its sum does not depend on the basis
+  [Sim15, Theorem 3.6.7]; `opTrace T` is its value (defined for every bounded `T` with a
+  fixed basis, and meaningful only if `‖T‖₁ < ∞`). `|tr T| ≤ ‖T‖₁`, the trace is additive
+  and homogeneous, and `tr(S T) = tr(T S)` for `S` bounded and `‖T‖₁ < ∞`. For conjugate
+  exponents `1 < p, q < ∞`, `|tr(S T)| ≤ ‖S‖_p ‖T‖_q`, and `‖S‖_p` is the least `c` with
+  `|tr(S T)| ≤ c ‖T‖_q` for all `T`, that is, `‖S‖_p = sup {|tr(S T)| : ‖T‖_q ≤ 1}`
+  [Sim15, Theorem 3.7.4]; operators `T` of finite rank suffice. Not formalized:
+  `tr(S T) = tr(T S)` for `S ∈ B_p(H)`, `T ∈ B_q(H)`; that every bounded functional of
+  `B_p(H)` is of the form `tr(S ·)` [Sim15, Theorem 3.7.5]; the dualities at `p = 1, ∞`.
 * `schattenENorm_two_rpow`, `hsSq_eq_hsSq`, `isHilbertSchmidt_iff_schattenENorm`
   (`ForMathlib/SchattenTwo.lean`): **the `2`-Schatten norm is the Hilbert–Schmidt norm**,
   `‖T‖₂² = ∑ ‖T bᵢ‖²` for every Hilbert basis `b`; in particular the Hilbert–Schmidt norm does

@@ -2976,6 +2976,53 @@ $\mu = |g^{-1}\,\cdot\,|$, and they are proved in this way.
   cases are covered.
 \end{proof}
 
+\begin{theorem}[The trace and the duality of the Schatten norms {\cite{Sim15}}]
+  \label{thm:schatten-trace}
+  \lean{LocallyConvex.LieGroups.opTrace,
+    LocallyConvex.LieGroups.tsum_enorm_inner_basis_le,
+    LocallyConvex.LieGroups.tsum_inner_basis_eq,
+    LocallyConvex.LieGroups.hasSum_opTrace,
+    LocallyConvex.LieGroups.enorm_opTrace_le,
+    LocallyConvex.LieGroups.opTrace_add,
+    LocallyConvex.LieGroups.opTrace_smul,
+    LocallyConvex.LieGroups.opTrace_mul_diagOp,
+    LocallyConvex.LieGroups.opTrace_mul_comm,
+    LocallyConvex.LieGroups.enorm_opTrace_mul_le,
+    LocallyConvex.LieGroups.schattenENorm_le_of_enorm_opTrace_mul_le,
+    LocallyConvex.LieGroups.isLeast_schattenENorm}
+  \leanok
+  \uses{thm:schatten-holder}
+  Let $T \in B(H)$ with $\|T\|_1 < \infty$. For every Hilbert basis $(b_k)$ the series
+  $\sum_k \langle b_k, Tb_k\rangle$ converges absolutely, with
+  $\sum_k |\langle b_k, Tb_k\rangle| \leq \|T\|_1$, and its sum $\operatorname{tr}(T)$ does not
+  depend on the basis. Moreover $\operatorname{tr}(ST) = \operatorname{tr}(TS)$ for all
+  $S \in B(H)$. If $1 < p, q < \infty$ and $1/p + 1/q = 1$, then for all $S \in B(H)$
+  \[ \|S\|_p = \sup\{ |\operatorname{tr}(ST)| : \|T\|_q \leq 1 \}, \]
+  and the supremum can be taken over the operators $T$ of finite rank.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  See Theorems 3.6.7 and 3.7.4 of \cite{Sim15}. The bound
+  $\sum_k |\langle b_k, Tb_k\rangle| \leq \|T\|_1$ is the variational formula with
+  $e_k = f_k = b_k$. Let $(a_j)$ be a Schmidt basis of $T$, so that
+  $\|T\|_1 = \sum_j \|Ta_j\|$. By the Cauchy--Schwarz and Bessel inequalities,
+  $\sum_k |\langle a_j, b_k\rangle \langle b_k, Ta_j\rangle| \leq \|Ta_j\|$, so the double
+  family $\langle a_j, b_k\rangle \langle b_k, Ta_j\rangle$ is absolutely summable. Summing
+  first over $k$ gives $\sum_j \langle a_j, Ta_j\rangle$, and summing first over $j$ gives
+  $\sum_k \langle b_k, Tb_k\rangle$, by Parseval's identity. The same argument with the
+  family $\langle S^*a_k, a_l\rangle \langle a_l, Ta_k\rangle$, whose absolute sum is at most
+  $\|S\| \|T\|_1$, gives $\operatorname{tr}(ST) = \operatorname{tr}(TS)$.
+
+  For the duality, $|\operatorname{tr}(ST)| \leq \|ST\|_1 \leq \|S\|_p \|T\|_q$ by
+  Theorem~\ref{thm:schatten-holder}. Conversely, assume
+  $|\operatorname{tr}(ST)| \leq c \|T\|_q$ for all $T$ of finite rank. Given finite orthonormal
+  families $(e_i)$, $(f_i)$, let $x_i = \langle f_i, Se_i\rangle$, $N = \sum_i |x_i|^p$ and
+  $D = \sum_i \beta_i \langle f_i, \cdot\rangle e_i$ with $\beta_i x_i = |x_i|^p$ and
+  $|\beta_i| \leq |x_i|^{p-1}$. Then $\operatorname{tr}(SD) = N$ and
+  $\|D\|_q \leq N^{1/q}$, so $N \leq c N^{1/q}$ and $N^{1/p} \leq c$.
+\end{proof}
+
 \begin{theorem}[The $2$-Schatten norm is the Hilbert--Schmidt norm]
   \label{thm:schatten-two}
   \lean{LocallyConvex.LieGroups.sum_nnnorm_sq_le_hsSq,

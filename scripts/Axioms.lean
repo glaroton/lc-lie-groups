@@ -1003,3 +1003,17 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms schattenENorm_mul_le_mul
 #print axioms Schatten.schattenENorm_mul_lt_top
 #print axioms Schatten.norm_mk_mul_le
+-- The trace and the duality of the Schatten norms (`ForMathlib/SchattenTrace.lean`)
+#print axioms tsum_comm_of_tsum_enorm_ne_top
+#print axioms tsum_enorm_inner_mul_inner_le
+#print axioms tsum_enorm_inner_basis_le
+#print axioms tsum_inner_basis_eq
+#print axioms hasSum_opTrace
+#print axioms enorm_opTrace_le
+#print axioms opTrace_add
+#print axioms opTrace_smul
+#print axioms opTrace_mul_diagOp
+#print axioms opTrace_mul_comm
+#print axioms enorm_opTrace_mul_le
+#print axioms schattenENorm_le_of_enorm_opTrace_mul_le
+#print axioms isLeast_schattenENorm
