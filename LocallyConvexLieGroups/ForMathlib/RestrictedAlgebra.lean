@@ -430,6 +430,60 @@ def self : Restricted p P :=
 def ofSchatten (x : Schatten H p) : Restricted p P :=
   mk x.toCLM (schattenENorm_opComm_lt_top _ _ (Fact.out : 1 ≤ p) x.schattenENorm_lt_top)
 
+/-! ### The bilinear map `(a, b) ↦ [P, a] b` -/
+
+/-- The commutator with `P` is continuous from the restricted algebra to the `p`-Schatten
+operators. -/
+theorem continuous_comm : Continuous (comm (p := p) (P := P)) :=
+  (LipschitzWith.of_dist_le_mul (K := 1) fun a b ↦ by
+    rw [NNReal.coe_one, one_mul, dist_eq_norm, dist_eq_norm, ← comm_sub]
+    exact norm_comm_le _).continuous
+
+/-- `[P, a] b`, as a `p`-Schatten operator. -/
+def commMul (a b : Restricted p P) : Schatten H p :=
+  Schatten.mk (opComm (P : H →L[ℂ] H) a.toCLM * b.toCLM)
+    ((schattenENorm_mul_le' (Fact.out : 1 ≤ p) _ _).trans_lt
+      (ENNReal.mul_lt_top ENNReal.coe_lt_top a.2))
+
+@[simp] theorem toCLM_commMul (a b : Restricted p P) :
+    (commMul a b).toCLM = opComm (P : H →L[ℂ] H) a.toCLM * b.toCLM := rfl
+
+/-- `‖[P, a] b‖_p ≤ ‖[P, a]‖_p ‖b‖`. -/
+theorem norm_commMul_le (a b : Restricted p P) : ‖commMul a b‖ ≤ ‖comm a‖ * ‖b.toCLM‖ := by
+  refine Schatten.norm_le_of_le (by positivity) ?_
+  rw [toCLM_commMul, ENNReal.ofReal_mul (norm_nonneg _), Schatten.ofReal_norm]
+  refine (schattenENorm_mul_le' (Fact.out : 1 ≤ p) _ _).trans (le_of_eq ?_)
+  rw [mul_comm, ← ENNReal.ofReal_coe_nnreal, coe_nnnorm]
+  rfl
+
+/-- `(a, b) ↦ [P, a] b`, as a continuous bilinear map from the restricted algebra to the
+`p`-Schatten operators. -/
+def commMulL : Restricted p P →L[ℝ] Restricted p P →L[ℝ] Schatten H p :=
+  LinearMap.mkContinuous₂
+    (LinearMap.mk₂ ℝ commMul
+      (fun a a' b ↦ Subtype.ext (by
+        change opComm (P : H →L[ℂ] H) (a.toCLM + a'.toCLM) * b.toCLM =
+          opComm (P : H →L[ℂ] H) a.toCLM * b.toCLM + opComm (P : H →L[ℂ] H) a'.toCLM * b.toCLM
+        rw [opComm_add, add_mul]))
+      (fun c a b ↦ Subtype.ext (by
+        change opComm (P : H →L[ℂ] H) (c • a.toCLM) * b.toCLM =
+          c • (opComm (P : H →L[ℂ] H) a.toCLM * b.toCLM)
+        rw [opComm_real_smul, smul_mul_assoc]))
+      (fun a b b' ↦ Subtype.ext (by
+        change opComm (P : H →L[ℂ] H) a.toCLM * (b.toCLM + b'.toCLM) =
+          opComm (P : H →L[ℂ] H) a.toCLM * b.toCLM + opComm (P : H →L[ℂ] H) a.toCLM * b'.toCLM
+        rw [mul_add]))
+      (fun c a b ↦ Subtype.ext (by
+        change opComm (P : H →L[ℂ] H) a.toCLM * (c • b.toCLM) =
+          c • (opComm (P : H →L[ℂ] H) a.toCLM * b.toCLM)
+        rw [mul_smul_comm])))
+    1 fun a b ↦ by
+      rw [one_mul]
+      exact (norm_commMul_le a b).trans
+        (mul_le_mul (norm_comm_le a) (opNorm_le b) (norm_nonneg _) (norm_nonneg _))
+
+@[simp] theorem commMulL_apply (a b : Restricted p P) : commMulL a b = commMul a b := rfl
+
 end Restricted
 
 end Algebra

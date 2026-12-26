@@ -25,7 +25,7 @@ the orbit for the quotient metric is half of its length as a curve of `A`.
 ## Main results
 
 * `UnitaryGroup.hasDerivAt_val`, `UnitaryGroup.hasDerivAt_val_velocity`: a `C¹` curve of
-  unitaries is differentiable in `A`, with `u' = u X`.
+  unitaries is differentiable in `A`, with `u' = u X` (for every Banach `*`-algebra `A`).
 * `UnitaryGroup.hasDerivAt_val_mul_mul_star`: `(u a u*)' = u (X a - a X) u*`.
 * `UnitaryGroup.quotSeminorm_centralizer`: `inf {‖X - Z‖ : Z ∈ 𝔨} = ‖(X - s X s*) / 2‖`.
 * `UnitaryGroup.quotientMetric_velocity_proj_centralizer`,
@@ -65,9 +65,14 @@ open Cayley
 
 universe u
 
-variable {A : Type u} [CStarAlgebra A]
+section Banach
 
-/-- **A curve of unitaries with logarithmic derivative `X` satisfies `u' = u X`** in `A`. -/
+variable {A : Type u} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A] [StarRing A]
+  [StarModule ℝ A] [ContinuousStar A]
+
+omit [ContinuousStar A] in
+/-- **A curve of unitaries with logarithmic derivative `X` satisfies `u' = u X`** in `A`, a
+Banach `*`-algebra. -/
 theorem hasDerivAt_val {γ : ℝ → UnitaryGroup A} {X : skewAdjoint.submodule ℝ A} {t : ℝ}
     (h : MBLieGroup.HasLogDerivAt (skewAdjoint.submodule ℝ A) γ X t) :
     HasDerivAt (fun r ↦ val (γ r)) (val (γ t) * (X : A)) t := by
@@ -149,6 +154,10 @@ theorem hasDerivAt_val_mul_mul_star {γ : ℝ → UnitaryGroup A}
   refine ((h.mul_const a).mul h.star).congr_deriv ?_
   rw [star_mul, hX]
   noncomm_ring
+
+end Banach
+
+variable {A : Type u} [CStarAlgebra A]
 
 /-- **The quotient norm of `𝔲(A) / 𝔨`** for the operator norm, `𝔨` the skew-adjoint elements
 commuting with the symmetry `s`: `inf {‖X - Z‖ : Z ∈ 𝔨} = ‖(X - s X s*) / 2‖`. -/

@@ -136,6 +136,17 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms Restricted.mem_antiFixedSpace_symmetry_iff
 #print axioms Restricted.isAdInvariantOn_centralizer
 #print axioms Restricted.exists_isSlice_centralizer
+-- The metric of the `p`-norm (`Metric/GrassmannianRestrictedMetric.lean`)
+#print axioms MBLieGroup.IsExp.dist_one_exp_le
+#print axioms Restricted.isAdInvariantOn_commFinsler
+#print axioms Restricted.quotSeminorm_commFinsler
+#print axioms Restricted.norm_codiag
+#print axioms Restricted.contMDiffMB_cartan
+#print axioms Restricted.norm_leftTriv_velocity_cartan
+#print axioms Restricted.dist_cartan_le
+#print axioms Restricted.cartan_exp_mul
+#print axioms Restricted.iInf_dist_exp_mul_centralizer
+#print axioms Restricted.exists_isSlice_centralizer_comm
 -- Hilbert–Schmidt operators (`ForMathlib/HilbertSchmidt.lean`,
 -- `Metric/UnitaryHilbertSchmidt.lean`)
 #print axioms hsSq_star

@@ -1190,8 +1190,23 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   only if `g P g* = h P h*`. The quotient is a manifold modeled on the skew-adjoint `X` of
   `B_res` with `P X + X P = X` (`Restricted.mem_antiFixedSpace_symmetry_iff`). The norm
   `‖X‖ + ‖[P, X]‖_p` is invariant under the isotropy, the distance of its quotient metric is
-  `inf {d(g, h k) : k ∈ Z(2P - 1)}` ([Lar19, Theorem 3.26(2)]) and it separates points. The
-  quotient metric of the `p`-norm of the tangent vector alone is not treated.
+  `inf {d(g, h k) : k ∈ Z(2P - 1)}` ([Lar19, Theorem 3.26(2)]) and it separates points.
+* `Restricted.exists_isSlice_centralizer_comm` (`Metric/GrassmannianRestrictedMetric.lean`):
+  **the restricted Grassmannian with the metric of the `p`-norm**, for `H` of infinite
+  dimension. The seminorm `X ↦ ‖[P, X]‖_p` (`Restricted.commFinsler`), the `p`-norm of the
+  tangent vector `[X, P]` at `P`, vanishes on the Lie algebra of the isotropy and is invariant
+  under the isotropy, so it has a quotient metric on `U_res / Z(2P - 1)` (the Hilbert–Schmidt
+  Riemannian metric for `p = 2`, [AL08]). Its distance is `inf {d(g, h k) : k ∈ Z(2P - 1)}`,
+  it separates points, and for `X` codiagonal with `‖X‖_p = ‖[P, X]‖_p < π/2`
+  (`Restricted.norm_codiag`) the distance between `π(g)` and `π(g e^X)` is `‖X‖_p`: **the
+  curves `t ↦ g e^{tX} P e^{-tX} g*` are minimizing**. The proof is by the Cartan embedding
+  `u Z ↦ u s u* s`, `s = 2P - 1`, into the unitary group of `ℝ 1 + B_p(H)`
+  (`Restricted.cartan`): it is smooth, it doubles the speed
+  (`Restricted.norm_leftTriv_velocity_cartan`), so that `d_p(g s g* s, h s h* s) ≤ 2 d(g, h)`
+  (`Restricted.dist_cartan_le`), and it sends `e^X k` to `e^{2X}`
+  (`Restricted.cartan_exp_mul`), where `d_p(1, e^{2X}) = 2 ‖X‖_p` [Lar19, §5.3.1]. The seminorm
+  is degenerate on `U_res`, and the separation of points also follows from the embedding. The
+  radius `π/2` in the `p`-norm is not optimal ([AL08], [ALV14]); no uniqueness is claimed.
 * `isSymmetricNormIdeal_hilbertSchmidt`, `HilbertSchmidt.dist_one_exp`
   (`Metric/UnitaryHilbertSchmidt.lean`): **the Hilbert–Schmidt unitary group**. For an
   infinite-dimensional complex Hilbert space, the Hilbert–Schmidt operators are a symmetrically
@@ -1233,8 +1248,9 @@ continuous and its topology is coarser than that of the manifold [Lar19, Prop. 2
 1. Invariant metrics: the optimal radius for the symmetrically normed ideals (every element
    of the group is reached by a short one-parameter group [Lar19, §5.3.1]); singular values of
    compact operators, to identify `schattenENorm` with the classical Schatten norm; the
-   metric of the `p`-norm on the restricted Grassmannian (Hilbert–Schmidt Riemannian metric for
-   `p = 2`) and its short curves.
+   optimal radius for the geodesics of the restricted Grassmannian (the operator norm of `X`
+   instead of its `p`-norm), and the comparison of the topology of the distance of the `p`-norm
+   with the topology of the manifold.
 
 The finite-order statements of [GN26, Proposition 13.1.10(a)–(d)] are in lc-manifolds
 (`MappingSpace/Diffeomorphism/FiniteOrder.lean`): `Diff_{C^{ℓ+k}}(K) → Diff_{C^ℓ}(K)` is `C^k`,
@@ -1267,6 +1283,10 @@ from source on the first `lake build`.
   Math. Scand. 57 (1985), 249–266.
 * [Sim15] B. Simon, *Operator Theory. A Comprehensive Course in Analysis, Part 4*, Amer. Math.
   Soc., 2015.
+* [AL08] E. Andruchow, G. Larotonda, *Hopf–Rinow theorem in the Sato Grassmannian*, J. Funct.
+  Anal. 255 (2008), 1692–1712.
+* [ALV14] J. Antezana, G. Larotonda, A. Varela, *Optimal paths for symmetric actions in the
+  unitary group*, Comm. Math. Phys. 328 (2014), 481–497.
 * [SW85] G. Segal, G. Wilson, *Loop groups and equations of KdV type*, Publ. Math. Inst.
   Hautes Études Sci. 61 (1985), 5–65,
   [Numdam](http://www.numdam.org/item/PMIHES_1985__61__5_0/).

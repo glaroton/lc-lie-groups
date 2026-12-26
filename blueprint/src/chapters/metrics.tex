@@ -2564,6 +2564,43 @@ $\mu = |g^{-1}\,\cdot\,|$, and they are proved in this way.
   centralizer of a symmetry in the unitary group of a Banach $*$-algebra.
 \end{proof}
 
+\begin{theorem}[The metric of the $p$-norm on the restricted Grassmannian {\cite{AL08}}]
+  \label{thm:restricted-grassmannian-metric}
+  \lean{LocallyConvex.LieGroups.MBLieGroup.IsExp.dist_one_exp_le,
+    LocallyConvex.LieGroups.Restricted.commFinsler,
+    LocallyConvex.LieGroups.Restricted.isAdInvariantOn_commFinsler,
+    LocallyConvex.LieGroups.Restricted.quotSeminorm_commFinsler,
+    LocallyConvex.LieGroups.Restricted.norm_codiag,
+    LocallyConvex.LieGroups.Restricted.cartan,
+    LocallyConvex.LieGroups.Restricted.contMDiffMB_cartan,
+    LocallyConvex.LieGroups.Restricted.norm_leftTriv_velocity_cartan,
+    LocallyConvex.LieGroups.Restricted.dist_cartan_le,
+    LocallyConvex.LieGroups.Restricted.cartan_exp_mul,
+    LocallyConvex.LieGroups.Restricted.iInf_dist_exp_mul_centralizer,
+    LocallyConvex.LieGroups.Restricted.exists_isSlice_centralizer_comm}
+  \leanok
+  \uses{thm:restricted-grassmannian, thm:ideal-unitary-lie}
+  Let $H$ be infinite-dimensional, $s = 2P - 1$ and $\nu(X) = \|[P, X]\|_p$ on the Lie algebra
+  of $U_{res}$. Then $\nu$ is $\mathrm{Ad}_{Z(s)}$-invariant and equal to its quotient seminorm
+  by $\{X : PX = XP\}$, the distance of its quotient metric on $U_{res}/Z(s)$ is
+  $d(gZ(s), hZ(s)) = \inf \{d_\nu(g, hk) : k \in Z(s)\}$, and it separates points. If $X$ is
+  codiagonal ($PX + XP = X$), then $\|X\|_p = \|[P, X]\|_p$, and if moreover $\|X\|_p < \pi/2$,
+  \[ d(gZ(s), g e^X Z(s)) = \|X\|_p: \]
+  the curve $t \mapsto g e^{tX} P e^{-tX} g^*$ is minimizing.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  For $u \in U_{res}$, $u s u^* s - 1 = -2 [P, u] u^* s \in B_p(H)$, so
+  $\Phi(u) = u s u^* s$ is a smooth map from $U_{res}$ to the unitary group of
+  $\mathbb{R} 1 + B_p(H)$, constant on the cosets of $Z(s)$ and injective on $U_{res}/Z(s)$. If
+  $u$ is a $C^1$ curve with $X = u^{-1} u'$, then $(\Phi \circ u)' = -2\, u [P, X] u^* s$, of
+  $p$-norm $2 \nu(X)$; hence $d_p(\Phi(g), \Phi(h)) \le 2 d_\nu(g, h)$. For $X$ codiagonal and
+  $k \in Z(s)$, $\Phi(e^X k) = e^{2X}$ and $d_p(1, e^{2X}) = 2 \|X\|_p$ if $2 \|X\|_p < \pi$
+  (Theorem~\ref{thm:ideal-unitary-lie}), so $\|X\|_p \le d_\nu(1, e^X k)$; the one-parameter
+  group $t \mapsto e^{tX}$ has length $\nu(X)$.
+\end{proof}
+
 \begin{proof}
   \leanok
   The map $\lambda + x \mapsto \lambda + x$ from $B$ to $A$ is an injective $*$-homomorphism,

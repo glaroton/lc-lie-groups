@@ -49,7 +49,7 @@ quotient is a manifold modeled on the codiagonal skew-adjoint elements of `B_res
 * On the tangent space at `P` (codiagonal `X`) one has `[P, X] = (2P - 1) X`, so
   `‖[P, X]‖_p = ‖X‖_p` and the norm of `B_res` is `‖X‖ + ‖X‖_p` there. The quotient metric of
   the seminorm `‖[P, X]‖_p` alone (the `p`-norm of the tangent vector, the Hilbert–Schmidt
-  Riemannian metric for `p = 2`) is not treated: that it is the quotient norm is not proved.
+  Riemannian metric for `p = 2`) is in `Metric/GrassmannianRestrictedMetric.lean`.
 * The manifold is the quotient `U_res / Z(2P - 1)`; the orbit `{u P u*}` is identified with it
   as a set. Its topology is finer than the one of the operator norm on the orbit in general.
 * Only the orbit of `P` under `U_res` is considered (one connected piece of the Grassmannian of
