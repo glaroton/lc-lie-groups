@@ -71,8 +71,8 @@ curves, and it sends `e^X Z`, `X` codiagonal, to `e^{2X}`. Since `d_p(1, e^{2X})
   [AL08] for `p ≥ 2` and [ALV14] for all symmetric norms).
 * Nothing is claimed on the uniqueness of the minimizing curve; for `p = 1` the norm is not
   strictly convex.
-* The topology of the quotient distance is not compared here with the topology of the
-  manifold `U_res / Z`.
+* The quotient distance induces the topology of the manifold `U_res / Z`
+  (`Metric/GrassmannianRestrictedTopology.lean`).
 * `H` is infinite-dimensional (the hypothesis `hH`), as in `Metric/UnitarySchatten.lean`: in
   finite dimension `B_p(H) = B(H)` is not a proper ideal.
 * That the speed `‖[P, u⁻¹ u']‖_p` is the `p`-norm of the derivative of `u P u*` in `B_p(H)` is

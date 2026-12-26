@@ -1207,6 +1207,15 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   (`Restricted.cartan_exp_mul`), where `d_p(1, e^{2X}) = 2 ‖X‖_p` [Lar19, §5.3.1]. The seminorm
   is degenerate on `U_res`, and the separation of points also follows from the embedding. The
   radius `π/2` in the `p`-norm is not optimal ([AL08], [ALV14]); no uniqueness is claimed.
+* `Restricted.tendsto_iff_dist_tendsto_zero` (`Metric/GrassmannianRestrictedTopology.lean`):
+  **the distance of the `p`-norm induces the topology of the restricted Grassmannian**
+  `U_res / Z(2P - 1)`: `y_i → x` if and only if `d(x, y_i) → 0`. The seminorm `‖[P, X]‖_p` is
+  degenerate on `U_res`, so its distance does not control the topology of the group and
+  [Lar19, Theorem 3.26(3)] does not apply; it does modulo the isotropy
+  (`Restricted.exists_mul_mem_of_dist_lt`): if `d(1, u)` is small then `u k` is close to `1`
+  for some `k` in the isotropy. The proof takes the logarithm `y` of `u s u⁻¹ s` in the unitary
+  group of `ℝ 1 + B_p(H)`, which is codiagonal (`Restricted.codiagonal_of_cartan_eq_exp`), so
+  that `u⁻¹ e^{y/2}` is in the isotropy.
 * `SchattenTwo.dist_one_exp_of_opNorm_le`, `Restricted.exists_isSlice_centralizer_comm_two`
   (`Metric/UnitarySchattenTwo.lean`): **the optimal radius for the Hilbert–Schmidt metric**
   ([AL08]). In the unitary group of `ℝ 1 + B₂(H)`, `d₂(1, e^x) = ‖x‖₂` for `x` Hilbert–Schmidt
@@ -1264,8 +1273,8 @@ continuous and its topology is coarser than that of the manifold [Lar19, Prop. 2
    of the group is reached by a short one-parameter group [Lar19, §5.3.1]); singular values of
    compact operators, to identify `schattenENorm` with the classical Schatten norm; the
    optimal radius for the `p`-norms with `p ≠ 2`, in the `p`-Schatten unitary groups and in the
-   restricted Grassmannian (done for `p = 2`), and the comparison of the topology of the
-   distance of the `p`-norm with the topology of the manifold.
+   restricted Grassmannian (done for `p = 2`); existence of minimizing geodesics between any
+   two points and completeness of the distance (Hopf–Rinow, [AL08]) for `p = 2`.
 
 The finite-order statements of [GN26, Proposition 13.1.10(a)–(d)] are in lc-manifolds
 (`MappingSpace/Diffeomorphism/FiniteOrder.lean`): `Diff_{C^{ℓ+k}}(K) → Diff_{C^ℓ}(K)` is `C^k`,

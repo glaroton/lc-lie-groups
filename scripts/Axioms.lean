@@ -147,6 +147,11 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms Restricted.cartan_exp_mul
 #print axioms Restricted.iInf_dist_exp_mul_centralizer
 #print axioms Restricted.exists_isSlice_centralizer_comm
+-- The topology of the distance (`Metric/GrassmannianRestrictedTopology.lean`)
+#print axioms Restricted.codiagonal_of_cartan_eq_exp
+#print axioms Restricted.exists_mul_mem_of_dist_lt
+#print axioms Restricted.exists_dist_ball_subset
+#print axioms Restricted.tendsto_iff_dist_tendsto_zero
 -- The optimal radius for the Hilbert–Schmidt metric (`Metric/UnitarySchattenTwo.lean`)
 #print axioms InnerProductGeometry.angle_le_integral_norm_deriv
 #print axioms isCompactOperator_of_hsSq_ne_top

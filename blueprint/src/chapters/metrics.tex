@@ -2601,6 +2601,32 @@ $\mu = |g^{-1}\,\cdot\,|$, and they are proved in this way.
   group $t \mapsto e^{tX}$ has length $\nu(X)$.
 \end{proof}
 
+\begin{theorem}[The topology of the distance of the $p$-norm]
+  \label{thm:restricted-grassmannian-topology}
+  \lean{LocallyConvex.LieGroups.Restricted.codiagonal_of_cartan_eq_exp,
+    LocallyConvex.LieGroups.Restricted.exists_mul_mem_of_dist_lt,
+    LocallyConvex.LieGroups.Restricted.exists_dist_ball_subset,
+    LocallyConvex.LieGroups.Restricted.tendsto_iff_dist_tendsto_zero}
+  \leanok
+  \uses{thm:restricted-grassmannian-metric}
+  The quotient distance of $\nu(X) = \|[P, X]\|_p$ induces the topology of the manifold
+  $U_{res}/Z(s)$: $y_i \to x$ if and only if $d(x, y_i) \to 0$. For each neighborhood $W$ of
+  $1$ in $U_{res}$ there is $\varepsilon > 0$ such that $d_\nu(1, u) < \varepsilon$ implies
+  $uk \in W$ for some $k \in Z(s)$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The distance is continuous by Theorem 3.26(5) of \cite{Lar19}. Conversely, let
+  $\Phi(u) = u s u^{-1} s$. If $d_\nu(1, u) < \varepsilon$ then
+  $d_p(1, \Phi(u)) < 2\varepsilon$, so $\Phi(u) = e^y$ with $\|y\|_p < 2\varepsilon$
+  (Theorem 4.11 of \cite{Lar19}). Since $s \Phi(u) s = \Phi(u)^{-1}$, $e^{sys} = e^{-y}$ and
+  $sys = -y$ by the injectivity of the exponential on the ball of radius $\pi$: $y$ is
+  codiagonal. Then $X = y/2$ is in the Lie algebra of $U_{res}$ with norm at most $\|y\|_p$,
+  and $\Phi(e^X) = e^{2X} = \Phi(u)$, so $k = u^{-1} e^X \in Z(s)$ and $uk = e^X$ is close to
+  $1$.
+\end{proof}
+
 \begin{theorem}[The optimal radius for the Hilbert--Schmidt metric {\cite{AL08}}]
   \label{thm:hilbert-schmidt-radius}
   \lean{InnerProductGeometry.angle_le_integral_norm_deriv,
