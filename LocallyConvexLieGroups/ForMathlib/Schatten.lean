@@ -15,7 +15,8 @@ public import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
 /-!
 # The Schatten ideals of a Hilbert space
 
-Mathlib has neither singular values of compact operators nor Schatten classes. This file
+Mathlib has neither singular values of operators in infinite dimension nor Schatten classes
+(for the singular values see `ForMathlib/SingularValues.lean`). This file
 builds the `p`-Schatten operators `B_p(H)` of a complex Hilbert space, `1 ≤ p < ∞`, without
 singular values, from the variational formula
 
@@ -41,10 +42,11 @@ the families are infinite; the suprema agree, since the sums have nonnegative te
 
 ## Subtleties
 
-* The identification of `schattenENorm p T` with `(∑ μₙ(T)ᵖ)^{1/p}`, where `μₙ(T)` are the
-  singular values, is [Sim15, Propositions 3.6.5 and 3.7.2]; it is not formalized (there are
-  no singular values here). In particular, that the operators of `B_p(H)` are compact is not
-  proved, and is not needed.
+* The identification of `schattenENorm p T` with `(∑ sₙ(T)ᵖ)^{1/p}`, where `sₙ(T)` are the
+  singular values ([Sim15, Propositions 3.6.5 and 3.7.2]), is
+  `schattenENorm_eq_rpow_tsum_singularValue` in `ForMathlib/SchattenSingular.lean`; that the
+  operators of `B_p(H)` are compact is `Schatten.isCompactOperator` there. Neither is used in
+  this file.
 * For `p < 1` the formula does not give the Schatten quasi-norm; `1 ≤ p` is assumed where
   convexity is used.
 * `Schatten H p` is a real normed space only (the complex structure is not registered).

@@ -966,3 +966,29 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms Diffeo.smooth_id_diffeoAtlas
 #print axioms Diffeo.smooth_diffeoAtlas_id
 #print axioms Diffeo.smooth_val
+-- Singular values (`ForMathlib/SingularValues.lean`, `ForMathlib/SchmidtBasis.lean`,
+-- `ForMathlib/SchattenSingular.lean`)
+#print axioms singularValue_zero
+#print axioms singularValue_add_le
+#print axioms singularValue_mul_le
+#print axioms abs_singularValue_sub_le
+#print axioms singularValue_star
+#print axioms singularValue_unitary_mul
+#print axioms singularValue_mul_unitary
+#print axioms isCompactOperator_iff_tendsto_singularValue
+#print axioms exists_pos_le_singularValue
+#print axioms exists_hilbertBasis_orthogonal_image
+#print axioms le_singularValue_of_basis
+#print axioms singularValue_le_of_basis
+#print axioms sum_basis_le_sum_singularValue
+#print axioms exists_finset_sum_singularValue_le
+#print axioms rpow_tsum_mul_le_tsum_mul_rpow
+#print axioms sum_rpow_le_tsum_rpow_of_substochastic
+#print axioms schattenENorm_rpow_eq_tsum_basis
+#print axioms tsum_singularValue_rpow_eq_tsum_basis
+#print axioms schattenENorm_eq_top_of_not_isCompactOperator
+#print axioms Schatten.isCompactOperator
+#print axioms schattenENorm_rpow_eq_tsum_singularValue
+#print axioms schattenENorm_eq_rpow_tsum_singularValue
+#print axioms Schatten.summable_singularValue_rpow
+#print axioms Schatten.norm_rpow_eq_tsum

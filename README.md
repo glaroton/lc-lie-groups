@@ -1285,8 +1285,26 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   `‖S T‖_p ≤ ‖S‖ ‖T‖_p` (`schattenENorm_mul_le`), lower semicontinuity and completeness. The
   ideal property uses that a strict contraction of a unital C⋆-algebra is a mean of unitaries
   (`CStarAlgebra.exists_sum_unitary_eq_nsmul` in `ForMathlib/MeanUnitaries.lean`, the
-  Russo–Dye theorem in the form of [KP85, Theorem 1]). The identification of this norm with
-  the `ℓᵖ` norm of the singular values is not formalized.
+  Russo–Dye theorem in the form of [KP85, Theorem 1]). This norm is the `ℓᵖ` norm of the
+  singular values (see below).
+* `singularValue`, `singularValue_add_le`, `singularValue_mul_le`,
+  `isCompactOperator_iff_tendsto_singularValue` (`ForMathlib/SingularValues.lean`),
+  `schattenENorm_rpow_eq_tsum_singularValue`, `Schatten.isCompactOperator`,
+  `Schatten.norm_rpow_eq_tsum` (`ForMathlib/SchattenSingular.lean`): **singular values and the
+  Schatten norms**. For a bounded operator `T` of a complex Hilbert space, `sₙ(T)` is the
+  distance from `T` to the operators of rank at most `n` (`n ≥ 0`, so `s₀(T) = ‖T‖`); no
+  compactness is assumed. The inequalities of Ky Fan `s_{m+n}(S + T) ≤ s_m(S) + s_n(T)` and
+  `s_{m+n}(S T) ≤ s_m(S) s_n(T)` [GK69, Chapter II, Corollary 2.2], `sₙ(T*) = sₙ(T)`, unitary
+  invariance, and `T` is compact if and only if `sₙ(T) → 0`. For `1 ≤ p` and every bounded
+  `T`, `‖T‖_p = (∑ₙ sₙ(T)ᵖ)^{1/p}` in `[0, ∞]` [Sim15, Propositions 3.6.5 and 3.7.2]; in
+  particular the operators of `B_p(H)` are compact, and `‖T‖_pᵖ = ∑ₙ sₙ(T)ᵖ` is a convergent
+  series for `T ∈ B_p(H)`. A compact operator has a Hilbert basis `(bₖ)` with the `T bₖ`
+  mutually orthogonal (`exists_hilbertBasis_orthogonal_image`, `ForMathlib/SchmidtBasis.lean`),
+  and for such a basis `‖T‖_pᵖ = ∑ₖ ‖T bₖ‖ᵖ = ∑ₙ sₙ(T)ᵖ`. That `sₙ(T)` is the `(n+1)`-th
+  largest of the numbers `‖T bₖ‖` [GK69, Chapter II, Theorem 2.1] is proved as two
+  inequalities (`le_singularValue_of_basis`, `singularValue_le_of_basis`), without ordering
+  the family; the relation with `LinearMap.singularValues` of Mathlib (finite dimension) is
+  not proved.
 * `schattenENorm_two_rpow`, `hsSq_eq_hsSq`, `isHilbertSchmidt_iff_schattenENorm`
   (`ForMathlib/SchattenTwo.lean`): **the `2`-Schatten norm is the Hilbert–Schmidt norm**,
   `‖T‖₂² = ∑ ‖T bᵢ‖²` for every Hilbert basis `b`; in particular the Hilbert–Schmidt norm does
@@ -1304,8 +1322,7 @@ continuous and its topology is coarser than that of the manifold [Lar19, Prop. 2
 ## Planned
 
 1. Invariant metrics: the optimal radius for the symmetrically normed ideals (every element
-   of the group is reached by a short one-parameter group [Lar19, §5.3.1]); singular values of
-   compact operators, to identify `schattenENorm` with the classical Schatten norm; the
+   of the group is reached by a short one-parameter group [Lar19, §5.3.1]); the
    optimal radius for the `p`-norms with `p ≠ 2`, in the `p`-Schatten unitary groups and in the
    restricted Grassmannian (done for `p = 2`).
 
@@ -1340,6 +1357,8 @@ from source on the first `lake build`.
   Math. Scand. 57 (1985), 249–266.
 * [Sim15] B. Simon, *Operator Theory. A Comprehensive Course in Analysis, Part 4*, Amer. Math.
   Soc., 2015.
+* [GK69] I. C. Gohberg, M. G. Kreĭn, *Introduction to the theory of linear nonselfadjoint
+  operators*, Transl. Math. Monogr. 18, Amer. Math. Soc., 1969.
 * [AL08] E. Andruchow, G. Larotonda, *Hopf–Rinow theorem in the Sato Grassmannian*, J. Funct.
   Anal. 255 (2008), 1692–1712.
 * [ALV14] J. Antezana, G. Larotonda, A. Varela, *Optimal paths for symmetric actions in the

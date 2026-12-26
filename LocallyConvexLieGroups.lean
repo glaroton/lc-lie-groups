@@ -39,6 +39,9 @@ public import LocallyConvexLieGroups.ForMathlib.RestrictedAlgebra
 public import LocallyConvexLieGroups.ForMathlib.Schatten
 public import LocallyConvexLieGroups.ForMathlib.SchattenTwo
 public import LocallyConvexLieGroups.ForMathlib.SchattenTwoCompact
+public import LocallyConvexLieGroups.ForMathlib.SingularValues
+public import LocallyConvexLieGroups.ForMathlib.SchmidtBasis
+public import LocallyConvexLieGroups.ForMathlib.SchattenSingular
 public import LocallyConvexLieGroups.ForMathlib.SphereAngle
 public import LocallyConvexLieGroups.ForMathlib.SqrtSmooth
 public import LocallyConvexLieGroups.LieAlgebra.Adjoint

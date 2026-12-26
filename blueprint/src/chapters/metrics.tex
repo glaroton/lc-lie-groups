@@ -2849,6 +2849,73 @@ $\mu = |g^{-1}\,\cdot\,|$, and they are proved in this way.
   $e = f$ of length $n$, $\|1\|_p \geq n^{1/p}$, so the identity is not in $B_p(H)$.
 \end{proof}
 
+\begin{theorem}[Singular values and the Schatten norms {\cite{GK69, Sim15}}]
+  \label{thm:singular-values}
+  \lean{LocallyConvex.LieGroups.singularValue,
+    LocallyConvex.LieGroups.singularValue_add_le,
+    LocallyConvex.LieGroups.singularValue_mul_le,
+    LocallyConvex.LieGroups.singularValue_star,
+    LocallyConvex.LieGroups.isCompactOperator_iff_tendsto_singularValue,
+    LocallyConvex.LieGroups.exists_hilbertBasis_orthogonal_image,
+    LocallyConvex.LieGroups.le_singularValue_of_basis,
+    LocallyConvex.LieGroups.singularValue_le_of_basis,
+    LocallyConvex.LieGroups.sum_rpow_le_tsum_rpow_of_substochastic,
+    LocallyConvex.LieGroups.schattenENorm_rpow_eq_tsum_basis,
+    LocallyConvex.LieGroups.tsum_singularValue_rpow_eq_tsum_basis,
+    LocallyConvex.LieGroups.schattenENorm_eq_top_of_not_isCompactOperator,
+    LocallyConvex.LieGroups.Schatten.isCompactOperator,
+    LocallyConvex.LieGroups.schattenENorm_rpow_eq_tsum_singularValue,
+    LocallyConvex.LieGroups.Schatten.norm_rpow_eq_tsum}
+  \leanok
+  \uses{thm:unitary-schatten}
+  For $T \in B(H)$ and $n \geq 0$ let $s_n(T) = \inf\{\|T - F\| : \operatorname{rank} F \leq n\}$.
+  Then $s_{m+n}(S + T) \leq s_m(S) + s_n(T)$, $s_{m+n}(ST) \leq s_m(S) s_n(T)$,
+  $s_n(T^*) = s_n(T)$, and $T$ is compact if and only if $s_n(T) \to 0$. For
+  $1 \leq p < \infty$ and every $T \in B(H)$,
+  \[ \|T\|_p^p = \sum_{n \geq 0} s_n(T)^p \]
+  in $[0, \infty]$, where the left-hand side is the $p$-Schatten norm of
+  Theorem~\ref{thm:unitary-schatten}. In particular the operators of $B_p(H)$ are compact.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The inequalities for sums and products follow from the definition, as in Corollary 2.2 of
+  Chapter II of \cite{GK69}: if $F$, $G$ have rank at most $m$, $n$, then $F + G$ and
+  $F(T - G) + SG$ have rank at most $m + n$, and $ST - F(T - G) - SG = (S - F)(T - G)$. If $F$
+  has finite rank then $F^* = F^* Q$ for the orthogonal projection $Q$ onto the range of $F$,
+  so the rank of $F^*$ is at most that of $F$. If $s_n(T) \to 0$ then $T$ is a limit of
+  operators of finite rank; if $T$ is compact, the image of the unit ball has a finite
+  $\varepsilon$-net, and $\|T - QT\| \leq \varepsilon$ for the orthogonal projection $Q$ onto
+  its span.
+
+  Let $T$ be compact. The compact self-adjoint operator $T^*T$ has a Hilbert basis $(b_k)$ of
+  eigenvectors, so the vectors $Tb_k$ are mutually orthogonal. If $c \leq \|Tb_k\|$ for
+  $n + 1$ indices $k$, then $c \leq s_n(T)$: an operator $F$ of rank at most $n$ vanishes at
+  some unit vector $x$ of the span of these $b_k$, and $\|T - F\| \geq \|Tx\| \geq c$. If
+  $\|Tb_k\| \leq c$ for all $k$ outside a set $A$ of at most $n$ indices, then
+  $s_n(T) \leq c$, with $F$ the truncation of $T$ to the span of $(b_k)_{k \in A}$. Hence
+  $\sum_{k \in A} \|Tb_k\|^p \leq \sum_{n < |A|} s_n(T)^p$ for $A$ finite (remove the index of
+  least $\|Tb_k\|$ and use induction), and for $r < 1$ and each $N$ there is a finite set $A$
+  with $\sum_{n < N} (r s_n(T))^p \leq \sum_{k \in A} \|Tb_k\|^p$ (add one index at a time).
+  Therefore $\sum_n s_n(T)^p = \sum_k \|Tb_k\|^p$.
+
+  Taking $e_k = b_k$ and $f_k = Tb_k/\|Tb_k\|$ in the variational formula,
+  $\sum_k \|Tb_k\|^p \leq \|T\|_p^p$. Conversely, let $(e_i)$, $(f_i)$ be finite orthonormal
+  families and $h_k = Tb_k/\|Tb_k\|$. Then
+  $|\langle Te_i, f_i\rangle| \leq \sum_k w_{ik} \|Tb_k\|$ with
+  $w_{ik} = \tfrac12(|\langle e_i, b_k\rangle|^2 + |\langle f_i, h_k\rangle|^2)$. By Bessel's
+  inequality $\sum_k w_{ik} \leq 1$ and $\sum_i w_{ik} \leq 1$, so by Jensen's inequality
+  \[ \sum_i |\langle Te_i, f_i\rangle|^p \leq \sum_i \sum_k w_{ik} \|Tb_k\|^p
+    \leq \sum_k \|Tb_k\|^p. \]
+
+  If $T$ is not compact, then $s_n(T) \geq c > 0$ for all $n$, and the right-hand side is
+  infinite. Given finite orthonormal families $(e_i)$, $(f_i)$, let $P$, $Q$ be the orthogonal
+  projections onto the orthogonal complements of their spans. Then $T - QTP$ has finite rank,
+  so $\|QTP\| \geq c$, and there are unit vectors $e \perp e_i$, $f \perp f_i$ with
+  $|\langle Te, f\rangle| \geq c/2$. Inductively there are orthonormal sequences with
+  $|\langle Te_n, f_n\rangle| \geq c/2$, hence $\|T\|_p = \infty$.
+\end{proof}
+
 \begin{theorem}[The $2$-Schatten norm is the Hilbert--Schmidt norm]
   \label{thm:schatten-two}
   \lean{LocallyConvex.LieGroups.sum_nnnorm_sq_le_hsSq,
