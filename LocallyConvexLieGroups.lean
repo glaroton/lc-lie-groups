@@ -42,6 +42,7 @@ public import LocallyConvexLieGroups.ForMathlib.SchattenTwoCompact
 public import LocallyConvexLieGroups.ForMathlib.SingularValues
 public import LocallyConvexLieGroups.ForMathlib.SchmidtBasis
 public import LocallyConvexLieGroups.ForMathlib.SchattenSingular
+public import LocallyConvexLieGroups.ForMathlib.SchattenHolder
 public import LocallyConvexLieGroups.ForMathlib.SphereAngle
 public import LocallyConvexLieGroups.ForMathlib.SqrtSmooth
 public import LocallyConvexLieGroups.LieAlgebra.Adjoint

@@ -992,3 +992,14 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms schattenENorm_eq_rpow_tsum_singularValue
 #print axioms Schatten.summable_singularValue_rpow
 #print axioms Schatten.norm_rpow_eq_tsum
+-- Hölder's inequality for the Schatten norms (`ForMathlib/SchattenHolder.lean`)
+#print axioms tsum_mul_le_rpow_tsum_mul_rpow_tsum
+#print axioms norm_diagOp_le_one
+#print axioms schattenENorm_diagOp_rpow_le
+#print axioms nnnorm_sq_le_tsum_basis
+#print axioms sum_nnnorm_rpow_le_schattenENorm_rpow
+#print axioms schattenENorm_mul_le_mul_of_two_le
+#print axioms schattenENorm_one_mul_le_mul
+#print axioms schattenENorm_mul_le_mul
+#print axioms Schatten.schattenENorm_mul_lt_top
+#print axioms Schatten.norm_mk_mul_le

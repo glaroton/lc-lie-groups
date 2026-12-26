@@ -1305,6 +1305,18 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   inequalities (`le_singularValue_of_basis`, `singularValue_le_of_basis`), without ordering
   the family; the relation with `LinearMap.singularValues` of Mathlib (finite dimension) is
   not proved.
+* `schattenENorm_mul_le_mul`, `schattenENorm_one_mul_le_mul`,
+  `sum_nnnorm_rpow_le_schattenENorm_rpow`, `Schatten.norm_mk_mul_le`
+  (`ForMathlib/SchattenHolder.lean`): **Hölder's inequality for the Schatten norms**. For
+  bounded operators `S`, `T` and `1/r = 1/p + 1/q` with `1 ≤ r`, `‖S T‖_r ≤ ‖S‖_p ‖T‖_q` in
+  `[0, ∞]` [Sim15, Theorem 3.7.6]; in particular `B_p(H) · B_q(H) ⊆ B_r(H)`. The proof uses
+  neither the inequality of Horn for the singular values of a product
+  [GK69, Chapter II, Lemma 4.2] nor complex interpolation: for `2 ≤ p, q` it follows from
+  `∑ᵢ ‖T eᵢ‖^q ≤ ‖T‖_q^q` for orthonormal families (false for `q < 2`); for `r = 1` from a
+  Schmidt basis of `T` and Hölder's inequality for series; and the remaining cases from these
+  two by duality, since at most one of `p`, `q`, `r/(r-1)` is smaller than `2`. The cases
+  `p = ∞` or `q = ∞` are the ideal property (`schattenENorm_mul_le`). Horn's inequality is
+  not formalized.
 * `schattenENorm_two_rpow`, `hsSq_eq_hsSq`, `isHilbertSchmidt_iff_schattenENorm`
   (`ForMathlib/SchattenTwo.lean`): **the `2`-Schatten norm is the Hilbert–Schmidt norm**,
   `‖T‖₂² = ∑ ‖T bᵢ‖²` for every Hilbert basis `b`; in particular the Hilbert–Schmidt norm does

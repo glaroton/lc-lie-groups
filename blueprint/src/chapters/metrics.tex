@@ -2916,6 +2916,66 @@ $\mu = |g^{-1}\,\cdot\,|$, and they are proved in this way.
   $|\langle Te_n, f_n\rangle| \geq c/2$, hence $\|T\|_p = \infty$.
 \end{proof}
 
+\begin{theorem}[H\"older's inequality for the Schatten norms {\cite{Sim15}}]
+  \label{thm:schatten-holder}
+  \lean{LocallyConvex.LieGroups.schattenENorm_mul_le_mul,
+    LocallyConvex.LieGroups.schattenENorm_one_mul_le_mul,
+    LocallyConvex.LieGroups.schattenENorm_mul_le_mul_of_two_le,
+    LocallyConvex.LieGroups.schattenENorm_mul_le_mul_of_lt_two,
+    LocallyConvex.LieGroups.sum_nnnorm_rpow_le_schattenENorm_rpow,
+    LocallyConvex.LieGroups.diagOp,
+    LocallyConvex.LieGroups.norm_diagOp_le_one,
+    LocallyConvex.LieGroups.schattenENorm_diagOp_rpow_le,
+    LocallyConvex.LieGroups.Schatten.norm_mk_mul_le}
+  \leanok
+  \uses{thm:singular-values}
+  Let $1 \leq r < \infty$ and $0 < p, q < \infty$ with $1/r = 1/p + 1/q$. For all
+  $S, T \in B(H)$,
+  \[ \|ST\|_r \leq \|S\|_p \, \|T\|_q \]
+  in $[0, \infty]$. In particular $B_p(H) \cdot B_q(H) \subseteq B_r(H)$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  This is Theorem 3.7.6 of \cite{Sim15}, proved there by complex interpolation; another proof
+  uses the inequality of Horn for the singular values of a product (Lemma 4.2 of Chapter II of
+  \cite{GK69}). The proof given here uses neither.
+
+  \emph{Step 1: $p, q \geq 2$.} Let $(b_k)$ be a Schmidt basis of the compact operator $T$. For
+  a unit vector $x$, $\|Tx\|^2 = \sum_k |\langle b_k, x\rangle|^2 \|Tb_k\|^2$, so for a finite
+  orthonormal family $(e_i)$ Jensen's inequality for $t \mapsto t^{q/2}$ and Bessel's
+  inequality give $\sum_i \|Te_i\|^q \leq \sum_k \|Tb_k\|^q = \|T\|_q^q$. This also holds if
+  $T$ is not compact, since then $\|T\|_q = \infty$. For finite orthonormal families $(e_i)$,
+  $(f_i)$, by H\"older's inequality with the exponents $p/r$ and $q/r$,
+  \[ \sum_i |\langle f_i, STe_i\rangle|^r \leq \sum_i \|S^*f_i\|^r \|Te_i\|^r
+    \leq \Bigl(\sum_i \|S^*f_i\|^p\Bigr)^{r/p} \Bigl(\sum_i \|Te_i\|^q\Bigr)^{r/q}
+    \leq \|S\|_p^r \, \|T\|_q^r. \]
+
+  \emph{Step 2: $r = 1$.} We may assume $\|T\|_q < \infty$, so $T$ is compact; let $(b_k)$ be
+  a Schmidt basis of $T$ and $Tb_k = \|Tb_k\| h_k$. Given finite orthonormal families $(e_i)$,
+  $(f_i)$, choose $\theta_i$ with $|\theta_i| \leq 1$ and
+  $\theta_i \langle f_i, STe_i\rangle = |\langle f_i, STe_i\rangle|$, and let
+  $W = \sum_i \theta_i \langle f_i, \cdot\rangle e_i$, so that $\|W\| \leq 1$. Expanding
+  $e_i$ in the basis,
+  \[ \sum_i |\langle f_i, STe_i\rangle| = \sum_k \langle b_k, WSTb_k\rangle
+    = \sum_k \|Tb_k\| \langle b_k, WSh_k\rangle
+    \leq \Bigl(\sum_k \|Tb_k\|^q\Bigr)^{1/q}
+      \Bigl(\sum_k |\langle b_k, WSh_k\rangle|^p\Bigr)^{1/p}, \]
+  and the last sum is at most $\|WS\|_p^p \leq \|S\|_p^p$, since the nonzero $h_k$ are
+  orthonormal.
+
+  \emph{Step 3: $r > 1$ and $p < 2$.} Let $r' = r/(r-1)$ and $p' = p/(p-1)$. Then $q > 2$,
+  $r' > 2$ and $1/p' = 1/q + 1/r'$. Given finite orthonormal families $(e_i)$, $(f_i)$, let
+  $x_i = \langle f_i, STe_i\rangle$, $N = \sum_i |x_i|^r$ and
+  $D = \sum_i |x_i|^{r-1} \langle f_i, \cdot\rangle e_i$. Then $\|D\|_{r'} \leq N^{1/r'}$ and
+  $\langle f_i, STDf_i\rangle = |x_i|^{r-1} x_i$, so by Steps 2 and 1,
+  \[ N \leq \|S(TD)\|_1 \leq \|S\|_p \|TD\|_{p'} \leq \|S\|_p \|T\|_q \|D\|_{r'}
+    \leq \|S\|_p \|T\|_q N^{1/r'}, \]
+  hence $N^{1/r} \leq \|S\|_p \|T\|_q$. If $q < 2$, apply this to $T^*S^* = (ST)^*$.
+  Since $1/p + 1/q + 1/r' = 1$, at most one of $p$, $q$, $r'$ is smaller than $2$, and all the
+  cases are covered.
+\end{proof}
+
 \begin{theorem}[The $2$-Schatten norm is the Hilbert--Schmidt norm]
   \label{thm:schatten-two}
   \lean{LocallyConvex.LieGroups.sum_nnnorm_sq_le_hsSq,
