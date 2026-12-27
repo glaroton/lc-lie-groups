@@ -16,8 +16,6 @@ the form `φ(T) = tr(B T)` for a unique bounded operator `B` with `‖B‖_q = �
 
 ## Main definitions and results
 
-* `Schatten.instModuleComplex`, `Schatten.instNormedSpaceComplex`: `B_p(H)` is a complex normed
-  space.
 * `schattenENorm_smulRight_le`: `‖⟨y, ·⟩ x‖_p ≤ ‖x‖ ‖y‖`; `Schatten.rankOne`: the operator
   `⟨y, ·⟩ x` of rank one, as an element of `B_p(H)`.
 * `Schatten.traceDual`: the functional `T ↦ tr(B T)` of `B_p(H)`, for `‖B‖_q < ∞`;
@@ -39,10 +37,8 @@ basis `(aₖ)` of `T`, the operators `T P_F` are of this form and converge to `T
 
 ## Subtleties
 
-* `B_p(H)` was defined as a real star subalgebra (`ForMathlib/Schatten.lean`); the complex
-  scalar multiplication is added here. With it there are two real module structures on
-  `B_p(H)` (the original one, and the restriction of the complex one); they are equal by
-  definition.
+* The functionals are complex linear, for the complex structure of `B_p(H)`
+  (`Schatten.instNormedSpaceComplex`, `ForMathlib/Schatten.lean`).
 * The exponents satisfy `1 < p, q < ∞`. The dual of `B_1(H)` is `B(H)` and the dual of the
   compact operators is `B_1(H)`; these are not formalized.
 * The map `B ↦ tr(B ·)` is not packaged as an isometric isomorphism `B_q(H) ≃ B_p(H)*`; its
@@ -132,38 +128,6 @@ theorem schattenENorm_smulRight_le {ρ : ℝ} (hρ : 1 ≤ ρ) (x y : H) :
 namespace Schatten
 
 variable {p : ℝ} [Fact (1 ≤ p)]
-
-/-! ### The complex structure of `B_p(H)` -/
-
-instance instSMulComplex : SMul ℂ (Schatten H p) :=
-  ⟨fun c T ↦ mk (c • T.toCLM)
-    ((schattenENorm_smul_le (zero_lt_one.trans_le (Fact.out : 1 ≤ p)) c T.toCLM).trans_lt
-      (ENNReal.mul_lt_top ENNReal.coe_lt_top T.schattenENorm_lt_top))⟩
-
-@[simp] theorem toCLM_smul_complex (c : ℂ) (T : Schatten H p) :
-    (c • T).toCLM = c • T.toCLM := rfl
-
-@[simp] theorem toCLM_add (S T : Schatten H p) : (S + T).toCLM = S.toCLM + T.toCLM := rfl
-
-theorem ext {S T : Schatten H p} (h : S.toCLM = T.toCLM) : S = T := Subtype.ext h
-
-instance instModuleComplex : Module ℂ (Schatten H p) where
-  one_smul T := ext (one_smul ℂ T.toCLM)
-  mul_smul c d T := ext (mul_smul c d T.toCLM)
-  smul_zero c := ext (smul_zero c)
-  smul_add c S T := ext (smul_add c S.toCLM T.toCLM)
-  add_smul c d T := ext (add_smul c d T.toCLM)
-  zero_smul T := ext (zero_smul ℂ T.toCLM)
-
-instance instNormedSpaceComplex : NormedSpace ℂ (Schatten H p) where
-  norm_smul_le c T := by
-    refine norm_le_of_le (by positivity) ?_
-    change schattenENorm p (c • T.toCLM) ≤ _
-    rw [ENNReal.ofReal_mul (norm_nonneg _), ofReal_norm]
-    refine (schattenENorm_smul_le (zero_lt_one.trans_le (Fact.out : 1 ≤ p)) _ _).trans
-      (le_of_eq ?_)
-    congr 1
-    rw [← ENNReal.ofReal_coe_nnreal, coe_nnnorm]
 
 /-- The extended norm of `B_p(H)` is the `p`-Schatten norm. -/
 theorem enorm_eq (T : Schatten H p) : ‖T‖ₑ = schattenENorm p T.toCLM := by

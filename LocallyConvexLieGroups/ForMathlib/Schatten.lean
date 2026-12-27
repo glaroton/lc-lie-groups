@@ -49,7 +49,11 @@ the families are infinite; the suprema agree, since the sums have nonnegative te
   this file.
 * For `p < 1` the formula does not give the Schatten quasi-norm; `1 ≤ p` is assumed where
   convexity is used.
-* `Schatten H p` is a real normed space only (the complex structure is not registered).
+* `Schatten H p` is a star subalgebra over the reals, since the star is conjugate linear, and
+  a complex normed space (`Schatten.instNormedSpaceComplex`). The real module structure
+  obtained by restriction of scalars from the complex one is equal to that of the subalgebra
+  by `rfl`, but not at the reducible transparency used to compare instances: `rw` and `simp`
+  may fail to identify them.
 
 ## References
 
@@ -468,6 +472,30 @@ def mk (T : H →L[ℂ] H) (hT : schattenENorm p T < ⊤) : Schatten H p := ⟨T
 /-- A `p`-Schatten operator has finite `p`-Schatten norm. -/
 theorem schattenENorm_lt_top (T : Schatten H p) : schattenENorm p T.toCLM < ⊤ := T.2
 
+/-- The complex scalar multiplication of `B_p(H)`. -/
+instance instSMulComplex : SMul ℂ (Schatten H p) :=
+  ⟨fun c T ↦ mk (c • T.toCLM)
+    ((schattenENorm_smul_le (zero_lt_one.trans_le (Fact.out : 1 ≤ p)) c T.toCLM).trans_lt
+      (ENNReal.mul_lt_top ENNReal.coe_lt_top T.schattenENorm_lt_top))⟩
+
+@[simp] theorem toCLM_smul_complex (c : ℂ) (T : Schatten H p) :
+    (c • T).toCLM = c • T.toCLM := rfl
+
+@[simp] theorem toCLM_add (S T : Schatten H p) : (S + T).toCLM = S.toCLM + T.toCLM := rfl
+
+theorem ext {S T : Schatten H p} (h : S.toCLM = T.toCLM) : S = T := Subtype.ext h
+
+/-- `B_p(H)` is a complex vector space. As a star subalgebra it is real, since the star is
+conjugate linear; the real module structure obtained by restriction of scalars from this one
+is equal to that of the subalgebra by `rfl` (at default transparency). -/
+instance instModuleComplex : Module ℂ (Schatten H p) where
+  one_smul T := ext (one_smul ℂ T.toCLM)
+  mul_smul c d T := ext (mul_smul c d T.toCLM)
+  smul_zero c := ext (smul_zero c)
+  smul_add c S T := ext (smul_add c S.toCLM T.toCLM)
+  add_smul c d T := ext (add_smul c d T.toCLM)
+  zero_smul T := ext (zero_smul ℂ T.toCLM)
+
 variable (p H) in
 /-- The inclusion `B_p(H) → B(H)`, as a `*`-homomorphism. -/
 def incl : Schatten H p →⋆ₙₐ[ℝ] (H →L[ℂ] H) :=
@@ -529,6 +557,17 @@ instance : NormedSpace ℝ (Schatten H p) where
     refine (schattenENorm_smul_le (zero_lt_one.trans_le (Fact.out : 1 ≤ p)) _ _).trans (le_of_eq ?_)
     congr 1
     rw [← ENNReal.ofReal_coe_nnreal, coe_nnnorm, Complex.norm_real]
+
+/-- `B_p(H)` is a complex normed space. -/
+instance instNormedSpaceComplex : NormedSpace ℂ (Schatten H p) where
+  norm_smul_le c T := by
+    refine norm_le_of_le (by positivity) ?_
+    change schattenENorm p (c • T.toCLM) ≤ _
+    rw [ENNReal.ofReal_mul (norm_nonneg _), ofReal_norm]
+    refine (schattenENorm_smul_le (zero_lt_one.trans_le (Fact.out : 1 ≤ p)) _ _).trans
+      (le_of_eq ?_)
+    congr 1
+    rw [← ENNReal.ofReal_coe_nnreal, coe_nnnorm]
 
 /-- `‖S T‖_p ≤ ‖S‖ ‖T‖_p`. -/
 theorem norm_mul_le_opNorm_mul (S T : Schatten H p) : ‖S * T‖ ≤ ‖S.toCLM‖ * ‖T‖ := by
