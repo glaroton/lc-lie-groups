@@ -11,21 +11,22 @@ public import Mathlib.Analysis.Complex.ExponentialBounds
 public import Mathlib.Topology.Algebra.Star.Unitary
 
 /-!
-# The restricted Grassmannian is complete for the Hilbert–Schmidt metric
+# The restricted Grassmannian is complete for the metric of the `p`-norm
 
 Let `P` be an orthogonal projection of the infinite-dimensional Hilbert space `H`, and `d` the
 quotient distance on the restricted Grassmannian `U_res / Z(2P - 1)` of the seminorm
-`‖[P, X]‖₂`. We prove that **`d` is complete** ([AL08]): each Cauchy sequence `xₙ` has a limit
-`x`, with `d(xₙ, x) → 0` (`Restricted.isForwardComplete_quotientMetric`) and `xₙ → x` in the
-topology of the quotient (`Restricted.exists_tendsto_of_isForwardCauchy`).
+`‖[P, X]‖_p`, `1 ≤ p < ∞`. We prove that **`d` is complete** ([AL08] for `p = 2`): each Cauchy
+sequence `xₙ` has a limit `x`, with `d(xₙ, x) → 0`
+(`Restricted.isForwardComplete_quotientMetric`) and `xₙ → x` in the topology of the quotient
+(`Restricted.exists_tendsto_of_isForwardCauchy`).
 
 ## Proof
 
 It suffices to consider a sequence with `d(xᵢ, xᵢ₊₁) < 2⁻ⁱ⁻¹`
 (`isForwardComplete_of_controlled`). By the Hopf–Rinow theorem of
 `Metric/GrassmannianRestrictedComponent.lean`, it lifts step by step to a sequence of `U_res`
-with `gᵢ₊₁ = gᵢ e^{Xᵢ}`, where `Xᵢ` is codiagonal and `‖Xᵢ‖₂ = d(xᵢ, xᵢ₊₁)`. Since
-`‖Xᵢ‖ ≤ ‖Xᵢ‖₂` for the operator norm, the norm of `Xᵢ` in the restricted algebra is at most
+with `gᵢ₊₁ = gᵢ e^{Xᵢ}`, where `Xᵢ` is codiagonal and `‖Xᵢ‖_p = d(xᵢ, xᵢ₊₁)`. Since
+`‖Xᵢ‖ ≤ ‖Xᵢ‖_p` for the operator norm, the norm of `Xᵢ` in the restricted algebra is at most
 `2⁻ⁱ`, hence `gᵢ` is a Cauchy sequence of the restricted algebra (`cauchySeq_of_mul_exp`, in
 any Banach algebra). Its limit `g` is unitary and `d(xᵢ, π(g)) → 0`, because `π` and `d` are
 continuous.
@@ -50,7 +51,7 @@ continuous.
   asks for the completeness of `U_res` for the pseudo-distance of the seminorm, which
   vanishes on the Lie algebra of the isotropy. Here the lift is built with the minimizing
   geodesics, and it converges in the norm of the restricted algebra.
-* The proof uses Hopf–Rinow, hence it is for `p = 2` only.
+* The proof uses Hopf–Rinow, hence the optimal radius of `Metric/UnitarySchattenRadius.lean`.
 
 ## References
 
@@ -182,22 +183,23 @@ namespace Restricted
 universe u
 
 variable {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-  {P : selfAdjoint (H →L[ℂ] H)} (hH : ¬ FiniteDimensional ℂ H)
+  {p : ℝ} [Fact (1 ≤ p)] {P : selfAdjoint (H →L[ℂ] H)} (hH : ¬ FiniteDimensional ℂ H)
 
-local notation "𝔲res" => skewAdjoint.submodule ℝ (Restricted 2 P)
+local notation "𝔲res" => skewAdjoint.submodule ℝ (Restricted p P)
 
 include hH in
-/-- **The restricted Grassmannian is complete for the Hilbert–Schmidt metric** ([AL08]): each
+/-- **The restricted Grassmannian is complete for the metric of the `p`-norm** ([AL08] for
+`p = 2`), `1 ≤ p < ∞`: each
 Cauchy sequence `xₙ` of `U_res / Z(2P - 1)` for the quotient distance of the seminorm
-`‖[P, X]‖₂` has a limit `x`, in the sense that `d(xₙ, x) → 0`. -/
+`‖[P, X]‖_p` has a limit `x`, in the sense that `d(xₙ, x) → 0`. -/
 theorem isForwardComplete_quotientMetric
     {hP : IsIdempotentElem (P : H →L[ℂ] H)}
-    {V : Set (MBLieGroup.isHom_conjHom 𝔲res (symmetry (p := 2) hP)).antiFixedSpace}
-    {τ : RestrictedUnitary 2 P →
-      (MBLieGroup.isHom_conjHom 𝔲res (symmetry (p := 2) hP)).antiFixedSpace}
+    {V : Set (MBLieGroup.isHom_conjHom 𝔲res (symmetry (p := p) hP)).antiFixedSpace}
+    {τ : RestrictedUnitary p P →
+      (MBLieGroup.isHom_conjHom 𝔲res (symmetry (p := p) hP)).antiFixedSpace}
     (hS : MBLieGroup.IsSlice 𝔲res
-      (MBLieGroup.isHom_conjHom 𝔲res (symmetry (p := 2) hP)).antiFixedSpace
-      (Subgroup.centralizer {symmetry (p := 2) hP}) V
+      (MBLieGroup.isHom_conjHom 𝔲res (symmetry (p := p) hP)).antiFixedSpace
+      (Subgroup.centralizer {symmetry (p := p) hP}) V
       (fun x ↦ UnitaryGroup.exp (x : 𝔲res)) τ) :
     IsForwardComplete fun x y : hS.Space ↦
       (hS.quotientMetric (isAdInvariantOn_commFinsler hP)).dist x y := by
@@ -206,9 +208,9 @@ theorem isForwardComplete_quotientMetric
     (fun i ↦ ENNReal.ofReal ((1 / 2 : ℝ) ^ (i + 1)))
     (fun i ↦ ENNReal.ofReal_pos.2 (by positivity)) fun s hs ↦ ?_
   -- lift the sequence step by step, along minimizing geodesics
-  have step : ∀ (i : ℕ) (g : {g : RestrictedUnitary 2 P // hS.proj g = s i}),
-      ∃ g' : {g : RestrictedUnitary 2 P // hS.proj g = s (i + 1)}, ∃ X : 𝔲res,
-        ‖(X : Restricted 2 P)‖ ≤ (1 / 2 : ℝ) ^ i ∧ g'.1 = g.1 * UnitaryGroup.exp X := by
+  have step : ∀ (i : ℕ) (g : {g : RestrictedUnitary p P // hS.proj g = s i}),
+      ∃ g' : {g : RestrictedUnitary p P // hS.proj g = s (i + 1)}, ∃ X : 𝔲res,
+        ‖(X : Restricted p P)‖ ≤ (1 / 2 : ℝ) ^ i ∧ g'.1 = g.1 * UnitaryGroup.exp X := by
     rintro i ⟨g, hg⟩
     obtain ⟨h, hh⟩ := hS.proj_surjective (s (i + 1))
     have hlt : (hS.quotientMetric (isAdInvariantOn_commFinsler hP)).dist (hS.proj g)
@@ -227,30 +229,30 @@ theorem isForwardComplete_quotientMetric
     linarith
   choose next hnext using step
   obtain ⟨g₀, hg₀⟩ := hS.proj_surjective (s 0)
-  let σ : (i : ℕ) → {g : RestrictedUnitary 2 P // hS.proj g = s i} :=
+  let σ : (i : ℕ) → {g : RestrictedUnitary p P // hS.proj g = s i} :=
     fun i ↦ Nat.rec ⟨g₀, hg₀⟩ (fun i g ↦ next i g) i
-  have hσ : ∀ i, ∃ X : 𝔲res, ‖(X : Restricted 2 P)‖ ≤ (1 / 2 : ℝ) ^ i ∧
+  have hσ : ∀ i, ∃ X : 𝔲res, ‖(X : Restricted p P)‖ ≤ (1 / 2 : ℝ) ^ i ∧
       (σ (i + 1)).1 = (σ i).1 * UnitaryGroup.exp X := fun i ↦ hnext i (σ i)
   -- the lift converges in `U_res`
-  have hstep : ∀ i, ∃ x : Restricted 2 P, ‖x‖ ≤ (1 / 2 : ℝ) ^ i ∧
+  have hstep : ∀ i, ∃ x : Restricted p P, ‖x‖ ≤ (1 / 2 : ℝ) ^ i ∧
       UnitaryGroup.val (σ (i + 1)).1 = UnitaryGroup.val (σ i).1 * NormedSpace.exp x := by
     intro i
     obtain ⟨X, hX, e⟩ := hσ i
     exact ⟨X, hX, by rw [e]; rfl⟩
   obtain ⟨b, hb⟩ := cauchySeq_tendsto_of_complete
     (cauchySeq_of_mul_exp (a := fun i ↦ UnitaryGroup.val (σ i).1) hstep)
-  have hmem : b ∈ unitary (Restricted 2 P) :=
+  have hmem : b ∈ unitary (Restricted p P) :=
     isClosed_unitary.mem_of_tendsto hb
       (Eventually.of_forall fun n ↦ UnitaryGroup.val_mem (σ n).1)
-  obtain ⟨g, hg⟩ : ∃ g : RestrictedUnitary 2 P, UnitaryGroup.val g = b :=
-    ⟨(⟨b, hmem⟩ : (unitary (Restricted 2 P) : Set (Restricted 2 P))), rfl⟩
+  obtain ⟨g, hg⟩ : ∃ g : RestrictedUnitary p P, UnitaryGroup.val g = b :=
+    ⟨(⟨b, hmem⟩ : (unitary (Restricted p P) : Set (Restricted p P))), rfl⟩
   have hind : Topology.IsInducing
-      (UnitaryGroup.val : RestrictedUnitary 2 P → Restricted 2 P) :=
+      (UnitaryGroup.val : RestrictedUnitary p P → Restricted p P) :=
     Topology.IsInducing.subtypeVal
   have hlim : Tendsto (fun i ↦ (σ i).1) atTop (𝓝 g) := by
     rw [hind.tendsto_nhds_iff, hg]
     exact hb
-  have hcont : Continuous (hS.proj : RestrictedUnitary 2 P → hS.Space) :=
+  have hcont : Continuous (hS.proj : RestrictedUnitary p P → hS.Space) :=
     QuotientGroup.continuous_mk
   have hπ : Tendsto s atTop (𝓝 (hS.proj g)) := by
     have h1 := (hcont.tendsto g).comp hlim
@@ -262,20 +264,20 @@ theorem isForwardComplete_quotientMetric
   have h3 := hc.comp (hπ.prodMk_nhds (tendsto_const_nhds (x := hS.proj g)))
   simpa [Function.comp_def] using h3
 
-/-- The seminorm `‖[P, X]‖₂` is reversible. -/
-theorem isReversible_commFinsler : (commFinsler 2 P).IsReversible := fun X ↦ by
-  change ‖comm (-(X : Restricted 2 P))‖ = ‖comm (X : Restricted 2 P)‖
+/-- The seminorm `‖[P, X]‖_p` is reversible. -/
+theorem isReversible_commFinsler : (commFinsler p P).IsReversible := fun X ↦ by
+  change ‖comm (-(X : Restricted p P))‖ = ‖comm (X : Restricted p P)‖
   rw [comm_neg, norm_neg]
 
 /-- **The distance of the restricted Grassmannian is symmetric.** -/
 theorem dist_quotientMetric_comm
     {hP : IsIdempotentElem (P : H →L[ℂ] H)}
-    {V : Set (MBLieGroup.isHom_conjHom 𝔲res (symmetry (p := 2) hP)).antiFixedSpace}
-    {τ : RestrictedUnitary 2 P →
-      (MBLieGroup.isHom_conjHom 𝔲res (symmetry (p := 2) hP)).antiFixedSpace}
+    {V : Set (MBLieGroup.isHom_conjHom 𝔲res (symmetry (p := p) hP)).antiFixedSpace}
+    {τ : RestrictedUnitary p P →
+      (MBLieGroup.isHom_conjHom 𝔲res (symmetry (p := p) hP)).antiFixedSpace}
     (hS : MBLieGroup.IsSlice 𝔲res
-      (MBLieGroup.isHom_conjHom 𝔲res (symmetry (p := 2) hP)).antiFixedSpace
-      (Subgroup.centralizer {symmetry (p := 2) hP}) V
+      (MBLieGroup.isHom_conjHom 𝔲res (symmetry (p := p) hP)).antiFixedSpace
+      (Subgroup.centralizer {symmetry (p := p) hP}) V
       (fun x ↦ UnitaryGroup.exp (x : 𝔲res)) τ) (x y : hS.Space) :
     (hS.quotientMetric (isAdInvariantOn_commFinsler hP)).dist x y =
       (hS.quotientMetric (isAdInvariantOn_commFinsler hP)).dist y x := by
@@ -283,26 +285,26 @@ theorem dist_quotientMetric_comm
   obtain ⟨h, rfl⟩ := hS.proj_surjective y
   rw [hS.dist_quotientMetric_eq_iInf UnitaryGroup.isExp_exp (isAdInvariantOn_commFinsler hP),
     hS.dist_quotientMetric_eq_iInf UnitaryGroup.isExp_exp (isAdInvariantOn_commFinsler hP)]
-  refine (Equiv.inv ↥(Subgroup.centralizer {symmetry (p := 2) hP})).iInf_congr fun k ↦ ?_
-  have h1 := (isAdInvariantOn_commFinsler (p := 2) hP).isRightInvariantDist.mul_right
-    ((k : RestrictedUnitary 2 P)⁻¹) (inv_mem k.2) (h * k) g
+  refine (Equiv.inv ↥(Subgroup.centralizer {symmetry (p := p) hP})).iInf_congr fun k ↦ ?_
+  have h1 := (isAdInvariantOn_commFinsler (p := p) hP).isRightInvariantDist.mul_right
+    ((k : RestrictedUnitary p P)⁻¹) (inv_mem k.2) (h * k) g
   rw [mul_inv_cancel_right] at h1
-  change (MBLieGroup.leftFinsler (commFinsler 2 P)).dist h (g * (k : RestrictedUnitary 2 P)⁻¹) =
-    (MBLieGroup.leftFinsler (commFinsler 2 P)).dist g (h * k)
+  change (MBLieGroup.leftFinsler (commFinsler p P)).dist h (g * (k : RestrictedUnitary p P)⁻¹) =
+    (MBLieGroup.leftFinsler (commFinsler p P)).dist g (h * k)
   rw [MBLieGroup.dist_comm_of_isReversible isReversible_commFinsler g (h * k), h1]
 
 include hH in
-/-- **Cauchy sequences of the restricted Grassmannian converge**, for the Hilbert–Schmidt
+/-- **Cauchy sequences of the restricted Grassmannian converge**, for the `p`-norm
 metric: there is `x` such that `xₙ → x` in the topology of `U_res / Z(2P - 1)` and
 `d(xₙ, x) → 0`. -/
 theorem exists_tendsto_of_isForwardCauchy
     {hP : IsIdempotentElem (P : H →L[ℂ] H)}
-    {V : Set (MBLieGroup.isHom_conjHom 𝔲res (symmetry (p := 2) hP)).antiFixedSpace}
-    {τ : RestrictedUnitary 2 P →
-      (MBLieGroup.isHom_conjHom 𝔲res (symmetry (p := 2) hP)).antiFixedSpace}
+    {V : Set (MBLieGroup.isHom_conjHom 𝔲res (symmetry (p := p) hP)).antiFixedSpace}
+    {τ : RestrictedUnitary p P →
+      (MBLieGroup.isHom_conjHom 𝔲res (symmetry (p := p) hP)).antiFixedSpace}
     (hS : MBLieGroup.IsSlice 𝔲res
-      (MBLieGroup.isHom_conjHom 𝔲res (symmetry (p := 2) hP)).antiFixedSpace
-      (Subgroup.centralizer {symmetry (p := 2) hP}) V
+      (MBLieGroup.isHom_conjHom 𝔲res (symmetry (p := p) hP)).antiFixedSpace
+      (Subgroup.centralizer {symmetry (p := p) hP}) V
       (fun x ↦ UnitaryGroup.exp (x : 𝔲res)) τ) {u : ℕ → hS.Space}
     (hu : IsForwardCauchy (fun x y : hS.Space ↦
       (hS.quotientMetric (isAdInvariantOn_commFinsler hP)).dist x y) u) :

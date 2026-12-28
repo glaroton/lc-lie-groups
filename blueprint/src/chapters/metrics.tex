@@ -2601,7 +2601,7 @@ $\mu = |g^{-1}\,\cdot\,|$, and they are proved in this way.
   group $t \mapsto e^{tX}$ has length $\nu(X)$.
 \end{proof}
 
-\begin{theorem}[Hopf--Rinow in the restricted Grassmannian {\cite{AL08}}]
+\begin{theorem}[Hopf--Rinow in the restricted Grassmannian {\cite{AL08,ALV14}}]
   \label{thm:restricted-grassmannian-hopf-rinow}
   \lean{LocallyConvex.LieGroups.exists_skew_log_of_isCompactOperator,
     LocallyConvex.LieGroups.exists_selfAdjoint_exchange,
@@ -2610,26 +2610,26 @@ $\mu = |g^{-1}\,\cdot\,|$, and they are proved in this way.
     LocallyConvex.LieGroups.Restricted.exists_minimizing_geodesic_of_generic,
     LocallyConvex.LieGroups.Restricted.exists_minimizing_geodesic_of_finrank_eq}
   \leanok
-  \uses{thm:hilbert-schmidt-radius}
-  Let $u \in U_{res}$ (with $p = 2$), $Q = uPu^*$, $s = 2P - 1$ and
+  \uses{thm:schatten-radius}
+  Let $1 \le p < \infty$, $u \in U_{res}$, $Q = uPu^*$, $s = 2P - 1$ and
   $v = u s u^{-1} s = (2Q - 1)(2P - 1)$. If the eigenspaces of $s$ in $\ker(v + 1)$, which are
   $R(P) \cap N(Q)$ and $N(P) \cap R(Q)$, have the same dimension, then there is $X$ codiagonal
   with $\|X\| \le \pi/2$ such that $gu Z(s) = g e^X Z(s)$, and
-  $d(gZ(s), guZ(s)) = \|X\|_2$: the geodesic $t \mapsto g e^{tX} Z(s)$ is minimizing.
+  $d(gZ(s), guZ(s)) = \|X\|_p$: the geodesic $t \mapsto g e^{tX} Z(s)$ is minimizing.
 \end{theorem}
 
 \begin{proof}
   \leanok
-  The unitary $v$ is a Hilbert--Schmidt perturbation of the identity with $svs = v^*$. Let $E$
+  The unitary $v$ is a $p$-Schatten perturbation of the identity with $svs = v^*$. Let $E$
   be the orthogonal projection onto $\ker(v + 1)$, of finite rank. The unitary $W = v(1 - 2E)$
   does not have the eigenvalue $-1$, so $-1 \notin \sigma(W)$ by the Fredholm alternative, and
   $y_0 = \log W$ (principal branch, continuous functional calculus) is skew-adjoint with
   $\|y_0\| \le \pi$, $e^{y_0} = W$ and $s y_0 s = \log W^* = -y_0$; since
-  $\log z = (z - 1) g(z)$ with $g$ continuous, $y_0$ is Hilbert--Schmidt. By the hypothesis
+  $\log z = (z - 1) g(z)$ with $g$ continuous, $y_0 \in B_p(H)$. By the hypothesis
   there is $J$ self-adjoint with $J^2 = E$ and $sJs = -J$, and $e^{i\pi J} = 1 - 2E$. Then
   $y = y_0 + i \pi J$ satisfies $e^y = v$, $\|y\| \le \pi$ and $sys = -y$, so $X = y/2$ is
   codiagonal and $e^X s e^{-X} s = e^{2X} = v$, that is, $u^{-1} e^X \in Z(s)$. The distance is
-  given by Theorem~\ref{thm:hilbert-schmidt-radius}.
+  given by Theorem~\ref{thm:schatten-radius}.
 \end{proof}
 
 \begin{theorem}[Completeness {\cite{AL08}}]
@@ -2643,7 +2643,7 @@ $\mu = |g^{-1}\,\cdot\,|$, and they are proved in this way.
   \leanok
   \uses{thm:restricted-grassmannian-finite-distance, thm:restricted-grassmannian-topology}
   The restricted Grassmannian $U_{res}/Z(s)$ is complete for the distance $d$ of the
-  Hilbert--Schmidt metric: each Cauchy sequence $x_n$ has a limit $x$, with $d(x_n, x) \to 0$
+  $p$-norm, $1 \le p < \infty$: each Cauchy sequence $x_n$ has a limit $x$, with $d(x_n, x) \to 0$
   and $x_n \to x$ in the topology of the quotient.
 \end{theorem}
 
@@ -2651,8 +2651,8 @@ $\mu = |g^{-1}\,\cdot\,|$, and they are proved in this way.
   \leanok
   It suffices to consider a sequence with $d(x_i, x_{i+1}) < 2^{-i-1}$. By
   Theorem~\ref{thm:restricted-grassmannian-finite-distance} it lifts to $g_{i+1} = g_i e^{X_i}$
-  in $U_{res}$, with $X_i$ codiagonal and $\|X_i\|_2 = d(x_i, x_{i+1})$. The norm of $X_i$ in
-  the restricted algebra is at most $2\|X_i\|_2 \le 2^{-i}$, hence $(g_i)$ is bounded and
+  in $U_{res}$, with $X_i$ codiagonal and $\|X_i\|_p = d(x_i, x_{i+1})$. The norm of $X_i$ in
+  the restricted algebra is at most $2\|X_i\|_p \le 2^{-i}$, hence $(g_i)$ is bounded and
   $\|g_{i+1} - g_i\| \le C 2^{-i}$: it is a Cauchy sequence of the restricted algebra, and its
   limit $g$ is unitary. Since the projection and the distance are continuous,
   $d(x_i, gZ(s)) \to 0$. The distance is symmetric, and it induces the topology
@@ -2671,7 +2671,7 @@ $\mu = |g^{-1}\,\cdot\,|$, and they are proved in this way.
   \leanok
   \uses{thm:restricted-grassmannian-hopf-rinow}
   Two points of the restricted Grassmannian $U_{res}/Z(s)$ at finite distance, for the
-  Hilbert--Schmidt metric, are joined by a minimizing geodesic $t \mapsto g e^{tX} Z(s)$ with
+  metric of the $p$-norm, are joined by a minimizing geodesic $t \mapsto g e^{tX} Z(s)$ with
   $X$ codiagonal and $\|X\| \le \pi/2$. The same holds for $gZ(s)$ and $guZ(s)$ with $u$ in the
   connected component of $1$ in $U_{res}$.
 \end{theorem}
@@ -2718,7 +2718,7 @@ $\mu = |g^{-1}\,\cdot\,|$, and they are proved in this way.
   $1$.
 \end{proof}
 
-\begin{theorem}[The optimal radius for the Hilbert--Schmidt metric {\cite{AL08}}]
+\begin{theorem}[The angles of a Hilbert basis {\cite{AL08}}]
   \label{thm:hilbert-schmidt-radius}
   \lean{InnerProductGeometry.angle_le_integral_norm_deriv,
     LocallyConvex.LieGroups.isCompactOperator_of_hsSq_ne_top,
@@ -2727,16 +2727,13 @@ $\mu = |g^{-1}\,\cdot\,|$, and they are proved in this way.
     LocallyConvex.LieGroups.SchattenTwo.norm_angleVec_le_length,
     LocallyConvex.LieGroups.SchattenTwo.norm_angleVec_le_dist,
     LocallyConvex.LieGroups.SchattenTwo.dist_one_exp_of_eigen,
-    LocallyConvex.LieGroups.SchattenTwo.dist_one_exp_of_opNorm_le,
-    LocallyConvex.LieGroups.Restricted.iInf_dist_exp_mul_centralizer_two,
-    LocallyConvex.LieGroups.Restricted.exists_isSlice_centralizer_comm_two}
+    LocallyConvex.LieGroups.SchattenTwo.dist_one_exp_of_opNorm_le}
   \leanok
-  \uses{thm:restricted-grassmannian-metric, thm:schatten-two}
+  \uses{thm:schatten-two}
   Let $H$ be infinite-dimensional and $d_2$ the distance of the Hilbert--Schmidt norm in the
-  unitary group of $\mathbb{R} 1 + B_2(H)$. If $x \in B_2(H)$ is skew-adjoint and
-  $\|x\| \le \pi$ (the operator norm), then $d_2(1, e^x) = \|x\|_2$. In the restricted
-  Grassmannian with the quotient metric of $\|[P, X]\|_2$, if $X$ is codiagonal and
-  $\|X\| \le \pi/2$, then $d(gZ(s), g e^X Z(s)) = \|X\|_2$.
+  unitary group of $\mathbb{R} 1 + B_2(H)$. For every Hilbert basis $(b_j)$ and all $g$, $h$,
+  $\big(\sum_j \angle(g b_j, h b_j)^2\big)^{1/2} \le d_2(g, h)$. If $x \in B_2(H)$ is
+  skew-adjoint and $\|x\| \le \pi$ (the operator norm), then $d_2(1, e^x) = \|x\|_2$.
 \end{theorem}
 
 \begin{proof}
@@ -2750,8 +2747,59 @@ $\mu = |g^{-1}\,\cdot\,|$, and they are proved in this way.
      \int_a^b \Big(\sum_{j \in F} \|\xi b_j\|^2\Big)^{1/2} \le \int_a^b \|\xi\|_2. \]
   The left hand side satisfies the triangle inequality, so it is bounded by $d_2(u(a), u(b))$
   for chains of arcs. For $u(a) = 1$, $u(b) = e^x$ the angles are $|\theta_j|$, and
-  $\sum_j \theta_j^2 = \|x\|_2^2$. The statement on the Grassmannian follows from the Cartan
-  embedding of Theorem~\ref{thm:restricted-grassmannian-metric}.
+  $\sum_j \theta_j^2 = \|x\|_2^2$.
+\end{proof}
+
+\begin{theorem}[The optimal radius for the $p$-norms {\cite{AL08,ALV14}}]
+  \label{thm:schatten-radius}
+  \lean{LocallyConvex.LieGroups.exists_skew_log,
+    LocallyConvex.LieGroups.exists_hilbertBasis_eigen_of_unitary,
+    LocallyConvex.LieGroups.angleNorm_le_tsum,
+    LocallyConvex.LieGroups.angleNorm_le_add,
+    LocallyConvex.LieGroups.Schatten.angleNorm_le_length,
+    LocallyConvex.LieGroups.Schatten.angleNorm_le_dist,
+    LocallyConvex.LieGroups.Schatten.dist_one_exp_of_opNorm_le,
+    LocallyConvex.LieGroups.Schatten.exists_exp_eq_dist,
+    LocallyConvex.LieGroups.Restricted.iInf_dist_exp_mul_centralizer_of_opNorm_le,
+    LocallyConvex.LieGroups.Restricted.exists_isSlice_centralizer_comm_of_opNorm_le}
+  \leanok
+  \uses{thm:restricted-grassmannian-metric, thm:singular-values}
+  Let $H$ be infinite-dimensional, $1 \le p < \infty$ and $d_p$ the distance of the $p$-norm in
+  the unitary group of $\mathbb{R} 1 + B_p(H)$. If $x \in B_p(H)$ is skew-adjoint and
+  $\|x\| \le \pi$ (the operator norm), then $d_p(1, e^x) = \|x\|_p$, and every unitary $v$ with
+  $v - 1 \in B_p(H)$ is of the form $e^x$ with such $x$. In the restricted Grassmannian with the
+  quotient metric of $\|[P, X]\|_p$, if $X$ is codiagonal and $\|X\| \le \pi/2$, then
+  $d(gZ(s), g e^X Z(s)) = \|X\|_p$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  For $0 < c < 1$ let $h_c(\rho) = \frac{2}{c} \arcsin(c\rho/2)$, which is increasing and convex
+  on $[0, 2]$. A unitary $u$ with $u - 1$ compact has a Hilbert basis of eigenvectors $(b_j)$, of
+  eigenvalues $\mu_j$; let $N_c(u) = \big(\sum_j h_c(|\mu_j - 1|)^p\big)^{1/p}$. For a unit
+  vector $a$, $\langle a, ua\rangle - 1 = \sum_j |\langle b_j, a\rangle|^2 (\mu_j - 1)$, so by
+  Jensen's inequality $\sum_k h_c(|\langle a_k, ua_k\rangle - 1|)^p \le N_c(u)^p$ for every
+  orthonormal family $(a_k)$.
+
+  Let $u'$ be another such unitary, $T = u - u'$ with $\|T\|_p \le 1$, and $a$ a unit vector with
+  $u'a = \mu a$. Then $\langle a, ua\rangle = \mu(1 + w)$ with $w = \langle u'a, Ta\rangle$ and
+  $\operatorname{Re} w = -\|Ta\|^2/2$, so $|1 + w - e^{i \operatorname{Im} w}| \le 2\|Ta\|^2$.
+  Since $\alpha \mapsto h_c(|e^{i\alpha} - 1|)$ is $1$-Lipschitz and $h_c$ is Lipschitz on $[0, 2]$
+  with constant $K = (1 - c^2)^{-1/2}$,
+  \[ h_c(|\mu - 1|) \le h_c(|\langle a, ua\rangle - 1|) + |\langle u'a, Ta\rangle|
+     + 2K \langle a, T^*Ta\rangle. \]
+  Taking $a$ in a basis of eigenvectors of $u'$, Minkowski's inequality gives
+  $N_c(u') \le N_c(u) + \|T\|_p + 2K \|T\|_p^2$. Summing over the partitions of the interval,
+  $N_c(\gamma(b)) \le N_c(\gamma(a)) + L_p(\gamma)$ for every $C^1$ curve $\gamma$, hence
+  $N_c(g) \le d_p(1, g)$.
+
+  If $x b_j = i \theta_j b_j$ with $|\theta_j| \le \pi$, then
+  $h_c(|e^{i\theta_j} - 1|) \to |\theta_j|$ as $c \to 1$, so
+  $\|x\|_p = \big(\sum_j |\theta_j|^p\big)^{1/p} \le d_p(1, e^x)$; the opposite inequality is
+  the length of $t \mapsto e^{tx}$. The logarithm $x$ of $v$ is given by the functional calculus,
+  as in Theorem~\ref{thm:restricted-grassmannian-hopf-rinow}, and the statement on the
+  Grassmannian follows from the Cartan embedding of
+  Theorem~\ref{thm:restricted-grassmannian-metric}.
 \end{proof}
 
 \begin{proof}

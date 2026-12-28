@@ -27,8 +27,8 @@ operators `B_p(H)`, with the `p`-Schatten norm, are a symmetrically normed ideal
   group is *a* shortest curve.
 * In finite dimension `1 ∈ B_p(H)` and `B_p(H) = B(H)` is not a proper ideal; that case is
   covered by `UnitaryGroup.dist_one_exp_of_le`.
-* The radius `π` is not optimal ([Lar19, §5.3.1] and the references there). This is not
-  formalized.
+* The condition `‖x‖_p < π` is not optimal: it can be replaced by `‖x‖ ≤ π` for the operator
+  norm (`Schatten.dist_one_exp_of_opNorm_le`, `Metric/UnitarySchattenRadius.lean`).
 * The case `p = 2` gives the Hilbert–Schmidt norm (`schattenENorm_two_rpow` in
   `ForMathlib/SchattenTwo.lean`); `schattenTwoEquiv b` identifies `Schatten H 2` with
   `HilbertSchmidt b`.

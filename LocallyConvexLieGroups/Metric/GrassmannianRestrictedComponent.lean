@@ -10,12 +10,12 @@ public import LocallyConvexLieGroups.Metric.GrassmannianRestrictedHopfRinow
 /-!
 # Hopf–Rinow in the restricted Grassmannian: points at finite distance
 
-Let `P` be an orthogonal projection of the infinite-dimensional Hilbert space `H`,
-`s = 2P - 1`, and `d` the quotient distance on the restricted Grassmannian `U_res / Z(s)` of
-the seminorm `‖[P, X]‖₂`. In `Metric/GrassmannianRestrictedHopfRinow.lean` the points `π(g)`
+Let `P` be an orthogonal projection of the infinite-dimensional Hilbert space `H`, `s = 2P - 1`,
+and `d` the quotient distance on the restricted Grassmannian `U_res / Z(s)` of the seminorm
+`‖[P, X]‖_p`, `1 ≤ p < ∞`. In `Metric/GrassmannianRestrictedHopfRinow.lean` the points `π(g)`
 and `π(g u)` are joined by a minimizing geodesic if the eigenspaces of `s` in
 `ker (u s u⁻¹ s + 1)` have the same dimension. Here we show that this holds whenever the
-distance is finite ([AL08]):
+distance is finite ([AL08] for `p = 2`):
 
 **two points of the restricted Grassmannian at finite distance are joined by a minimizing
 geodesic** `t ↦ π(g e^{tX})`, with `X` codiagonal and operator norm `‖X‖ ≤ π/2`
@@ -38,7 +38,7 @@ geodesic** `t ↦ π(g e^{tX})`, with `X` codiagonal and operator norm `‖X‖ 
 * Let `N` be the normal subgroup of `U_res` of the compact perturbations of the identity. The
   subgroup `N Z(s)` (`Restricted.compactIsotropySubgroup`) contains the domain of a slice of
   the isotropy, because `e^X ∈ N` for `X` codiagonal (a codiagonal element of the Lie algebra
-  of `U_res` is Hilbert–Schmidt). Hence it is open and closed, and a chain of `C¹` curves of
+  of `U_res` is `p`-Schatten). Hence it is open and closed, and a chain of `C¹` curves of
   `U_res` stays in a coset of it. The hypothesis on `u = w k` only depends on `w ∈ N`.
 
 ## Main results
@@ -58,7 +58,7 @@ geodesic** `t ↦ π(g e^{tX})`, with `X` codiagonal and operator norm `‖X‖ 
   perturbations of the identity in a Hilbert space, and it asks that `K*` is compact too
   (true for every compact `K`, by Schauder's theorem, which is not used here).
 * It follows that points at finite distance are in the same orbit of the unitary operators
-  `1 + ` Hilbert–Schmidt; that this orbit is the connected component is not stated.
+  `1 + ` `p`-Schatten; that this orbit is the connected component is not stated.
 * The geodesic is not unique in general. The completeness of the distance is in
   `Metric/GrassmannianRestrictedComplete.lean`.
 
@@ -354,24 +354,24 @@ theorem isCompactOperator_exp_sub_one {T : H →L[ℂ] H} (hT : IsCompactOperato
 
 namespace Restricted
 
-variable {P : selfAdjoint (H →L[ℂ] H)}
+variable {p : ℝ} [Fact (1 ≤ p)] {P : selfAdjoint (H →L[ℂ] H)}
 
-local notation "𝔲res" => skewAdjoint.submodule ℝ (Restricted 2 P)
+local notation "𝔲res" => skewAdjoint.submodule ℝ (Restricted p P)
 
 /-! ### The subgroup of compact perturbations of the identity, times the isotropy -/
 
 /-- An element of `U_res` which is a compact perturbation of the identity. -/
-def IsCompactPert (w : RestrictedUnitary 2 P) : Prop :=
+def IsCompactPert (w : RestrictedUnitary p P) : Prop :=
   IsCompactOperator ((UnitaryGroup.val w).toCLM - 1 : H →L[ℂ] H)
 
 /-- The identity is a compact perturbation of the identity. -/
-theorem isCompactPert_one : IsCompactPert (1 : RestrictedUnitary 2 P) := by
+theorem isCompactPert_one : IsCompactPert (1 : RestrictedUnitary p P) := by
   change IsCompactOperator ((1 : H →L[ℂ] H) - 1 : H →L[ℂ] H)
   rw [sub_self]
   exact isCompactOperator_zero
 
 /-- The compact perturbations of the identity are closed under products. -/
-theorem IsCompactPert.mul {w w' : RestrictedUnitary 2 P} (h : IsCompactPert w)
+theorem IsCompactPert.mul {w w' : RestrictedUnitary p P} (h : IsCompactPert w)
     (h' : IsCompactPert w') : IsCompactPert (w * w') := by
   have e : (UnitaryGroup.val (w * w')).toCLM - 1 =
       ((UnitaryGroup.val w).toCLM - 1) * (UnitaryGroup.val w').toCLM +
@@ -383,7 +383,7 @@ theorem IsCompactPert.mul {w w' : RestrictedUnitary 2 P} (h : IsCompactPert w)
   exact (IsCompactOperator.comp_clm h _).add h'
 
 /-- The compact perturbations of the identity are closed under inverses. -/
-theorem IsCompactPert.inv {w : RestrictedUnitary 2 P} (h : IsCompactPert w) :
+theorem IsCompactPert.inv {w : RestrictedUnitary p P} (h : IsCompactPert w) :
     IsCompactPert w⁻¹ := by
   have hu := (Unitary.mem_iff.1 (mem_unitary_iff.1 (UnitaryGroup.val_mem w))).1
   have e : (UnitaryGroup.val w⁻¹).toCLM - 1 =
@@ -395,8 +395,8 @@ theorem IsCompactPert.inv {w : RestrictedUnitary 2 P} (h : IsCompactPert w) :
   exact (IsCompactOperator.clm_comp h _).neg
 
 /-- The compact perturbations of the identity are closed under conjugation. -/
-theorem IsCompactPert.conj {w : RestrictedUnitary 2 P} (h : IsCompactPert w)
-    (k : RestrictedUnitary 2 P) : IsCompactPert (k * w * k⁻¹) := by
+theorem IsCompactPert.conj {w : RestrictedUnitary p P} (h : IsCompactPert w)
+    (k : RestrictedUnitary p P) : IsCompactPert (k * w * k⁻¹) := by
   have hu := (Unitary.mem_iff.1 (mem_unitary_iff.1 (UnitaryGroup.val_mem k))).2
   have e : (UnitaryGroup.val (k * w * k⁻¹)).toCLM - 1 =
       (UnitaryGroup.val k).toCLM * ((UnitaryGroup.val w).toCLM - 1) *
@@ -411,9 +411,9 @@ theorem IsCompactPert.conj {w : RestrictedUnitary 2 P} (h : IsCompactPert w)
 /-- **The subgroup `N Z(2P - 1)` of `U_res`**, where `N` is the normal subgroup of the compact
 perturbations of the identity and `Z(2P - 1)` is the isotropy. -/
 def compactIsotropySubgroup (hP : IsIdempotentElem (P : H →L[ℂ] H)) :
-    Subgroup (RestrictedUnitary 2 P) where
+    Subgroup (RestrictedUnitary p P) where
   carrier := {u | ∃ w, IsCompactPert w ∧
-    ∃ k ∈ Subgroup.centralizer {symmetry (p := 2) hP}, u = w * k}
+    ∃ k ∈ Subgroup.centralizer {symmetry (p := p) hP}, u = w * k}
   mul_mem' := by
     rintro _ _ ⟨w, hw, k, hk, rfl⟩ ⟨w', hw', k', hk', rfl⟩
     exact ⟨w * (k * w' * k⁻¹), hw.mul (hw'.conj k), k * k', mul_mem hk hk', by group⟩
@@ -425,9 +425,9 @@ def compactIsotropySubgroup (hP : IsIdempotentElem (P : H →L[ℂ] H)) :
 /-- The exponential of a codiagonal element of the Lie algebra of `U_res` is a compact
 perturbation of the identity. -/
 theorem isCompactPert_exp (hP : IsIdempotentElem (P : H →L[ℂ] H)) {X : 𝔲res}
-    (hX : X ∈ (MBLieGroup.isHom_conjHom 𝔲res (symmetry (p := 2) hP)).antiFixedSpace) :
+    (hX : X ∈ (MBLieGroup.isHom_conjHom 𝔲res (symmetry (p := p) hP)).antiFixedSpace) :
     IsCompactPert (UnitaryGroup.exp X) := by
-  have h := Schatten.isCompactOperator_toCLM (codiag hP X hX)
+  have h := Schatten.isCompactOperator (codiag hP X hX)
   rw [codiag, Schatten.toCLM_mk] at h
   unfold IsCompactPert
   rw [UnitaryGroup.val_exp, toCLM_exp]
@@ -435,7 +435,7 @@ theorem isCompactPert_exp (hP : IsIdempotentElem (P : H →L[ℂ] H)) {X : 𝔲r
 
 /-- The isotropy is in `N Z(2P - 1)`. -/
 theorem mem_compactIsotropySubgroup_of_mem_centralizer (hP : IsIdempotentElem (P : H →L[ℂ] H))
-    {k : RestrictedUnitary 2 P} (hk : k ∈ Subgroup.centralizer {symmetry (p := 2) hP}) :
+    {k : RestrictedUnitary p P} (hk : k ∈ Subgroup.centralizer {symmetry (p := p) hP}) :
     k ∈ compactIsotropySubgroup hP :=
   ⟨1, isCompactPert_one, k, hk, (one_mul k).symm⟩
 
@@ -443,7 +443,7 @@ theorem mem_compactIsotropySubgroup_of_mem_centralizer (hP : IsIdempotentElem (P
 perturbation of the identity and `k` in the isotropy, the eigenspaces of `2P - 1` in
 `ker (u s u⁻¹ s + 1)` have the same dimension. -/
 theorem finrank_eq_of_mem_compactIsotropySubgroup (hP : IsIdempotentElem (P : H →L[ℂ] H))
-    {u : RestrictedUnitary 2 P} (hu : u ∈ compactIsotropySubgroup hP) :
+    {u : RestrictedUnitary p P} (hu : u ∈ compactIsotropySubgroup hP) :
     Module.finrank ℂ
         ↥(opKer ((UnitaryGroup.val (u * symmetry hP * u⁻¹ * symmetry hP)).toCLM + 1) ⊓
           opKer ((2 : ℝ) • (P : H →L[ℂ] H) - 1 - 1)) =
@@ -467,57 +467,57 @@ theorem finrank_eq_of_mem_compactIsotropySubgroup (hP : IsIdempotentElem (P : H 
 section Slice
 
 variable {hP : IsIdempotentElem (P : H →L[ℂ] H)}
-  {V : Set (MBLieGroup.isHom_conjHom (skewAdjoint.submodule ℝ (Restricted 2 P))
-    (symmetry (p := 2) hP)).antiFixedSpace}
-  {τ : RestrictedUnitary 2 P →
-    (MBLieGroup.isHom_conjHom (skewAdjoint.submodule ℝ (Restricted 2 P))
-      (symmetry (p := 2) hP)).antiFixedSpace}
+  {V : Set (MBLieGroup.isHom_conjHom (skewAdjoint.submodule ℝ (Restricted p P))
+    (symmetry (p := p) hP)).antiFixedSpace}
+  {τ : RestrictedUnitary p P →
+    (MBLieGroup.isHom_conjHom (skewAdjoint.submodule ℝ (Restricted p P))
+      (symmetry (p := p) hP)).antiFixedSpace}
 
 /-- `N Z(2P - 1)` is a neighborhood of `1` in `U_res`: it contains the domain of a slice. -/
 theorem compactIsotropySubgroup_mem_nhds
-    (hS : MBLieGroup.IsSlice (skewAdjoint.submodule ℝ (Restricted 2 P))
-      (MBLieGroup.isHom_conjHom (skewAdjoint.submodule ℝ (Restricted 2 P))
-        (symmetry (p := 2) hP)).antiFixedSpace
-      (Subgroup.centralizer {symmetry (p := 2) hP}) V
-      (fun x ↦ UnitaryGroup.exp (x : skewAdjoint.submodule ℝ (Restricted 2 P))) τ) :
-    (compactIsotropySubgroup hP : Set (RestrictedUnitary 2 P)) ∈
-      𝓝 (1 : RestrictedUnitary 2 P) := by
+    (hS : MBLieGroup.IsSlice (skewAdjoint.submodule ℝ (Restricted p P))
+      (MBLieGroup.isHom_conjHom (skewAdjoint.submodule ℝ (Restricted p P))
+        (symmetry (p := p) hP)).antiFixedSpace
+      (Subgroup.centralizer {symmetry (p := p) hP}) V
+      (fun x ↦ UnitaryGroup.exp (x : skewAdjoint.submodule ℝ (Restricted p P))) τ) :
+    (compactIsotropySubgroup (p := p) hP : Set (RestrictedUnitary p P)) ∈
+      𝓝 (1 : RestrictedUnitary p P) := by
   refine Filter.mem_of_superset (hS.isOpen_dom.mem_nhds hS.one_mem) ?_
   rintro g ⟨x, _, hk⟩
-  exact ⟨UnitaryGroup.exp (x : skewAdjoint.submodule ℝ (Restricted 2 P)),
+  exact ⟨UnitaryGroup.exp (x : skewAdjoint.submodule ℝ (Restricted p P)),
     isCompactPert_exp hP x.2, _, hk, by group⟩
 
 /-- **A `C¹` curve of `U_res` stays in a coset of `N Z(2P - 1)`**, which is an open, hence
 closed, subgroup. -/
 theorem inv_mul_mem_compactIsotropySubgroup_of_isCkCurve
-    (hS : MBLieGroup.IsSlice (skewAdjoint.submodule ℝ (Restricted 2 P))
-      (MBLieGroup.isHom_conjHom (skewAdjoint.submodule ℝ (Restricted 2 P))
-        (symmetry (p := 2) hP)).antiFixedSpace
-      (Subgroup.centralizer {symmetry (p := 2) hP}) V
-      (fun x ↦ UnitaryGroup.exp (x : skewAdjoint.submodule ℝ (Restricted 2 P))) τ)
-    {γ : ℝ → RestrictedUnitary 2 P}
-    (hγ : IsCkCurve (skewAdjoint.submodule ℝ (Restricted 2 P)) 1 γ) (a b : ℝ) :
+    (hS : MBLieGroup.IsSlice (skewAdjoint.submodule ℝ (Restricted p P))
+      (MBLieGroup.isHom_conjHom (skewAdjoint.submodule ℝ (Restricted p P))
+        (symmetry (p := p) hP)).antiFixedSpace
+      (Subgroup.centralizer {symmetry (p := p) hP}) V
+      (fun x ↦ UnitaryGroup.exp (x : skewAdjoint.submodule ℝ (Restricted p P))) τ)
+    {γ : ℝ → RestrictedUnitary p P}
+    (hγ : IsCkCurve (skewAdjoint.submodule ℝ (Restricted p P)) 1 γ) (a b : ℝ) :
     (γ a)⁻¹ * γ b ∈ compactIsotropySubgroup hP := by
-  have := MBLieGroup.isTopologicalGroup (skewAdjoint.submodule ℝ (Restricted 2 P))
-    (RestrictedUnitary 2 P)
+  have := MBLieGroup.isTopologicalGroup (skewAdjoint.submodule ℝ (Restricted p P))
+    (RestrictedUnitary p P)
   have hopen := Subgroup.isOpen_of_mem_nhds _ (compactIsotropySubgroup_mem_nhds hS)
   have hclosed := Subgroup.isClosed_of_isOpen _ hopen
   have hf : Continuous fun t ↦ (γ a)⁻¹ * γ t := continuous_const.mul hγ.1
   have huniv := IsClopen.eq_univ ⟨hclosed.preimage hf, hopen.preimage hf⟩
     ⟨a, by rw [mem_preimage, inv_mul_cancel]; exact one_mem _⟩
-  have hb : b ∈ (fun t ↦ (γ a)⁻¹ * γ t) ⁻¹' (compactIsotropySubgroup hP :
-      Set (RestrictedUnitary 2 P)) := by rw [huniv]; exact mem_univ b
+  have hb : b ∈ (fun t ↦ (γ a)⁻¹ * γ t) ⁻¹' (compactIsotropySubgroup (p := p) hP :
+      Set (RestrictedUnitary p P)) := by rw [huniv]; exact mem_univ b
   exact hb
 
 /-- The ends of a chain of `C¹` curves of `U_res` are in the same coset of `N Z(2P - 1)`. -/
 theorem inv_mul_mem_compactIsotropySubgroup_of_reach
-    (hS : MBLieGroup.IsSlice (skewAdjoint.submodule ℝ (Restricted 2 P))
-      (MBLieGroup.isHom_conjHom (skewAdjoint.submodule ℝ (Restricted 2 P))
-        (symmetry (p := 2) hP)).antiFixedSpace
-      (Subgroup.centralizer {symmetry (p := 2) hP}) V
-      (fun x ↦ UnitaryGroup.exp (x : skewAdjoint.submodule ℝ (Restricted 2 P))) τ)
-    {x y : RestrictedUnitary 2 P} {L : ℝ}
-    (h : (MBLieGroup.leftFinsler (commFinsler 2 P)).toFinslerLengthStructure.Reach x y L) :
+    (hS : MBLieGroup.IsSlice (skewAdjoint.submodule ℝ (Restricted p P))
+      (MBLieGroup.isHom_conjHom (skewAdjoint.submodule ℝ (Restricted p P))
+        (symmetry (p := p) hP)).antiFixedSpace
+      (Subgroup.centralizer {symmetry (p := p) hP}) V
+      (fun x ↦ UnitaryGroup.exp (x : skewAdjoint.submodule ℝ (Restricted p P))) τ)
+    {x y : RestrictedUnitary p P} {L : ℝ}
+    (h : (MBLieGroup.leftFinsler (commFinsler p P)).toFinslerLengthStructure.Reach x y L) :
     x⁻¹ * y ∈ compactIsotropySubgroup hP := by
   induction h with
   | refl x =>
@@ -530,12 +530,12 @@ theorem inv_mul_mem_compactIsotropySubgroup_of_reach
 /-- **Points of the restricted Grassmannian at finite distance are in the same orbit of the
 compact perturbations of the identity.** -/
 theorem inv_mul_mem_compactIsotropySubgroup_of_dist_lt_top
-    (hS : MBLieGroup.IsSlice (skewAdjoint.submodule ℝ (Restricted 2 P))
-      (MBLieGroup.isHom_conjHom (skewAdjoint.submodule ℝ (Restricted 2 P))
-        (symmetry (p := 2) hP)).antiFixedSpace
-      (Subgroup.centralizer {symmetry (p := 2) hP}) V
-      (fun x ↦ UnitaryGroup.exp (x : skewAdjoint.submodule ℝ (Restricted 2 P))) τ)
-    (g h : RestrictedUnitary 2 P)
+    (hS : MBLieGroup.IsSlice (skewAdjoint.submodule ℝ (Restricted p P))
+      (MBLieGroup.isHom_conjHom (skewAdjoint.submodule ℝ (Restricted p P))
+        (symmetry (p := p) hP)).antiFixedSpace
+      (Subgroup.centralizer {symmetry (p := p) hP}) V
+      (fun x ↦ UnitaryGroup.exp (x : skewAdjoint.submodule ℝ (Restricted p P))) τ)
+    (g h : RestrictedUnitary p P)
     (hd : (hS.quotientMetric (isAdInvariantOn_commFinsler hP)).dist (hS.proj g) (hS.proj h) <
       ⊤) :
     g⁻¹ * h ∈ compactIsotropySubgroup hP := by
@@ -545,33 +545,33 @@ theorem inv_mul_mem_compactIsotropySubgroup_of_dist_lt_top
   obtain ⟨⟨L, hL⟩, _⟩ := iInf_lt_top.1 hk
   have h1 := mul_mem (inv_mul_mem_compactIsotropySubgroup_of_reach hS hL)
     (mem_compactIsotropySubgroup_of_mem_centralizer hP (inv_mem k.2))
-  rwa [show g⁻¹ * (h * (k : RestrictedUnitary 2 P)) * (k : RestrictedUnitary 2 P)⁻¹ =
+  rwa [show g⁻¹ * (h * (k : RestrictedUnitary p P)) * (k : RestrictedUnitary p P)⁻¹ =
     g⁻¹ * h by group] at h1
 
 variable (hH : ¬ FiniteDimensional ℂ H)
 
 include hH in
-/-- **Hopf–Rinow in the restricted Grassmannian, for the Hilbert–Schmidt metric** ([AL08]):
+/-- **Hopf–Rinow in the restricted Grassmannian, for the metric of the `p`-norm** ([AL08]):
 **two points at finite distance are joined by a minimizing geodesic.** If the distance between
 `π(g)` and `π(h)` in `U_res / Z(2P - 1)` is finite, there is `X` codiagonal with `‖X‖ ≤ π/2`
-(the operator norm) such that `π(h) = π(g e^X)` and the distance is `‖[P, X]‖₂ = ‖X‖₂`, the
+(the operator norm) such that `π(h) = π(g e^X)` and the distance is `‖[P, X]‖_p = ‖X‖_p`, the
 length of `t ↦ π(g e^{tX})`. -/
 theorem exists_minimizing_geodesic_of_dist_lt_top
-    (hS : MBLieGroup.IsSlice (skewAdjoint.submodule ℝ (Restricted 2 P))
-      (MBLieGroup.isHom_conjHom (skewAdjoint.submodule ℝ (Restricted 2 P))
-        (symmetry (p := 2) hP)).antiFixedSpace
-      (Subgroup.centralizer {symmetry (p := 2) hP}) V
-      (fun x ↦ UnitaryGroup.exp (x : skewAdjoint.submodule ℝ (Restricted 2 P))) τ)
-    (g h : RestrictedUnitary 2 P)
+    (hS : MBLieGroup.IsSlice (skewAdjoint.submodule ℝ (Restricted p P))
+      (MBLieGroup.isHom_conjHom (skewAdjoint.submodule ℝ (Restricted p P))
+        (symmetry (p := p) hP)).antiFixedSpace
+      (Subgroup.centralizer {symmetry (p := p) hP}) V
+      (fun x ↦ UnitaryGroup.exp (x : skewAdjoint.submodule ℝ (Restricted p P))) τ)
+    (g h : RestrictedUnitary p P)
     (hd : (hS.quotientMetric (isAdInvariantOn_commFinsler hP)).dist (hS.proj g) (hS.proj h) <
       ⊤) :
-    ∃ X : skewAdjoint.submodule ℝ (Restricted 2 P),
-      X ∈ (MBLieGroup.isHom_conjHom (skewAdjoint.submodule ℝ (Restricted 2 P))
-        (symmetry (p := 2) hP)).antiFixedSpace ∧
-      ‖(X : Restricted 2 P).toCLM‖ ≤ Real.pi / 2 ∧
+    ∃ X : skewAdjoint.submodule ℝ (Restricted p P),
+      X ∈ (MBLieGroup.isHom_conjHom (skewAdjoint.submodule ℝ (Restricted p P))
+        (symmetry (p := p) hP)).antiFixedSpace ∧
+      ‖(X : Restricted p P).toCLM‖ ≤ Real.pi / 2 ∧
       hS.proj h = hS.proj (g * UnitaryGroup.exp X) ∧
       (hS.quotientMetric (isAdInvariantOn_commFinsler hP)).dist (hS.proj g) (hS.proj h) =
-        ENNReal.ofReal ‖comm (X : Restricted 2 P)‖ := by
+        ENNReal.ofReal ‖comm (X : Restricted p P)‖ := by
   have h1 := exists_minimizing_geodesic_of_finrank_eq hH hS g (g⁻¹ * h)
     (finrank_eq_of_mem_compactIsotropySubgroup hP
       (inv_mul_mem_compactIsotropySubgroup_of_dist_lt_top hS g h hd))
@@ -581,22 +581,22 @@ include hH in
 /-- **Hopf–Rinow in the connected component**: for `u` in the connected component of `1` in
 `U_res`, the points `π(g)` and `π(g u)` are joined by a minimizing geodesic. -/
 theorem exists_minimizing_geodesic_of_mem_connectedComponent
-    (hS : MBLieGroup.IsSlice (skewAdjoint.submodule ℝ (Restricted 2 P))
-      (MBLieGroup.isHom_conjHom (skewAdjoint.submodule ℝ (Restricted 2 P))
-        (symmetry (p := 2) hP)).antiFixedSpace
-      (Subgroup.centralizer {symmetry (p := 2) hP}) V
-      (fun x ↦ UnitaryGroup.exp (x : skewAdjoint.submodule ℝ (Restricted 2 P))) τ)
-    (g : RestrictedUnitary 2 P) {u : RestrictedUnitary 2 P}
-    (hu : u ∈ connectedComponent (1 : RestrictedUnitary 2 P)) :
-    ∃ X : skewAdjoint.submodule ℝ (Restricted 2 P),
-      X ∈ (MBLieGroup.isHom_conjHom (skewAdjoint.submodule ℝ (Restricted 2 P))
-        (symmetry (p := 2) hP)).antiFixedSpace ∧
-      ‖(X : Restricted 2 P).toCLM‖ ≤ Real.pi / 2 ∧
+    (hS : MBLieGroup.IsSlice (skewAdjoint.submodule ℝ (Restricted p P))
+      (MBLieGroup.isHom_conjHom (skewAdjoint.submodule ℝ (Restricted p P))
+        (symmetry (p := p) hP)).antiFixedSpace
+      (Subgroup.centralizer {symmetry (p := p) hP}) V
+      (fun x ↦ UnitaryGroup.exp (x : skewAdjoint.submodule ℝ (Restricted p P))) τ)
+    (g : RestrictedUnitary p P) {u : RestrictedUnitary p P}
+    (hu : u ∈ connectedComponent (1 : RestrictedUnitary p P)) :
+    ∃ X : skewAdjoint.submodule ℝ (Restricted p P),
+      X ∈ (MBLieGroup.isHom_conjHom (skewAdjoint.submodule ℝ (Restricted p P))
+        (symmetry (p := p) hP)).antiFixedSpace ∧
+      ‖(X : Restricted p P).toCLM‖ ≤ Real.pi / 2 ∧
       hS.proj (g * u) = hS.proj (g * UnitaryGroup.exp X) ∧
       (hS.quotientMetric (isAdInvariantOn_commFinsler hP)).dist (hS.proj g)
-        (hS.proj (g * u)) = ENNReal.ofReal ‖comm (X : Restricted 2 P)‖ := by
-  have := MBLieGroup.isTopologicalGroup (skewAdjoint.submodule ℝ (Restricted 2 P))
-    (RestrictedUnitary 2 P)
+        (hS.proj (g * u)) = ENNReal.ofReal ‖comm (X : Restricted p P)‖ := by
+  have := MBLieGroup.isTopologicalGroup (skewAdjoint.submodule ℝ (Restricted p P))
+    (RestrictedUnitary p P)
   have hopen := Subgroup.isOpen_of_mem_nhds _ (compactIsotropySubgroup_mem_nhds hS)
   have hclosed := Subgroup.isClosed_of_isOpen _ hopen
   have hmem : u ∈ compactIsotropySubgroup hP :=

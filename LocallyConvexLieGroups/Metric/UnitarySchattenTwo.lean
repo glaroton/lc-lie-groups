@@ -7,11 +7,11 @@ module
 
 public import LocallyConvexLieGroups.Metric.GrassmannianRestrictedMetric
 public import LocallyConvexLieGroups.Metric.QuotientLift
-public import LocallyConvexLieGroups.ForMathlib.SchattenTwoCompact
+public import LocallyConvexLieGroups.ForMathlib.UnitaryLog
 public import LocallyConvexLieGroups.ForMathlib.SphereAngle
 
 /-!
-# The Hilbert–Schmidt unitary group: the optimal radius
+# The Hilbert–Schmidt unitary group: the angles of a Hilbert basis
 
 Let `H` be an infinite-dimensional complex Hilbert space and `U₂` the unitary group of
 `ℝ 1 + B₂(H)`, with the bi-invariant Riemannian metric of the Hilbert–Schmidt norm. In
@@ -20,10 +20,11 @@ theory of [Lar19, §5.3.1]. Here the condition is on the operator norm ([AL08]):
 
   `d₂(1, e^x) = ‖x‖₂` for `x ∈ B₂(H)` skew-adjoint with `‖x‖ ≤ π`,
 
-so there are minimizing one-parameter groups of arbitrary length. With the Cartan embedding
-of `Metric/GrassmannianRestrictedMetric.lean` this gives the minimality of the geodesics
-`t ↦ g e^{tX} P e^{-tX} g*` of the restricted Grassmannian, for the Hilbert–Schmidt metric, as
-long as `‖X‖ ≤ π/2` in the operator norm.
+so there are minimizing one-parameter groups of arbitrary length. This statement holds for all
+the `p`-norms, `1 ≤ p < ∞` (`Metric/UnitarySchattenRadius.lean`, with another proof and with the
+consequences in the restricted Grassmannian). The proof of [AL08] for `p = 2` in this file gives
+more: a lower bound of the distance between any two unitaries by the angles between the images
+of the vectors of any Hilbert basis.
 
 ## Proof
 
@@ -50,17 +51,12 @@ sphere of `H` for each vector of the eigenbasis no approximation is needed.
   Hilbert basis `(bⱼ)` and every finite set `F`.
 * `SchattenTwo.dist_one_exp_of_eigen`, `SchattenTwo.dist_one_exp_of_opNorm_le`:
   `d₂(1, e^x) = ‖x‖₂` if `‖x‖ ≤ π`.
-* `Restricted.iInf_dist_exp_mul_centralizer_two`,
-  `Restricted.exists_isSlice_centralizer_comm_two`: in the restricted Grassmannian with the
-  quotient metric of `‖[P, X]‖₂`, `d(π(g), π(g e^X)) = ‖X‖₂` for `X` codiagonal with
-  `‖X‖ ≤ π/2`.
 
 ## Subtleties
 
-* Only `p = 2`. For the `p`-Schatten norms with `p > 2` the proof of [AL08] uses the trace
-  inequalities of Jensen type of Hansen and Pedersen, and for all symmetric norms the proof of
-  [ALV14] uses Thompson's formula `e^x e^y = e^{u x u* + v y v*}`; neither is formalized.
-* The bounds `π` and `π/2` on the operator norm are optimal, and the value `π` is allowed.
+* Only `p = 2`. The proof needs `∑ⱼ ‖ξ bⱼ‖ᵖ ≤ ‖ξ‖_pᵖ` for every Hilbert basis, which is true for
+  `p ≥ 2` (`sum_nnnorm_rpow_le_schattenENorm_rpow`) and false for `p < 2`.
+* The value `π` of the operator norm is allowed.
 * Nothing is claimed on the uniqueness of the minimizing curve (it holds for `‖x‖ < π`).
 * The angles are those of the real inner product `Re ⟨·, ·⟩` of `H`.
 * `H` is infinite-dimensional, as in `Metric/UnitarySchatten.lean`.
@@ -69,8 +65,6 @@ sphere of `H` for each vector of the eigenbasis no approximation is needed.
 
 * [AL08] E. Andruchow, G. Larotonda, *Hopf–Rinow theorem in the Sato Grassmannian*, J. Funct.
   Anal. 255 (2008), 1692–1712.
-* [ALV14] J. Antezana, G. Larotonda, A. Varela, *Optimal paths for symmetric actions in the
-  unitary group*, Comm. Math. Phys. 328 (2014), 481–497.
 * [Lar19] G. Larotonda, *Metric geometry of infinite-dimensional Lie groups and their
   homogeneous spaces*, Forum Math. 31 (2019), §5.3.
 -/
@@ -96,29 +90,6 @@ theorem EuclideanSpace.norm_le_norm_of_le {κ : Type*} [Fintype κ] {x y : Eucli
   refine Real.sqrt_le_sqrt (Finset.sum_le_sum fun j _ ↦ ?_)
   rw [Real.norm_eq_abs, Real.norm_eq_abs, sq_abs, sq_abs]
   exact pow_le_pow_left₀ (h0 j) (h j) 2
-
-/-- `e^T v = e^μ v` for an eigenvector `v` of `T` of eigenvalue `μ`. -/
-theorem exp_apply_of_apply_eq_smul (T : H →L[ℂ] H) {v : H} {μ : ℂ} (h : T v = μ • v) :
-    NormedSpace.exp T v = Complex.exp μ • v := by
-  have hpow : ∀ n : ℕ, (T ^ n) v = μ ^ n • v := fun n ↦ by
-    induction n with
-    | zero => simp
-    | succ n ih =>
-      rw [pow_succ]
-      change (T ^ n) (T v) = _
-      rw [h, map_smul, ih, smul_smul, pow_succ, mul_comm]
-  have hs := NormedSpace.expSeries_summable' (𝕂 := ℂ) T
-  have h1 := (ContinuousLinearMap.apply ℂ H v).map_tsum hs
-  have h2 : NormedSpace.exp T = ∑' n : ℕ, ((n.factorial : ℂ)⁻¹) • T ^ n :=
-    congrFun (NormedSpace.exp_eq_tsum ℂ) T
-  have h3 : Complex.exp μ = ∑' n : ℕ, ((n.factorial : ℂ)⁻¹) • μ ^ n := by
-    rw [Complex.exp_eq_exp_ℂ]
-    exact congrFun (NormedSpace.exp_eq_tsum ℂ) μ
-  have hsμ := NormedSpace.expSeries_summable' (𝕂 := ℂ) μ
-  rw [h2, h3, ← hsμ.tsum_smul_const]
-  refine h1.trans (tsum_congr fun n ↦ ?_)
-  change (n.factorial : ℂ)⁻¹ • (T ^ n) v = _
-  rw [hpow, smul_assoc]
 
 /-- `∑_{j ∈ F} ‖T bⱼ‖² ≤ ‖T‖₂²` for a Hilbert basis `(bⱼ)`. -/
 theorem Schatten.sum_norm_sq_le {ι : Type v} (b : HilbertBasis ι ℂ H) (T : Schatten H 2)
@@ -340,93 +311,5 @@ theorem dist_one_exp_of_opNorm_le {x : Schatten H 2} (hx : star x = -x)
   exact h.trans hπ
 
 end SchattenTwo
-
-/-! ### The restricted Grassmannian with the Hilbert–Schmidt metric -/
-
-namespace Restricted
-
-variable {P : selfAdjoint (H →L[ℂ] H)} (hH : ¬ FiniteDimensional ℂ H)
-
-local notation "𝔲res" => skewAdjoint.submodule ℝ (Restricted 2 P)
-
-include hH in
-/-- **`‖[P, X]‖₂ ≤ d(1, e^X k)`** for `X` codiagonal with `‖X‖ ≤ π/2` (the operator norm) and
-`k` in the isotropy of `P`, where `d` is the distance of the seminorm `‖[P, X]‖₂` in `U_res`. -/
-theorem le_dist_exp_mul_centralizer_two (hP : IsIdempotentElem (P : H →L[ℂ] H)) {X : 𝔲res}
-    (hX : X ∈ (MBLieGroup.isHom_conjHom 𝔲res (symmetry (p := 2) hP)).antiFixedSpace)
-    (hπ : ‖(X : Restricted 2 P).toCLM‖ ≤ Real.pi / 2)
-    {k : RestrictedUnitary 2 P} (hk : k ∈ Subgroup.centralizer {symmetry (p := 2) hP}) :
-    ENNReal.ofReal ‖comm (X : Restricted 2 P)‖ ≤
-      (MBLieGroup.leftFinsler (commFinsler 2 P)).dist 1 (UnitaryGroup.exp X * k) := by
-  have h := dist_cartan_le hH hP 1 (UnitaryGroup.exp X * k)
-  have hx2 : ‖(2 : ℝ) • codiag hP X hX‖ = 2 * ‖comm (X : Restricted 2 P)‖ := by
-    rw [norm_smul, Real.norm_ofNat, norm_codiag]
-  have hop : ‖((2 : ℝ) • codiag hP X hX).toCLM‖ ≤ Real.pi := by
-    change ‖(2 : ℝ) • (X : Restricted 2 P).toCLM‖ ≤ Real.pi
-    rw [norm_smul, Real.norm_ofNat]
-    linarith
-  rw [cartan_one, cartan_exp_mul hH hP hX hk,
-    SchattenTwo.dist_one_exp_of_opNorm_le hH _ hop, hx2,
-    ENNReal.ofReal_mul zero_le_two, ENNReal.ofReal_ofNat] at h
-  exact (ENNReal.mul_le_mul_iff_right two_ne_zero ENNReal.ofNat_ne_top).1 h
-
-include hH in
-/-- **The distance from `g e^X` to the coset of `g` is `‖[P, X]‖₂`**, for `X` codiagonal with
-`‖X‖ ≤ π/2` (the operator norm). -/
-theorem iInf_dist_exp_mul_centralizer_two (hP : IsIdempotentElem (P : H →L[ℂ] H)) {X : 𝔲res}
-    (hX : X ∈ (MBLieGroup.isHom_conjHom 𝔲res (symmetry (p := 2) hP)).antiFixedSpace)
-    (hπ : ‖(X : Restricted 2 P).toCLM‖ ≤ Real.pi / 2) (g : RestrictedUnitary 2 P) :
-    ⨅ k : Subgroup.centralizer {symmetry (p := 2) hP},
-      (MBLieGroup.leftFinsler (commFinsler 2 P)).dist g (g * UnitaryGroup.exp X * k) =
-      ENNReal.ofReal ‖comm (X : Restricted 2 P)‖ := by
-  have e : ∀ k : Subgroup.centralizer {symmetry (p := 2) hP},
-      (MBLieGroup.leftFinsler (commFinsler 2 P)).dist g (g * UnitaryGroup.exp X * k) =
-      (MBLieGroup.leftFinsler (commFinsler 2 P)).dist 1 (UnitaryGroup.exp X * k) := fun k ↦ by
-    have h := MBLieGroup.dist_mul_left (ν := commFinsler 2 P) g 1 (UnitaryGroup.exp X * k)
-    rwa [mul_one, ← mul_assoc] at h
-  simp only [e]
-  refine le_antisymm ?_ (le_iInf fun k ↦ le_dist_exp_mul_centralizer_two hH hP hX hπ k.2)
-  refine (iInf_le _ (1 : Subgroup.centralizer {symmetry (p := 2) hP})).trans ?_
-  rw [Subgroup.coe_one, mul_one]
-  exact (UnitaryGroup.isExp_exp (A := Restricted 2 P)).dist_one_exp_le (commFinsler 2 P) X
-
-include hH in
-/-- **Geodesics of the restricted Grassmannian are minimizing up to the operator norm `π/2`,
-for the Hilbert–Schmidt metric** ([AL08]). On the manifold `U_res / Z(2P - 1)` with the
-quotient metric of the seminorm `‖[P, X]‖₂`, for `X` codiagonal with `‖X‖ ≤ π/2` (the operator
-norm) the distance between `π(g)` and `π(g e^X)` is `‖X‖₂ = ‖[P, X]‖₂`: the curve
-`t ↦ g e^{tX} P e^{-tX} g*` is minimizing. -/
-theorem exists_isSlice_centralizer_comm_two (hP : IsIdempotentElem (P : H →L[ℂ] H)) :
-    ∃ (V : Set (MBLieGroup.isHom_conjHom 𝔲res (symmetry (p := 2) hP)).antiFixedSpace)
-      (τ : RestrictedUnitary 2 P →
-        (MBLieGroup.isHom_conjHom 𝔲res (symmetry (p := 2) hP)).antiFixedSpace)
-      (hS : MBLieGroup.IsSlice 𝔲res
-        (MBLieGroup.isHom_conjHom 𝔲res (symmetry (p := 2) hP)).antiFixedSpace
-        (Subgroup.centralizer {symmetry (p := 2) hP}) V
-        (fun x ↦ UnitaryGroup.exp (x : 𝔲res)) τ),
-      (∀ g h : RestrictedUnitary 2 P,
-        (hS.quotientMetric (isAdInvariantOn_commFinsler hP)).dist (hS.proj g) (hS.proj h) =
-        ⨅ k : Subgroup.centralizer {symmetry (p := 2) hP},
-          (MBLieGroup.leftFinsler (commFinsler 2 P)).dist g (h * k)) ∧
-      ∀ (g : RestrictedUnitary 2 P) (X : 𝔲res),
-        X ∈ (MBLieGroup.isHom_conjHom 𝔲res (symmetry (p := 2) hP)).antiFixedSpace →
-        ‖(X : Restricted 2 P).toCLM‖ ≤ Real.pi / 2 →
-        (hS.quotientMetric (isAdInvariantOn_commFinsler hP)).dist
-          (hS.proj g) (hS.proj (g * UnitaryGroup.exp X)) =
-          ENNReal.ofReal ‖comm (X : Restricted 2 P)‖ := by
-  have hcl : IsClosed ((skewAdjoint.submodule ℝ (Restricted 2 P) :
-      Submodule ℝ (Restricted 2 P)) : Set (Restricted 2 P)) :=
-    isClosed_eq continuous_star continuous_neg
-  have : CompleteSpace 𝔲res := hcl.completeSpace_coe
-  have : T2Space (RestrictedUnitary 2 P) :=
-    inferInstanceAs (T2Space (unitary (Restricted 2 P) : Set (Restricted 2 P)))
-  have hK := UnitaryGroup.isSplitLieSubgroup_centralizer (symmetry_mul_self (p := 2) hP)
-  obtain ⟨V, τ, hS, -, hd⟩ :=
-    hK.exists_isSlice_dist UnitaryGroup.isExp_exp (isAdInvariantOn_commFinsler hP)
-  refine ⟨V, τ, hS, hd, fun g X hX hπ ↦ ?_⟩
-  rw [hd g (g * UnitaryGroup.exp X)]
-  exact iInf_dist_exp_mul_centralizer_two hH hP hX hπ g
-
-end Restricted
 
 end LocallyConvex.LieGroups

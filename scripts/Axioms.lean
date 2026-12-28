@@ -181,8 +181,21 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms SchattenTwo.norm_angleVec_le_dist
 #print axioms SchattenTwo.dist_one_exp_of_eigen
 #print axioms SchattenTwo.dist_one_exp_of_opNorm_le
-#print axioms Restricted.iInf_dist_exp_mul_centralizer_two
-#print axioms Restricted.exists_isSlice_centralizer_comm_two
+-- The optimal radius for the `p`-norms (`Metric/UnitarySchattenRadius.lean`,
+-- `ForMathlib/UnitaryAngles.lean`, `ForMathlib/UnitaryLog.lean`)
+#print axioms exists_skew_log
+#print axioms exists_hilbertBasis_eigen_of_unitary
+#print axioms convexOn_chordAngle
+#print axioms tendsto_chordAngle
+#print axioms angleNorm_le_tsum
+#print axioms angleNorm_le_add
+#print axioms le_add_integral_of_local_le
+#print axioms Schatten.angleNorm_le_length
+#print axioms Schatten.angleNorm_le_dist
+#print axioms Schatten.dist_one_exp_of_opNorm_le
+#print axioms Schatten.exists_exp_eq_dist
+#print axioms Restricted.iInf_dist_exp_mul_centralizer_of_opNorm_le
+#print axioms Restricted.exists_isSlice_centralizer_comm_of_opNorm_le
 -- Hilbert–Schmidt operators (`ForMathlib/HilbertSchmidt.lean`,
 -- `Metric/UnitaryHilbertSchmidt.lean`)
 #print axioms hsSq_star

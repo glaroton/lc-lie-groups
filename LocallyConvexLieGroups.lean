@@ -45,6 +45,8 @@ public import LocallyConvexLieGroups.ForMathlib.SchattenSingular
 public import LocallyConvexLieGroups.ForMathlib.SchattenHolder
 public import LocallyConvexLieGroups.ForMathlib.SchattenTrace
 public import LocallyConvexLieGroups.ForMathlib.SchattenDual
+public import LocallyConvexLieGroups.ForMathlib.UnitaryLog
+public import LocallyConvexLieGroups.ForMathlib.UnitaryAngles
 public import LocallyConvexLieGroups.ForMathlib.SphereAngle
 public import LocallyConvexLieGroups.ForMathlib.SqrtSmooth
 public import LocallyConvexLieGroups.LieAlgebra.Adjoint
@@ -131,6 +133,7 @@ public import LocallyConvexLieGroups.Metric.GrassmannianRestrictedComponent
 public import LocallyConvexLieGroups.Metric.GrassmannianRestrictedHopfRinow
 public import LocallyConvexLieGroups.Metric.GrassmannianRestrictedTopology
 public import LocallyConvexLieGroups.Metric.UnitarySchattenTwo
+public import LocallyConvexLieGroups.Metric.UnitarySchattenRadius
 public import LocallyConvexLieGroups.Metric.OpenSubgroup
 public import LocallyConvexLieGroups.Metric.UnitarySchatten
 public import LocallyConvexLieGroups.Metric.UnitaryOrbitDistance
