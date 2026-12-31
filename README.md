@@ -1206,8 +1206,7 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   (`Restricted.dist_cartan_le`), and it sends `e^X k` to `e^{2X}`
   (`Restricted.cartan_exp_mul`), where `d_p(1, e^{2X}) = 2 ‖X‖_p` [Lar19, §5.3.1]. The seminorm
   is degenerate on `U_res`, and the separation of points also follows from the embedding. The
-  radius `π/2` in the `p`-norm is not optimal (`Metric/UnitarySchattenRadius.lean`, below); no
-  uniqueness is claimed.
+  radius `π/2` in the `p`-norm is not optimal (`Metric/UnitarySchattenRadius.lean`, below).
 * `Restricted.isForwardComplete_quotientMetric`
   (`Metric/GrassmannianRestrictedComplete.lean`): **the restricted Grassmannian is complete
   for the metric of the `p`-norm**, `1 ≤ p < ∞` ([AL08] for `p = 2`): each Cauchy sequence `xₙ` has a limit `x`, with
@@ -1266,8 +1265,17 @@ Following [Lar19, §2]; Finsler metrics, lengths and distances are those of lc-m
   (`angleNorm_le_add`, `ForMathlib/UnitaryAngles.lean`), hence `N_c(g) ≤ d_p(1, g)`
   (`Schatten.angleNorm_le_dist`), and `N_c(e^x) → ‖x‖_p` as `c → 1`. The unitaries `u` with
   `u - 1` compact are diagonalizable (`exists_hilbertBasis_eigen_of_unitary`,
-  `ForMathlib/UnitaryLog.lean`). That `π` and `π/2` cannot be improved, and the uniqueness of the
-  minimizing curves, are not formalized.
+  `ForMathlib/UnitaryLog.lean`). That `π` and `π/2` cannot be improved is not formalized.
+* `Schatten.eq_exp_smul_of_length_le`, `Restricted.eq_proj_exp_smul_of_length_le`
+  (`Metric/UnitarySchattenUnique.lean`): **uniqueness of the minimizing curves**, for
+  `1 < p < ∞` ([AL08], [ALV14]). In the unitary group of `ℝ 1 + B_p(H)`, a `C¹` curve from `g` to
+  `g e^x` of length `‖x‖_p`, with `x` skew-adjoint and `‖x‖ < π` in the operator norm, is a
+  reparametrization of `t ↦ g e^{tx}`; in the restricted Grassmannian the same holds for
+  `t ↦ π(g e^{tX})`, `X` codiagonal with `‖X‖ < π/2`. If `g = e^y` is between `1` and
+  `e^x = e^y e^z`, then `‖y‖_p + ‖z‖_p = d_p(1, e^y e^z) ≤ ‖y + z‖_p` by the bi-invariance, and
+  the norm is strictly convex on the skew-adjoint operators
+  (`Schatten.strictConvexSpace_skewAdjoint`, `ForMathlib/SchattenStrictConvex.lean`, from the
+  equality case of Jensen's inequality for the diagonal of an operator in a Hilbert basis).
 * `SchattenTwo.norm_angleVec_le_dist`, `SchattenTwo.dist_one_exp_of_opNorm_le`
   (`Metric/UnitarySchattenTwo.lean`): **the angles of a Hilbert basis**, for `p = 2` ([AL08]):
   `(∑ⱼ ∠(g bⱼ, h bⱼ)²)^{1/2} ≤ d₂(g, h)` for every Hilbert basis `(bⱼ)`, from the minimality of the
@@ -1366,7 +1374,8 @@ continuous and its topology is coarser than that of the manifold [Lar19, Prop. 2
 
 1. Invariant metrics: the optimal radius for all the symmetrically normed ideals (every
    element of the group is reached by a short one-parameter group [Lar19, §5.3.1], [ALV14]);
-   done for the `p`-norms, `1 ≤ p < ∞`. Uniqueness of the minimizing curves for `1 < p < ∞`.
+   done for the `p`-norms, `1 ≤ p < ∞`, with uniqueness of the minimizing curves for
+   `1 < p < ∞`.
 
 The finite-order statements of [GN26, Proposition 13.1.10(a)–(d)] are in lc-manifolds
 (`MappingSpace/Diffeomorphism/FiniteOrder.lean`): `Diff_{C^{ℓ+k}}(K) → Diff_{C^ℓ}(K)` is `C^k`,

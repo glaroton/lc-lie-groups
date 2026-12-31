@@ -54,8 +54,8 @@ The proofs of [AL08] (trace inequalities of Hansen and Pedersen) and [ALV14] (Th
 ## Subtleties
 
 * That the bounds `π` and `π/2` cannot be improved is not formalized. The value `π` is allowed.
-* Nothing is claimed on the uniqueness of the minimizing curve. In [ALV14, Theorem A.2] it is
-  proved for strictly convex norms and `‖x‖ < π`; for `p = 1` the norm is not strictly convex.
+* The minimizing curve is unique for `1 < p < ∞` and `‖x‖ < π`
+  (`Metric/UnitarySchattenUnique.lean`); for `p = 1` the norm is not strictly convex.
 * A unitary of `ℝ 1 + B_p(H)` is `± 1 + x`; the unitaries of scalar parts `1` and `-1` are at
   infinite distance.
 * Only the `p`-norms: the symmetrically normed ideals of [ALV14] are not covered.

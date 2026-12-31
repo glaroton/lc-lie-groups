@@ -196,6 +196,19 @@ open LocallyConvex.LieGroups LocallyConvex.Manifolds
 #print axioms Schatten.exists_exp_eq_dist
 #print axioms Restricted.iInf_dist_exp_mul_centralizer_of_opNorm_le
 #print axioms Restricted.exists_isSlice_centralizer_comm_of_opNorm_le
+-- Uniqueness of the minimizing curves (`Metric/UnitarySchattenUnique.lean`,
+-- `ForMathlib/SchattenStrictConvex.lean`)
+#print axioms abs_rpow_le_of_hasSum
+#print axioms Schatten.exists_pinching
+#print axioms Schatten.eq_of_norm_add_eq_two
+#print axioms Schatten.strictConvexSpace_skewAdjoint
+#print axioms Schatten.eq_of_exp_eq
+#print axioms Schatten.fst_eq_of_dist_ne_top
+#print axioms Schatten.dist_one_exp_mul_exp_le
+#print axioms Schatten.exists_eq_exp_smul_of_dist_add_le
+#print axioms Schatten.eq_exp_smul_of_length_le
+#print axioms Restricted.exists_proj_eq_of_dist_add_le
+#print axioms Restricted.eq_proj_exp_smul_of_length_le
 -- Hilbert–Schmidt operators (`ForMathlib/HilbertSchmidt.lean`,
 -- `Metric/UnitaryHilbertSchmidt.lean`)
 #print axioms hsSq_star

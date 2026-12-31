@@ -57,7 +57,7 @@ sphere of `H` for each vector of the eigenbasis no approximation is needed.
 * Only `p = 2`. The proof needs `∑ⱼ ‖ξ bⱼ‖ᵖ ≤ ‖ξ‖_pᵖ` for every Hilbert basis, which is true for
   `p ≥ 2` (`sum_nnnorm_rpow_le_schattenENorm_rpow`) and false for `p < 2`.
 * The value `π` of the operator norm is allowed.
-* Nothing is claimed on the uniqueness of the minimizing curve (it holds for `‖x‖ < π`).
+* The minimizing curve is unique for `‖x‖ < π` (`Metric/UnitarySchattenUnique.lean`).
 * The angles are those of the real inner product `Re ⟨·, ·⟩` of `H`.
 * `H` is infinite-dimensional, as in `Metric/UnitarySchatten.lean`.
 

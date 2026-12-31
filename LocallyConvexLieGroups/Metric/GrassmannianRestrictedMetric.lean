@@ -67,10 +67,10 @@ curves, and it sends `e^X Z`, `X` codiagonal, to `e^{2X}`. Since `d_p(1, e^{2X})
   does not apply. Here the quotient distance separates points because the Cartan embedding
   does not increase it, up to the factor `2`, and it is injective on `U_res / Z`.
 * The condition is `‖X‖_p < π/2`, on the `p`-norm: it comes from the radius `π` of the
-  exponential ball of `U_p` that is formalized, which is not optimal ([Lar19, §5.3.1], with
-  [AL08] for `p ≥ 2` and [ALV14] for all symmetric norms).
-* Nothing is claimed on the uniqueness of the minimizing curve; for `p = 1` the norm is not
-  strictly convex.
+  exponential ball of `U_p` [Lar19, §5.3.1]. It is replaced by `‖X‖ ≤ π/2` in the operator norm
+  in `Metric/UnitarySchattenRadius.lean`.
+* The minimizing curve is unique for `1 < p < ∞` and `‖X‖ < π/2` in the operator norm
+  (`Metric/UnitarySchattenUnique.lean`); for `p = 1` the norm is not strictly convex.
 * The quotient distance induces the topology of the manifold `U_res / Z`
   (`Metric/GrassmannianRestrictedTopology.lean`).
 * `H` is infinite-dimensional (the hypothesis `hH`), as in `Metric/UnitarySchatten.lean`: in

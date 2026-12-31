@@ -2449,6 +2449,14 @@ $\mu = |g^{-1}\,\cdot\,|$, and they are proved in this way.
   of $U(B)$ at $x$ is $e^x \in U_I$.
 \end{proposition}
 
+\begin{proof}
+  \leanok
+  The map $\lambda + x \mapsto \lambda + x$ from $B$ to $A$ is an injective $*$-homomorphism,
+  which gives the first claim. The scalar part $\lambda + x \mapsto \lambda$ is a continuous
+  homomorphism of algebras $B \to \mathbb{R}$, compatible with the involution; hence
+  $\lambda^2 = 1$ for a unitary, and the scalar part of $e^x$ is $e^0 = 1$.
+\end{proof}
+
 \begin{proposition}[Left invariant metrics on open subgroups]
   \label{prop:open-subgroup-dist}
   \lean{LocallyConvex.LieGroups.MBLieGroup.isCkCurve_val_openSubgroup,
@@ -2802,12 +2810,47 @@ $\mu = |g^{-1}\,\cdot\,|$, and they are proved in this way.
   Theorem~\ref{thm:restricted-grassmannian-metric}.
 \end{proof}
 
+\begin{theorem}[Uniqueness of the minimizing curves {\cite{AL08,ALV14}}]
+  \label{thm:schatten-unique}
+  \lean{LocallyConvex.LieGroups.abs_rpow_le_of_hasSum,
+    LocallyConvex.LieGroups.Schatten.exists_pinching,
+    LocallyConvex.LieGroups.Schatten.strictConvexSpace_skewAdjoint,
+    LocallyConvex.LieGroups.Schatten.eq_of_exp_eq,
+    LocallyConvex.LieGroups.Schatten.dist_one_exp_mul_exp_le,
+    LocallyConvex.LieGroups.Schatten.exists_eq_exp_smul_of_dist_add_le,
+    LocallyConvex.LieGroups.Schatten.eq_exp_smul_of_length_le,
+    LocallyConvex.LieGroups.Restricted.exists_proj_eq_of_dist_add_le,
+    LocallyConvex.LieGroups.Restricted.eq_proj_exp_smul_of_length_le}
+  \leanok
+  \uses{thm:schatten-radius}
+  Let $H$ be infinite-dimensional and $1 < p < \infty$. The $p$-norm is strictly convex on the
+  skew-adjoint operators of $B_p(H)$. If $x \in B_p(H)$ is skew-adjoint with $\|x\| < \pi$ (the
+  operator norm), then a $C^1$ curve from $g$ to $g e^x$ of length $\|x\|_p$ in the unitary group
+  of $\mathbb{R} 1 + B_p(H)$ is a reparametrization of $t \mapsto g e^{tx}$. If $X$ is codiagonal
+  with $\|X\| < \pi/2$, then a $C^1$ curve from $gZ(s)$ to $g e^X Z(s)$ of length $\|X\|_p$ in the
+  restricted Grassmannian is a reparametrization of $t \mapsto g e^{tX} Z(s)$.
+\end{theorem}
+
 \begin{proof}
   \leanok
-  The map $\lambda + x \mapsto \lambda + x$ from $B$ to $A$ is an injective $*$-homomorphism,
-  which gives the first claim. The scalar part $\lambda + x \mapsto \lambda$ is a continuous
-  homomorphism of algebras $B \to \mathbb{R}$, compatible with the involution; hence
-  $\lambda^2 = 1$ for a unitary, and the scalar part of $e^x$ is $e^0 = 1$.
+  Let $x b_j = i \eta_j b_j$ for a Hilbert basis $(b_j)$. For a Hilbert basis $(a_k)$,
+  $\langle a_k, x a_k\rangle = i \sum_j |\langle b_j, a_k\rangle|^2 \eta_j$, so by Jensen's
+  inequality $\sum_k |\langle a_k, x a_k\rangle|^p \le \|x\|_p^p$, with equality only if the $a_k$
+  are eigenvectors of $x$. If $\|x\|_p = \|y\|_p = 1$ and $\|x + y\|_p = 2$, take for $(a_k)$ a
+  basis of eigenvectors of $x + y$: by the strict convexity of $|t|^p$ the $a_k$ are eigenvectors
+  of $x$ and $y$ with the same eigenvalues, so $x = y$.
+
+  Let $h$ be a point of a minimizing curve from $1$ to $e^x$, so that
+  $d_p(1, h) + d_p(h, e^x) = \|x\|_p$. By Theorem~\ref{thm:schatten-radius}, $h = e^y$ and
+  $h^{-1} e^x = e^z$ with $\|y\|_p = d_p(1, h)$ and $\|z\|_p = d_p(h, e^x)$. The metric is
+  bi-invariant, so $\|x\|_p = d_p(1, e^y e^z) = d_p(e^{-y}, e^z) \le \|y + z\|_p$, and
+  $\|y + z\|_p = \|y\|_p + \|z\|_p$. By the strict convexity $y = a w$ and $z = b w$ with
+  $w = y + z$, $a, b \ge 0$ and $a + b = 1$. Then $e^w = e^x$ and $\|w\|_p = \|x\|_p$. In a basis of
+  eigenvectors of $w$, the eigenvalues of $x$ are the values in $i(-\pi, \pi)$ of the logarithm
+  of the ones of $e^w$, which have minimal modulus; hence $w = x$ and $h = e^{ax}$. For the
+  Grassmannian, the Cartan embedding $\Phi$ of Theorem~\ref{thm:restricted-grassmannian-metric}
+  doubles at most the distances and $\Phi(e^X) = e^{2X}$, so it sends a point $hZ(s)$ of a
+  minimizing curve from $Z(s)$ to $e^X Z(s)$ to $e^{2aX} = \Phi(e^{aX})$, and $\Phi$ is injective.
 \end{proof}
 
 \begin{theorem}[The Hilbert--Schmidt unitary group {\cite[\S 5.3]{Lar19}}]

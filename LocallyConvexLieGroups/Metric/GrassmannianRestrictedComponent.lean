@@ -59,7 +59,8 @@ geodesic** `t ↦ π(g e^{tX})`, with `X` codiagonal and operator norm `‖X‖ 
   (true for every compact `K`, by Schauder's theorem, which is not used here).
 * It follows that points at finite distance are in the same orbit of the unitary operators
   `1 + ` `p`-Schatten; that this orbit is the connected component is not stated.
-* The geodesic is not unique in general. The completeness of the distance is in
+* The geodesic is not unique in general; it is for `1 < p < ∞` and `‖X‖ < π/2`
+  (`Metric/UnitarySchattenUnique.lean`). The completeness of the distance is in
   `Metric/GrassmannianRestrictedComplete.lean`.
 
 ## References
